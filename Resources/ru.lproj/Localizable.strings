@@ -177,3 +177,9 @@
 "Report a Bug…" = "Сообщить об ошибке…";
 "Built and maintained by Claude Code" = "Создано и поддерживается Claude Code";
 "Copy and Report a Bug…" = "Скопировать и сообщить об ошибке…";
+"Downloading Hopsheet %@…" = "Загрузка Hopsheet %@…";
+"Installing…" = "Установка…";
+"Hopsheet is now version %@" = "Hopsheet обновлён до версии %@";
+"See what changed in this version on GitHub." = "Посмотрите на GitHub, что изменилось в этой версии.";
+"What's New" = "Что нового";
+"OK" = "ОК";

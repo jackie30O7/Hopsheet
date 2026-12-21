@@ -78,6 +78,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let firstLaunch = !UserDefaults.standard.bool(forKey: "setupShown")
             UserDefaults.standard.set(true, forKey: "setupShown")
             if firstLaunch || !Permissions.allGranted { self?.openPermissions() }
+            // 更新後第一次打開時，告訴使用者這一版改了什麼（第一次安裝時只記下版本）
+            WhatsNew.showIfUpdated()
             // 每天最多一次，在背景檢查 GitHub 上有沒有新版
             DispatchQueue.main.asyncAfter(deadline: .now() + 10) { Updater.checkInBackgroundIfDue() }
         }

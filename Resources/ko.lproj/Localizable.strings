@@ -177,3 +177,9 @@
 "Report a Bug…" = "문제 보고…";
 "Built and maintained by Claude Code" = "Claude Code가 만들고 유지 관리합니다";
 "Copy and Report a Bug…" = "복사하고 문제 보고…";
+"Downloading Hopsheet %@…" = "Hopsheet %@ 다운로드 중…";
+"Installing…" = "설치 중…";
+"Hopsheet is now version %@" = "Hopsheet가 버전 %@(으)로 업데이트되었습니다";
+"See what changed in this version on GitHub." = "이번 버전의 변경 사항을 GitHub에서 확인하십시오.";
+"What's New" = "새로운 기능";
+"OK" = "확인";

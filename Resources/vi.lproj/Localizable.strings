@@ -177,3 +177,9 @@
 "Report a Bug…" = "Báo lỗi…";
 "Built and maintained by Claude Code" = "Được xây dựng và duy trì bởi Claude Code";
 "Copy and Report a Bug…" = "Sao chép và báo lỗi…";
+"Downloading Hopsheet %@…" = "Đang tải Hopsheet %@…";
+"Installing…" = "Đang cài đặt…";
+"Hopsheet is now version %@" = "Hopsheet đã lên phiên bản %@";
+"See what changed in this version on GitHub." = "Xem những thay đổi của phiên bản này trên GitHub.";
+"What's New" = "Có gì mới";
+"OK" = "OK";

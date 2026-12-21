@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.5.0
+- Downloading an update shows a window with a progress bar and a Cancel button.
+- After an update, Hopsheet tells you its new version and links to what changed.
+- Every push and pull request is built and tested on GitHub Actions.
+
 ## 4.4.0 — 2026-12-21
 - Check for updates from GitHub Releases (menu bar → Check for Updates…, or a daily automatic check). New builds install only if signed the same way as the running copy.
 - About Hopsheet credits the author and links the GitHub page and every URL in the third-party notices.
@@ -47,6 +52,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.5.0
+- 下載更新時會顯示進度條視窗，也可以取消。
+- 更新完成後，Hopsheet 會告訴你新的版本，並提供「這一版改了什麼」的連結。
+- 每次推送和 pull request 都會在 GitHub Actions 上自動編譯並測試。
 
 ## 4.4.0 — 2026-12-21
 - 從 GitHub Releases 檢查更新（選單列 → 檢查更新…，或每天自動檢查）。只有和目前這份簽名相同的新版才會自動安裝。

@@ -177,3 +177,9 @@
 "Report a Bug…" = "Hata Bildir…";
 "Built and maintained by Claude Code" = "Claude Code tarafından oluşturuldu ve sürdürülüyor";
 "Copy and Report a Bug…" = "Kopyala ve Hata Bildir…";
+"Downloading Hopsheet %@…" = "Hopsheet %@ indiriliyor…";
+"Installing…" = "Yükleniyor…";
+"Hopsheet is now version %@" = "Hopsheet artık %@ sürümünde";
+"See what changed in this version on GitHub." = "Bu sürümde nelerin değiştiğini GitHub’da görün.";
+"What's New" = "Yenilikler";
+"OK" = "Tamam";

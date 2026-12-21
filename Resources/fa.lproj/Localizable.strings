@@ -177,3 +177,9 @@
 "Report a Bug…" = "گزارش اشکال…";
 "Built and maintained by Claude Code" = "ساخته و نگهداری‌شده توسط Claude Code";
 "Copy and Report a Bug…" = "کپی و گزارش اشکال…";
+"Downloading Hopsheet %@…" = "در حال دانلود Hopsheet %@…";
+"Installing…" = "در حال نصب…";
+"Hopsheet is now version %@" = "Hopsheet اکنون نسخهٔ %@ است";
+"See what changed in this version on GitHub." = "تغییرات این نسخه را در GitHub ببینید.";
+"What's New" = "تازه‌ها";
+"OK" = "تأیید";

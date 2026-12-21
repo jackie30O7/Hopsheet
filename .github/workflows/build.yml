@@ -1,0 +1,23 @@
+# Builds Hopsheet and runs the tests on every push and pull request.
+# 每次推送和 pull request 都會編譯 Hopsheet 並執行測試。
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build (ad-hoc signed)
+        run: bash build.sh
+      - name: Check the app's signature
+        run: codesign --verify --deep --strict Hopsheet.app
+      - name: Run tests
+        run: bash Tests/run.sh

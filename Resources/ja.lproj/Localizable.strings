@@ -177,3 +177,9 @@
 "Report a Bug…" = "問題を報告…";
 "Built and maintained by Claude Code" = "Claude Code が作成・保守しています";
 "Copy and Report a Bug…" = "コピーして問題を報告…";
+"Downloading Hopsheet %@…" = "Hopsheet %@ をダウンロード中…";
+"Installing…" = "インストール中…";
+"Hopsheet is now version %@" = "Hopsheet がバージョン %@ になりました";
+"See what changed in this version on GitHub." = "このバージョンの変更点を GitHub で確認できます。";
+"What's New" = "新機能";
+"OK" = "OK";

@@ -177,3 +177,9 @@
 "Report a Bug…" = "回報問題…";
 "Built and maintained by Claude Code" = "由 Claude Code 建立並維護";
 "Copy and Report a Bug…" = "複製並回報問題…";
+"Downloading Hopsheet %@…" = "正在下載 Hopsheet %@…";
+"Installing…" = "正在安裝…";
+"Hopsheet is now version %@" = "Hopsheet 已更新到 %@ 版";
+"See what changed in this version on GitHub." = "到 GitHub 看看這一版改了什麼。";
+"What's New" = "新功能";
+"OK" = "好";

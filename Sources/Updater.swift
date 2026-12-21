@@ -124,23 +124,44 @@ enum Updater {
 
     // MARK: - 安裝
 
+    private static var progressWindow: UpdateProgressWindow?
+
     private static func install(_ release: Release) {
         guard let zip = release.zip else { return }
         Log.app.notice("Downloading update \(release.version, privacy: .public)")
-        URLSession.shared.downloadTask(with: zip) { file, _, error in
+        let task = URLSession.shared.downloadTask(with: zip) { file, response, error in
             // 下載的暫存檔在這個 closure 結束後就會被刪掉，先搬走
             var moved: URL?
-            if let file {
+            let ok = (response as? HTTPURLResponse).map { (200..<300).contains($0.statusCode) } ?? false
+            if let file, ok {
                 let dest = FileManager.default.temporaryDirectory.appendingPathComponent("Hopsheet-update-\(UUID().uuidString).zip")
                 if (try? FileManager.default.moveItem(at: file, to: dest)) != nil { moved = dest }
             }
+            let cancelled = (error as? URLError)?.code == .cancelled
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
-                    guard let moved, error == nil else { return installFailed(release, L("Check your internet connection and try again.")) }
-                    unpackAndSwap(moved, release)
+                    if cancelled {
+                        progressWindow?.close(); progressWindow = nil
+                        return
+                    }
+                    guard let moved, error == nil else {
+                        progressWindow?.close(); progressWindow = nil
+                        return installFailed(release, L("Check your internet connection and try again."))
+                    }
+                    progressWindow?.showInstalling()
+                    // 讓「正在安裝…」先畫出來，再做比較花時間的解壓縮
+                    DispatchQueue.main.async {
+                        MainActor.assumeIsolated {
+                            unpackAndSwap(moved, release)
+                            progressWindow?.close(); progressWindow = nil
+                        }
+                    }
                 }
             }
-        }.resume()
+        }
+        progressWindow = UpdateProgressWindow(version: release.version, progress: task.progress) { task.cancel() }
+        progressWindow?.show()
+        task.resume()
     }
 
     private static func unpackAndSwap(_ zip: URL, _ release: Release) {
@@ -210,5 +231,126 @@ enum Updater {
         alert.messageText = title
         alert.informativeText = text
         alert.runModal()
+    }
+}
+
+/// 下載更新時的小視窗：進度條、已下載多少、取消按鈕
+@MainActor
+final class UpdateProgressWindow: NSObject {
+    private let panel: NSPanel
+    private let bar = NSProgressIndicator()
+    private let status = NSTextField(labelWithString: "")
+    private let cancelButton: NSButton
+    private let onCancel: () -> Void
+    private var observation: NSKeyValueObservation?
+
+    init(version: String, progress: Progress, onCancel: @escaping () -> Void) {
+        self.onCancel = onCancel
+        panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 380, height: 130),
+                        styleMask: [.titled], backing: .buffered, defer: false)
+        cancelButton = NSButton(title: L("Cancel"), target: nil, action: nil)
+        super.init()
+        panel.title = "Hopsheet"
+        panel.isReleasedWhenClosed = false
+        panel.level = .floating
+
+        let title = NSTextField(labelWithString: String(format: L("Downloading Hopsheet %@…"), version))
+        title.font = .boldSystemFont(ofSize: 13)
+        bar.isIndeterminate = true
+        bar.minValue = 0
+        bar.maxValue = 1
+        bar.startAnimation(nil)
+        status.textColor = .secondaryLabelColor
+        status.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        cancelButton.target = self
+        cancelButton.action = #selector(cancel)
+        cancelButton.bezelStyle = .rounded
+
+        let stack = NSStackView(views: [title, bar, status, cancelButton])
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 8
+        stack.edgeInsets = NSEdgeInsets(top: 18, left: 20, bottom: 16, right: 20)
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        bar.widthAnchor.constraint(equalToConstant: 340).isActive = true
+        let content = NSView()
+        content.addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.leadingAnchor.constraint(equalTo: content.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: content.trailingAnchor),
+            stack.topAnchor.constraint(equalTo: content.topAnchor),
+            stack.bottomAnchor.constraint(equalTo: content.bottomAnchor),
+        ])
+        panel.contentView = content
+
+        observation = progress.observe(\.fractionCompleted, options: [.new]) { [weak self] progress, _ in
+            let fraction = progress.fractionCompleted
+            let done = progress.completedUnitCount
+            let total = progress.totalUnitCount
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated { self?.update(fraction: fraction, done: done, total: total) }
+            }
+        }
+    }
+
+    func show() {
+        NSApp.activate(ignoringOtherApps: true)
+        panel.center()
+        panel.makeKeyAndOrderFront(nil)
+    }
+
+    func showInstalling() {
+        observation = nil
+        bar.isIndeterminate = true
+        bar.startAnimation(nil)
+        status.stringValue = L("Installing…")
+        cancelButton.isEnabled = false
+    }
+
+    func close() {
+        observation = nil
+        panel.close()
+    }
+
+    private func update(fraction: Double, done: Int64, total: Int64) {
+        guard total > 0 else { return }
+        if bar.isIndeterminate {
+            bar.stopAnimation(nil)
+            bar.isIndeterminate = false
+        }
+        bar.doubleValue = fraction
+        let format = ByteCountFormatter()
+        format.countStyle = .file
+        status.stringValue = format.string(fromByteCount: done) + " / " + format.string(fromByteCount: total)
+    }
+
+    @objc private func cancel() {
+        cancelButton.isEnabled = false
+        onCancel()
+    }
+}
+
+// MARK: - 更新完成後的「這一版改了什麼」
+
+@MainActor
+enum WhatsNew {
+    private static let key = "lastRunVersion"
+
+    /// 啟動時呼叫：如果這次執行的版本和上次不同（而且不是第一次打開），就告訴使用者已更新
+    static func showIfUpdated() {
+        let current = Updater.currentVersion
+        let last = UserDefaults.standard.string(forKey: key)
+        UserDefaults.standard.set(current, forKey: key)
+        guard let last, last != current, Updater.isNewer(current, than: last) else { return }
+        NSApp.activate(ignoringOtherApps: true)
+        let alert = NSAlert()
+        alert.messageText = String(format: L("Hopsheet is now version %@"), current)
+        alert.informativeText = L("See what changed in this version on GitHub.")
+        alert.addButton(withTitle: L("What's New"))
+        alert.addButton(withTitle: L("OK"))
+        if alert.runModal() == .alertFirstButtonReturn,
+           let url = URL(string: "https://github.com/\(Updater.repository)/releases/tag/v\(current)") {
+            NSWorkspace.shared.open(url)
+        }
     }
 }
