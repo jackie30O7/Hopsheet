@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "小技巧：可以用空格输入多个关键词，或输入 doc/rep 在某个文件夹里查找。";
 "Search Folders:" = "搜索文件夹：";
 "Opens Search Folders directly, without the menu. Press it again to close." = "直接打开“搜索文件夹”，无需先打开菜单。再按一次即可关闭。";
+"This folder" = "此文件夹";
+"Search in “%@”" = "在“%@”中搜索";
+"No subfolders" = "没有子文件夹";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return：跳过去 · Tab：查看里面 · ⌥Return：在访达中打开 · Esc：关闭";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab：查看里面 · ←：上一层 · Return：跳过去 · Esc：关闭";

@@ -185,6 +185,18 @@ for terms in [["d"], ["Doc"], ["Desk", "Doc"], ["a", "b", "c"], ["it's", "\"q\""
     check("Spotlight 條件可用：\(terms)", mq.predicate != nil)
 }
 
+// 鑽進資料夾：列出子資料夾，不含檔案、隱藏資料夾和 App 這類套件，依名稱排序
+do {
+    let dir = NSTemporaryDirectory() + "hopsheet-browse-\(UUID().uuidString)"
+    let fm = FileManager.default
+    for sub in ["b 2", "a 10", "a 9", ".hidden", "Tool.app/Contents"] { try? fm.createDirectory(atPath: dir + "/" + sub, withIntermediateDirectories: true) }
+    fm.createFile(atPath: dir + "/file.txt", contents: Data())
+    let names = FolderSearchController.subfolders(of: dir).map { ($0 as NSString).lastPathComponent }
+    check("子資料夾依名稱排序、不含檔案／隱藏／套件", names == ["a 9", "a 10", "b 2"])
+    check("讀不到的資料夾回傳空的", FolderSearchController.subfolders(of: dir + "/nope").isEmpty)
+    try? fm.removeItem(atPath: dir)
+}
+
 // 資料夾別名
 check("別名用逗號、頓號分開", Store.parseAliases("wk, 工作、 proj ; ") == ["wk", "工作", "proj"])
 check("別名去掉重複（不分大小寫）", Store.parseAliases("WK, wk, Wk") == ["WK"])

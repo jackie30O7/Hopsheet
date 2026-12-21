@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "ヒント：スペースで区切って複数の語を入力したり、doc/rep のように入力してフォルダの中を探したりできます。";
 "Search Folders:" = "フォルダを検索：";
 "Opens Search Folders directly, without the menu. Press it again to close." = "メニューを開かずに「フォルダを検索」を直接開きます。もう一度押すと閉じます。";
+"This folder" = "このフォルダ";
+"Search in “%@”" = "“%@”内を検索";
+"No subfolders" = "サブフォルダはありません";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return：移動 · Tab：中を見る · ⌥Return：Finder で開く · Esc：閉じる";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab：中を見る · ←：戻る · Return：移動 · Esc：閉じる";

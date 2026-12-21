@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Tips: pisahkan kata dengan spasi, atau ketik doc/rep untuk mencari di dalam folder.";
 "Search Folders:" = "Cari Folder:";
 "Opens Search Folders directly, without the menu. Press it again to close." = "Membuka Cari Folder langsung, tanpa menu. Tekan lagi untuk menutup.";
+"This folder" = "Folder ini";
+"Search in “%@”" = "Cari di “%@”";
+"No subfolders" = "Tidak ada subfolder";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: lompat · Tab: lihat isi · ⌥Return: buka di Finder · Esc: tutup";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: lihat isi · ←: kembali · Return: lompat · Esc: tutup";

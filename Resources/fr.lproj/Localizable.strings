@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Astuce : séparez les mots par des espaces, ou tapez doc/rep pour chercher dans un dossier.";
 "Search Folders:" = "Rechercher des dossiers :";
 "Opens Search Folders directly, without the menu. Press it again to close." = "Ouvre directement Rechercher des dossiers, sans le menu. Appuyez à nouveau pour fermer.";
+"This folder" = "Ce dossier";
+"Search in “%@”" = "Rechercher dans « %@ »";
+"No subfolders" = "Aucun sous-dossier";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Retour : y aller · Tab : voir l’intérieur · ⌥Retour : ouvrir dans le Finder · Échap : fermer";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab : voir l’intérieur · ← : revenir · Retour : y aller · Échap : fermer";

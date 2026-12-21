@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Tip: separate words with spaces, or type doc/rep to look inside a folder.";
 "Search Folders:" = "Search Folders:";
 "Opens Search Folders directly, without the menu. Press it again to close." = "Opens Search Folders directly, without the menu. Press it again to close.";
+"This folder" = "This folder";
+"Search in “%@”" = "Search in “%@”";
+"No subfolders" = "No subfolders";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: look inside · ←: back · Return: jump · Esc: close";

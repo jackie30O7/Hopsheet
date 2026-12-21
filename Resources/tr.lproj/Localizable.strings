@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "İpucu: kelimeleri boşlukla ayırın veya bir klasörün içinde aramak için doc/rep yazın.";
 "Search Folders:" = "Klasör Ara:";
 "Opens Search Folders directly, without the menu. Press it again to close." = "Klasör Ara’yı menü olmadan doğrudan açar. Kapatmak için tekrar basın.";
+"This folder" = "Bu klasör";
+"Search in “%@”" = "“%@” içinde ara";
+"No subfolders" = "Alt klasör yok";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: git · Tab: içine bak · ⌥Return: Finder’da aç · Esc: kapat";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: içine bak · ←: geri · Return: git · Esc: kapat";

@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Tip: paghiwalayin ng espasyo ang mga salita, o i-type ang doc/rep para maghanap sa loob ng folder.";
 "Search Folders:" = "Maghanap ng Folder:";
 "Opens Search Folders directly, without the menu. Press it again to close." = "Direktang binubuksan ang Maghanap ng Folder, nang walang menu. Pindutin ulit para isara.";
+"This folder" = "Ang folder na ito";
+"Search in “%@”" = "Maghanap sa “%@”";
+"No subfolders" = "Walang subfolder";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: pumunta · Tab: tingnan ang loob · ⌥Return: buksan sa Finder · Esc: isara";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: tingnan ang loob · ←: bumalik · Return: pumunta · Esc: isara";

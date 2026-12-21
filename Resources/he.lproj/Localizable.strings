@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "טיפ: אפשר להפריד מילים ברווחים, או להקליד doc/rep כדי לחפש בתוך תיקייה.";
 "Search Folders:" = "חיפוש תיקיות:";
 "Opens Search Folders directly, without the menu. Press it again to close." = "פותח את חיפוש תיקיות ישירות, בלי התפריט. לחיצה נוספת סוגרת.";
+"This folder" = "התיקייה הזו";
+"Search in “%@”" = "חיפוש בתוך “%@”";
+"No subfolders" = "אין תיקיות משנה";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: מעבר · Tab: הצצה פנימה · ⌥Return: פתיחה ב־Finder · Esc: סגירה";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: הצצה פנימה · ←: חזרה · Return: מעבר · Esc: סגירה";

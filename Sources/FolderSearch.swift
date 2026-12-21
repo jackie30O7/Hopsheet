@@ -24,6 +24,12 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     private var finished = false
     private var lastSpotlight: [String] = []
     private var keyMonitor: Any?
+    /// 鑽進某個資料夾時：目前在哪個資料夾、它的子資料夾，以及回上一層要恢復的狀態
+    private var base: String?
+    private var children: [String] = []
+    private var trail: [(base: String?, text: String)] = []
+    private var listing = 0
+    private var childrenLoaded = false
 
     static let maxSpotlight = 40
 
@@ -110,6 +116,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
 
     func controlTextDidChange(_ obj: Notification) {
         pending?.cancel()
+        if base != nil { update(spotlight: []); return }
         let work = DispatchWorkItem { [weak self] in self?.runSearch() }
         pending = work
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
@@ -202,6 +209,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     private func runSearch() {
         query?.stop()
         query = nil
+        guard base == nil else { return }
         let q = text
         guard q.count >= 2 else { update(spotlight: []); return }
         let mq = NSMetadataQuery()
@@ -240,6 +248,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     }
 
     private func update(spotlight: [String]) {
+        if let base { updateBrowsing(base); return }
         lastSpotlight = spotlight
         let q = text
         // 排序：我的最愛 → 有別名 → 常用 → 其他；同一組裡比對越準越前面，再來是用得越多越前面
@@ -265,7 +274,108 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         } else if results.isEmpty {
             status.stringValue = q.isEmpty ? L("Tip: separate words with spaces, or type doc/rep to look inside a folder.") : L("No folders found")
         } else {
-            status.stringValue = L("Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close")
+            status.stringValue = L("Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close")
+        }
+    }
+
+    // MARK: 鑽進資料夾
+
+    /// 資料夾裡的子資料夾（不含隱藏資料夾與 App 這類套件），依名稱排序
+    nonisolated static func subfolders(of path: String, limit: Int = 500) -> [String] {
+        let keys: [URLResourceKey] = [.isDirectoryKey, .isPackageKey]
+        guard let items = try? FileManager.default.contentsOfDirectory(
+            at: URL(fileURLWithPath: path), includingPropertiesForKeys: keys, options: [.skipsHiddenFiles]) else { return [] }
+        var out: [String] = []
+        for url in items {
+            guard let v = try? url.resourceValues(forKeys: Set(keys)), v.isDirectory == true, v.isPackage != true else { continue }
+            out.append(url.path)
+        }
+        out.sort { ($0 as NSString).lastPathComponent.localizedStandardCompare(($1 as NSString).lastPathComponent) == .orderedAscending }
+        return Array(out.prefix(limit))
+    }
+
+    /// 進入選取的資料夾（Tab 或 →）
+    private func drillIn() {
+        let row = table.selectedRow
+        guard row >= 0, row < results.count else { NSSound.beep(); return }
+        let path = results[row].path
+        if path == base { NSSound.beep(); return }   // 「此資料夾」那一列
+        trail.append((base, field.stringValue))
+        enter(path, text: "")
+    }
+
+    /// 回到上一層（← 或 ⇧Tab）
+    private func goBack() {
+        guard let last = trail.popLast() else { NSSound.beep(); return }
+        if let previous = last.base {
+            enter(previous, text: last.text)
+        } else {
+            base = nil
+            children = []
+            field.stringValue = last.text
+            field.placeholderString = L("Type part of a folder name")
+            moveCaretToEnd()
+            update(spotlight: [])
+            runSearch()
+        }
+    }
+
+    private func enter(_ path: String, text: String) {
+        query?.stop()
+        query = nil
+        base = path
+        children = []
+        childrenLoaded = false
+        field.stringValue = text
+        field.placeholderString = String(format: L("Search in “%@”"), Store.displayName(for: path))
+        moveCaretToEnd()
+        listing += 1
+        let generation = listing
+        update(spotlight: [])
+        // 網路磁碟可能很慢，在背景讀
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            let found = Self.subfolders(of: path)
+            DispatchQueue.main.async {
+                guard let self, generation == self.listing, self.base == path else { return }
+                self.children = found
+                self.childrenLoaded = true
+                self.update(spotlight: [])
+            }
+        }
+    }
+
+    private func moveCaretToEnd() {
+        if let editor = field.currentEditor() {
+            editor.selectedRange = NSRange(location: (field.stringValue as NSString).length, length: 0)
+        }
+    }
+
+    private func updateBrowsing(_ base: String) {
+        let q = text
+        var list: [Result] = []
+        if q.isEmpty { list.append(Result(path: base, source: L("This folder"))) }
+        for path in children {
+            let name = Store.displayName(for: path)
+            if Self.score(name, name: name, aliases: Store.aliases(for: path), query: q) != nil {
+                list.append(Result(path: path, source: ""))
+            }
+        }
+        results = list
+        table.reloadData()
+        if !results.isEmpty {
+            let first = q.isEmpty && results.count > 1 ? 1 : 0   // 預設選第一個子資料夾
+            table.selectRowIndexes([first], byExtendingSelection: false)
+            table.scrollRowToVisible(first)
+        }
+        let place = (base as NSString).abbreviatingWithTildeInPath
+        if !childrenLoaded {
+            status.stringValue = "📂 " + place + " · " + L("Searching…")
+        } else if children.isEmpty {
+            status.stringValue = "📂 " + place + " · " + L("No subfolders")
+        } else if results.isEmpty {
+            status.stringValue = "📂 " + place + " · " + L("No folders found")
+        } else {
+            status.stringValue = "📂 " + place + " · " + L("Tab: look inside · ←: back · Return: jump · Esc: close")
         }
     }
 
@@ -278,6 +388,17 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         case #selector(NSResponder.insertNewline(_:)):
             choose(openInFinder: NSEvent.modifierFlags.contains(.option)); return true
         case #selector(NSResponder.cancelOperation(_:)): finish(nil, false); return true
+        case #selector(NSResponder.insertTab(_:)): drillIn(); return true
+        case #selector(NSResponder.insertBacktab(_:)): goBack(); return true
+        case #selector(NSResponder.moveRight(_:)):
+            // 游標已經在最後面才進入資料夾，不然照常移動游標
+            guard textView.selectedRange.location >= (textView.string as NSString).length,
+                  textView.selectedRange.length == 0 else { return false }
+            drillIn(); return true
+        case #selector(NSResponder.moveLeft(_:)):
+            // 搜尋框是空的、而且在資料夾裡，才回上一層
+            guard textView.string.isEmpty, base != nil else { return false }
+            goBack(); return true
         default: return false
         }
     }
@@ -399,7 +520,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         if Store.favorites.contains(r.path) {
             info.append(NSAttributedString(string: "♥ ", attributes: [.foregroundColor: NSColor.systemPink, .font: NSFont.systemFont(ofSize: 12, weight: .bold)]))
         }
-        let rest = (aliases.isEmpty ? "" : "🏷 " + aliases.joined(separator: ", ") + "  ·  ") + r.source
+        let rest = [aliases.isEmpty ? "" : "🏷 " + aliases.joined(separator: ", "), r.source]
+            .filter { !$0.isEmpty }.joined(separator: "  ·  ")
         info.append(NSAttributedString(string: rest, attributes: [.foregroundColor: NSColor.tertiaryLabelColor, .font: small]))
         source.attributedStringValue = info
         source.alignment = .right

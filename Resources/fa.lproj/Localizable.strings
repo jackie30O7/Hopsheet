@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "نکته: کلمه‌ها را با فاصله جدا کنید، یا برای جستجو داخل یک پوشه doc/rep را تایپ کنید.";
 "Search Folders:" = "جستجوی پوشه‌ها:";
 "Opens Search Folders directly, without the menu. Press it again to close." = "جستجوی پوشه‌ها را مستقیم و بدون منو باز می‌کند. برای بستن دوباره فشار دهید.";
+"This folder" = "این پوشه";
+"Search in “%@”" = "جستجو در «%@»";
+"No subfolders" = "زیرپوشه‌ای ندارد";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: رفتن · Tab: دیدن داخل · ⌥Return: باز کردن در Finder · Esc: بستن";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: دیدن داخل · ←: بازگشت · Return: رفتن · Esc: بستن";

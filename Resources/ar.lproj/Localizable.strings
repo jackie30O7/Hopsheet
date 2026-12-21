@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "تلميح: افصل الكلمات بمسافات، أو اكتب doc/rep للبحث داخل مجلد.";
 "Search Folders:" = "البحث عن مجلدات:";
 "Opens Search Folders directly, without the menu. Press it again to close." = "يفتح البحث عن مجلدات مباشرةً دون القائمة. اضغط مرة أخرى للإغلاق.";
+"This folder" = "هذا المجلد";
+"Search in “%@”" = "البحث في “%@”";
+"No subfolders" = "لا توجد مجلدات فرعية";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: انتقال · Tab: عرض المحتوى · ⌥Return: فتح في Finder · Esc: إغلاق";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: عرض المحتوى · ←: رجوع · Return: انتقال · Esc: إغلاق";

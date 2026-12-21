@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Совет: разделяйте слова пробелами или введите doc/rep, чтобы искать внутри папки.";
 "Search Folders:" = "Поиск папок:";
 "Opens Search Folders directly, without the menu. Press it again to close." = "Открывает «Поиск папок» сразу, без меню. Нажмите ещё раз, чтобы закрыть.";
+"This folder" = "Эта папка";
+"Search in “%@”" = "Искать в «%@»";
+"No subfolders" = "Нет вложенных папок";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: перейти · Tab: заглянуть внутрь · ⌥Return: открыть в Finder · Esc: закрыть";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: заглянуть внутрь · ←: назад · Return: перейти · Esc: закрыть";

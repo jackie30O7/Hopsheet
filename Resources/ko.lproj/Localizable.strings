@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "팁: 공백으로 여러 단어를 입력하거나 doc/rep처럼 입력해 폴더 안을 찾을 수 있습니다.";
 "Search Folders:" = "폴더 검색:";
 "Opens Search Folders directly, without the menu. Press it again to close." = "메뉴 없이 폴더 검색을 바로 엽니다. 다시 누르면 닫힙니다.";
+"This folder" = "이 폴더";
+"Search in “%@”" = "“%@”에서 검색";
+"No subfolders" = "하위 폴더 없음";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: 이동 · Tab: 안쪽 보기 · ⌥Return: Finder에서 열기 · Esc: 닫기";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: 안쪽 보기 · ←: 뒤로 · Return: 이동 · Esc: 닫기";

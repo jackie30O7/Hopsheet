@@ -206,3 +206,8 @@
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Mẹo: tách các từ bằng dấu cách, hoặc nhập doc/rep để tìm bên trong một thư mục.";
 "Search Folders:" = "Tìm thư mục:";
 "Opens Search Folders directly, without the menu. Press it again to close." = "Mở Tìm thư mục ngay mà không cần menu. Nhấn lại để đóng.";
+"This folder" = "Thư mục này";
+"Search in “%@”" = "Tìm trong “%@”";
+"No subfolders" = "Không có thư mục con";
+"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: chuyển đến · Tab: xem bên trong · ⌥Return: mở trong Finder · Esc: đóng";
+"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: xem bên trong · ←: quay lại · Return: chuyển đến · Esc: đóng";
