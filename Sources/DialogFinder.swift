@@ -167,6 +167,14 @@ enum DialogFinder {
         }
         lines.append(L("Detection: ") + (currentDialogFrame() == nil ? L("no dialog detected") : L("dialog detected")))
         lines.append(L("Accessibility permission: ") + (AXIsProcessTrusted() ? L("granted") : L("not granted")))
+        let automation: String
+        switch Permissions.automation(askIfNeeded: false) {
+        case .granted: automation = L("Allowed")
+        case .denied: automation = L("Not allowed")
+        case .notAsked: automation = L("Not allowed yet")
+        case .finderNotRunning: automation = L("Finder isn't running")
+        }
+        lines.append(L("Automation → Finder") + ": " + automation)
         if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
             lines.append(String(format: L("FolderJump version: %@"), version))
         }

@@ -59,7 +59,7 @@ Then move `FolderJump.app` to Applications and open it.
 
 ## Permissions
 
-FolderJump asks for two permissions. Both are needed:
+FolderJump asks for two permissions. Both are needed. When one is missing (for example the first launch on a new Mac), a **Permissions** window opens and shows each one with a button that asks for it or opens the right page of System Settings; it updates by itself as you allow them. You can open it again from the menu bar icon → **Permissions…** (marked ⚠️ while something is missing).
 
 | Permission | Where | Why |
 |---|---|---|

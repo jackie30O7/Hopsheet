@@ -41,6 +41,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var targetApp: NSRunningApplication?   // 存檔視窗所屬的 App
     private var sidebar: SidebarController!
     private var settingsWindow: SettingsWindowController?
+    private var permissionsWindow: PermissionsWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Localization.apply()   // 套用設定中選的語言
@@ -66,13 +67,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             self, selector: #selector(inputSourceChanged),
             name: NSNotification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String), object: nil)
 
-        // 第一次開啟時，請系統跳出「輔助使用」授權提示
-        let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
-        _ = AXIsProcessTrustedWithOptions(opts)
-
-        // 啟動時先問一次 Finder，讓「控制 Finder」的授權視窗在選單外跳出來
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            _ = Folders.finderWindows()
+        // 缺少權限（例如第一次在新的 Mac 上打開）就顯示權限精靈，逐項帶使用者開啟
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+            if !Permissions.allGranted { self?.openPermissions() }
         }
     }
 
@@ -93,6 +90,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func inputSourceChanged() {
         registerHotKey()
+    }
+
+    func openPermissions() {
+        if permissionsWindow == nil { permissionsWindow = PermissionsWindowController() }
+        permissionsWindow?.show()
     }
 
     func openSettings() {
@@ -218,6 +220,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         settings.keyEquivalent = ","
         menu.addItem(settings)
         menu.addItem(ClosureMenuItem(title: L("Diagnostics…")) { [weak self] in self?.showDiagnostics() })
+        let permissions = ClosureMenuItem(title: L("Permissions…")) { [weak self] in self?.openPermissions() }
+        if !Permissions.allGranted { permissions.title = "⚠️ " + L("Permissions…") }
+        menu.addItem(permissions)
 
         menu.addItem(.separator())
         if let shortcut = Store.shortcut {
