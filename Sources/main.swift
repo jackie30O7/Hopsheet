@@ -78,6 +78,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let firstLaunch = !UserDefaults.standard.bool(forKey: "setupShown")
             UserDefaults.standard.set(true, forKey: "setupShown")
             if firstLaunch || !Permissions.allGranted { self?.openPermissions() }
+            // 每天最多一次，在背景檢查 GitHub 上有沒有新版
+            DispatchQueue.main.asyncAfter(deadline: .now() + 10) { Updater.checkInBackgroundIfDue() }
         }
     }
 
@@ -285,6 +287,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             hint.isEnabled = false
             menu.addItem(hint)
         }
+        menu.addItem(ClosureMenuItem(title: L("Check for Updates…")) { Updater.check(userInitiated: true) })
         menu.addItem(ClosureMenuItem(title: L("About Hopsheet")) { [weak self] in self?.showAbout() })
         menu.addItem(NSMenuItem(title: L("Quit Hopsheet"),
                                 action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
@@ -293,7 +296,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// 製作者與 GitHub 頁面
     enum About {
         static let author = "Jackie30O7"
-        static let repository = URL(string: "https://github.com/jackie30O7/Hopsheet")!
+        static let repository = URL(string: "https://github.com/\(Updater.repository)")!
     }
 
     /// 「關於 Hopsheet」：版本、製作者、GitHub 連結，以及第三方程式碼的授權聲明
@@ -317,6 +320,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
                 .foregroundColor: NSColor.secondaryLabelColor,
             ]))
+        }
+        // 授權聲明裡的每個網址都做成可以點的連結
+        if let detector = try? NSDataDetector(types: NSTextCheckingResult.CheckingType.link.rawValue) {
+            let text = credits.string
+            for match in detector.matches(in: text, range: NSRange(text.startIndex..., in: text)) {
+                if let url = match.url { credits.addAttribute(.link, value: url, range: match.range) }
+            }
         }
         let options: [NSApplication.AboutPanelOptionKey: Any] = [.credits: credits]
         NSApp.activate(ignoringOtherApps: true)

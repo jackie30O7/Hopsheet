@@ -132,5 +132,11 @@ MainActor.assumeIsolated {
     check("每段最多 16 個 UTF-16 單位", pieces.allSatisfy { $0.utf16.count <= 16 })
 }
 
+// 更新：版本比較
+check("4.10.0 比 4.9.2 新", Updater.isNewer("4.10.0", than: "4.9.2"))
+check("4.3.1 不比 4.3.1 新", !Updater.isNewer("4.3.1", than: "4.3.1"))
+check("4.3 和 4.3.0 一樣", !Updater.isNewer("4.3", than: "4.3.0"))
+check("4.3.0 不比 4.3.1 新", !Updater.isNewer("4.3.0", than: "4.3.1"))
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

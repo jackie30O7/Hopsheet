@@ -52,7 +52,7 @@ final class SettingsWindowController: NSObject {
     private var startFoldersList: NSStackView?
 
     private let windowWidth: CGFloat = 540
-    private let windowHeight: CGFloat = 600
+    private let windowHeight: CGFloat = 650
 
     override init() {
         super.init()
@@ -248,6 +248,20 @@ final class SettingsWindowController: NSObject {
         manualToolbar.toolTip = L("Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar.")
         let toolbarButton = row([addToolbar, manualToolbar])
 
+        // 更新
+        let autoUpdate = checkbox(L("Check for updates automatically"), Updater.autoCheck) { on in
+            Updater.autoCheck = on
+        }
+        let checkNow = button(L("Check Now")) { Updater.check(userInitiated: true) }
+        let lastChecked: String
+        if let date = Updater.lastCheck {
+            lastChecked = String(format: L("Last checked: %@"),
+                                 DateFormatter.localizedString(from: date, dateStyle: .medium, timeStyle: .short))
+        } else {
+            lastChecked = L("Never checked")
+        }
+        let updateNote = note(String(format: L("Version %@ · from GitHub"), Updater.currentVersion) + " · " + lastChecked)
+
         return grid([
             [label(L("Language:")), language],
             [empty(), relaunchNote],
@@ -262,7 +276,10 @@ final class SettingsWindowController: NSObject {
             [empty(), finderNote],
             [empty(), spacer()],
             [label(L("Finder toolbar:")), toolbarButton],
-            [empty(), toolbarNote]
+            [empty(), toolbarNote],
+            [empty(), spacer()],
+            [label(L("Updates:")), row([checkNow, autoUpdate])],
+            [empty(), updateNote]
         ])
     }
 
