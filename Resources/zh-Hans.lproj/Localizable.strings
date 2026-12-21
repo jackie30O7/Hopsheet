@@ -74,3 +74,5 @@
 "Click a Finder window to send the dialog there" = "点一下 Finder 窗口，就让对话框跳到那里";
 "Sidebar hidden in:" = "隐藏侧边栏的 App：";
 "(None)" = "（无）";
+"Move Up" = "上移";
+"Move Down" = "下移";

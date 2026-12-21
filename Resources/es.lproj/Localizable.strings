@@ -74,3 +74,5 @@
 "Click a Finder window to send the dialog there" = "Haz clic en una ventana del Finder para llevar el cuadro de diálogo allí";
 "Sidebar hidden in:" = "Barra lateral oculta en:";
 "(None)" = "(Ninguna)";
+"Move Up" = "Subir";
+"Move Down" = "Bajar";

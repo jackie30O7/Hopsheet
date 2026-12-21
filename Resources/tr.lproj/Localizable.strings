@@ -74,3 +74,5 @@
 "Click a Finder window to send the dialog there" = "İletişim kutusunu oraya götürmek için bir Finder penceresine tıklayın";
 "Sidebar hidden in:" = "Kenar çubuğunun gizlendiği yerler:";
 "(None)" = "(Yok)";
+"Move Up" = "Yukarı Taşı";
+"Move Down" = "Aşağı Taşı";

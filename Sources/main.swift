@@ -45,11 +45,38 @@ enum Folders {
     static func finderWindows() -> ([String], String?) {
         let viaAX = finderWindowsViaAccessibility()
         if !viaAX.isEmpty { return (viaAX, nil) }
-        return finderWindowsViaAppleScript()
+        // 剛讀過（例如側邊欄在背景讀完）就直接用，打開選單不必再等 Finder
+        if let cached = lastFinderResult, Date().timeIntervalSince(cached.time) < 1.5 {
+            return (cached.paths, cached.error)
+        }
+        let result = parseFinderWindows(FinderScript.runSync(finderWindowsScript))
+        lastFinderResult = (result.0, result.1, Date())
+        return result
     }
 
+    /// 同上，但 AppleScript 在背景執行，不會讓畫面卡住；完成後在主執行緒呼叫 done
+    static func finderWindowsAsync(_ done: @escaping @MainActor ([String], String?) -> Void) {
+        let viaAX = finderWindowsViaAccessibility()
+        if !viaAX.isEmpty { done(viaAX, nil); return }
+        // 上一次還沒回來（Finder 很忙）就不要再排隊
+        guard !asyncInFlight else { return }
+        asyncInFlight = true
+        FinderScript.runAsync(finderWindowsScript) { output in
+            asyncInFlight = false
+            let result = parseFinderWindows(output)
+            lastFinderResult = (result.0, result.1, Date())
+            done(result.0, result.1)
+        }
+    }
+
+    private static var lastFinderResult: (paths: [String], error: String?, time: Date)?
+    private static var asyncInFlight = false
+
+    /// 新版 Finder 的視窗不提供 AXDocument。發現讀不到後，10 分鐘內不再白試
+    private static var axFinderUnsupportedUntil = Date.distantPast
+
     static func finderWindowsViaAccessibility() -> [String] {
-        guard AXIsProcessTrusted(),
+        guard Date() >= axFinderUnsupportedUntil, AXIsProcessTrusted(),
               let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first,
               let windows = AX.attribute(AX.app(finder.processIdentifier), kAXWindowsAttribute) as? [AXUIElement]
         else { return [] }
@@ -63,6 +90,11 @@ enum Folders {
             let path = url.path
             if isFolder(path), seen.insert(path).inserted { paths.append(path) }
         }
+        let normalWindows = windows.filter { AX.role($0) == "AXWindow" }
+        if paths.isEmpty, !normalWindows.isEmpty,
+           !normalWindows.contains(where: { AX.string($0, kAXDocumentAttribute) != nil }) {
+            axFinderUnsupportedUntil = Date().addingTimeInterval(600)
+        }
         return paths
     }
 
@@ -74,7 +106,7 @@ enum Folders {
     }
 
     private static func finderFocusedWindowViaAccessibility() -> (path: String, frame: CGRect)? {
-        guard AXIsProcessTrusted(),
+        guard Date() >= axFinderUnsupportedUntil, AXIsProcessTrusted(),
               let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first else {
             return nil
         }
@@ -111,14 +143,12 @@ enum Folders {
             return ((URL of (target of w)) as text) & linefeed & (item 1 of b) & "," & (item 2 of b) & "," & (item 3 of b) & "," & (item 4 of b)
         end tell
         """
-        var error: NSDictionary?
-        let result = NSAppleScript(source: source)?.executeAndReturnError(&error)
-        if let error {
-            let number = error[NSAppleScript.errorNumber] as? Int ?? 0
-            Log.finderClick.notice("AppleScript: Finder front window failed (\(number))")
+        let output = FinderScript.runSync(source)
+        if output.errorNumber != 0 {
+            Log.finderClick.notice("AppleScript: Finder front window failed (\(output.errorNumber))")
             return nil
         }
-        let lines = (result?.stringValue ?? "").split(separator: "\n").map(String.init)
+        let lines = (output.text ?? "").split(separator: "\n").map(String.init)
         guard lines.count == 2, let url = URL(string: lines[0]), url.isFileURL, isFolder(url.path) else {
             Log.finderClick.notice("AppleScript: Finder front window is not a folder")
             return nil
@@ -133,32 +163,31 @@ enum Folders {
     }
 
     /// 用 AppleScript 問 Finder 目前每個視窗的路徑（每個視窗取目前顯示的分頁）
-    static func finderWindowsViaAppleScript() -> ([String], String?) {
-        // 第一行回傳視窗數，之後每行是 file:// 網址，或 ERR: 開頭的錯誤
-        let source = """
-        set out to {}
-        tell application "Finder"
-            set n to count of Finder windows
-            repeat with i from 1 to n
-                try
-                    set end of out to (URL of (target of Finder window i)) as text
-                on error e
-                    set end of out to "ERR:" & e
-                end try
-            end repeat
-        end tell
-        set AppleScript's text item delimiters to linefeed
-        return (n as text) & linefeed & (out as text)
-        """
-        var error: NSDictionary?
-        let result = NSAppleScript(source: source)?.executeAndReturnError(&error)
-        if let error = error {
-            let num = error[NSAppleScript.errorNumber] as? Int ?? 0
+    // 第一行回傳視窗數，之後每行是 file:// 網址，或 ERR: 開頭的錯誤
+    private static let finderWindowsScript = """
+    set out to {}
+    tell application "Finder"
+        set n to count of Finder windows
+        repeat with i from 1 to n
+            try
+                set end of out to (URL of (target of Finder window i)) as text
+            on error e
+                set end of out to "ERR:" & e
+            end try
+        end repeat
+    end tell
+    set AppleScript's text item delimiters to linefeed
+    return (n as text) & linefeed & (out as text)
+    """
+
+    private static func parseFinderWindows(_ output: FinderScript.Output) -> ([String], String?) {
+        if output.errorNumber != 0 {
+            let num = output.errorNumber
             if num == -1743 { return ([], L("No permission to control Finder (-1743)")) }
-            let msg = error[NSAppleScript.errorMessage] as? String ?? L("Unknown error")
+            let msg = output.errorMessage ?? L("Unknown error")
             return ([], "\(msg) (\(num))")
         }
-        let lines = (result?.stringValue ?? "").split(separator: "\n").map(String.init)
+        let lines = (output.text ?? "").split(separator: "\n").map(String.init)
         let windowCount = lines.first ?? "?"
         var seen = Set<String>()
         var paths: [String] = []
@@ -701,11 +730,24 @@ final class SidebarController: NSObject {
     /// full = true 時連「最近使用」也重新讀取
     func refresh(full: Bool) {
         lastFinderRefresh = Date()
-        finderCache = Store.showFinderSection ? Folders.finderWindows().0 : []
         if full {
             recentCache = Store.showRecentSection ? Folders.recent() : []
             Store.repairFavorites()
         }
+        if Store.showFinderSection {
+            // Finder 的清單在背景讀；先用上一次的結果顯示，讀到新的再更新
+            Folders.finderWindowsAsync { [weak self] paths, _ in
+                guard let self else { return }
+                self.finderCache = Store.showFinderSection ? paths : []
+                self.rebuildIfChanged()
+            }
+        } else {
+            finderCache = []
+        }
+        rebuildIfChanged()
+    }
+
+    private func rebuildIfChanged() {
         let data = [finderCache, recentCache, Store.favorites]
         if data != lastData {
             lastData = data

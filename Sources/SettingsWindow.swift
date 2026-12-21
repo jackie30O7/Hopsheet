@@ -310,7 +310,7 @@ final class SettingsWindowController: NSObject {
             list.addArrangedSubview(note(L("No favorites yet.")))
             return
         }
-        for path in favorites {
+        for (index, path) in favorites.enumerated() {
             let image = NSWorkspace.shared.icon(forFile: path)
             image.size = NSSize(width: 18, height: 18)
             let icon = NSImageView(image: image)
@@ -337,7 +337,13 @@ final class SettingsWindowController: NSObject {
             }
             remove.setContentCompressionResistancePriority(.required, for: .horizontal)
 
-            let line = NSStackView(views: [icon, text, remove])
+            // 調整順序：側邊欄與選單裡的我的最愛也照這個順序
+            let up = symbolButton("chevron.up", L("Move Up")) { Self.moveFavorite(path, by: -1) }
+            up.isEnabled = index > 0
+            let down = symbolButton("chevron.down", L("Move Down")) { Self.moveFavorite(path, by: 1) }
+            down.isEnabled = index < favorites.count - 1
+
+            let line = NSStackView(views: [icon, text, up, down, remove])
             line.orientation = .horizontal
             line.spacing = 8
             line.setHuggingPriority(.defaultLow, for: .horizontal)
@@ -345,6 +351,27 @@ final class SettingsWindowController: NSObject {
             list.addArrangedSubview(line)
             line.widthAnchor.constraint(equalTo: list.widthAnchor).isActive = true
         }
+    }
+
+    private static func moveFavorite(_ path: String, by offset: Int) {
+        var list = Store.favorites
+        guard let from = list.firstIndex(of: path) else { return }
+        let to = from + offset
+        guard list.indices.contains(to) else { return }
+        list.swapAt(from, to)
+        Store.favorites = list
+        // 等按鈕事件處理完再更新清單（會重建這些按鈕）
+        DispatchQueue.main.async { Store.changed() }
+    }
+
+    private func symbolButton(_ symbol: String, _ label: String, _ handler: @escaping () -> Void) -> NSButton {
+        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: label) ?? NSImage()
+        let button = NSButton(image: image, target: nil, action: nil)
+        button.bezelStyle = .accessoryBarAction
+        button.toolTip = label
+        button.setContentCompressionResistancePriority(.required, for: .horizontal)
+        bind(button) { _ in handler() }
+        return button
     }
 
     private func addFavorites() {

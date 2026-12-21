@@ -74,3 +74,5 @@
 "Click a Finder window to send the dialog there" = "Finder 윈도우를 클릭하면 대화상자가 그 위치로 이동";
 "Sidebar hidden in:" = "사이드바를 숨긴 앱:";
 "(None)" = "(없음)";
+"Move Up" = "위로 이동";
+"Move Down" = "아래로 이동";

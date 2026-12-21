@@ -74,3 +74,5 @@
 "Click a Finder window to send the dialog there" = "Щелчок по окну Finder переносит туда диалоговое окно";
 "Sidebar hidden in:" = "Боковая панель скрыта в:";
 "(None)" = "(Нет)";
+"Move Up" = "Переместить вверх";
+"Move Down" = "Переместить вниз";

@@ -74,3 +74,5 @@
 "Click a Finder window to send the dialog there" = "انقر على نافذة Finder لنقل مربع الحوار إليها";
 "Sidebar hidden in:" = "الشريط الجانبي مخفي في:";
 "(None)" = "(لا شيء)";
+"Move Up" = "نقل لأعلى";
+"Move Down" = "نقل لأسفل";
