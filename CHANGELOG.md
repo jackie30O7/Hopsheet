@@ -4,6 +4,14 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.10.2
+
+- Fixed: ⌘C and ⌘E in Search Folders did nothing while a Chinese (e.g. Zhuyin) or other non-Latin input method was on.
+
+## 4.10.2
+
+- 修正：開著注音等中文（或其他非英文字母）輸入法時，在「搜尋資料夾」按 ⌘C、⌘E 沒有反應。
+
 ## 4.10.1
 
 - Fixed: ⌘C in Search Folders copied nothing. It now copies the selected folder's path (unless you selected part of the search text). ⌘C, ⌘V, ⌘X, ⌘A and ⌘Z also work in every Hopsheet text field now, such as the alias and rename boxes.
