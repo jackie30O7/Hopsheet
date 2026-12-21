@@ -24,3 +24,6 @@ for lang in $ORDER; do
     title=$(head -1 "$src" | sed 's/^# //')
     echo "- [$title]($lang.md) — \`$lang\`" >> "$OUT/README.md"
 done
+
+# 網站也放一份 llms.txt，讓 AI 從網站根目錄就讀得到
+cp "$(dirname "$0")/../llms.txt" "$(dirname "$0")/../docs/llms.txt"

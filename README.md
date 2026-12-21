@@ -8,7 +8,7 @@
 
 **Jump to any folder in macOS Open and Save dialogs with one click.** Hopsheet is a free, open-source menu-bar app that adds a sidebar next to every Open, Save and Download dialog: click a Finder window, a recent folder or a favorite, and the dialog goes straight there — no more digging through folders. It is a free alternative to the folder-switching part of Default Folder X. *(Formerly FolderJump.)*
 
-[Download](https://github.com/jackie30O7/Hopsheet/releases/latest) · [Report a bug](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml) · [Changelog](CHANGELOG.md)
+[Website](https://jackie30o7.github.io/Hopsheet/) · [Download](https://github.com/jackie30O7/Hopsheet/releases/latest) · [Report a bug](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml) · [Changelog](CHANGELOG.md)
 
 ## Features
 
@@ -28,6 +28,46 @@
 - **20 languages**, with right-to-left layout for Arabic, Hebrew and Persian.
 - **User Guide and Version History** in the menu bar menu: every feature explained in your language ([read it online](docs/manual/README.md)), and what changed in each version.
 - Plain Swift, no dependencies.
+
+## Who it's for
+
+Anyone on a Mac who saves, uploads or opens files in one folder after another — downloads, screenshots, project folders, reports — and is tired of clicking through folders in every Save dialog. If the folder you want is already open in Finder, Hopsheet gets the dialog there in one click.
+
+## Hopsheet compared
+
+| | Hopsheet | macOS built-in | Default Folder X |
+|---|---|---|---|
+| Price | Free, open source (MIT) | Included | Paid, commercial |
+| Jump the dialog to a folder open in Finder | ✅ one click | Drag the folder into the dialog | ✅ |
+| Recent folders and favorites next to every dialog | ✅ | Sidebar favorites only | ✅ |
+| Search folders by name, aliases, Spotlight | ✅ | ⌘⇧G needs the full path | ✅ |
+| Start folder per app | ✅ | — | ✅ |
+| File previews, tags and other file tools | — | — | ✅ |
+
+Hopsheet focuses on getting to the right folder fast. If you also need file previews, tagging and the other tools Default Folder X offers, that app is the better fit.
+
+## FAQ
+
+**How do I make the macOS Save dialog go to the folder I have open in Finder?**
+Install Hopsheet. A sidebar appears next to the Save dialog listing your open Finder windows; click one and the dialog jumps there. You can also press a shortcut, or click the Finder window itself.
+
+**Is there a free alternative to Default Folder X?**
+Hopsheet is a free, open-source alternative for its folder-switching features: Finder windows, recent folders, favorites, a folder search and start folders per app, in every Open and Save dialog.
+
+**How do I quickly switch folders in an Open or Save dialog on a Mac?**
+With Hopsheet: click a folder in its sidebar, press ⌃⌥F and pick one with 1–9, or press F and type part of the folder's name.
+
+**Which apps does it work with?**
+Apps that use the standard macOS Open and Save dialogs (Safari, Chrome, Mail, Preview, Pages, Xcode and most others), plus Firefox and Thunderbird.
+
+**Does it work on Apple silicon and Intel Macs?**
+Yes. One app runs natively on both, on macOS 14 Sonoma or later. Every change is built and tested on both kinds of Mac.
+
+**Is it safe? What does it access?**
+It needs Accessibility (to see the dialog and enter the folder) and Automation for Finder (to read which folders Finder shows). Everything stays on your Mac; it only contacts GitHub to check for updates, and you can turn that off. The source code is public.
+
+**Does it work with Chinese, Japanese or other input methods and keyboards?**
+Yes. Shortcuts and menu keys work with any input method or keyboard layout, and the app and its guide are available in 20 languages.
 
 ## Requirements
 

@@ -8,7 +8,7 @@
 
 **在 macOS 的開啟／儲存視窗裡，一鍵跳到任何資料夾。** Hopsheet 是免費、開源的選單列小工具：在每個「開啟」「儲存」「下載」視窗旁邊加上側邊欄，點一下 Finder 視窗、最近使用或我的最愛裡的資料夾，對話框就直接跳過去，不用再一層層找。它是 Default Folder X 切換資料夾功能的免費替代方案。*（舊名 FolderJump。）*
 
-[下載](https://github.com/jackie30O7/Hopsheet/releases/latest) · [回報問題](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml) · [更新紀錄](CHANGELOG.md)
+[網站](https://jackie30o7.github.io/Hopsheet/zh-TW/) · [下載](https://github.com/jackie30O7/Hopsheet/releases/latest) · [回報問題](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml) · [更新紀錄](CHANGELOG.md)
 
 ## 功能
 
@@ -28,6 +28,46 @@
 - **20 種語言**，阿拉伯文、希伯來文和波斯文使用由右到左的版面。
 - 選單列選單裡有**使用說明**和**版本更新紀錄**：用你的語言說明所有功能（[線上閱讀](docs/manual/zh-Hant.md)），以及每一版改了什麼。
 - 純 Swift 撰寫，沒有任何相依套件。
+
+## 適合誰
+
+在 Mac 上常常要把檔案存到、上傳自或打開不同資料夾的人：下載、截圖、專案資料夾、報告……每個存檔視窗都要一層層點進資料夾，很煩。如果想要的資料夾已經在 Finder 裡開著，Hopsheet 點一下就能讓對話框跳過去。
+
+## 和其他做法比較
+
+| | Hopsheet | macOS 內建 | Default Folder X |
+|---|---|---|---|
+| 價格 | 免費、開源（MIT） | 內建 | 付費商業軟體 |
+| 讓對話框跳到 Finder 開著的資料夾 | ✅ 點一下 | 把資料夾拖進對話框 | ✅ |
+| 每個對話框旁邊都有最近使用和我的最愛 | ✅ | 只有側邊欄的喜好項目 | ✅ |
+| 用名稱、別名、Spotlight 搜尋資料夾 | ✅ | ⌘⇧G 要輸入完整路徑 | ✅ |
+| 每個 App 的起始資料夾 | ✅ | — | ✅ |
+| 檔案預覽、標籤等其他檔案工具 | — | — | ✅ |
+
+Hopsheet 專注在「快速到達正確的資料夾」。如果你還需要檔案預覽、標籤這些 Default Folder X 的其他功能，它會比較適合。
+
+## 常見問題
+
+**怎麼讓 macOS 的存檔視窗直接跳到 Finder 開著的資料夾？**
+安裝 Hopsheet。存檔視窗旁邊會出現側邊欄，列出你開著的 Finder 視窗，點一下對話框就跳過去。也可以按快捷鍵，或直接點那個 Finder 視窗。
+
+**有沒有免費的 Default Folder X 替代軟體？**
+Hopsheet 是它切換資料夾功能的免費開源替代方案：在每個開啟、儲存視窗提供 Finder 視窗、最近使用、我的最愛、資料夾搜尋，以及每個 App 的起始資料夾。
+
+**Mac 的開啟或存檔視窗怎麼快速切換資料夾？**
+用 Hopsheet：點側邊欄裡的資料夾、按 ⌃⌥F 再用 1–9 選，或按 F 輸入資料夾名稱的一部分。
+
+**哪些 App 可以用？**
+使用 macOS 標準開啟／儲存視窗的 App（Safari、Chrome、郵件、預覽程式、Pages、Xcode 和大部分其他 App），以及 Firefox 和 Thunderbird。
+
+**Apple 晶片和 Intel 的 Mac 都能用嗎？**
+可以。同一個 App 在兩種 Mac 上都原生執行，需要 macOS 14 Sonoma 以上。每次修改都會在兩種 Mac 上編譯和測試。
+
+**安全嗎？它會存取什麼？**
+需要「輔助使用」（看得到對話框並填入資料夾）和「自動化 → Finder」（讀取 Finder 顯示的資料夾）。所有資料都留在你的 Mac 上，只會連到 GitHub 檢查更新，而且可以關掉。原始碼完全公開。
+
+**中文、日文等輸入法和其他鍵盤配置能用嗎？**
+可以。快捷鍵和選單按鍵在任何輸入法和鍵盤配置下都能用，App 和使用說明也有 20 種語言。
 
 ## 系統需求
 
