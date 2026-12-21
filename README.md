@@ -58,12 +58,12 @@ Then move `FolderJump.app` to Applications and open it.
 
 ## Permissions
 
-FolderJump needs Accessibility. Automation is only a fallback:
+FolderJump asks for two permissions. Both are needed:
 
 | Permission | Where | Why |
 |---|---|---|
 | **Accessibility** | System Settings → Privacy & Security → Accessibility | To type the folder path into the dialog for you |
-| **Automation → Finder** | Asked on first launch (click Allow) | Fallback for reading Finder's folders when Accessibility can't |
+| **Automation → Finder** | Asked on first launch (click Allow) | To read which folders are open in Finder (current macOS doesn't expose them through Accessibility) |
 
 **After updating or rebuilding the app**, remove FolderJump from the Accessibility list with the “−” button and add it again, otherwise the old permission no longer applies.
 
@@ -74,7 +74,7 @@ To start FolderJump automatically, turn on **Settings… → General → Launch 
 ## How it works
 
 - It listens for window events from the frontmost app through the Accessibility API, so the sidebar appears as soon as a dialog opens; a light check runs every 0.5 s as a safety net, and every 0.2 s while the sidebar is showing so it follows the dialog. It checks whether the frontmost window is a file dialog. On current macOS these dialogs run in the system process `openAndSavePanelService`; on older systems it falls back to the Accessibility API.
-- Finder's folders are read from each Finder window through the Accessibility API; a small AppleScript is the fallback.
+- Finder's folders are read with a small AppleScript. FolderJump tries the Accessibility API first, but current Finder windows don't report their folder there.
 - To jump, it presses ⇧⌘G (Go to Folder), waits for that field to take focus, puts the path in it directly through the Accessibility API, checks it, and only then presses Return. The clipboard isn't touched. Keys follow your keyboard layout (Dvorak, AZERTY…). For apps whose dialog the Accessibility API can't see, it falls back to pasting the path, then restores your clipboard (can be turned off).
 - In the shortcut menu, press 1–9 to pick one of the first nine folders.
 - If you pick a folder when no Open/Save dialog is in front, it opens in Finder instead, so no keys are sent to your document.

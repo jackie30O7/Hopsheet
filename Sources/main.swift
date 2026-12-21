@@ -11,6 +11,13 @@
 import Cocoa
 import Carbon
 import Darwin
+import os
+
+/// 系統記錄（可用「主控台」App 或 log show --predicate 'subsystem == "local.folderjump"' 查看）
+enum Log {
+    static let finderClick = Logger(subsystem: "local.folderjump", category: "finderClick")
+    static let jump = Logger(subsystem: "local.folderjump", category: "jump")
+}
 
 // MARK: - 全域快捷鍵的 C 回呼（Carbon API 需要 C 函式指標）
 
@@ -59,15 +66,69 @@ enum Folders {
         return paths
     }
 
-    /// Finder 目前有焦點的視窗：顯示的資料夾與位置（左上原點座標）
+    /// Finder 最前面的視窗：顯示的資料夾與位置（左上原點座標）。
+    /// 先用輔助使用 API；讀不到時改用 AppleScript（需要「自動化 → Finder」權限）。
     static func finderFocusedWindow() -> (path: String, frame: CGRect)? {
+        if let viaAX = finderFocusedWindowViaAccessibility() { return viaAX }
+        return finderFrontWindowViaAppleScript()
+    }
+
+    private static func finderFocusedWindowViaAccessibility() -> (path: String, frame: CGRect)? {
         guard AXIsProcessTrusted(),
-              let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first,
-              let window = AX.element(AX.app(finder.processIdentifier), kAXFocusedWindowAttribute),
-              AX.role(window) == "AXWindow",
-              let document = AX.string(window, kAXDocumentAttribute),
-              let url = URL(string: document), url.isFileURL, isFolder(url.path),
-              let frame = AX.frame(window) else { return nil }
+              let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first else {
+            return nil
+        }
+        guard let window = AX.element(AX.app(finder.processIdentifier), kAXFocusedWindowAttribute) else {
+            Log.finderClick.notice("AX: Finder has no readable focused window")
+            return nil
+        }
+        let role = AX.role(window) ?? "nil"
+        guard role == "AXWindow" else {
+            Log.finderClick.notice("AX: focused window role is \(role, privacy: .public)")
+            return nil
+        }
+        guard let document = AX.string(window, kAXDocumentAttribute) else {
+            Log.finderClick.notice("AX: focused window has no AXDocument")
+            return nil
+        }
+        guard let url = URL(string: document), url.isFileURL, isFolder(url.path) else {
+            Log.finderClick.notice("AX: AXDocument is not a folder URL")
+            return nil
+        }
+        guard let frame = AX.frame(window) else {
+            Log.finderClick.notice("AX: focused window has no frame")
+            return nil
+        }
+        return (url.path, frame)
+    }
+
+    private static func finderFrontWindowViaAppleScript() -> (path: String, frame: CGRect)? {
+        let source = """
+        tell application "Finder"
+            if (count of Finder windows) is 0 then return ""
+            set w to Finder window 1
+            set b to bounds of w
+            return ((URL of (target of w)) as text) & linefeed & (item 1 of b) & "," & (item 2 of b) & "," & (item 3 of b) & "," & (item 4 of b)
+        end tell
+        """
+        var error: NSDictionary?
+        let result = NSAppleScript(source: source)?.executeAndReturnError(&error)
+        if let error {
+            let number = error[NSAppleScript.errorNumber] as? Int ?? 0
+            Log.finderClick.notice("AppleScript: Finder front window failed (\(number))")
+            return nil
+        }
+        let lines = (result?.stringValue ?? "").split(separator: "\n").map(String.init)
+        guard lines.count == 2, let url = URL(string: lines[0]), url.isFileURL, isFolder(url.path) else {
+            Log.finderClick.notice("AppleScript: Finder front window is not a folder")
+            return nil
+        }
+        let numbers = lines[1].split(separator: ",").compactMap { Double($0.trimmingCharacters(in: .whitespaces)) }
+        guard numbers.count == 4 else {
+            Log.finderClick.notice("AppleScript: could not parse window bounds")
+            return nil
+        }
+        let frame = CGRect(x: numbers[0], y: numbers[1], width: numbers[2] - numbers[0], height: numbers[3] - numbers[1])
         return (url.path, frame)
     }
 
@@ -561,7 +622,8 @@ final class SidebarController: NSObject {
         let hiddenHere = front?.bundleIdentifier.map { Store.sidebarHiddenApps.contains($0) } ?? false
         let wantSidebar = Store.showSidebar && anySection && !hiddenHere
         let found = (wantSidebar || Store.clickFinderToJump) ? DialogFinder.currentDialogFrame() : nil
-        if found != nil, let front, front.bundleIdentifier != "com.apple.finder" {
+        if found != nil, let front, front.bundleIdentifier != "com.apple.finder",
+           front.processIdentifier != ProcessInfo.processInfo.processIdentifier {
             lastDialog = (front.processIdentifier, Date())
         }
         guard wantSidebar, let dialog = found else {
@@ -586,19 +648,51 @@ final class SidebarController: NSObject {
     @objc private func appActivated(_ note: Notification) {
         guard Store.clickFinderToJump,
               let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
-              app.bundleIdentifier == "com.apple.finder",
-              let last = lastDialog, Date().timeIntervalSince(last.time) < 1.5,
-              let dialogApp = NSRunningApplication(processIdentifier: last.pid), !dialogApp.isTerminated else { return }
+              app.bundleIdentifier == "com.apple.finder" else { return }
+        guard let last = lastDialog else {
+            Log.finderClick.notice("Finder activated, but no dialog was seen recently")
+            return
+        }
+        let age = Date().timeIntervalSince(last.time)
+        guard age < 1.5, let dialogApp = NSRunningApplication(processIdentifier: last.pid), !dialogApp.isTerminated else {
+            Log.finderClick.notice("Finder activated, dialog seen \(age, format: .fixed(precision: 2)) s ago: too old or app gone")
+            return
+        }
         lastDialog = nil
         let mouse = NSEvent.mouseLocation
         let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
         let point = CGPoint(x: mouse.x, y: primaryHeight - mouse.y)   // 換成左上原點座標
+        Log.finderClick.notice("Finder activated after a dialog in pid \(last.pid)")
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
-            guard NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder",
-                  let window = Folders.finderFocusedWindow(), window.frame.contains(point) else { return }
+            guard NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" else {
+                Log.finderClick.notice("Finder is no longer in front")
+                return
+            }
+            guard let window = Folders.finderFocusedWindow() else {
+                Log.finderClick.notice("Could not read Finder's focused window")
+                return
+            }
+            guard window.frame.contains(point) else {
+                Log.finderClick.notice("Pointer is not over Finder's front window")
+                return
+            }
+            Log.finderClick.notice("Finder window found under the pointer")
+            // macOS 14 起，背景 App 用 activate() 叫別的 App 到前面常會被系統忽略，
+            // 所以同時用輔助使用 API 把它設為最前面
             dialogApp.activate(options: [])
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3 * Store.jumpDelayFactor) {
-                guard NSWorkspace.shared.frontmostApplication?.processIdentifier == last.pid else { return }
+            AXUIElementSetAttributeValue(AX.app(last.pid), kAXFrontmostAttribute as CFString, kCFBooleanTrue)
+            Task { @MainActor in
+                let deadline = ProcessInfo.processInfo.systemUptime + 1.0 * Store.jumpDelayFactor
+                while NSWorkspace.shared.frontmostApplication?.processIdentifier != last.pid {
+                    guard ProcessInfo.processInfo.systemUptime < deadline else {
+                        Log.finderClick.notice("The dialog's app did not come back to the front")
+                        return
+                    }
+                    try? await Task.sleep(for: .milliseconds(50))
+                }
+                // 讓對話框重新拿到焦點
+                try? await Task.sleep(for: .milliseconds(Int(200 * Store.jumpDelayFactor)))
+                Log.finderClick.notice("Dialog's app is in front again; jumping")
                 Jumper.go(to: window.path)
             }
         }
