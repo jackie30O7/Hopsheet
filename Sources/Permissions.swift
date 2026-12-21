@@ -3,6 +3,7 @@
 
 import Cocoa
 import ApplicationServices
+import ServiceManagement
 
 enum Permissions {
     enum State { case granted, denied, notAsked, finderNotRunning }
@@ -39,23 +40,34 @@ enum Permissions {
     }
 }
 
-/// 權限精靈：每個權限一列，顯示目前狀態和一個按鈕；每秒更新，兩個都好了就顯示「完成」
+/// 設定精靈：第一次打開時置中顯示，由上到下依重要性列出所有權限和設定，
+/// 每一項有狀態和一個按鈕；每秒更新
 @MainActor
 final class PermissionsWindowController: NSObject, NSWindowDelegate {
+    /// 一項設定：標題、必要／選用、說明、目前狀態、按鈕
+    private struct Step {
+        let title: String
+        let required: Bool
+        let detail: String
+        /// (完成了嗎, 狀態文字, 按鈕文字；nil = 不需要按鈕)
+        let state: @MainActor () -> (Bool, String, String?)
+        let action: @MainActor (PermissionsWindowController) -> Void
+    }
+
     private var window: NSWindow?
     private var timer: Timer?
-    private let accessibilityStatus = NSTextField(labelWithString: "")
-    private let automationStatus = NSTextField(labelWithString: "")
-    private let accessibilityButton = NSButton()
-    private let automationButton = NSButton()
-    private let doneButton = NSButton()
+    private var steps: [Step] = []
+    private var statusFields: [NSTextField] = []
+    private var buttons: [NSButton] = []
     private var actions: [ButtonAction] = []
 
     func show() {
         if window == nil { build() }
         refresh()
+        window?.center()
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
+        window?.orderFrontRegardless()
         timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.refresh() }
@@ -67,57 +79,117 @@ final class PermissionsWindowController: NSObject, NSWindowDelegate {
         timer = nil
     }
 
+    // 依靠度由上到下：輔助使用 → 自動化（Finder）→ Finder 工具列按鈕（要用到自動化）→ 登入時啟動
+    private func makeSteps() -> [Step] {
+        [
+            Step(title: L("Accessibility"), required: true,
+                 detail: L("Lets Hopsheet see Open/Save dialogs and fill in the folder path. Hopsheet can't work without it."),
+                 state: {
+                     Permissions.accessibility ? (true, L("Allowed"), nil) : (false, L("Not allowed yet"), L("Open Settings…"))
+                 },
+                 action: { _ in
+                     // 第一次會跳出系統提示；之後只能到系統設定裡開
+                     let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+                     if !AXIsProcessTrustedWithOptions(options) { Permissions.openAccessibilitySettings() }
+                 }),
+            Step(title: L("Automation → Finder"), required: true,
+                 detail: L("Lets Hopsheet read which folders your Finder windows show. Needed for the Finder windows in the sidebar, clicking a Finder window to jump, and the Finder toolbar button."),
+                 state: {
+                     switch Permissions.automation(askIfNeeded: false) {
+                     case .granted: return (true, L("Allowed"), nil)
+                     case .denied: return (false, L("Not allowed"), L("Open Settings…"))
+                     case .notAsked: return (false, L("Not allowed yet"), L("Allow…"))
+                     case .finderNotRunning: return (false, L("Finder isn't running"), L("Open Finder"))
+                     }
+                 },
+                 action: { controller in
+                     switch Permissions.automation(askIfNeeded: false) {
+                     case .notAsked:
+                         // 會跳出系統詢問視窗並等使用者回答，所以放到背景
+                         DispatchQueue.global(qos: .userInitiated).async {
+                             _ = Permissions.automation(askIfNeeded: true)
+                             DispatchQueue.main.async { MainActor.assumeIsolated { controller.refresh() } }
+                         }
+                     case .finderNotRunning:
+                         NSWorkspace.shared.open(URL(fileURLWithPath: NSHomeDirectory()))
+                     default:
+                         Permissions.openAutomationSettings()
+                     }
+                 }),
+            Step(title: L("Finder Toolbar Button"), required: false,
+                 detail: L("Adds a Hopsheet button to Finder's toolbar: add the current folder to Favorites, copy its path, or go to a recent or favorite folder. Finder restarts once to show it; your Finder windows reopen. Wait until any Finder copy has finished."),
+                 state: {
+                     FinderToolbar.isInFinderToolbar ? (true, L("Added"), nil) : (false, L("Not added"), L("Add to Finder Toolbar…"))
+                 },
+                 action: { controller in controller.confirmFinderRestart() }),
+            Step(title: L("Open at Login"), required: false,
+                 detail: L("Starts Hopsheet in the menu bar when you log in, so it's always ready."),
+                 state: {
+                     switch SMAppService.mainApp.status {
+                     case .enabled: return (true, L("On"), nil)
+                     case .requiresApproval: return (false, L("Needs your approval in System Settings"), L("Open Settings…"))
+                     default: return (false, L("Off"), L("Turn On"))
+                     }
+                 },
+                 action: { controller in
+                     if SMAppService.mainApp.status == .requiresApproval {
+                         SMAppService.openSystemSettingsLoginItems()
+                     } else {
+                         try? LoginItem.set(true)
+                         Store.changed()
+                         controller.refresh()
+                     }
+                 }),
+        ]
+    }
+
+    private func confirmFinderRestart() {
+        guard let window else { return }
+        let alert = NSAlert()
+        alert.messageText = L("Restart Finder to add the button?")
+        alert.informativeText = L("Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen.")
+        alert.addButton(withTitle: L("Restart Finder"))
+        alert.addButton(withTitle: L("Cancel"))
+        alert.beginSheetModal(for: window) { [weak self] response in
+            guard response == .alertFirstButtonReturn else { return }
+            if !FinderToolbar.addToFinderToolbar() { NSSound.beep() }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 2) { self?.refresh() }
+        }
+    }
+
     private func build() {
-        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 520, height: 300),
+        steps = makeSteps()
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 400),
                               styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        window.title = L("Hopsheet Permissions")
+        window.title = L("Set Up Hopsheet")
         window.isReleasedWhenClosed = false
         window.delegate = self
 
-        let title = NSTextField(labelWithString: L("Hopsheet needs two permissions"))
-        title.font = .boldSystemFont(ofSize: 15)
+        let title = NSTextField(labelWithString: L("Set Up Hopsheet"))
+        title.font = .boldSystemFont(ofSize: 17)
+        let intro = NSTextField(wrappingLabelWithString: L("Work from top to bottom. The first two are required; the others are optional and can wait."))
+        intro.textColor = .secondaryLabelColor
+        intro.preferredMaxLayoutWidth = 560
 
-        let accessibilityRow = row(
-            name: L("Accessibility"),
-            detail: L("Lets Hopsheet see Open/Save dialogs and fill in the folder path."),
-            status: accessibilityStatus, button: accessibilityButton) {
-                // 第一次會跳出系統提示；之後只能到系統設定裡開
-                let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
-                if !AXIsProcessTrustedWithOptions(options) { Permissions.openAccessibilitySettings() }
-            }
-        let automationRow = row(
-            name: L("Automation → Finder"),
-            detail: L("Lets Hopsheet read which folders your Finder windows show."),
-            status: automationStatus, button: automationButton) { [weak self] in
-                switch Permissions.automation(askIfNeeded: false) {
-                case .notAsked:
-                    // 會跳出系統詢問視窗並等使用者回答，所以放到背景
-                    DispatchQueue.global(qos: .userInitiated).async {
-                        _ = Permissions.automation(askIfNeeded: true)
-                        DispatchQueue.main.async { MainActor.assumeIsolated { self?.refresh() } }
-                    }
-                case .finderNotRunning:
-                    NSWorkspace.shared.open(URL(fileURLWithPath: NSHomeDirectory()))
-                default:
-                    Permissions.openAutomationSettings()
-                }
-            }
+        var views: [NSView] = [title, intro]
+        for (index, step) in steps.enumerated() {
+            views.append(row(step, number: index + 1))
+        }
 
-        doneButton.title = L("Done")
-        doneButton.bezelStyle = .rounded
-        doneButton.keyEquivalent = "\r"
-        doneButton.target = window
-        doneButton.action = #selector(NSWindow.performClose(_:))
-
+        let done = NSButton(title: L("Done"), target: window, action: #selector(NSWindow.performClose(_:)))
+        done.bezelStyle = .rounded
+        done.keyEquivalent = "\r"
         let note = NSTextField(wrappingLabelWithString: L("You can open this again from the menu bar icon → Permissions…"))
         note.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
         note.textColor = .secondaryLabelColor
+        views += [note, done]
 
-        let stack = NSStackView(views: [title, accessibilityRow, automationRow, note, doneButton])
+        let stack = NSStackView(views: views)
         stack.orientation = .vertical
         stack.alignment = .leading
-        stack.spacing = 16
-        stack.edgeInsets = NSEdgeInsets(top: 20, left: 24, bottom: 20, right: 24)
+        stack.spacing = 18
+        stack.edgeInsets = NSEdgeInsets(top: 22, left: 28, bottom: 22, right: 28)
+        stack.setCustomSpacing(8, after: title)
         stack.setCustomSpacing(8, after: note)
         stack.translatesAutoresizingMaskIntoConstraints = false
         let content = NSView()
@@ -126,67 +198,63 @@ final class PermissionsWindowController: NSObject, NSWindowDelegate {
             stack.leadingAnchor.constraint(equalTo: content.leadingAnchor),
             stack.trailingAnchor.constraint(equalTo: content.trailingAnchor),
             stack.topAnchor.constraint(equalTo: content.topAnchor),
-            stack.bottomAnchor.constraint(lessThanOrEqualTo: content.bottomAnchor),
-            content.widthAnchor.constraint(equalToConstant: 520),
+            stack.bottomAnchor.constraint(equalTo: content.bottomAnchor),
+            content.widthAnchor.constraint(equalToConstant: 620),
         ])
         window.contentView = content
-        window.center()
         self.window = window
     }
 
-    private func row(name: String, detail: String, status: NSTextField, button: NSButton,
-                     action: @escaping () -> Void) -> NSView {
-        let nameLabel = NSTextField(labelWithString: name)
-        nameLabel.font = .boldSystemFont(ofSize: 13)
-        let detailLabel = NSTextField(wrappingLabelWithString: detail)
-        detailLabel.textColor = .secondaryLabelColor
-        detailLabel.preferredMaxLayoutWidth = 320
-        let text = NSStackView(views: [nameLabel, detailLabel, status])
+    private func row(_ step: Step, number: Int) -> NSView {
+        let name = NSTextField(labelWithString: "\(number). " + step.title)
+        name.font = .boldSystemFont(ofSize: 13)
+        let tag = NSTextField(labelWithString: step.required ? L("Required") : L("Optional"))
+        tag.font = .systemFont(ofSize: NSFont.smallSystemFontSize, weight: .medium)
+        tag.textColor = step.required ? .systemRed : .secondaryLabelColor
+        let heading = NSStackView(views: [name, tag])
+        heading.orientation = .horizontal
+        heading.spacing = 8
+
+        let detail = NSTextField(wrappingLabelWithString: step.detail)
+        detail.textColor = .secondaryLabelColor
+        detail.preferredMaxLayoutWidth = 400
+        let status = NSTextField(labelWithString: "")
+        statusFields.append(status)
+
+        let text = NSStackView(views: [heading, detail, status])
         text.orientation = .vertical
         text.alignment = .leading
         text.spacing = 3
+        text.widthAnchor.constraint(equalToConstant: 410).isActive = true
+
+        let button = NSButton()
         button.bezelStyle = .rounded
-        let target = ButtonAction(action)
+        let index = buttons.count
+        let target = ButtonAction { [weak self] in
+            guard let self else { return }
+            self.steps[index].action(self)
+        }
         actions.append(target)
         button.target = target
         button.action = #selector(ButtonAction.run)
         button.setContentHuggingPriority(.required, for: .horizontal)
+        buttons.append(button)
+
         let line = NSStackView(views: [text, button])
         line.orientation = .horizontal
         line.alignment = .centerY
         line.spacing = 16
-        text.widthAnchor.constraint(equalToConstant: 330).isActive = true
         return line
     }
 
     private func refresh() {
-        let ax = Permissions.accessibility
-        set(accessibilityStatus, ok: ax, text: ax ? L("Allowed") : L("Not allowed yet"))
-        accessibilityButton.title = L("Open Settings…")
-        accessibilityButton.isHidden = ax
-
-        switch Permissions.automation(askIfNeeded: false) {
-        case .granted:
-            set(automationStatus, ok: true, text: L("Allowed"))
-            automationButton.isHidden = true
-        case .denied:
-            set(automationStatus, ok: false, text: L("Not allowed"))
-            automationButton.title = L("Open Settings…")
-            automationButton.isHidden = false
-        case .notAsked:
-            set(automationStatus, ok: false, text: L("Not allowed yet"))
-            automationButton.title = L("Allow…")
-            automationButton.isHidden = false
-        case .finderNotRunning:
-            set(automationStatus, ok: false, text: L("Finder isn't running"))
-            automationButton.title = L("Open Finder")
-            automationButton.isHidden = false
+        for (index, step) in steps.enumerated() {
+            let (ok, text, buttonTitle) = step.state()
+            statusFields[index].stringValue = (ok ? "✅ " : (step.required ? "⚠️ " : "○ ")) + text
+            statusFields[index].textColor = ok ? .systemGreen : (step.required ? .systemOrange : .secondaryLabelColor)
+            buttons[index].title = buttonTitle ?? ""
+            buttons[index].isHidden = buttonTitle == nil
         }
-    }
-
-    private func set(_ field: NSTextField, ok: Bool, text: String) {
-        field.stringValue = (ok ? "✅ " : "⚠️ ") + text
-        field.textColor = ok ? .systemGreen : .systemOrange
     }
 }
 

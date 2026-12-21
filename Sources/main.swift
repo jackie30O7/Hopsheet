@@ -48,8 +48,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         Localization.apply()   // 套用設定中選的語言
         FinderToolbar.installHelper()
         Migration.updateOldToolbarHelper()
-        // 第一次打開時自動把按鈕加到 Finder 工具列（稍等一下，讓 App 先啟動好）
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { FinderToolbar.addOnFirstLaunch() }
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let img = NSImage(systemSymbolName: "folder", accessibilityDescription: "Hopsheet") {
@@ -80,7 +78,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         // 缺少權限（例如第一次在新的 Mac 上打開）就顯示權限精靈，逐項帶使用者開啟
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
-            if !Permissions.allGranted { self?.openPermissions() }
+            // 第一次打開，或還缺必要權限時，在螢幕中央顯示設定精靈
+            let firstLaunch = !UserDefaults.standard.bool(forKey: "setupShown")
+            UserDefaults.standard.set(true, forKey: "setupShown")
+            if firstLaunch || !Permissions.allGranted { self?.openPermissions() }
         }
     }
 

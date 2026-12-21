@@ -178,15 +178,6 @@ extension FinderToolbar {
         return true
     }
 
-    /// 第一次打開 Hopsheet 時自動加到 Finder 工具列（只做一次；之後使用者移除了也不會再加回去）
-    static func addOnFirstLaunch() {
-        let key = "finderToolbarAutoAdded"
-        guard !UserDefaults.standard.bool(forKey: key) else { return }
-        UserDefaults.standard.set(true, forKey: key)
-        guard !isInFinderToolbar else { return }
-        _ = addToFinderToolbar()
-    }
-
     /// 溫和地重新啟動 Finder：先請它正常結束（讓它有機會存好狀態），3 秒內沒結束才強制結束，最後再打開
     private static func restartFinder() {
         guard let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first else {
