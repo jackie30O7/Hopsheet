@@ -271,6 +271,7 @@ final class SettingsWindowController: NSObject {
     private func reloadFavorites() {
         guard let list = favoritesList else { return }
         for view in list.arrangedSubviews { view.removeFromSuperview() }
+        Store.repairFavorites()
         let favorites = Store.favorites
         if favorites.isEmpty {
             list.addArrangedSubview(note(L("No favorites yet.")))

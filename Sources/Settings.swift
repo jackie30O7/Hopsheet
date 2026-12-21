@@ -31,7 +31,39 @@ enum Store {
     // 資料
     static var favorites: [String] {
         get { defaults.stringArray(forKey: "favorites") ?? [] }
-        set { defaults.set(newValue, forKey: "favorites") }
+        set {
+            defaults.set(newValue, forKey: "favorites")
+            // 每個我的最愛另外存一份 bookmark：資料夾改名或搬走時還找得到
+            var marks = favoriteBookmarks.filter { newValue.contains($0.key) }
+            for path in newValue where marks[path] == nil {
+                if let data = FavoriteBookmarks.make(for: path) { marks[path] = data }
+            }
+            favoriteBookmarks = marks
+        }
+    }
+
+    private static var favoriteBookmarks: [String: Data] {
+        get { defaults.dictionary(forKey: "favoriteBookmarks") as? [String: Data] ?? [:] }
+        set { defaults.set(newValue, forKey: "favoriteBookmarks") }
+    }
+
+    /// 把已經不在原路徑、但 bookmark 找得到新位置的我的最愛改成新路徑。
+    /// 也幫舊版留下、還沒有 bookmark 的我的最愛補上。回傳清單有沒有變。
+    @discardableResult
+    static func repairFavorites() -> Bool {
+        let list = favorites
+        let marks = favoriteBookmarks
+        var updated = list
+        for (index, path) in list.enumerated() where !FileManager.default.fileExists(atPath: path) {
+            guard let data = marks[path], let moved = FavoriteBookmarks.resolve(data),
+                  moved != path, !updated.contains(moved) else { continue }
+            updated[index] = moved
+        }
+        let missingMarks = list.contains { marks[$0] == nil }
+        if updated != list || missingMarks {
+            favorites = updated   // setter 會替新路徑建立 bookmark、清掉舊的
+        }
+        return updated != list
     }
 
     static var history: [String] {
@@ -133,6 +165,36 @@ enum Store {
         }
         favorites = list
         changed()
+    }
+}
+
+// MARK: - 我的最愛的 bookmark
+// 想法參考 right-folder 的 FolderSystem.swift（MIT，見 THIRD_PARTY_NOTICES.md）：
+// 只替本機磁碟上的資料夾建立 bookmark（網路磁碟可能卡住），解析時不跳視窗、不自動掛載，
+// 跟著資料夾跑進垃圾桶的不算。
+
+enum FavoriteBookmarks {
+    static func make(for path: String) -> Data? {
+        guard isLocal(path) else { return nil }
+        return try? URL(fileURLWithPath: path, isDirectory: true)
+            .bookmarkData(options: [], includingResourceValuesForKeys: nil, relativeTo: nil)
+    }
+
+    static func resolve(_ data: Data) -> String? {
+        var stale = false
+        guard let url = try? URL(resolvingBookmarkData: data, options: [.withoutUI, .withoutMounting],
+                                 relativeTo: nil, bookmarkDataIsStale: &stale) else { return nil }
+        let path = url.path
+        if path.contains("/.Trash/") || path.contains("/.Trashes/") { return nil }
+        var isDir: ObjCBool = false
+        guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else { return nil }
+        return path
+    }
+
+    private static func isLocal(_ path: String) -> Bool {
+        var info = statfs()
+        guard statfs(path, &info) == 0 else { return false }
+        return (info.f_flags & UInt32(MNT_LOCAL)) != 0
     }
 }
 

@@ -7,7 +7,8 @@ FolderJump 部分程式碼改寫自以下專案。
 
 - Source: https://github.com/stanczykwyatt/right-folder
 - Used in: `Sources/Jumper.swift` (Go to Folder field via Accessibility, keyboard-layout lookup,
-  Unicode typing, Return guard) and `Folders.finderWindowsViaAccessibility()` in `Sources/main.swift`.
+  Unicode typing, Return guard), `Sources/Watcher.swift` (front-app Accessibility notifications),
+  `Folders.finderWindowsViaAccessibility()` in `Sources/main.swift`, and `FavoriteBookmarks` in `Sources/Settings.swift`.
 
 ```
 MIT License

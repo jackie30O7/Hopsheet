@@ -380,6 +380,11 @@ final class SidebarController: NSObject {
                                      backing: .buffered, defer: false)
     private let stack = NSStackView()
     private var timer: Timer?
+    private var pollInterval: TimeInterval = 0
+    private let watcher = FrontAppWatcher()
+    /// 側邊欄顯示時每 0.2 秒檢查，好跟著對話框移動；沒顯示時靠事件通知，再加每 0.5 秒的保險檢查
+    private static let visibleInterval: TimeInterval = 0.2
+    private static let idleInterval: TimeInterval = 0.5
     private var lastFrame = NSRect.zero
     private var lastData: [[String]] = []
     private var finderCache: [String] = []
@@ -392,10 +397,10 @@ final class SidebarController: NSObject {
     override init() {
         super.init()
         buildChrome()
-        let timer = Timer(timeInterval: 0.2, target: self, selector: #selector(tick),
-                          userInfo: nil, repeats: true)
-        RunLoop.main.add(timer, forMode: .common)
-        self.timer = timer
+        setPollInterval(Self.idleInterval)
+        // 前面的 App 開了新視窗、換焦點時立刻檢查，不必等下一次定時檢查
+        watcher.onChange = { [weak self] in self?.tick() }
+        watcher.start()
         NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
                                                name: .folderJumpSettingsChanged, object: nil)
     }
@@ -467,11 +472,28 @@ final class SidebarController: NSObject {
         ])
     }
 
-    // 每 0.2 秒檢查一次：最前面是不是存檔視窗、它在哪裡
-    @objc private func tick() {
+    private func setPollInterval(_ interval: TimeInterval) {
+        guard interval != pollInterval else { return }
+        pollInterval = interval
+        timer?.invalidate()
+        let timer = Timer(timeInterval: interval, target: self, selector: #selector(poll),
+                          userInfo: nil, repeats: true)
+        timer.tolerance = interval * 0.2
+        RunLoop.main.add(timer, forMode: .common)
+        self.timer = timer
+    }
+
+    @objc private func poll() {
+        watcher.ensureWatching()
+        tick()
+    }
+
+    // 檢查最前面是不是存檔視窗、它在哪裡（定時呼叫，也在收到視窗事件時呼叫）
+    private func tick() {
         let anySection = Store.showFinderSection || Store.showRecentSection || Store.showFavoritesSection
         guard Store.showSidebar, anySection, let dialog = DialogFinder.currentDialogFrame() else {
             if panel.isVisible { panel.orderOut(nil) }
+            setPollInterval(Self.idleInterval)
             return
         }
         if !panel.isVisible {
@@ -481,13 +503,17 @@ final class SidebarController: NSObject {
         }
         place(nextTo: dialog)
         if !panel.isVisible { panel.orderFrontRegardless() }
+        setPollInterval(Self.visibleInterval)
     }
 
     /// full = true 時連「最近使用」也重新讀取
     func refresh(full: Bool) {
         lastFinderRefresh = Date()
         finderCache = Store.showFinderSection ? Folders.finderWindows().0 : []
-        if full { recentCache = Store.showRecentSection ? Folders.recent() : [] }
+        if full {
+            recentCache = Store.showRecentSection ? Folders.recent() : []
+            Store.repairFavorites()
+        }
         let data = [finderCache, recentCache, Store.favorites]
         if data != lastData {
             lastData = data
@@ -730,6 +756,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             addSection(L("Finder Windows"), finder, to: menu)
         }
         addSection(L("Recent"), Folders.recent(), to: menu)
+        Store.repairFavorites()
         addSection(L("Favorites"), Store.favorites, to: menu)
     }
 

@@ -176,7 +176,14 @@ enum Jumper {
             case .done:
                 break
             case .dialogNotVisible:
-                legacyGo(to: path)
+                // 備用做法會按 ⇧⌘G、⌘A、⌘V、Enter：如果前面其實沒有存檔視窗（例如從選單列直接選資料夾），
+                // 這幾個鍵在文書 App 裡會全選並蓋掉文件內容。所以只在確定有對話框、或前面是 Finder 時才用；
+                // 其他情況改成在 Finder 打開那個資料夾。
+                if DialogFinder.currentDialogFrame() != nil || app.bundleIdentifier == "com.apple.finder" {
+                    legacyGo(to: path)
+                } else {
+                    NSWorkspace.shared.open(URL(fileURLWithPath: path, isDirectory: true))
+                }
             case .failed:
                 NSSound.beep()
             }
