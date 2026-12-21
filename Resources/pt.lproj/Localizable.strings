@@ -189,3 +189,16 @@
 "Searching…" = "A procurar…";
 "No folders found" = "Nenhuma pasta encontrada";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: ir · ⌥Return: abrir no Finder · Esc: fechar";
+"Aliases" = "Alcunhas";
+"Aliases for “%@”" = "Alcunhas de “%@”";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Escreva uma alcunha em Procurar pastas para encontrar esta pasta. Separe várias com vírgulas. Deixe vazio para remover.";
+"e.g. work, 報告" = "p. ex., work, relatórios";
+"Save" = "Guardar";
+"Choose" = "Escolher";
+"Folder not found" = "Pasta não encontrada";
+"Edit Aliases…" = "Editar alcunhas…";
+"Add Alias…" = "Adicionar alcunha…";
+"No aliases yet." = "Ainda não há alcunhas.";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Dê alcunhas curtas às pastas: ao escrevê-las em Procurar pastas (F no menu do atalho), a pasta aparece em primeiro lugar.";
+"Open in Finder" = "Abrir no Finder";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: ir · ⌥Return: abrir no Finder · ⌘E: alcunhas · Esc: fechar";

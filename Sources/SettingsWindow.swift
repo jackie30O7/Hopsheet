@@ -41,6 +41,34 @@ enum FavoriteRenamer {
     }
 }
 
+enum AliasEditor {
+    /// 編輯資料夾別名。sheetFor 有給就以 sheet 顯示在那個視窗上
+    static func prompt(for path: String, sheetFor window: NSWindow? = nil, done: (() -> Void)? = nil) {
+        let alert = NSAlert()
+        alert.messageText = String(format: L("Aliases for “%@”"), Store.displayName(for: path))
+        alert.informativeText = L("Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove.")
+        let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 300, height: 24))
+        field.placeholderString = L("e.g. work, 報告")
+        field.stringValue = Store.aliases(for: path).joined(separator: ", ")
+        alert.accessoryView = field
+        alert.addButton(withTitle: L("Save"))
+        alert.addButton(withTitle: L("Cancel"))
+        alert.window.initialFirstResponder = field
+        let finish: (NSApplication.ModalResponse) -> Void = { response in
+            if response == .alertFirstButtonReturn {
+                Store.setAliases(Store.parseAliases(field.stringValue), for: path)
+            }
+            done?()
+        }
+        if let window {
+            alert.beginSheetModal(for: window, completionHandler: finish)
+        } else {
+            NSApp.activate(ignoringOtherApps: true)
+            finish(alert.runModal())
+        }
+    }
+}
+
 @MainActor
 final class SettingsWindowController: NSObject {
     private var window: NSWindow?
@@ -50,6 +78,7 @@ final class SettingsWindowController: NSObject {
     private var favoritesList: NSStackView?
     private var hiddenAppsList: NSStackView?
     private var startFoldersList: NSStackView?
+    private var aliasesList: NSStackView?
 
     private let windowWidth: CGFloat = 540
     private let windowHeight: CGFloat = 650
@@ -69,6 +98,7 @@ final class SettingsWindowController: NSObject {
     // 我的最愛可能從側邊欄改變，設定視窗開著時同步更新清單
     @objc private func settingsChanged() {
         reloadFavorites()
+        reloadAliases()
         reloadHiddenApps()
         reloadStartFolders()
     }
@@ -87,6 +117,7 @@ final class SettingsWindowController: NSObject {
         tabs.addTabViewItem(tab(L("General"), generalPane(), fill: false))
         tabs.addTabViewItem(tab(L("Sidebar"), sidebarPane(), fill: false))
         tabs.addTabViewItem(tab(L("Favorites"), favoritesPane(), fill: true))
+        tabs.addTabViewItem(tab(L("Aliases"), aliasesPane(), fill: true))
         tabs.addTabViewItem(tab(L("Advanced"), advancedPane(), fill: false))
         tabs.selectTabViewItem(at: min(selectedTab, tabs.numberOfTabViewItems - 1))
         window.contentView = tabs
@@ -99,6 +130,7 @@ final class SettingsWindowController: NSObject {
         self.window = window
         self.tabView = tabs
         reloadFavorites()
+        reloadAliases()
         reloadHiddenApps()
         reloadStartFolders()
     }
@@ -464,6 +496,98 @@ final class SettingsWindowController: NSObject {
         scroll.widthAnchor.constraint(equalTo: pane.widthAnchor).isActive = true
         scroll.heightAnchor.constraint(greaterThanOrEqualToConstant: 200).isActive = true
         return pane
+    }
+
+    // MARK: 別名分頁
+
+    private func aliasesPane() -> NSView {
+        let list = NSStackView()
+        list.orientation = .vertical
+        list.alignment = .leading
+        list.spacing = 4
+        list.translatesAutoresizingMaskIntoConstraints = false
+        aliasesList = list
+        let document = FlippedView()
+        document.translatesAutoresizingMaskIntoConstraints = false
+        document.addSubview(list)
+        let scroll = NSScrollView()
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        scroll.hasVerticalScroller = true
+        scroll.autohidesScrollers = true
+        scroll.borderType = .bezelBorder
+        scroll.documentView = document
+        let clip = scroll.contentView
+        NSLayoutConstraint.activate([
+            document.topAnchor.constraint(equalTo: clip.topAnchor),
+            document.leadingAnchor.constraint(equalTo: clip.leadingAnchor),
+            document.widthAnchor.constraint(equalTo: clip.widthAnchor),
+            list.topAnchor.constraint(equalTo: document.topAnchor, constant: 8),
+            list.leadingAnchor.constraint(equalTo: document.leadingAnchor, constant: 8),
+            list.trailingAnchor.constraint(equalTo: document.trailingAnchor, constant: -8),
+            list.bottomAnchor.constraint(equalTo: document.bottomAnchor, constant: -8)
+        ])
+        let intro = NSTextField(wrappingLabelWithString: L("Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first."))
+        intro.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        intro.textColor = .secondaryLabelColor
+        let add = button(L("Add Alias…")) { [weak self] in self?.addAlias() }
+        let pane = NSStackView(views: [intro, scroll, row([add])])
+        pane.orientation = .vertical
+        pane.alignment = .leading
+        pane.spacing = 12
+        intro.widthAnchor.constraint(equalTo: pane.widthAnchor).isActive = true
+        scroll.widthAnchor.constraint(equalTo: pane.widthAnchor).isActive = true
+        scroll.heightAnchor.constraint(greaterThanOrEqualToConstant: 200).isActive = true
+        return pane
+    }
+
+    private func addAlias() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.allowsMultipleSelection = false
+        panel.prompt = L("Choose")
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        AliasEditor.prompt(for: url.path, sheetFor: window)
+    }
+
+    private func reloadAliases() {
+        guard let list = aliasesList else { return }
+        for view in list.arrangedSubviews { view.removeFromSuperview() }
+        let all = Store.folderAliases.sorted { Store.displayName(for: $0.key).localizedStandardCompare(Store.displayName(for: $1.key)) == .orderedAscending }
+        if all.isEmpty {
+            list.addArrangedSubview(note(L("No aliases yet.")))
+            return
+        }
+        for (path, aliases) in all {
+            let image = NSWorkspace.shared.icon(forFile: path)
+            image.size = NSSize(width: 18, height: 18)
+            let icon = NSImageView(image: image)
+            icon.widthAnchor.constraint(equalToConstant: 18).isActive = true
+            let tags = NSTextField(labelWithString: aliases.joined(separator: ", "))
+            tags.font = .systemFont(ofSize: 13, weight: .semibold)
+            tags.textColor = .controlAccentColor
+            tags.lineBreakMode = .byTruncatingTail
+            let exists = FileManager.default.fileExists(atPath: path)
+            let location = NSTextField(labelWithString: (path as NSString).abbreviatingWithTildeInPath + (exists ? "" : "  ⚠️ " + L("Folder not found")))
+            location.font = .systemFont(ofSize: 11)
+            location.textColor = .secondaryLabelColor
+            location.lineBreakMode = .byTruncatingMiddle
+            let text = NSStackView(views: [tags, location])
+            text.orientation = .vertical
+            text.alignment = .leading
+            text.spacing = 0
+            for v in [text, tags, location] { v.setContentCompressionResistancePriority(.defaultLow, for: .horizontal) }
+            let edit = symbolButton("pencil", L("Edit Aliases…")) { [weak self] in AliasEditor.prompt(for: path, sheetFor: self?.window) }
+            let remove = button(L("Remove")) { DispatchQueue.main.async { Store.setAliases([], for: path) } }
+            remove.setContentCompressionResistancePriority(.required, for: .horizontal)
+            remove.setContentHuggingPriority(.required, for: .horizontal)
+            let line = NSStackView(views: [icon, text, edit, remove])
+            line.orientation = .horizontal
+            line.spacing = 8
+            text.setHuggingPriority(.init(1), for: .horizontal)
+            list.addArrangedSubview(line)
+            line.widthAnchor.constraint(equalTo: list.widthAnchor).isActive = true
+        }
     }
 
     private func reloadFavorites() {

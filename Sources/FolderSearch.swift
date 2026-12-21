@@ -5,7 +5,7 @@
 import AppKit
 
 @MainActor
-final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableViewDataSource, NSTableViewDelegate, NSWindowDelegate {
+final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableViewDataSource, NSTableViewDelegate, NSWindowDelegate, NSMenuDelegate {
     struct Result: Equatable { let path: String; let source: String }
 
     /// path, openInFinder；nil 代表取消
@@ -20,6 +20,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     private var query: NSMetadataQuery?
     private var pending: DispatchWorkItem?
     private var finished = false
+    private var lastSpotlight: [String] = []
+    private var keyMonitor: Any?
 
     static let maxSpotlight = 40
 
@@ -50,6 +52,9 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         table.delegate = self
         table.target = self
         table.doubleAction = #selector(doubleClicked)
+        let menu = NSMenu()
+        menu.delegate = self
+        table.menu = menu
         let scroll = NSScrollView()
         scroll.documentView = table
         scroll.hasVerticalScroller = true
@@ -82,10 +87,18 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         Store.repairFavorites()
         var seen = Set<String>()
         local = []
-        for (paths, source) in [(finder, L("Finder Windows")), (Folders.recent(), L("Recent")), (Store.favorites, L("Favorites"))] {
+        let aliased = Store.folderAliases.keys.filter { FileManager.default.fileExists(atPath: $0) }.sorted()
+        for (paths, source) in [(finder, L("Finder Windows")), (Folders.recent(), L("Recent")), (Store.favorites, L("Favorites")), (aliased, L("Aliases"))] {
             for p in paths where seen.insert(p).inserted { local.append(Result(path: p, source: source)) }
         }
         update(spotlight: [])
+        keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            guard let self, event.window === self.panel,
+                  event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command,
+                  event.charactersIgnoringModifiers?.lowercased() == "e" else { return event }
+            self.editAliases(row: self.table.selectedRow)
+            return nil
+        }
         panel.center()
         panel.makeKeyAndOrderFront(nil)
         panel.makeFirstResponder(field)
@@ -103,12 +116,22 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
 
     private var text: String { field.stringValue.trimmingCharacters(in: .whitespaces) }
 
-    /// 名稱或路徑包含輸入的文字（不分大小寫、全半形與重音）
-    nonisolated static func matches(_ path: String, name: String, query: String) -> Bool {
+    /// 名稱、別名或路徑包含輸入的文字（不分大小寫、全半形與重音）
+    nonisolated static func matches(_ path: String, name: String, aliases: [String] = [], query: String) -> Bool {
+        score(path, name: name, aliases: aliases, query: query) != nil
+    }
+
+    /// 越小排越前面：0 別名完全相同、1 別名開頭相同、2 名稱開頭相同、3 別名或名稱包含、4 路徑包含；nil 不相符
+    nonisolated static func score(_ path: String, name: String, aliases: [String], query: String) -> Int? {
         let q = query.trimmingCharacters(in: .whitespaces)
-        if q.isEmpty { return true }
+        if q.isEmpty { return aliases.isEmpty ? 5 : 4 }
         let opts: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
-        return name.range(of: q, options: opts) != nil || path.range(of: q, options: opts) != nil
+        if aliases.contains(where: { $0.compare(q, options: opts) == .orderedSame }) { return 0 }
+        if aliases.contains(where: { $0.range(of: q, options: opts.union(.anchored)) != nil }) { return 1 }
+        if name.range(of: q, options: opts.union(.anchored)) != nil { return 2 }
+        if aliases.contains(where: { $0.range(of: q, options: opts) != nil }) || name.range(of: q, options: opts) != nil { return 3 }
+        if path.range(of: q, options: opts) != nil { return 4 }
+        return nil
     }
 
     /// Spotlight 結果要排除的位置：隱藏資料夾、資源庫、App 這類套件裡面
@@ -155,8 +178,13 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     }
 
     private func update(spotlight: [String]) {
+        lastSpotlight = spotlight
         let q = text
-        var list = local.filter { Self.matches($0.path, name: Store.displayName(for: $0.path), query: q) }
+        let scored = local.enumerated().compactMap { index, r -> (Int, Int, Result)? in
+            guard let s = Self.score(r.path, name: Store.displayName(for: r.path), aliases: Store.aliases(for: r.path), query: q) else { return nil }
+            return (s, index, r)
+        }
+        var list = scored.sorted { ($0.0, $0.1) < ($1.0, $1.1) }.map(\.2)
         let known = Set(list.map(\.path))
         list += spotlight.filter { !known.contains($0) }.map { Result(path: $0, source: "Spotlight") }
         results = list
@@ -167,7 +195,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         } else if results.isEmpty {
             status.stringValue = q.isEmpty ? L("Type part of a folder name") : L("No folders found")
         } else {
-            status.stringValue = L("Return: jump · ⌥Return: open in Finder · Esc: close")
+            status.stringValue = L("Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close")
         }
     }
 
@@ -203,12 +231,43 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         guard !finished else { return }
         finished = true
         query?.stop()
+        if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
+        keyMonitor = nil
         NotificationCenter.default.removeObserver(self)
         panel.orderOut(nil)
         onFinish?(path, openInFinder)
     }
 
     func windowWillClose(_ notification: Notification) { finish(nil, false) }
+
+    // MARK: 別名
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        menu.removeAllItems()
+        let row = table.clickedRow
+        guard row >= 0, row < results.count else { return }
+        let path = results[row].path
+        menu.addItem(ClosureMenuItem(title: L("Edit Aliases…")) { [weak self] in self?.editAliases(row: row) })
+        menu.addItem(ClosureMenuItem(title: L("Open in Finder")) { [weak self] in self?.finish(path, true) })
+    }
+
+    private func editAliases(row: Int) {
+        guard row >= 0, row < results.count else { NSSound.beep(); return }
+        let path = results[row].path
+        AliasEditor.prompt(for: path, sheetFor: panel) { [weak self] in
+            guard let self else { return }
+            // 新設別名的資料夾（例如來自 Spotlight）也放進本機清單
+            if !Store.aliases(for: path).isEmpty, !self.local.contains(where: { $0.path == path }) {
+                self.local.append(Result(path: path, source: L("Aliases")))
+            }
+            self.update(spotlight: self.lastSpotlight)
+            if let index = self.results.firstIndex(where: { $0.path == path }) {
+                self.table.selectRowIndexes([index], byExtendingSelection: false)
+                self.table.scrollRowToVisible(index)
+            }
+            self.panel.makeFirstResponder(self.field)
+        }
+    }
 
     // MARK: 表格
 
@@ -226,7 +285,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         path.font = .systemFont(ofSize: 11)
         path.textColor = .secondaryLabelColor
         path.lineBreakMode = .byTruncatingMiddle
-        let source = NSTextField(labelWithString: r.source)
+        let aliases = Store.aliases(for: r.path)
+        let source = NSTextField(labelWithString: aliases.isEmpty ? r.source : "🏷 " + aliases.joined(separator: ", ") + "  ·  " + r.source)
         source.font = .systemFont(ofSize: 10)
         source.textColor = .tertiaryLabelColor
         source.alignment = .right

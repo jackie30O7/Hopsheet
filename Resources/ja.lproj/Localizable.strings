@@ -189,3 +189,16 @@
 "Searching…" = "検索中…";
 "No folders found" = "フォルダが見つかりません";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return：移動 · ⌥Return：Finder で開く · Esc：閉じる";
+"Aliases" = "エイリアス";
+"Aliases for “%@”" = "“%@”のエイリアス";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "「フォルダを検索」でエイリアスを入力するとこのフォルダが見つかります。複数ある場合はカンマで区切ります。空欄にすると削除されます。";
+"e.g. work, 報告" = "例：work, 資料";
+"Save" = "保存";
+"Choose" = "選択";
+"Folder not found" = "フォルダが見つかりません";
+"Edit Aliases…" = "エイリアスを編集…";
+"Add Alias…" = "エイリアスを追加…";
+"No aliases yet." = "エイリアスはまだありません。";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "フォルダに短いエイリアスを付けると、「フォルダを検索」（ショートカットメニューで F）で入力したときに最初に表示されます。";
+"Open in Finder" = "Finder で開く";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return：移動 · ⌥Return：Finder で開く · ⌘E：エイリアス · Esc：閉じる";

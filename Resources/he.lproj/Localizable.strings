@@ -189,3 +189,16 @@
 "Searching…" = "מחפש…";
 "No folders found" = "לא נמצאו תיקיות";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: מעבר · ⌥Return: פתיחה ב־Finder · Esc: סגירה";
+"Aliases" = "כינויים";
+"Aliases for “%@”" = "כינויים עבור “%@”";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "הקלדת כינוי בחיפוש תיקיות תמצא את התיקייה הזו. אפשר להפריד כמה כינויים בפסיקים. השארת השדה ריק תמחק אותם.";
+"e.g. work, 報告" = "לדוגמה: work, דוחות";
+"Save" = "שמירה";
+"Choose" = "בחירה";
+"Folder not found" = "התיקייה לא נמצאה";
+"Edit Aliases…" = "עריכת כינויים…";
+"Add Alias…" = "הוספת כינוי…";
+"No aliases yet." = "אין עדיין כינויים.";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "אפשר לתת לתיקיות כינויים קצרים. הקלדת כינוי בחיפוש תיקיות (F בתפריט קיצור המקשים) תציג את התיקייה ראשונה.";
+"Open in Finder" = "פתיחה ב־Finder";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: מעבר · ⌥Return: פתיחה ב־Finder · ⌘E: כינויים · Esc: סגירה";

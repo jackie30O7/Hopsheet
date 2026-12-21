@@ -189,3 +189,16 @@
 "Searching…" = "Mencari…";
 "No folders found" = "Folder tidak ditemukan";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: lompat · ⌥Return: buka di Finder · Esc: tutup";
+"Aliases" = "Alias";
+"Aliases for “%@”" = "Alias untuk “%@”";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Ketik alias di Cari Folder untuk menemukan folder ini. Pisahkan beberapa alias dengan koma. Kosongkan untuk menghapus.";
+"e.g. work, 報告" = "mis. work, laporan";
+"Save" = "Simpan";
+"Choose" = "Pilih";
+"Folder not found" = "Folder tidak ditemukan";
+"Edit Aliases…" = "Edit Alias…";
+"Add Alias…" = "Tambah Alias…";
+"No aliases yet." = "Belum ada alias.";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Beri folder alias pendek, lalu ketik aliasnya di Cari Folder (tekan F di menu pintasan) agar muncul paling atas.";
+"Open in Finder" = "Buka di Finder";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: lompat · ⌥Return: buka di Finder · ⌘E: alias · Esc: tutup";

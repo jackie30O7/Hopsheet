@@ -189,3 +189,16 @@
 "Searching…" = "Searching…";
 "No folders found" = "No folders found";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: jump · ⌥Return: open in Finder · Esc: close";
+"Aliases" = "Aliases";
+"Aliases for “%@”" = "Aliases for “%@”";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove.";
+"e.g. work, 報告" = "e.g. work, reports";
+"Save" = "Save";
+"Choose" = "Choose";
+"Folder not found" = "Folder not found";
+"Edit Aliases…" = "Edit Aliases…";
+"Add Alias…" = "Add Alias…";
+"No aliases yet." = "No aliases yet.";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first.";
+"Open in Finder" = "Open in Finder";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close";

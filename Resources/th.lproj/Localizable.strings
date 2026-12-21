@@ -189,3 +189,16 @@
 "Searching…" = "กำลังค้นหา…";
 "No folders found" = "ไม่พบโฟลเดอร์";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: ไปที่โฟลเดอร์ · ⌥Return: เปิดใน Finder · Esc: ปิด";
+"Aliases" = "ชื่อแทน";
+"Aliases for “%@”" = "ชื่อแทนของ “%@”";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "พิมพ์ชื่อแทนในค้นหาโฟลเดอร์เพื่อหาโฟลเดอร์นี้ คั่นหลายชื่อด้วยจุลภาค เว้นว่างไว้เพื่อลบ";
+"e.g. work, 報告" = "เช่น work, รายงาน";
+"Save" = "บันทึก";
+"Choose" = "เลือก";
+"Folder not found" = "ไม่พบโฟลเดอร์";
+"Edit Aliases…" = "แก้ไขชื่อแทน…";
+"Add Alias…" = "เพิ่มชื่อแทน…";
+"No aliases yet." = "ยังไม่มีชื่อแทน";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "ตั้งชื่อแทนสั้นๆ ให้โฟลเดอร์ แล้วพิมพ์ในค้นหาโฟลเดอร์ (กด F ในเมนูปุ่มลัด) โฟลเดอร์นั้นจะขึ้นเป็นอันดับแรก";
+"Open in Finder" = "เปิดใน Finder";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: ไปที่โฟลเดอร์ · ⌥Return: เปิดใน Finder · ⌘E: ชื่อแทน · Esc: ปิด";

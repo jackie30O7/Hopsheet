@@ -189,3 +189,16 @@
 "Searching…" = "검색 중…";
 "No folders found" = "폴더를 찾을 수 없음";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: 이동 · ⌥Return: Finder에서 열기 · Esc: 닫기";
+"Aliases" = "별칭";
+"Aliases for “%@”" = "“%@”의 별칭";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "폴더 검색에서 별칭을 입력하면 이 폴더를 찾을 수 있습니다. 여러 개는 쉼표로 구분하고, 비워 두면 삭제됩니다.";
+"e.g. work, 報告" = "예: work, 보고서";
+"Save" = "저장";
+"Choose" = "선택";
+"Folder not found" = "폴더를 찾을 수 없음";
+"Edit Aliases…" = "별칭 편집…";
+"Add Alias…" = "별칭 추가…";
+"No aliases yet." = "아직 별칭이 없습니다.";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "폴더에 짧은 별칭을 지정하면 폴더 검색(단축키 메뉴에서 F)에서 별칭을 입력할 때 맨 위에 표시됩니다.";
+"Open in Finder" = "Finder에서 열기";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: 이동 · ⌥Return: Finder에서 열기 · ⌘E: 별칭 · Esc: 닫기";

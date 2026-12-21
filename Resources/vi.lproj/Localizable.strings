@@ -189,3 +189,16 @@
 "Searching…" = "Đang tìm…";
 "No folders found" = "Không tìm thấy thư mục";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: chuyển đến · ⌥Return: mở trong Finder · Esc: đóng";
+"Aliases" = "Bí danh";
+"Aliases for “%@”" = "Bí danh của “%@”";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Nhập bí danh trong Tìm thư mục để tìm thư mục này. Phân tách nhiều bí danh bằng dấu phẩy. Để trống để xóa.";
+"e.g. work, 報告" = "ví dụ: work, báo cáo";
+"Save" = "Lưu";
+"Choose" = "Chọn";
+"Folder not found" = "Không tìm thấy thư mục";
+"Edit Aliases…" = "Sửa bí danh…";
+"Add Alias…" = "Thêm bí danh…";
+"No aliases yet." = "Chưa có bí danh.";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Đặt bí danh ngắn cho thư mục, rồi nhập bí danh trong Tìm thư mục (nhấn F trong menu phím tắt) để nó hiện lên đầu.";
+"Open in Finder" = "Mở trong Finder";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: chuyển đến · ⌥Return: mở trong Finder · ⌘E: bí danh · Esc: đóng";

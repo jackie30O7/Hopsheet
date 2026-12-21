@@ -189,3 +189,16 @@
 "Searching…" = "Aranıyor…";
 "No folders found" = "Klasör bulunamadı";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: git · ⌥Return: Finder’da aç · Esc: kapat";
+"Aliases" = "Takma Adlar";
+"Aliases for “%@”" = "“%@” için takma adlar";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Bu klasörü bulmak için Klasör Ara’da bir takma ad yazın. Birden fazlasını virgülle ayırın. Silmek için boş bırakın.";
+"e.g. work, 報告" = "ör. work, raporlar";
+"Save" = "Kaydet";
+"Choose" = "Seç";
+"Folder not found" = "Klasör bulunamadı";
+"Edit Aliases…" = "Takma Adları Düzenle…";
+"Add Alias…" = "Takma Ad Ekle…";
+"No aliases yet." = "Henüz takma ad yok.";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Klasörlere kısa takma adlar verin; Klasör Ara’da (kısayol menüsünde F) yazdığınızda klasör en üstte görünür.";
+"Open in Finder" = "Finder’da Aç";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: git · ⌥Return: Finder’da aç · ⌘E: takma adlar · Esc: kapat";

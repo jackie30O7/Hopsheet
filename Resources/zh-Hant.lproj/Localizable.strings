@@ -189,3 +189,16 @@
 "Searching…" = "正在搜尋…";
 "No folders found" = "找不到資料夾";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return：跳過去 · ⌥Return：在 Finder 中打開 · Esc：關閉";
+"Aliases" = "別名";
+"Aliases for “%@”" = "「%@」的別名";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "在「搜尋資料夾」輸入別名就能找到這個資料夾。多個別名用逗號分開，留白就是刪除。";
+"e.g. work, 報告" = "例如：work, 報告";
+"Save" = "儲存";
+"Choose" = "選擇";
+"Folder not found" = "找不到資料夾";
+"Edit Aliases…" = "編輯別名…";
+"Add Alias…" = "新增別名…";
+"No aliases yet." = "還沒有別名。";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "替資料夾取個簡短的別名，在「搜尋資料夾」（快捷鍵選單按 F）輸入別名，它就會排在最前面。";
+"Open in Finder" = "在 Finder 中打開";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return：跳過去 · ⌥Return：在 Finder 中打開 · ⌘E：別名 · Esc：關閉";

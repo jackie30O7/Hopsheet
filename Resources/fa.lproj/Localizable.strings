@@ -189,3 +189,16 @@
 "Searching…" = "در حال جستجو…";
 "No folders found" = "پوشه‌ای پیدا نشد";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: رفتن · ⌥Return: باز کردن در Finder · Esc: بستن";
+"Aliases" = "نام‌های مستعار";
+"Aliases for “%@”" = "نام‌های مستعار «%@»";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "برای پیدا کردن این پوشه، نام مستعار را در جستجوی پوشه‌ها تایپ کنید. چند نام را با ویرگول جدا کنید. برای حذف، خالی بگذارید.";
+"e.g. work, 報告" = "مثلاً work، گزارش";
+"Save" = "ذخیره";
+"Choose" = "انتخاب";
+"Folder not found" = "پوشه پیدا نشد";
+"Edit Aliases…" = "ویرایش نام‌های مستعار…";
+"Add Alias…" = "افزودن نام مستعار…";
+"No aliases yet." = "هنوز نام مستعاری وجود ندارد.";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "به پوشه‌ها نام مستعار کوتاه بدهید؛ با تایپ آن در جستجوی پوشه‌ها (F در منوی میان‌بر)، پوشه اول نمایش داده می‌شود.";
+"Open in Finder" = "باز کردن در Finder";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: رفتن · ⌥Return: باز کردن در Finder · ⌘E: نام‌های مستعار · Esc: بستن";

@@ -6,6 +6,7 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 ## 4.6.0
 - New: **Search Folders**. Press F in the shortcut menu (or pick it from the menu bar), type part of a folder name and press Return. It searches Finder windows, Recent, Favorites and Spotlight; the dialog jumps there, or the folder opens in Finder when no dialog is open. ⌥Return always opens it in Finder.
+- New: **folder aliases**. Give any folder one or more short aliases (e.g. `wk` for your work folder); typing an alias in Search Folders puts that folder first. Edit them with ⌘E or a right-click in the search window, or in the new Settings → Aliases tab. Exporting Favorites now includes aliases.
 
 ## 4.5.0
 - Downloading an update shows a window with a progress bar and a Cancel button.
@@ -60,6 +61,7 @@ Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/l
 
 ## 4.6.0
 - 新增**搜尋資料夾**：在快捷鍵選單按 F（或從選單列選），輸入資料夾名稱的一部分再按 Return。會從 Finder 視窗、最近使用、我的最愛和 Spotlight 裡找；有存檔視窗就跳過去，沒有的話在 Finder 打開。⌥Return 一律在 Finder 打開。
+- 新增**資料夾別名**：替任何資料夾取一個或多個簡短的別名（例如把工作資料夾設成 `wk`），在「搜尋資料夾」輸入別名，它就會排在最前面。在搜尋視窗按 ⌘E 或右鍵就能修改，也可以到新的「設定 → 別名」分頁管理。匯出我的最愛時會一起匯出別名。
 
 ## 4.5.0
 - 下載更新時會顯示進度條視窗，也可以取消。

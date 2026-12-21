@@ -150,5 +150,26 @@ check("App 裡面不列出", FolderSearchController.isNoise("/Applications/Safar
 check("資源庫不列出", FolderSearchController.isNoise(NSHomeDirectory() + "/Library/Caches"))
 check("一般資料夾會列出", !FolderSearchController.isNoise(NSHomeDirectory() + "/Documents/Work"))
 
+// 資料夾別名
+check("別名用逗號、頓號分開", Store.parseAliases("wk, 工作、 proj ; ") == ["wk", "工作", "proj"])
+check("別名去掉重複（不分大小寫）", Store.parseAliases("WK, wk, Wk") == ["WK"])
+check("空白別名", Store.parseAliases("  ,  ").isEmpty)
+check("搜尋比對別名", FolderSearchController.matches("/x/2026 Q3", name: "2026 Q3", aliases: ["report"], query: "rep"))
+check("別名完全相同排最前", FolderSearchController.score("/x/a", name: "a", aliases: ["wk"], query: "WK") == 0)
+check("別名開頭相同排第二", FolderSearchController.score("/x/a", name: "a", aliases: ["work"], query: "wo") == 1)
+check("名稱開頭相同排在別名後", FolderSearchController.score("/x/work", name: "work", aliases: [], query: "wo") == 2)
+do {
+    let dir = NSTemporaryDirectory() + "hopsheet-alias-\(UUID().uuidString)"
+    try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+    Store.setAliases(["測試別名"], for: dir)
+    let file = URL(fileURLWithPath: NSTemporaryDirectory() + "hopsheet-alias.json")
+    try! FavoritesFile.export(to: file)
+    Store.setAliases([], for: dir)
+    _ = try! FavoritesFile.importFavorites(from: file)
+    check("匯出再匯入後別名還在", Store.aliases(for: dir) == ["測試別名"])
+    Store.setAliases([], for: dir)
+    try? FileManager.default.removeItem(atPath: dir)
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

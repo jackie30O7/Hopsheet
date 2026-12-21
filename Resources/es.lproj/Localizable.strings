@@ -189,3 +189,16 @@
 "Searching…" = "Buscando…";
 "No folders found" = "No se encontraron carpetas";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Retorno: ir · ⌥Retorno: abrir en el Finder · Esc: cerrar";
+"Aliases" = "Alias";
+"Aliases for “%@”" = "Alias de “%@”";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Escribe un alias en Buscar carpetas para encontrar esta carpeta. Separa varios con comas. Déjalo vacío para eliminarlos.";
+"e.g. work, 報告" = "p. ej., work, informes";
+"Save" = "Guardar";
+"Choose" = "Seleccionar";
+"Folder not found" = "No se encuentra la carpeta";
+"Edit Aliases…" = "Editar alias…";
+"Add Alias…" = "Añadir alias…";
+"No aliases yet." = "Todavía no hay alias.";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Asigna alias cortos a las carpetas; al escribirlos en Buscar carpetas (F en el menú del atajo), la carpeta aparece primero.";
+"Open in Finder" = "Abrir en el Finder";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Retorno: ir · ⌥Retorno: abrir en el Finder · ⌘E: alias · Esc: cerrar";

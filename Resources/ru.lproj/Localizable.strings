@@ -189,3 +189,16 @@
 "Searching…" = "Поиск…";
 "No folders found" = "Папки не найдены";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: перейти · ⌥Return: открыть в Finder · Esc: закрыть";
+"Aliases" = "Псевдонимы";
+"Aliases for “%@”" = "Псевдонимы для «%@»";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Введите псевдоним в «Поиске папок», чтобы найти эту папку. Несколько псевдонимов разделяйте запятыми. Оставьте пустым, чтобы удалить.";
+"e.g. work, 報告" = "например: work, отчёты";
+"Save" = "Сохранить";
+"Choose" = "Выбрать";
+"Folder not found" = "Папка не найдена";
+"Edit Aliases…" = "Изменить псевдонимы…";
+"Add Alias…" = "Добавить псевдоним…";
+"No aliases yet." = "Псевдонимов пока нет.";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Дайте папкам короткие псевдонимы: если ввести псевдоним в «Поиске папок» (F в меню сочетания клавиш), папка будет первой.";
+"Open in Finder" = "Открыть в Finder";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: перейти · ⌥Return: открыть в Finder · ⌘E: псевдонимы · Esc: закрыть";

@@ -72,6 +72,36 @@ enum Store {
         changed()
     }
 
+    // MARK: 資料夾別名（給「搜尋資料夾」用；任何資料夾都能設，一個資料夾可以有好幾個）
+
+    static var folderAliases: [String: [String]] {
+        get { defaults.dictionary(forKey: "folderAliases") as? [String: [String]] ?? [:] }
+        set { defaults.set(newValue, forKey: "folderAliases") }
+    }
+
+    static func aliases(for path: String) -> [String] { folderAliases[path] ?? [] }
+
+    /// 用逗號、頓號、分號或換行分開的別名文字 → 去掉空白與重複（不分大小寫）
+    nonisolated static func parseAliases(_ text: String) -> [String] {
+        let parts = text.components(separatedBy: CharacterSet(charactersIn: ",，、;；\n"))
+        var seen = Set<String>()
+        var result: [String] = []
+        for part in parts {
+            let alias = part.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !alias.isEmpty, seen.insert(alias.lowercased()).inserted else { continue }
+            result.append(alias)
+        }
+        return result
+    }
+
+    /// 設定這個資料夾的別名；空白就刪掉
+    static func setAliases(_ aliases: [String], for path: String) {
+        var all = folderAliases
+        all[path] = aliases.isEmpty ? nil : aliases
+        folderAliases = all
+        changed()
+    }
+
     private static var favoriteBookmarks: [String: Data] {
         get { defaults.dictionary(forKey: "favoriteBookmarks") as? [String: Data] ?? [:] }
         set { defaults.set(newValue, forKey: "favoriteBookmarks") }
@@ -302,11 +332,14 @@ enum FavoritesFile {
         /// 匯出那台 Mac 的家目錄，匯入時把它換成這台的家目錄
         var home: String
         var favorites: [Entry]
+        /// 資料夾別名（4.6 起；舊檔案沒有這一項）
+        var aliases: [String: [String]]?
     }
 
     static func export(to url: URL) throws {
         let entries = Store.favorites.map { Entry(path: $0, name: Store.customName(for: $0)) }
-        let payload = Payload(home: NSHomeDirectory(), favorites: entries)
+        let payload = Payload(home: NSHomeDirectory(), favorites: entries,
+                              aliases: Store.folderAliases.isEmpty ? nil : Store.folderAliases)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         try encoder.encode(payload).write(to: url, options: .atomic)
@@ -336,6 +369,17 @@ enum FavoritesFile {
         }
         Store.favorites = list
         for (path, name) in names { Store.setCustomName(name, for: path) }
+        // 別名：換成這台的家目錄，資料夾存在才加，和原有的別名合併
+        var aliases = Store.folderAliases
+        for (oldPath, list) in payload.aliases ?? [:] {
+            var path = oldPath
+            if path == payload.home || path.hasPrefix(payload.home + "/") {
+                path = NSHomeDirectory() + path.dropFirst(payload.home.count)
+            }
+            guard FileManager.default.fileExists(atPath: path) else { continue }
+            aliases[path] = Store.parseAliases(((aliases[path] ?? []) + list).joined(separator: ","))
+        }
+        Store.folderAliases = aliases
         Store.changed()
         return (added, missing)
     }

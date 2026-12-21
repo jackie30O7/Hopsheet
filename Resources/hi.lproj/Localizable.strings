@@ -189,3 +189,16 @@
 "Searching…" = "खोजा जा रहा है…";
 "No folders found" = "कोई फ़ोल्डर नहीं मिला";
 "Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: वहाँ जाएँ · ⌥Return: Finder में खोलें · Esc: बंद करें";
+"Aliases" = "उपनाम";
+"Aliases for “%@”" = "“%@” के उपनाम";
+"Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "फ़ोल्डर खोजें में उपनाम टाइप करके यह फ़ोल्डर पाएँ। कई उपनामों को अल्पविराम से अलग करें। हटाने के लिए खाली छोड़ें।";
+"e.g. work, 報告" = "जैसे work, रिपोर्ट";
+"Save" = "सहेजें";
+"Choose" = "चुनें";
+"Folder not found" = "फ़ोल्डर नहीं मिला";
+"Edit Aliases…" = "उपनाम संपादित करें…";
+"Add Alias…" = "उपनाम जोड़ें…";
+"No aliases yet." = "अभी कोई उपनाम नहीं है।";
+"Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "फ़ोल्डरों को छोटे उपनाम दें, फिर फ़ोल्डर खोजें (शॉर्टकट मेनू में F) में उपनाम टाइप करने पर वे सबसे ऊपर दिखेंगे।";
+"Open in Finder" = "Finder में खोलें";
+"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: वहाँ जाएँ · ⌥Return: Finder में खोलें · ⌘E: उपनाम · Esc: बंद करें";
