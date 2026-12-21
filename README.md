@@ -6,7 +6,7 @@
 
 > **Built and maintained by [Claude Code](https://claude.com/claude-code)** (Anthropic's AI coding tool). All code, icons, translations and documentation were written by Claude Code; [Jackie30O7](https://github.com/jackie30O7) came up with the idea, directed the work and tested every version on a real Mac. See [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
 
-A free, open-source menu-bar app for macOS that adds a sidebar next to every Open, Save and Download dialog. Click a folder in the sidebar and the dialog jumps straight there — no more digging through folders. *(Formerly FolderJump.)*
+**Jump to any folder in macOS Open and Save dialogs with one click.** Hopsheet is a free, open-source menu-bar app that adds a sidebar next to every Open, Save and Download dialog: click a Finder window, a recent folder or a favorite, and the dialog goes straight there — no more digging through folders. It is a free alternative to the folder-switching part of Default Folder X. *(Formerly FolderJump.)*
 
 [Download](https://github.com/jackie30O7/Hopsheet/releases/latest) · [Report a bug](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml) · [Changelog](CHANGELOG.md)
 

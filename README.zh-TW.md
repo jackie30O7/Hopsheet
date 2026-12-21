@@ -6,7 +6,7 @@
 
 > **本軟體由 [Claude Code](https://claude.com/claude-code)（Anthropic 的 AI 程式開發工具）建立並維護**：所有程式碼、圖示、翻譯與文件都由 Claude Code 撰寫，[Jackie30O7](https://github.com/jackie30O7) 負責構想、指示方向，並在自己的 Mac 上測試每一個版本。詳見 [AI_DISCLOSURE.md](AI_DISCLOSURE.md)。
 
-免費、開源的 macOS 選單列小工具：在每個「開啟」「儲存」「下載」視窗旁邊加上側邊欄，點一下資料夾，對話框就直接跳過去，不用再一層層找。*（舊名 FolderJump。）*
+**在 macOS 的開啟／儲存視窗裡，一鍵跳到任何資料夾。** Hopsheet 是免費、開源的選單列小工具：在每個「開啟」「儲存」「下載」視窗旁邊加上側邊欄，點一下 Finder 視窗、最近使用或我的最愛裡的資料夾，對話框就直接跳過去，不用再一層層找。它是 Default Folder X 切換資料夾功能的免費替代方案。*（舊名 FolderJump。）*
 
 [下載](https://github.com/jackie30O7/Hopsheet/releases/latest) · [回報問題](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml) · [更新紀錄](CHANGELOG.md)
 
