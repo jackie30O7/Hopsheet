@@ -92,3 +92,6 @@
 "Remove from Recent" = "최근 항목에서 제거";
 "Copy Path" = "경로 복사";
 "Open “%@” in Finder" = "Finder에서 ‘%@’ 열기";
+"Jump to Finder window:" = "Finder 윈도우로 이동:";
+"Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "메뉴를 열지 않고 앞에 있는 열기/저장 대화상자를 맨 앞의 Finder 윈도우로 이동합니다.";
+"Show Removed Recent Folders Again" = "제거한 최근 항목 다시 표시";

@@ -92,3 +92,6 @@
 "Remove from Recent" = "最近使った項目から削除";
 "Copy Path" = "パスをコピー";
 "Open “%@” in Finder" = "“%@”を Finder で開く";
+"Jump to Finder window:" = "Finder ウインドウへ移動：";
+"Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "手前の開く／保存ダイアログを、メニューを開かずに最前面の Finder ウインドウへ移動します。";
+"Show Removed Recent Folders Again" = "削除した最近使った項目を再表示";

@@ -172,18 +172,31 @@ final class SettingsWindowController: NSObject {
             shortcutNote.stringValue = text
             shortcutNote.textColor = warning ? .systemRed : .secondaryLabelColor
         }
-        recorder.onChange = { shortcut in
-            Store.shortcut = shortcut
+        let afterChange: (UInt32) -> Void = { id in
             Store.changed()   // 這裡會重新註冊快捷鍵
-            if HotKeyStatus.failed {
+            if HotKeyStatus.failed.contains(id) {
                 showNote(L("This shortcut can't be used. Try another one."), true)
             } else {
                 showNote(L("Click, then press the new shortcut. Esc cancels, Delete turns it off."), false)
             }
         }
+        recorder.onChange = { shortcut in
+            Store.shortcut = shortcut
+            afterChange(HotKeyStatus.menuID)
+        }
         recorder.onRejected = {
             showNote(L("Include ⌃, ⌥ or ⌘ (F keys work alone)."), true)
         }
+        // 第二組：直接跳到最前面的 Finder 視窗
+        let finderRecorder = ShortcutRecorder(Store.finderShortcut)
+        finderRecorder.onChange = { shortcut in
+            Store.finderShortcut = shortcut
+            afterChange(HotKeyStatus.finderID)
+        }
+        finderRecorder.onRejected = recorder.onRejected
+        let finderNote = NSTextField(wrappingLabelWithString: L("Sends the Open/Save dialog in front to the frontmost Finder window, without a menu."))
+        finderNote.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        finderNote.textColor = .secondaryLabelColor
         let reset = button(L("Reset")) {
             Store.shortcut = .default
             Store.changed()
@@ -200,7 +213,10 @@ final class SettingsWindowController: NSObject {
             [empty(), login],
             [empty(), spacer()],
             [label(L("Keyboard shortcut:")), shortcut],
-            [empty(), shortcutNote]
+            [empty(), shortcutNote],
+            [empty(), spacer()],
+            [label(L("Jump to Finder window:")), finderRecorder],
+            [empty(), finderNote]
         ])
     }
 
@@ -498,6 +514,10 @@ final class SettingsWindowController: NSObject {
             Store.history = []
             Store.changed()
         }
+        let unhide = button(L("Show Removed Recent Folders Again")) {
+            Store.hiddenRecent = []
+            Store.changed()
+        }
 
         let reset = button(L("Reset All Settings…")) { [weak self] in self?.confirmReset() }
 
@@ -509,6 +529,7 @@ final class SettingsWindowController: NSObject {
             [empty(), clickFinder],
             [empty(), spacer()],
             [empty(), clear],
+            [empty(), unhide],
             [empty(), reset]
         ])
     }

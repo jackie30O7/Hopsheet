@@ -106,8 +106,11 @@ struct Shortcut: Equatable {
 
 @MainActor
 enum HotKeyStatus {
-    /// 最近一次註冊快捷鍵失敗（例如被其他程式佔用）
-    static var failed = false
+    /// 叫出資料夾選單的快捷鍵、直接跳到 Finder 視窗的快捷鍵
+    static let menuID: UInt32 = 1
+    static let finderID: UInt32 = 2
+    /// 最近一次註冊失敗的快捷鍵
+    static var failed: Set<UInt32> = []
 }
 
 extension Notification.Name {

@@ -92,3 +92,6 @@
 "Remove from Recent" = "إزالة من الأخيرة";
 "Copy Path" = "نسخ المسار";
 "Open “%@” in Finder" = "فتح “%@” في Finder";
+"Jump to Finder window:" = "الانتقال إلى نافذة Finder:";
+"Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "ينقل مربع الفتح/الحفظ الأمامي إلى نافذة Finder الأمامية دون قائمة.";
+"Show Removed Recent Folders Again" = "إظهار المجلدات الأخيرة المُزالة مجددًا";

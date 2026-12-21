@@ -92,3 +92,6 @@
 "Remove from Recent" = "เอาออกจากล่าสุด";
 "Copy Path" = "คัดลอกพาธ";
 "Open “%@” in Finder" = "เปิด “%@” ใน Finder";
+"Jump to Finder window:" = "ข้ามไปหน้าต่าง Finder:";
+"Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "ส่งหน้าต่างเปิด/บันทึกที่อยู่ด้านหน้าไปยังหน้าต่าง Finder ที่อยู่หน้าสุด โดยไม่ต้องเปิดเมนู";
+"Show Removed Recent Folders Again" = "แสดงโฟลเดอร์ล่าสุดที่เอาออกอีกครั้ง";

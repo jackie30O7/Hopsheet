@@ -147,6 +147,12 @@ enum Store {
         set { defaults.set(newValue?.dictionary ?? ["off": true], forKey: "shortcut") }
     }
 
+    /// 跳到最前面 Finder 視窗的快捷鍵；預設關閉
+    static var finderShortcut: Shortcut? {
+        get { defaults.dictionary(forKey: "finderShortcut").flatMap { Shortcut(dictionary: $0) } }
+        set { defaults.set(newValue?.dictionary, forKey: "finderShortcut") }
+    }
+
     // 側邊欄
     static var showSidebar: Bool {
         get { bool("showSidebar", true) }
@@ -215,7 +221,7 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent"] {
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut"] {
             defaults.removeObject(forKey: key)
         }
     }

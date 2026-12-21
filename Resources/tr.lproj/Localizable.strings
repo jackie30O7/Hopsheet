@@ -92,3 +92,6 @@
 "Remove from Recent" = "Son Kullanılanlardan Kaldır";
 "Copy Path" = "Yolu Kopyala";
 "Open “%@” in Finder" = "“%@” öğesini Finder’da Aç";
+"Jump to Finder window:" = "Finder penceresine git:";
+"Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "Öndeki Aç/Kaydet penceresini menü açmadan en öndeki Finder penceresine götürür.";
+"Show Removed Recent Folders Again" = "Kaldırılan Son Klasörleri Yeniden Göster";

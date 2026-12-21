@@ -92,3 +92,6 @@
 "Remove from Recent" = "Rimuovi dai recenti";
 "Copy Path" = "Copia percorso";
 "Open “%@” in Finder" = "Apri “%@” nel Finder";
+"Jump to Finder window:" = "Vai alla finestra del Finder:";
+"Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "Porta il pannello Apri/Salva in primo piano alla finestra del Finder in primo piano, senza menu.";
+"Show Removed Recent Folders Again" = "Mostra di nuovo le cartelle recenti rimosse";

@@ -92,3 +92,6 @@
 "Remove from Recent" = "从最近使用中移除";
 "Copy Path" = "拷贝路径";
 "Open “%@” in Finder" = "在 Finder 中打开“%@”";
+"Jump to Finder window:" = "跳到 Finder 窗口：";
+"Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "让前面的存储／打开窗口直接跳到最前面的 Finder 窗口，无需打开菜单。";
+"Show Removed Recent Folders Again" = "让移除的最近使用文件夹重新出现";

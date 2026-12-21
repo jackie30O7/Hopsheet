@@ -92,3 +92,6 @@
 "Remove from Recent" = "Remove from Recent";
 "Copy Path" = "Copy Path";
 "Open “%@” in Finder" = "Open “%@” in Finder";
+"Jump to Finder window:" = "Jump to Finder window:";
+"Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu.";
+"Show Removed Recent Folders Again" = "Show Removed Recent Folders Again";

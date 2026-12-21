@@ -92,3 +92,6 @@
 "Remove from Recent" = "Retirer des récents";
 "Copy Path" = "Copier le chemin";
 "Open “%@” in Finder" = "Ouvrir « %@ » dans le Finder";
+"Jump to Finder window:" = "Aller à la fenêtre du Finder :";
+"Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "Envoie la zone de dialogue Ouvrir/Enregistrer au premier plan vers la fenêtre du Finder au premier plan, sans menu.";
+"Show Removed Recent Folders Again" = "Réafficher les dossiers récents retirés";

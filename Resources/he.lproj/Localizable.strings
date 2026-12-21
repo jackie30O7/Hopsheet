@@ -92,3 +92,6 @@
 "Remove from Recent" = "הסרה מאחרונים";
 "Copy Path" = "העתקת נתיב";
 "Open “%@” in Finder" = "פתיחת ״%@״ ב־Finder";
+"Jump to Finder window:" = "מעבר לחלון Finder:";
+"Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "שולח את חלון הפתיחה/השמירה שבחזית לחלון ה־Finder הקדמי ביותר, בלי תפריט.";
+"Show Removed Recent Folders Again" = "הצגה מחדש של תיקיות אחרונות שהוסרו";

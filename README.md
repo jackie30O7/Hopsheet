@@ -18,6 +18,7 @@ It covers the one feature many people bought [Default Folder X](https://www.stcl
   - **Favorites** — folders you pin yourself
 - **Right-click any folder** to add it to or remove it from Favorites, or show it in Finder.
 - **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the mouse pointer.
+- **Jump to Finder window shortcut** (off by default, set it in **Settings… → General**): sends the Open/Save dialog in front straight to the frontmost Finder window, with no menu.
 - **Settings window** — open it from the menu-bar icon → **Settings…** (⌘,), or by opening the app again:
   - **General:** language, launch at login, keyboard shortcut (click the button and press any combination with ⌃, ⌥ or ⌘, or an F key; Delete turns it off)
   - **Sidebar:** on/off, position (automatic / right / left), width, which sections to show, how many recent folders, whether to include Finder's recent folders
@@ -77,7 +78,7 @@ To start FolderJump automatically, turn on **Settings… → General → Launch 
 - Finder's folders are read with a small AppleScript. FolderJump tries the Accessibility API first, but current Finder windows don't report their folder there. The script runs on a background queue, so a slow Finder doesn't freeze the sidebar.
 - To jump, it presses ⇧⌘G (Go to Folder), waits for that field to take focus, puts the path in it directly through the Accessibility API, checks it, and only then presses Return. The clipboard isn't touched. Keys follow your keyboard layout (Dvorak, AZERTY…). For apps whose dialog the Accessibility API can't see, it falls back to pasting the path, then restores your clipboard (can be turned off).
 - In the shortcut menu, press 1–9 to pick one of the first nine folders. Hold ⌥ to open a folder in Finder instead (⌥1–⌥9 work too).
-- Right-click a folder in the sidebar to copy its path, or remove it from Recent. A removed folder comes back once you jump to it again.
+- Right-click a folder in the sidebar to copy its path, or remove it from Recent. A removed folder comes back once you jump to it again, or all at once with **Settings… → Advanced → Show Removed Recent Folders Again**.
 - If you pick a folder when no Open/Save dialog is in front, it opens in Finder instead, so no keys are sent to your document.
 - Favorites follow their folder when it's renamed or moved (local disks only). Reorder them with the ▲▼ buttons in **Settings… → Favorites**.
 - Give a favorite a shorter name with the ✏️ button in Settings or **Rename…** in the sidebar's right-click menu. Only the name shown in FolderJump changes, not the folder.

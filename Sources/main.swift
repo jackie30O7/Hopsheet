@@ -16,10 +16,16 @@ import os
 // MARK: - 全域快捷鍵的 C 回呼（Carbon API 需要 C 函式指標）
 
 enum HotKey {
-    static let handler: EventHandlerUPP = { _, _, userData in
+    static let handler: EventHandlerUPP = { _, event, userData in
         guard let userData = userData else { return OSStatus(eventNotHandledErr) }
+        var hotKeyID = EventHotKeyID()
+        GetEventParameter(event, EventParamName(kEventParamDirectObject), EventParamType(typeEventHotKeyID),
+                          nil, MemoryLayout<EventHotKeyID>.size, nil, &hotKeyID)
         let delegate = Unmanaged<AppDelegate>.fromOpaque(userData).takeUnretainedValue()
-        DispatchQueue.main.async { delegate.showPopupMenu() }
+        let id = hotKeyID.id
+        DispatchQueue.main.async {
+            if id == HotKeyStatus.finderID { delegate.jumpToFrontFinderWindow() } else { delegate.showPopupMenu() }
+        }
         return noErr
     }
 }
@@ -29,7 +35,7 @@ enum HotKey {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var statusItem: NSStatusItem!
-    private var hotKeyRef: EventHotKeyRef?
+    private var hotKeyRefs: [EventHotKeyRef] = []
     private var hotKeyHandlerInstalled = false
     private var hotKeySuspended = false
     private var targetApp: NSRunningApplication?   // 存檔視窗所屬的 App
@@ -104,21 +110,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                 Unmanaged.passUnretained(self).toOpaque(), nil)
             hotKeyHandlerInstalled = true
         }
-        if let ref = hotKeyRef {
-            UnregisterEventHotKey(ref)
-            hotKeyRef = nil
-        }
-        HotKeyStatus.failed = false
-        guard !hotKeySuspended, let shortcut = Store.shortcut else { return }
+        hotKeyRefs.forEach { UnregisterEventHotKey($0) }
+        hotKeyRefs = []
+        HotKeyStatus.failed = []
+        guard !hotKeySuspended else { return }
+        register(Store.shortcut, id: HotKeyStatus.menuID)
+        register(Store.finderShortcut, id: HotKeyStatus.finderID)
+    }
+
+    private func register(_ shortcut: Shortcut?, id: UInt32) {
+        guard let shortcut else { return }
         // 依目前的鍵盤配置找同一個字（Dvorak、AZERTY 等也按得到同一個字母）
-        let id = EventHotKeyID(signature: OSType(0x464A4D50), id: 1) // "FJMP"
-        let status = RegisterEventHotKey(UInt32(shortcut.currentKeyCode), UInt32(shortcut.modifiers), id,
-                                         GetApplicationEventTarget(), 0, &hotKeyRef)
-        if status != noErr {
-            hotKeyRef = nil
-            HotKeyStatus.failed = true
+        let hotKeyID = EventHotKeyID(signature: OSType(0x464A4D50), id: id) // "FJMP"
+        var ref: EventHotKeyRef?
+        let status = RegisterEventHotKey(UInt32(shortcut.currentKeyCode), UInt32(shortcut.modifiers), hotKeyID,
+                                         GetApplicationEventTarget(), 0, &ref)
+        if status == noErr, let ref {
+            hotKeyRefs.append(ref)
+        } else {
+            HotKeyStatus.failed.insert(id)
             Log.jump.error("Could not register shortcut \(shortcut.label, privacy: .public): \(status)")
         }
+    }
+
+    /// 第二組快捷鍵：存檔／開啟視窗直接跳到最前面的 Finder 視窗，不必打開選單
+    func jumpToFrontFinderWindow() {
+        guard DialogFinder.currentDialogFrame() != nil else {
+            Log.jump.notice("Finder shortcut: no Open/Save dialog in front")
+            NSSound.beep()
+            return
+        }
+        guard let path = Folders.finderWindows().0.first else {
+            Log.jump.notice("Finder shortcut: no Finder window")
+            NSSound.beep()
+            return
+        }
+        Jumper.go(to: path)
     }
 
     // 按快捷鍵：在滑鼠位置跳出資料夾清單

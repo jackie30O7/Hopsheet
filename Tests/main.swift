@@ -83,6 +83,12 @@ MainActor.assumeIsolated {
     check("3.0.0 錄成注音符號的會顯示成英文字母", zhuyin.label == "⌥⌘T" && zhuyin.currentKeyCode == kVK_ANSI_T)
     check("查得到按鍵在英文配置上的字", Keys.character(for: kVK_ANSI_T) == "t")
 
+    check("第二組快捷鍵預設關閉", Store.finderShortcut == nil)
+    Store.finderShortcut = custom
+    check("第二組快捷鍵存得起來", Store.finderShortcut == custom)
+    Store.finderShortcut = nil
+    check("第二組快捷鍵可以關閉", Store.finderShortcut == nil)
+
     print("文字切段（跳轉時輸入路徑用）")
     let path = "/Users/me/文件/👨‍👩‍👧 家庭照片/2026"
     let pieces = Keys.chunks(path)
