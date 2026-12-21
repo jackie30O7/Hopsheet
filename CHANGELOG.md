@@ -4,6 +4,14 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.7.2
+
+- Search Folders closes when you click outside it, like Spotlight. The window you clicked stays in front.
+
+## 4.7.2
+
+- 「搜尋資料夾」視窗跟 Spotlight 一樣，點一下視窗外面就會自動關閉，而且你點的那個視窗會留在前面。
+
 ## 4.7.1
 
 - Fixed: Search Folders crashed Hopsheet as soon as you typed a single word.

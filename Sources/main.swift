@@ -242,10 +242,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         parked.forEach { $0.orderOut(nil) }
         NSApp.activate(ignoringOtherApps: true)
         let controller = FolderSearchController()
-        controller.onFinish = { [weak self] path, openInFinder in
+        controller.onFinish = { [weak self, weak controller] path, openInFinder in
             self?.search = nil
             if !parked.isEmpty { self?.putBack(parked, behind: app) }
-            guard let path else { app?.activate(options: []); return }
+            guard let path else {
+                // 按 Esc 才回到原本的 App；點了外面就讓使用者點的那個地方保持在前面
+                if controller?.closedByClickingAway != true { app?.activate(options: []) }
+                return
+            }
             if openInFinder || !hadDialog {
                 NSWorkspace.shared.open(URL(fileURLWithPath: path))
                 return

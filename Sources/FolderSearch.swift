@@ -10,6 +10,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
 
     /// path, openInFinder；nil 代表取消
     var onFinish: ((String?, Bool) -> Void)?
+    /// 是不是因為點了視窗外面而關掉（這時不要把焦點搶回原本的 App，使用者點的是別的地方）
+    private(set) var closedByClickingAway = false
 
     private let panel: NSPanel
     private let field = NSSearchField()
@@ -307,6 +309,15 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     }
 
     func windowWillClose(_ notification: Notification) { finish(nil, false) }
+
+    /// 跟 Spotlight 一樣：點了視窗外面就關掉。編輯別名的 sheet 開著時不算
+    func windowDidResignKey(_ notification: Notification) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self, !self.finished, !self.panel.isKeyWindow, self.panel.attachedSheet == nil else { return }
+            self.closedByClickingAway = true
+            self.finish(nil, false)
+        }
+    }
 
     // MARK: 別名
 
