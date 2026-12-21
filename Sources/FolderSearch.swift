@@ -116,6 +116,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
                 self.editAliases(row: self.table.selectedRow)
                 return nil
             case "c":
+                Log.jump.notice("Search: ⌘C pressed")
                 // 只選了搜尋框裡的一部分文字，就照常拷貝那段文字；
                 // 什麼都沒選、或整段都選著（打開視窗時預設全選），就拷貝選取資料夾的路徑
                 if let editor = self.field.currentEditor() {
@@ -500,8 +501,12 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     private static let numberKeyCodes: [UInt16] = [18, 19, 20, 21, 23, 22, 26, 28, 25]
 
     private func copyPath(row: Int) {
-        guard row >= 0, row < results.count else { NSSound.beep(); return }
+        guard row >= 0, row < results.count else {
+            Log.jump.notice("Search: ⌘C with no result selected")
+            NSSound.beep(); return
+        }
         let path = results[row].path
+        Log.jump.notice("Search: copied the selected folder's path")
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(path, forType: .string)
         status.stringValue = String(format: L("Copied “%@”"), (path as NSString).abbreviatingWithTildeInPath)
