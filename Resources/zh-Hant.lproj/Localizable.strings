@@ -95,3 +95,4 @@
 "Jump to Finder window:" = "跳到 Finder 視窗：";
 "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "讓前面的存檔／開啟視窗直接跳到最前面的 Finder 視窗，不必打開選單。";
 "Show Removed Recent Folders Again" = "讓移除的最近使用資料夾重新出現";
+"Add folders I save to or open from to Recent" = "把我存檔或開檔的資料夾加進「最近使用」";

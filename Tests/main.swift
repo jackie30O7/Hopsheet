@@ -68,6 +68,14 @@ MainActor.assumeIsolated {
     Store.addHistory(b)
     check("再跳過去就會回來", Folders.recent().first == b && !Store.hiddenRecent.contains(b))
 
+    print("最近使用：記住存檔的資料夾")
+    check("預設開啟", Store.learnSavedFolders)
+    let docs = NSHomeDirectory() + "/Documents"
+    check("一般資料夾會記", Folders.folderToLearn(fromDocument: docs + "/報告.txt") == docs)
+    check("暫存資料夾不記", Folders.folderToLearn(fromDocument: "/private/var/folders/xx/T/a.txt") == nil)
+    check("快取資料夾不記", Folders.folderToLearn(fromDocument: NSHomeDirectory() + "/Library/Caches/a.txt") == nil)
+    check("不存在的資料夾不記", Folders.folderToLearn(fromDocument: "/沒有這個資料夾/a.txt") == nil)
+
     print("快捷鍵")
     check("預設是 ⌃⌥F", Store.shortcut == .default && Shortcut.default.label == "⌃⌥F")
     UserDefaults.standard.set(4, forKey: "hotKey")

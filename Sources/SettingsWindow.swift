@@ -510,6 +510,11 @@ final class SettingsWindowController: NSObject {
             Store.changed()
         }
 
+        let learn = checkbox(L("Add folders I save to or open from to Recent"), Store.learnSavedFolders) { on in
+            Store.learnSavedFolders = on
+            Store.changed()
+        }
+
         let clear = button(L("Clear Recent History")) {
             Store.history = []
             Store.changed()
@@ -527,6 +532,7 @@ final class SettingsWindowController: NSObject {
             [empty(), spacer()],
             [empty(), clipboard],
             [empty(), clickFinder],
+            [empty(), learn],
             [empty(), spacer()],
             [empty(), clear],
             [empty(), unhide],

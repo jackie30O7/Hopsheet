@@ -95,3 +95,4 @@
 "Jump to Finder window:" = "Zum Finder-Fenster springen:";
 "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "Schickt den vorderen Öffnen/Sichern-Dialog ohne Menü zum vordersten Finder-Fenster.";
 "Show Removed Recent Folders Again" = "Entfernte zuletzt benutzte Ordner wieder anzeigen";
+"Add folders I save to or open from to Recent" = "Ordner, in denen ich sichere oder öffne, zu „Zuletzt benutzt“ hinzufügen";

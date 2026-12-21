@@ -95,3 +95,4 @@
 "Jump to Finder window:" = "الانتقال إلى نافذة Finder:";
 "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "ينقل مربع الفتح/الحفظ الأمامي إلى نافذة Finder الأمامية دون قائمة.";
 "Show Removed Recent Folders Again" = "إظهار المجلدات الأخيرة المُزالة مجددًا";
+"Add folders I save to or open from to Recent" = "إضافة المجلدات التي أحفظ فيها أو أفتح منها إلى الأخيرة";

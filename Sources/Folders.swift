@@ -203,6 +203,29 @@ enum Folders {
     }
 
     /// 最近使用：先放 FolderJump 自己跳過的，再補 Finder 的最近資料夾（可在設定中關閉）
+    /// 某個 App 前面那份文件的路徑（文件型 App 會在視窗上標出它開著的檔案）
+    static func frontDocument(of pid: pid_t) -> String? {
+        let app = AX.app(pid)
+        for attribute in [kAXFocusedWindowAttribute, kAXMainWindowAttribute] {
+            if let window = AX.element(app, attribute),
+               let document = AX.string(window, kAXDocumentAttribute),
+               let url = URL(string: document), url.isFileURL {
+                return url.path
+            }
+        }
+        return nil
+    }
+
+    /// 存檔或開啟之後要記進「最近使用」的資料夾；暫存、快取這類位置不算
+    static func folderToLearn(fromDocument path: String) -> String? {
+        let folder = (path as NSString).deletingLastPathComponent
+        let home = NSHomeDirectory()
+        let skipped = ["/private/var/", "/var/", "/tmp/", "/private/tmp/",
+                       home + "/Library/Caches/", home + "/Library/Containers/", home + "/.Trash"]
+        guard isFolder(folder), !skipped.contains(where: { (folder + "/").hasPrefix($0) }) else { return nil }
+        return folder
+    }
+
     static func recent() -> [String] {
         let limit = Store.recentLimit
         let sources = Store.history + (Store.includeFinderRecent ? finderRecent() : [])

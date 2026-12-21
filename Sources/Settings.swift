@@ -212,6 +212,12 @@ enum Store {
         set { defaults.set(newValue, forKey: "clickFinderToJump") }
     }
 
+    /// 存檔／開啟後，把檔案所在的資料夾記進「最近使用」
+    static var learnSavedFolders: Bool {
+        get { bool("learnSavedFolders", true) }
+        set { defaults.set(newValue, forKey: "learnSavedFolders") }
+    }
+
     static var restoreClipboard: Bool {
         get { bool("restoreClipboard", true) }
         set { defaults.set(newValue, forKey: "restoreClipboard") }
@@ -221,7 +227,7 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut"] {
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "learnSavedFolders"] {
             defaults.removeObject(forKey: key)
         }
     }

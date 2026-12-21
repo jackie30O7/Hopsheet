@@ -131,6 +131,8 @@ final class SidebarController: NSObject {
     private var lastFinderRefresh = Date.distantPast
     /// 最近一次看到存檔／開啟視窗的 App 與時間（給「點 Finder 視窗就跳過去」用）
     private var lastDialog: (pid: pid_t, time: Date)?
+    /// 目前開著的對話框屬於哪個 App，以及開啟前那個 App 前面的文件
+    private var watchedDialog: (pid: pid_t, before: String?)?
 
     private var width: CGFloat { CGFloat(Store.sidebarWidth) }
     private let gap: CGFloat = 8
@@ -238,11 +240,13 @@ final class SidebarController: NSObject {
         let front = NSWorkspace.shared.frontmostApplication
         let hiddenHere = front?.bundleIdentifier.map { Store.sidebarHiddenApps.contains($0) } ?? false
         let wantSidebar = Store.showSidebar && anySection && !hiddenHere
-        let found = (wantSidebar || Store.clickFinderToJump) ? DialogFinder.currentDialogFrame() : nil
+        let found = (wantSidebar || Store.clickFinderToJump || Store.learnSavedFolders)
+            ? DialogFinder.currentDialogFrame() : nil
         if found != nil, let front, front.bundleIdentifier != "com.apple.finder",
            front.processIdentifier != ProcessInfo.processInfo.processIdentifier {
             lastDialog = (front.processIdentifier, Date())
         }
+        trackSaves(dialogOpen: found != nil, front: front)
         guard wantSidebar, let dialog = found else {
             if panel.isVisible { panel.orderOut(nil) }
             setPollInterval(found != nil ? Self.visibleInterval : Self.idleInterval)
@@ -408,6 +412,31 @@ final class SidebarController: NSObject {
         label.font = .systemFont(ofSize: 12)
         label.textColor = .tertiaryLabelColor
         return label
+    }
+
+    // MARK: 記住存檔的資料夾
+
+    /// 對話框出現時記下 App 前面的文件；關掉後如果換成了別的檔案（存好了、或開了新檔），
+    /// 就把那個檔案所在的資料夾記進「最近使用」
+    private func trackSaves(dialogOpen: Bool, front: NSRunningApplication?) {
+        if dialogOpen, let front, front.processIdentifier != ProcessInfo.processInfo.processIdentifier,
+           front.bundleIdentifier != "com.apple.finder" {
+            if watchedDialog?.pid != front.processIdentifier, Store.learnSavedFolders {
+                watchedDialog = (front.processIdentifier, Folders.frontDocument(of: front.processIdentifier))
+            }
+            return
+        }
+        guard !dialogOpen, let watched = watchedDialog else { return }
+        watchedDialog = nil
+        // 等 App 把視窗的檔案資訊更新好
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.8) {
+            guard Store.learnSavedFolders,
+                  let after = Folders.frontDocument(of: watched.pid), after != watched.before,
+                  let folder = Folders.folderToLearn(fromDocument: after) else { return }
+            Log.jump.notice("Learned folder from a saved or opened document")
+            Store.addHistory(folder)
+            Store.changed()
+        }
     }
 
     private func contextMenu(for path: String) -> NSMenu {
