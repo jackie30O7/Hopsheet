@@ -203,3 +203,4 @@
 "Open in Finder" = "在访达中打开";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return：跳过去 · ⌥Return：在访达中打开 · ⌘E：别名 · Esc：关闭";
 "Clear Aliases" = "清除别名";
+"Tip: separate words with spaces, or type doc/rep to look inside a folder." = "小技巧：可以用空格输入多个关键词，或输入 doc/rep 在某个文件夹里查找。";

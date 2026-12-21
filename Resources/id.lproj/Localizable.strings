@@ -203,3 +203,4 @@
 "Open in Finder" = "Buka di Finder";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: lompat · ⌥Return: buka di Finder · ⌘E: alias · Esc: tutup";
 "Clear Aliases" = "Hapus Alias";
+"Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Tips: pisahkan kata dengan spasi, atau ketik doc/rep untuk mencari di dalam folder.";

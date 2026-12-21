@@ -4,6 +4,14 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.7.0
+
+- Smarter Search Folders: type several words separated by spaces (all must match, in any order), type `doc/rep` to find a folder named like "rep" inside one named like "doc", or type an abbreviation such as `dcm` to find "Documents". Abbreviation matches are listed after ordinary ones.
+
+## 4.7.0
+
+- 搜尋資料夾更聰明：可以用空格輸入多個關鍵字（全部都要符合，順序不拘）；輸入 `doc/rep` 可以在名稱有 doc 的資料夾裡找名稱有 rep 的資料夾；也可以輸入縮寫，例如 `dcm` 找到「Documents」。縮寫比對到的會排在一般比對的後面。
+
 ## 4.6.0
 - New: **Search Folders**. Press F in the shortcut menu (or pick it from the menu bar), type part of a folder name and press Return. It searches Finder windows, Recent, Favorites and Spotlight; the dialog jumps there, or the folder opens in Finder when no dialog is open. ⌥Return always opens it in Finder.
 - New: **folder aliases**. Give any folder one or more short aliases (e.g. `wk` for your work folder); typing an alias in Search Folders puts that folder first. Edit them with ⌘E or a right-click in the search window, or in the new Settings → Aliases tab. Exporting Favorites now includes aliases.

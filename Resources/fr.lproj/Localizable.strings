@@ -203,3 +203,4 @@
 "Open in Finder" = "Ouvrir dans le Finder";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Retour : y aller · ⌥Retour : ouvrir dans le Finder · ⌘E : alias · Échap : fermer";
 "Clear Aliases" = "Effacer les alias";
+"Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Astuce : séparez les mots par des espaces, ou tapez doc/rep pour chercher dans un dossier.";

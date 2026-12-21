@@ -165,6 +165,18 @@ do {
     check("跳轉次數會累計", Store.useCounts["/tmp/hopsheet-count-test"] == before + 2)
 }
 
+// 多關鍵字、路徑寫法、縮寫
+let fs = FolderSearchController.self
+check("多個關鍵字都要符合", fs.matches("/Users/me/Work/2026 Reports", name: "2026 Reports", query: "work rep"))
+check("關鍵字順序不拘", fs.matches("/Users/me/Work/2026 Reports", name: "2026 Reports", query: "rep work"))
+check("有一個關鍵字不符合就不列", !fs.matches("/Users/me/Work/2026 Reports", name: "2026 Reports", query: "work photo"))
+check("路徑寫法 doc/rep", fs.matches("/Users/me/Documents/2026/Reports", name: "Reports", query: "doc/rep"))
+check("路徑寫法順序要對", !fs.matches("/Users/me/Reports/2026/Documents", name: "Documents", query: "doc/rep"))
+check("路徑寫法最後一段要是資料夾本身", !fs.matches("/Users/me/Documents/Reports/Old", name: "Old", query: "doc/rep"))
+check("縮寫 dcm 找到 Documents", fs.matches("/Users/me/Documents", name: "Documents", query: "dcm"))
+check("縮寫第一個字要相同", !fs.matches("/Users/me/Documents", name: "Documents", query: "cms"))
+check("縮寫排在一般比對後面", fs.score("/x/Documents", name: "Documents", aliases: [], query: "dcm") == 5)
+
 // 資料夾別名
 check("別名用逗號、頓號分開", Store.parseAliases("wk, 工作、 proj ; ") == ["wk", "工作", "proj"])
 check("別名去掉重複（不分大小寫）", Store.parseAliases("WK, wk, Wk") == ["WK"])

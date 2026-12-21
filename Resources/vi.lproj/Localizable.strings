@@ -203,3 +203,4 @@
 "Open in Finder" = "Mở trong Finder";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: chuyển đến · ⌥Return: mở trong Finder · ⌘E: bí danh · Esc: đóng";
 "Clear Aliases" = "Xóa bí danh";
+"Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Mẹo: tách các từ bằng dấu cách, hoặc nhập doc/rep để tìm bên trong một thư mục.";

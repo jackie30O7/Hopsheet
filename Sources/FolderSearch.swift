@@ -127,15 +127,53 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     }
 
     /// 越小排越前面：0 別名完全相同、1 別名開頭相同、2 名稱開頭相同、3 別名或名稱包含、4 路徑包含；nil 不相符
+    ///   5 縮寫模糊比對（例如 dcm → Documents）
+    /// 用空格分開的多個關鍵字都要符合（順序不拘），取最差的那個；「上層/下層」的寫法會依序比對路徑
     nonisolated static func score(_ path: String, name: String, aliases: [String], query: String) -> Int? {
-        let q = query.trimmingCharacters(in: .whitespaces)
-        if q.isEmpty { return aliases.isEmpty ? 5 : 4 }
+        let tokens = query.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+        if tokens.isEmpty { return aliases.isEmpty ? 5 : 4 }
+        var worst = 0
+        for token in tokens {
+            guard let s = tokenScore(path, name: name, aliases: aliases, token: token) else { return nil }
+            worst = max(worst, s)
+        }
+        return worst
+    }
+
+    nonisolated private static func fold(_ s: String) -> String {
+        s.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive], locale: nil)
+    }
+
+    /// q 的每個字依序出現在 s 裡，而且第一個字和 s 的第一個字相同
+    nonisolated static func isAbbreviation(_ q: String, of s: String) -> Bool {
+        let q = Array(fold(q)), s = Array(fold(s))
+        guard q.count >= 2, let first = q.first, s.first == first else { return false }
+        var i = 0
+        for c in s where i < q.count && c == q[i] { i += 1 }
+        return i == q.count
+    }
+
+    nonisolated private static func tokenScore(_ path: String, name: String, aliases: [String], token q: String) -> Int? {
+        if q.contains("/") {
+            // 例如 doc/rep：路徑裡依序有包含 doc 和 rep 的資料夾，而且最後一段就是這個資料夾
+            let segments = q.split(separator: "/").map { fold(String($0)) }
+            guard let last = segments.last else { return nil }
+            let comps = path.split(separator: "/").map { fold(String($0)) }
+            guard let folder = comps.last, folder.contains(last) || fold(name).contains(last) else { return nil }
+            var index = 0
+            for segment in segments.dropLast() {
+                guard let found = comps[index..<max(index, comps.count - 1)].firstIndex(where: { $0.contains(segment) }) else { return nil }
+                index = found + 1
+            }
+            return folder.hasPrefix(last) || fold(name).hasPrefix(last) ? 2 : 3
+        }
         let opts: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
         if aliases.contains(where: { $0.compare(q, options: opts) == .orderedSame }) { return 0 }
         if aliases.contains(where: { $0.range(of: q, options: opts.union(.anchored)) != nil }) { return 1 }
         if name.range(of: q, options: opts.union(.anchored)) != nil { return 2 }
         if aliases.contains(where: { $0.range(of: q, options: opts) != nil }) || name.range(of: q, options: opts) != nil { return 3 }
         if path.range(of: q, options: opts) != nil { return 4 }
+        if isAbbreviation(q, of: name) || aliases.contains(where: { isAbbreviation(q, of: $0) }) { return 5 }
         return nil
     }
 
@@ -157,7 +195,16 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         let q = text
         guard q.count >= 2 else { update(spotlight: []); return }
         let mq = NSMetadataQuery()
-        mq.predicate = NSPredicate(format: "kMDItemContentTypeTree == 'public.folder' && kMDItemFSName LIKE[cd] %@", "*\(q)*")
+        let terms = q.split(whereSeparator: { $0.isWhitespace })
+            .compactMap { $0.split(separator: "/").last.map(String.init) }
+            .filter { !$0.isEmpty }
+        guard !terms.isEmpty else { update(spotlight: []); return }
+        let names = NSCompoundPredicate(orPredicateWithSubpredicates: terms.map {
+            NSPredicate(format: "kMDItemFSName LIKE[cd] %@", "*\($0)*")
+        })
+        mq.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
+            NSPredicate(format: "kMDItemContentTypeTree == 'public.folder'"), names
+        ])
         mq.searchScopes = [NSMetadataQueryUserHomeScope, NSMetadataQueryLocalComputerScope]
         NotificationCenter.default.addObserver(self, selector: #selector(queryFinished(_:)), name: .NSMetadataQueryDidFinishGathering, object: mq)
         query = mq
@@ -172,7 +219,9 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         for i in 0..<mq.resultCount {
             guard let item = mq.result(at: i) as? NSMetadataItem,
                   let path = item.value(forAttribute: NSMetadataItemPathKey) as? String,
-                  !Self.isNoise(path) else { continue }
+                  !Self.isNoise(path),
+                  Self.score(path, name: (path as NSString).lastPathComponent, aliases: Store.aliases(for: path), query: text) != nil
+            else { continue }
             found.append(path)
             if found.count >= 400 { break }
         }
@@ -209,7 +258,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         if q.count >= 2 && query != nil && spotlight.isEmpty && (query?.isGathering ?? false) {
             status.stringValue = L("Searching…")
         } else if results.isEmpty {
-            status.stringValue = q.isEmpty ? L("Type part of a folder name") : L("No folders found")
+            status.stringValue = q.isEmpty ? L("Tip: separate words with spaces, or type doc/rep to look inside a folder.") : L("No folders found")
         } else {
             status.stringValue = L("Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close")
         }

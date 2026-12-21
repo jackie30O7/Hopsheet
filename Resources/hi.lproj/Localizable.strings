@@ -203,3 +203,4 @@
 "Open in Finder" = "Finder में खोलें";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: वहाँ जाएँ · ⌥Return: Finder में खोलें · ⌘E: उपनाम · Esc: बंद करें";
 "Clear Aliases" = "उपनाम हटाएँ";
+"Tip: separate words with spaces, or type doc/rep to look inside a folder." = "सुझाव: शब्दों को स्पेस से अलग करें, या किसी फ़ोल्डर के अंदर खोजने के लिए doc/rep टाइप करें।";
