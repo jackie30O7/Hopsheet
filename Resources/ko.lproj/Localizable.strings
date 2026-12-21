@@ -1,4 +1,4 @@
-/* FolderJump — ko */
+/* Hopsheet — ko */
 
 "(No history yet)" = "(아직 기록 없음)";
 "(No open folders)" = "(열려 있는 폴더 없음)";
@@ -24,9 +24,9 @@
 "Favorites are kept." = "즐겨찾기는 유지됩니다.";
 "Finder Windows" = "Finder 윈도우";
 "Finder windows: %@, error: %@" = "Finder 윈도우 수: %@, 오류: %@";
-"FolderJump Diagnostics" = "FolderJump 진단";
-"FolderJump Settings" = "FolderJump 설정";
-"FolderJump version: %@" = "FolderJump 버전: %@";
+"Hopsheet Diagnostics" = "Hopsheet 진단";
+"Hopsheet Settings" = "Hopsheet 설정";
+"Hopsheet version: %@" = "Hopsheet 버전: %@";
 "Frontmost windows (front to back):" = "가장 앞에 있는 윈도우(앞에서 뒤 순서):";
 "General" = "일반";
 "Include Finder's recent folders" = "Finder의 최근 폴더 포함";
@@ -41,9 +41,9 @@
 "Off" = "끔";
 "Open Automation Settings…" = "'자동화' 설정 열기…";
 "Open Settings" = "설정 열기";
-"Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again." = "시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 FolderJump를 켠 다음 다시 시도하십시오.";
+"Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again." = "시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 Hopsheet를 켠 다음 다시 시도하십시오.";
 "Position:" = "위치:";
-"Quit FolderJump" = "FolderJump 종료";
+"Quit Hopsheet" = "Hopsheet 종료";
 "Recent" = "최근 항목";
 "Recent folders to show:" = "표시할 최근 폴더 수:";
 "Relaunch Now" = "지금 다시 시작";
@@ -107,12 +107,12 @@
 "Recent log:" = "최근 기록:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "작동하지 않는 기능이 있으면 ‘복사’를 누르고 문제를 알리는 곳에 붙여 넣으십시오.";
 "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "많은 앱이 %@을(를) 자체적으로 사용합니다. 전역 단축키로 설정하면 모든 앱에서 원래 기능이 작동하지 않습니다. ⌃ 또는 ⌥를 추가하는 것이 좋습니다.";
-"FolderJump Permissions" = "FolderJump 권한";
-"FolderJump needs two permissions" = "FolderJump에는 두 가지 권한이 필요합니다";
+"Hopsheet Permissions" = "Hopsheet 권한";
+"Hopsheet needs two permissions" = "Hopsheet에는 두 가지 권한이 필요합니다";
 "Accessibility" = "손쉬운 사용";
-"Lets FolderJump see Open/Save dialogs and fill in the folder path." = "FolderJump가 열기/저장 대화상자를 보고 폴더 경로를 입력할 수 있게 합니다.";
+"Lets Hopsheet see Open/Save dialogs and fill in the folder path." = "Hopsheet가 열기/저장 대화상자를 보고 폴더 경로를 입력할 수 있게 합니다.";
 "Automation → Finder" = "자동화 → Finder";
-"Lets FolderJump read which folders your Finder windows show." = "FolderJump가 Finder 윈도우에 표시된 폴더를 읽을 수 있게 합니다.";
+"Lets Hopsheet read which folders your Finder windows show." = "Hopsheet가 Finder 윈도우에 표시된 폴더를 읽을 수 있게 합니다.";
 "Done" = "완료";
 "You can open this again from the menu bar icon → Permissions…" = "메뉴 막대 아이콘 → 권한…에서 다시 열 수 있습니다.";
 "Allowed" = "허용됨";
@@ -127,10 +127,10 @@
 "Tip: drag folders from Finder into this list to add them." = "팁: Finder에서 폴더를 이 목록으로 드래그하면 추가됩니다.";
 "Finder toolbar:" = "Finder 도구 막대:";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "버튼이 Finder 도구 막대에 있습니다. 클릭하면 현재 폴더를 즐겨찾기에 추가하거나, 경로를 복사하거나, 최근 또는 즐겨찾는 폴더로 이동할 수 있습니다.";
-"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Finder 도구 막대에 FolderJump 버튼을 추가합니다. 클릭하면 현재 폴더를 즐겨찾기에 추가하거나, 경로를 복사하거나, 최근 또는 즐겨찾는 폴더로 이동할 수 있습니다.";
+"Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Finder 도구 막대에 Hopsheet 버튼을 추가합니다. 클릭하면 현재 폴더를 즐겨찾기에 추가하거나, 경로를 복사하거나, 최근 또는 즐겨찾는 폴더로 이동할 수 있습니다.";
 "Add to Finder Toolbar" = "Finder 도구 막대에 추가";
 "Restart Finder to add the button?" = "버튼을 추가하기 위해 Finder를 재시동하겠습니까?";
 "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder는 시동할 때만 도구 막대 설정을 읽으므로 종료한 후 다시 열립니다. Finder 윈도우는 다시 열립니다.";
 "Restart Finder" = "Finder 재시동";
 "Show in Finder…" = "Finder에서 보기…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "⌘를 누른 채 그 Finder 윈도우의 ‘FolderJump’를 Finder 도구 막대로 드래그하십시오.";
+"Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "⌘를 누른 채 그 Finder 윈도우의 ‘Hopsheet’를 Finder 도구 막대로 드래그하십시오.";

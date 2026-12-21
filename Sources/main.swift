@@ -1,5 +1,5 @@
-// FolderJump — 在 macOS 存檔／開啟視窗旁邊加一條側邊欄，一鍵跳到資料夾
-// FolderJump — a sidebar next to macOS Open/Save dialogs: jump to any folder in one click
+// Hopsheet — 在 macOS 存檔／開啟視窗旁邊加一條側邊欄，一鍵跳到資料夾
+// Hopsheet — a sidebar next to macOS Open/Save dialogs: jump to any folder in one click
 //
 // 功能：
 //   • 存檔／開啟視窗出現時，旁邊自動出現側邊欄，跟著視窗移動
@@ -44,11 +44,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var permissionsWindow: PermissionsWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        Migration.run()        // 舊名 FolderJump 的設定搬過來（只做一次）
         Localization.apply()   // 套用設定中選的語言
         FinderToolbar.installHelper()
+        Migration.updateOldToolbarHelper()
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        if let img = NSImage(systemSymbolName: "folder", accessibilityDescription: "FolderJump") {
+        if let img = NSImage(systemSymbolName: "folder", accessibilityDescription: "Hopsheet") {
             statusItem.button?.image = img
         } else {
             statusItem.button?.title = "📂"
@@ -66,9 +68,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         registerHotKey()
         sidebar = SidebarController()
         NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
-                                               name: .folderJumpSettingsChanged, object: nil)
+                                               name: .hopsheetSettingsChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(suspendHotKey(_:)),
-                                               name: .folderJumpSuspendHotKey, object: nil)
+                                               name: .hopsheetSuspendHotKey, object: nil)
         // 換了鍵盤配置（例如切到 Dvorak）時，快捷鍵跟著換到對應的按鍵
         DistributedNotificationCenter.default().addObserver(
             self, selector: #selector(inputSourceChanged),
@@ -80,9 +82,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
     }
 
-    // folderjump://finder-toolbar：Finder 工具列按鈕被點了
+    // hopsheet://finder-toolbar：Finder 工具列按鈕被點了
     func application(_ application: NSApplication, open urls: [URL]) {
-        for url in urls where url.scheme == "folderjump" && url.host == FinderToolbar.urlHost {
+        for url in urls where url.scheme == "hopsheet" && url.host == FinderToolbar.urlHost {
             // 開網址時系統可能也送來「再次打開」，那個不要打開設定視窗
             lastToolbarClick = Date()
             pendingReopen?.cancel()
@@ -219,7 +221,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         present(menu, returnTo: targetApp)
     }
 
-    /// 在滑鼠位置跳出選單。跳出選單要先讓 FolderJump 變成作用中，這會把開著的設定視窗一起帶到前面，
+    /// 在滑鼠位置跳出選單。跳出選單要先讓 Hopsheet 變成作用中，這會把開著的設定視窗一起帶到前面，
     /// 所以先把它們暫時收起來，選單關掉後再放回原本那個 App 的視窗後面
     private func present(_ menu: NSMenu, returnTo app: NSRunningApplication?, parkAll: Bool = false) {
         let wasActive = NSApp.isActive
@@ -284,7 +286,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             hint.isEnabled = false
             menu.addItem(hint)
         }
-        menu.addItem(NSMenuItem(title: L("Quit FolderJump"),
+        menu.addItem(NSMenuItem(title: L("Quit Hopsheet"),
                                 action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
@@ -380,7 +382,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
-        alert.messageText = L("FolderJump Diagnostics")
+        alert.messageText = L("Hopsheet Diagnostics")
         alert.informativeText = L("If something doesn't work, press Copy and paste this where you report the problem.")
         // 內容很長，放在可以捲動、可以選取的文字框裡
         let scroll = NSScrollView(frame: NSRect(x: 0, y: 0, width: 520, height: 300))

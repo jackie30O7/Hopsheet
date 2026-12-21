@@ -10,14 +10,14 @@ enum FinderToolbar {
 
     /// App 裡附的工具列小 App
     static var bundledHelper: URL {
-        Bundle.main.bundleURL.appendingPathComponent("Contents/Library/FolderJump Toolbar.app")
+        Bundle.main.bundleURL.appendingPathComponent("Contents/Library/Hopsheet Toolbar.app")
     }
 
     /// 放到固定位置的工具列小 App。Finder 工具列記住的是這個位置的檔案，
-    /// 所以更新 FolderJump（整個 App 被換掉）之後按鈕也不會失效
+    /// 所以更新 Hopsheet（整個 App 被換掉）之後按鈕也不會失效
     static var installedHelper: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("FolderJump/FolderJump Toolbar.app")
+            .appendingPathComponent("Hopsheet/Hopsheet Toolbar.app")
     }
 
     /// 啟動時把小 App 複製到固定位置；已經有的話只更新裡面的內容（資料夾本身不換，工具列按鈕才不會斷）
@@ -133,14 +133,15 @@ extension FinderToolbar {
     static var isInFinderToolbar: Bool {
         guard let config = CFPreferencesCopyAppValue(toolbarKey, finderDomain) as? [String: Any],
               let plists = config["TB Item Plists"] as? [String: Any] else { return false }
-        let target = installedHelper.standardizedFileURL.path
+        let targets = [installedHelper, Migration.oldHelper].map {
+            $0.standardizedFileURL.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        }
         return plists.values.contains { value in
             guard let item = value as? [String: Any], let string = item["_CFURLString"] as? String,
                   let url = URL(string: string) else { return false }
             // 檔案 ID 形式（file:///.file/id=…）也要能比對
             let path = ((url as NSURL).filePathURL ?? url).standardizedFileURL.path
-            return path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-                == target.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+            return targets.contains(path.trimmingCharacters(in: CharacterSet(charactersIn: "/")))
         }
     }
 

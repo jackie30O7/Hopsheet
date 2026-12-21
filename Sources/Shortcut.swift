@@ -122,7 +122,7 @@ enum HotKeyStatus {
 
 extension Notification.Name {
     /// 錄製快捷鍵時暫停全域快捷鍵（不然按下舊的組合會跳出選單）；object 是 Bool（true = 暫停）
-    static let folderJumpSuspendHotKey = Notification.Name("FolderJumpSuspendHotKey")
+    static let hopsheetSuspendHotKey = Notification.Name("HopsheetSuspendHotKey")
 }
 
 /// 設定裡的快捷鍵按鈕：按一下開始錄製，按下新的組合就存起來。Esc 取消，⌫ 關閉快捷鍵
@@ -162,7 +162,7 @@ final class ShortcutRecorder: NSButton {
     }
 
     private func start() {
-        NotificationCenter.default.post(name: .folderJumpSuspendHotKey, object: true)
+        NotificationCenter.default.post(name: .hopsheetSuspendHotKey, object: true)
         monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self else { return event }
             self.handle(event)
@@ -174,7 +174,7 @@ final class ShortcutRecorder: NSButton {
     private func stop() {
         if let monitor { NSEvent.removeMonitor(monitor) }
         monitor = nil
-        NotificationCenter.default.post(name: .folderJumpSuspendHotKey, object: false)
+        NotificationCenter.default.post(name: .hopsheetSuspendHotKey, object: false)
         updateTitle()
     }
 

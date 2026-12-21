@@ -1,4 +1,4 @@
-/* FolderJump — he */
+/* Hopsheet — he */
 
 "(No history yet)" = "(אין עדיין היסטוריה)";
 "(No open folders)" = "(אין תיקיות פתוחות)";
@@ -24,9 +24,9 @@
 "Favorites are kept." = "המועדפים יישמרו.";
 "Finder Windows" = "חלונות Finder";
 "Finder windows: %@, error: %@" = "חלונות Finder: %@, שגיאה: %@";
-"FolderJump Diagnostics" = "אבחון FolderJump";
-"FolderJump Settings" = "הגדרות FolderJump";
-"FolderJump version: %@" = "גרסת FolderJump: %@";
+"Hopsheet Diagnostics" = "אבחון Hopsheet";
+"Hopsheet Settings" = "הגדרות Hopsheet";
+"Hopsheet version: %@" = "גרסת Hopsheet: %@";
 "Frontmost windows (front to back):" = "החלונות הקדמיים ביותר (מלפנים לאחור):";
 "General" = "כללי";
 "Include Finder's recent folders" = "לכלול את התיקיות האחרונות של Finder";
@@ -41,9 +41,9 @@
 "Off" = "כבוי";
 "Open Automation Settings…" = "פתיחת הגדרות \"אוטומציה\"…";
 "Open Settings" = "פתיחת ההגדרות";
-"Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again." = "יש לפתוח את הגדרות המערכת ← פרטיות ואבטחה ← נגישות, להפעיל את FolderJump ולנסות שוב.";
+"Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again." = "יש לפתוח את הגדרות המערכת ← פרטיות ואבטחה ← נגישות, להפעיל את Hopsheet ולנסות שוב.";
 "Position:" = "מיקום:";
-"Quit FolderJump" = "יציאה מ-FolderJump";
+"Quit Hopsheet" = "יציאה מ-Hopsheet";
 "Recent" = "אחרונים";
 "Recent folders to show:" = "מספר תיקיות אחרונות להצגה:";
 "Relaunch Now" = "הפעלה מחדש עכשיו";
@@ -107,12 +107,12 @@
 "Recent log:" = "יומן אחרון:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "אם משהו לא עובד, יש ללחוץ על ״העתקה״ ולהדביק את זה במקום שבו מדווחים על הבעיה.";
 "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "יישומים רבים כבר משתמשים ב־%@. כקיצור גלובלי הוא יפסיק לעבוד בכל היישומים. מומלץ להוסיף ⌃ או ⌥.";
-"FolderJump Permissions" = "ההרשאות של FolderJump";
-"FolderJump needs two permissions" = "ל־FolderJump נדרשות שתי הרשאות";
+"Hopsheet Permissions" = "ההרשאות של Hopsheet";
+"Hopsheet needs two permissions" = "ל־Hopsheet נדרשות שתי הרשאות";
 "Accessibility" = "נגישות";
-"Lets FolderJump see Open/Save dialogs and fill in the folder path." = "מאפשרת ל־FolderJump לראות חלונות פתיחה/שמירה ולמלא את נתיב התיקייה.";
+"Lets Hopsheet see Open/Save dialogs and fill in the folder path." = "מאפשרת ל־Hopsheet לראות חלונות פתיחה/שמירה ולמלא את נתיב התיקייה.";
 "Automation → Finder" = "אוטומציה ← Finder";
-"Lets FolderJump read which folders your Finder windows show." = "מאפשרת ל־FolderJump לקרוא אילו תיקיות מוצגות בחלונות ה־Finder.";
+"Lets Hopsheet read which folders your Finder windows show." = "מאפשרת ל־Hopsheet לקרוא אילו תיקיות מוצגות בחלונות ה־Finder.";
 "Done" = "סיום";
 "You can open this again from the menu bar icon → Permissions…" = "אפשר לפתוח את זה שוב מהסמל בשורת התפריטים ← הרשאות…";
 "Allowed" = "מותר";
@@ -127,10 +127,10 @@
 "Tip: drag folders from Finder into this list to add them." = "טיפ: אפשר לגרור תיקיות מה־Finder לרשימה הזו כדי להוסיף אותן.";
 "Finder toolbar:" = "סרגל הכלים של Finder:";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "הכפתור נמצא בסרגל הכלים של Finder. לחיצה עליו מוסיפה את התיקייה הנוכחית למועדפים, מעתיקה את הנתיב שלה או עוברת לתיקייה אחרונה או מועדפת.";
-"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "הוספת כפתור FolderJump לסרגל הכלים של Finder. לחיצה עליו מוסיפה את התיקייה הנוכחית למועדפים, מעתיקה את הנתיב שלה או עוברת לתיקייה אחרונה או מועדפת.";
+"Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "הוספת כפתור Hopsheet לסרגל הכלים של Finder. לחיצה עליו מוסיפה את התיקייה הנוכחית למועדפים, מעתיקה את הנתיב שלה או עוברת לתיקייה אחרונה או מועדפת.";
 "Add to Finder Toolbar" = "הוספה לסרגל הכלים של Finder";
 "Restart Finder to add the button?" = "להפעיל מחדש את Finder כדי להוסיף את הכפתור?";
 "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder קורא את סרגל הכלים רק בהפעלה, ולכן הוא ייסגר וייפתח מחדש. חלונות ה־Finder ייפתחו שוב.";
 "Restart Finder" = "הפעלה מחדש של Finder";
 "Show in Finder…" = "הצגה ב־Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "יש להחזיק את ⌘ ולגרור את ״FolderJump״ מחלון ה־Finder הזה אל סרגל הכלים של Finder.";
+"Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "יש להחזיק את ⌘ ולגרור את ״Hopsheet״ מחלון ה־Finder הזה אל סרגל הכלים של Finder.";

@@ -1,7 +1,7 @@
 # Third-party notices / 第三方授權聲明
 
-FolderJump includes code adapted from the following project.
-FolderJump 部分程式碼改寫自以下專案。
+Hopsheet includes code adapted from the following project.
+Hopsheet 部分程式碼改寫自以下專案。
 
 ## right-folder
 

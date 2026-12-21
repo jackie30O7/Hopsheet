@@ -57,7 +57,7 @@ final class SettingsWindowController: NSObject {
     override init() {
         super.init()
         NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
-                                               name: .folderJumpSettingsChanged, object: nil)
+                                               name: .hopsheetSettingsChanged, object: nil)
     }
 
     func show() {
@@ -80,7 +80,7 @@ final class SettingsWindowController: NSObject {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: windowWidth, height: windowHeight),
                               styleMask: [.titled, .closable],
                               backing: .buffered, defer: false)
-        window.title = L("FolderJump Settings")
+        window.title = L("Hopsheet Settings")
         window.isReleasedWhenClosed = false
 
         let tabs = NSTabView()
@@ -224,7 +224,7 @@ final class SettingsWindowController: NSObject {
         let describeToolbar = {
             toolbarNote.stringValue = FinderToolbar.isInFinderToolbar
                 ? L("The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder.")
-                : L("Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder.")
+                : L("Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder.")
         }
         describeToolbar()
         let addToolbar = button(L("Add to Finder Toolbar")) { [weak self] in
@@ -245,7 +245,7 @@ final class SettingsWindowController: NSObject {
             FinderToolbar.installHelper()
             NSWorkspace.shared.activateFileViewerSelecting([FinderToolbar.installedHelper])
         }
-        manualToolbar.toolTip = L("Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar.")
+        manualToolbar.toolTip = L("Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar.")
         let toolbarButton = row([addToolbar, manualToolbar])
 
         return grid([
@@ -505,7 +505,7 @@ final class SettingsWindowController: NSObject {
 
     private func exportFavorites() {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "FolderJump Favorites.json"
+        panel.nameFieldStringValue = "Hopsheet Favorites.json"
         panel.allowedContentTypes = [.json]
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {

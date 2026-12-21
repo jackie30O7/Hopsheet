@@ -1,4 +1,4 @@
-/* FolderJump — zh-Hant */
+/* Hopsheet — zh-Hant */
 
 "(No history yet)" = "（還沒有紀錄）";
 "(No open folders)" = "（沒有開著的資料夾）";
@@ -24,9 +24,9 @@
 "Favorites are kept." = "我的最愛會保留。";
 "Finder Windows" = "Finder 視窗";
 "Finder windows: %@, error: %@" = "Finder 視窗數 %@，錯誤：%@";
-"FolderJump Diagnostics" = "FolderJump 診斷資訊";
-"FolderJump Settings" = "FolderJump 設定";
-"FolderJump version: %@" = "FolderJump 版本：%@";
+"Hopsheet Diagnostics" = "Hopsheet 診斷資訊";
+"Hopsheet Settings" = "Hopsheet 設定";
+"Hopsheet version: %@" = "Hopsheet 版本：%@";
 "Frontmost windows (front to back):" = "最前面的視窗（由前到後）：";
 "General" = "一般";
 "Include Finder's recent folders" = "包含 Finder 的最近使用資料夾";
@@ -41,9 +41,9 @@
 "Off" = "停用";
 "Open Automation Settings…" = "打開「自動化」權限設定…";
 "Open Settings" = "打開設定";
-"Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again." = "請到 系統設定 → 隱私權與安全性 → 輔助使用，把 FolderJump 打開，然後再試一次。";
+"Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again." = "請到 系統設定 → 隱私權與安全性 → 輔助使用，把 Hopsheet 打開，然後再試一次。";
 "Position:" = "位置：";
-"Quit FolderJump" = "結束 FolderJump";
+"Quit Hopsheet" = "結束 Hopsheet";
 "Recent" = "最近使用";
 "Recent folders to show:" = "最近使用顯示數量：";
 "Relaunch Now" = "立即重新啟動";
@@ -107,12 +107,12 @@
 "Recent log:" = "最近的記錄：";
 "If something doesn't work, press Copy and paste this where you report the problem." = "如果有功能不正常，按「複製」，再把內容貼到你回報問題的地方。";
 "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "很多 App 本身就會用到 %@。設成全域快捷鍵後，它在所有 App 裡原本的功能都會失效。建議加上 ⌃ 或 ⌥。";
-"FolderJump Permissions" = "FolderJump 權限";
-"FolderJump needs two permissions" = "FolderJump 需要兩個權限";
+"Hopsheet Permissions" = "Hopsheet 權限";
+"Hopsheet needs two permissions" = "Hopsheet 需要兩個權限";
 "Accessibility" = "輔助使用";
-"Lets FolderJump see Open/Save dialogs and fill in the folder path." = "讓 FolderJump 看得到存檔／開啟視窗，並填入資料夾路徑。";
+"Lets Hopsheet see Open/Save dialogs and fill in the folder path." = "讓 Hopsheet 看得到存檔／開啟視窗，並填入資料夾路徑。";
 "Automation → Finder" = "自動化 → Finder";
-"Lets FolderJump read which folders your Finder windows show." = "讓 FolderJump 讀取 Finder 視窗目前顯示的資料夾。";
+"Lets Hopsheet read which folders your Finder windows show." = "讓 Hopsheet 讀取 Finder 視窗目前顯示的資料夾。";
 "Done" = "完成";
 "You can open this again from the menu bar icon → Permissions…" = "之後可以從選單列圖示 → 權限… 再打開這個視窗。";
 "Allowed" = "已允許";
@@ -127,10 +127,10 @@
 "Tip: drag folders from Finder into this list to add them." = "小技巧：把 Finder 裡的資料夾拖進這個清單，就會加入我的最愛。";
 "Finder toolbar:" = "Finder 工具列：";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "按鈕已經在 Finder 工具列上。點它就能把目前的資料夾加入我的最愛、拷貝路徑，或跳到最近使用、我的最愛的資料夾。";
-"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "在 Finder 工具列加上 FolderJump 按鈕。點它就能把目前的資料夾加入我的最愛、拷貝路徑，或跳到最近使用、我的最愛的資料夾。";
+"Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "在 Finder 工具列加上 Hopsheet 按鈕。點它就能把目前的資料夾加入我的最愛、拷貝路徑，或跳到最近使用、我的最愛的資料夾。";
 "Add to Finder Toolbar" = "加到 Finder 工具列";
 "Restart Finder to add the button?" = "要重新啟動 Finder 來加上按鈕嗎？";
 "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder 只在啟動時讀取工具列設定，所以會先結束再重新打開。你的 Finder 視窗會重新出現。";
 "Restart Finder" = "重新啟動 Finder";
 "Show in Finder…" = "在 Finder 中顯示…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "按住 ⌘，把那個 Finder 視窗裡的「FolderJump」拖進 Finder 工具列。";
+"Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "按住 ⌘，把那個 Finder 視窗裡的「Hopsheet」拖進 Finder 工具列。";

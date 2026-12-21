@@ -1,4 +1,4 @@
-/* FolderJump — ja */
+/* Hopsheet — ja */
 
 "(No history yet)" = "（履歴はまだありません）";
 "(No open folders)" = "（開いているフォルダはありません）";
@@ -24,9 +24,9 @@
 "Favorites are kept." = "よく使う項目は保持されます。";
 "Finder Windows" = "Finder ウインドウ";
 "Finder windows: %@, error: %@" = "Finder ウインドウ数 %@、エラー：%@";
-"FolderJump Diagnostics" = "FolderJump 診断情報";
-"FolderJump Settings" = "FolderJump 設定";
-"FolderJump version: %@" = "FolderJump バージョン：%@";
+"Hopsheet Diagnostics" = "Hopsheet 診断情報";
+"Hopsheet Settings" = "Hopsheet 設定";
+"Hopsheet version: %@" = "Hopsheet バージョン：%@";
 "Frontmost windows (front to back):" = "最前面のウインドウ（手前から順に）：";
 "General" = "一般";
 "Include Finder's recent folders" = "Finder の最近使ったフォルダを含める";
@@ -41,9 +41,9 @@
 "Off" = "オフ";
 "Open Automation Settings…" = "「オートメーション」設定を開く…";
 "Open Settings" = "設定を開く";
-"Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again." = "システム設定 → プライバシーとセキュリティ → アクセシビリティ で FolderJump をオンにしてから、もう一度お試しください。";
+"Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again." = "システム設定 → プライバシーとセキュリティ → アクセシビリティ で Hopsheet をオンにしてから、もう一度お試しください。";
 "Position:" = "位置：";
-"Quit FolderJump" = "FolderJump を終了";
+"Quit Hopsheet" = "Hopsheet を終了";
 "Recent" = "最近使った項目";
 "Recent folders to show:" = "最近使った項目の表示数：";
 "Relaunch Now" = "今すぐ再起動";
@@ -107,12 +107,12 @@
 "Recent log:" = "最近のログ：";
 "If something doesn't work, press Copy and paste this where you report the problem." = "うまく動かないときは「コピー」を押して、問題を報告する場所に貼り付けてください。";
 "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "多くのアプリが %@ を使っています。グローバルショートカットにすると、すべてのアプリで本来の機能が使えなくなります。⌃ か ⌥ を加えることをおすすめします。";
-"FolderJump Permissions" = "FolderJump のアクセス許可";
-"FolderJump needs two permissions" = "FolderJump には 2 つのアクセス許可が必要です";
+"Hopsheet Permissions" = "Hopsheet のアクセス許可";
+"Hopsheet needs two permissions" = "Hopsheet には 2 つのアクセス許可が必要です";
 "Accessibility" = "アクセシビリティ";
-"Lets FolderJump see Open/Save dialogs and fill in the folder path." = "開く／保存ダイアログを認識し、フォルダのパスを入力するために使います。";
+"Lets Hopsheet see Open/Save dialogs and fill in the folder path." = "開く／保存ダイアログを認識し、フォルダのパスを入力するために使います。";
 "Automation → Finder" = "オートメーション → Finder";
-"Lets FolderJump read which folders your Finder windows show." = "Finder ウインドウに表示されているフォルダを読み取るために使います。";
+"Lets Hopsheet read which folders your Finder windows show." = "Finder ウインドウに表示されているフォルダを読み取るために使います。";
 "Done" = "完了";
 "You can open this again from the menu bar icon → Permissions…" = "メニューバーのアイコン → アクセス許可… からいつでも開けます。";
 "Allowed" = "許可済み";
@@ -127,10 +127,10 @@
 "Tip: drag folders from Finder into this list to add them." = "ヒント：Finder からフォルダをこのリストにドラッグすると追加できます。";
 "Finder toolbar:" = "Finder ツールバー：";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "ボタンは Finder のツールバーにあります。クリックすると、現在のフォルダをお気に入りに追加したり、パスをコピーしたり、最近使ったフォルダやお気に入りへ移動したりできます。";
-"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Finder のツールバーに FolderJump ボタンを追加します。クリックすると、現在のフォルダをお気に入りに追加したり、パスをコピーしたり、最近使ったフォルダやお気に入りへ移動したりできます。";
+"Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Finder のツールバーに Hopsheet ボタンを追加します。クリックすると、現在のフォルダをお気に入りに追加したり、パスをコピーしたり、最近使ったフォルダやお気に入りへ移動したりできます。";
 "Add to Finder Toolbar" = "Finder のツールバーに追加";
 "Restart Finder to add the button?" = "ボタンを追加するために Finder を再起動しますか？";
 "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder は起動時にだけツールバーの設定を読み込むため、いったん終了してから再び開きます。Finder ウインドウは再び開きます。";
 "Restart Finder" = "Finder を再起動";
 "Show in Finder…" = "Finder で表示…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "⌘ キーを押しながら、その Finder ウインドウの「FolderJump」を Finder のツールバーへドラッグします。";
+"Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "⌘ キーを押しながら、その Finder ウインドウの「Hopsheet」を Finder のツールバーへドラッグします。";

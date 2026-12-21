@@ -1,4 +1,4 @@
-/* FolderJump — th */
+/* Hopsheet — th */
 
 "(No history yet)" = "(ยังไม่มีประวัติ)";
 "(No open folders)" = "(ไม่มีโฟลเดอร์ที่เปิดอยู่)";
@@ -24,9 +24,9 @@
 "Favorites are kept." = "รายการโปรดจะยังคงอยู่";
 "Finder Windows" = "หน้าต่าง Finder";
 "Finder windows: %@, error: %@" = "จำนวนหน้าต่าง Finder: %@, ข้อผิดพลาด: %@";
-"FolderJump Diagnostics" = "ข้อมูลวินิจฉัย FolderJump";
-"FolderJump Settings" = "การตั้งค่า FolderJump";
-"FolderJump version: %@" = "FolderJump เวอร์ชัน: %@";
+"Hopsheet Diagnostics" = "ข้อมูลวินิจฉัย Hopsheet";
+"Hopsheet Settings" = "การตั้งค่า Hopsheet";
+"Hopsheet version: %@" = "Hopsheet เวอร์ชัน: %@";
 "Frontmost windows (front to back):" = "หน้าต่างที่อยู่ด้านหน้าสุด (จากหน้าไปหลัง):";
 "General" = "ทั่วไป";
 "Include Finder's recent folders" = "รวมโฟลเดอร์ล่าสุดของ Finder";
@@ -41,9 +41,9 @@
 "Off" = "ปิดใช้งาน";
 "Open Automation Settings…" = "เปิดการตั้งค่า \"การทำงานอัตโนมัติ\"…";
 "Open Settings" = "เปิดการตั้งค่า";
-"Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again." = "เปิด การตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย → การช่วยการเข้าถึง แล้วเปิด FolderJump จากนั้นลองอีกครั้ง";
+"Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again." = "เปิด การตั้งค่าระบบ → ความเป็นส่วนตัวและความปลอดภัย → การช่วยการเข้าถึง แล้วเปิด Hopsheet จากนั้นลองอีกครั้ง";
 "Position:" = "ตำแหน่ง:";
-"Quit FolderJump" = "ออกจาก FolderJump";
+"Quit Hopsheet" = "ออกจาก Hopsheet";
 "Recent" = "ล่าสุด";
 "Recent folders to show:" = "จำนวนโฟลเดอร์ล่าสุดที่แสดง:";
 "Relaunch Now" = "เปิดใหม่ตอนนี้";
@@ -107,12 +107,12 @@
 "Recent log:" = "บันทึกล่าสุด:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "หากมีบางอย่างไม่ทำงาน ให้กดคัดลอกแล้ววางในที่ที่คุณรายงานปัญหา";
 "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "หลายแอปใช้ %@ อยู่แล้ว หากตั้งเป็นปุ่มลัดทั้งระบบ ฟังก์ชันเดิมจะใช้ไม่ได้ในทุกแอป แนะนำให้เพิ่ม ⌃ หรือ ⌥";
-"FolderJump Permissions" = "สิทธิ์ของ FolderJump";
-"FolderJump needs two permissions" = "FolderJump ต้องการสิทธิ์สองอย่าง";
+"Hopsheet Permissions" = "สิทธิ์ของ Hopsheet";
+"Hopsheet needs two permissions" = "Hopsheet ต้องการสิทธิ์สองอย่าง";
 "Accessibility" = "การช่วยการเข้าถึง";
-"Lets FolderJump see Open/Save dialogs and fill in the folder path." = "ให้ FolderJump มองเห็นหน้าต่างเปิด/บันทึกและกรอกพาธโฟลเดอร์ได้";
+"Lets Hopsheet see Open/Save dialogs and fill in the folder path." = "ให้ Hopsheet มองเห็นหน้าต่างเปิด/บันทึกและกรอกพาธโฟลเดอร์ได้";
 "Automation → Finder" = "การทำงานอัตโนมัติ → Finder";
-"Lets FolderJump read which folders your Finder windows show." = "ให้ FolderJump อ่านได้ว่าหน้าต่าง Finder แสดงโฟลเดอร์ใดอยู่";
+"Lets Hopsheet read which folders your Finder windows show." = "ให้ Hopsheet อ่านได้ว่าหน้าต่าง Finder แสดงโฟลเดอร์ใดอยู่";
 "Done" = "เสร็จสิ้น";
 "You can open this again from the menu bar icon → Permissions…" = "เปิดหน้าต่างนี้อีกครั้งได้จากไอคอนในแถบเมนู → สิทธิ์…";
 "Allowed" = "อนุญาตแล้ว";
@@ -127,10 +127,10 @@
 "Tip: drag folders from Finder into this list to add them." = "เคล็ดลับ: ลากโฟลเดอร์จาก Finder มาวางในรายการนี้เพื่อเพิ่ม";
 "Finder toolbar:" = "แถบเครื่องมือ Finder:";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "ปุ่มอยู่ในแถบเครื่องมือ Finder แล้ว คลิกเพื่อเพิ่มโฟลเดอร์ปัจจุบันในรายการโปรด คัดลอกพาธ หรือไปยังโฟลเดอร์ล่าสุดหรือโฟลเดอร์โปรด";
-"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "เพิ่มปุ่ม FolderJump ในแถบเครื่องมือ Finder คลิกเพื่อเพิ่มโฟลเดอร์ปัจจุบันในรายการโปรด คัดลอกพาธ หรือไปยังโฟลเดอร์ล่าสุดหรือโฟลเดอร์โปรด";
+"Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "เพิ่มปุ่ม Hopsheet ในแถบเครื่องมือ Finder คลิกเพื่อเพิ่มโฟลเดอร์ปัจจุบันในรายการโปรด คัดลอกพาธ หรือไปยังโฟลเดอร์ล่าสุดหรือโฟลเดอร์โปรด";
 "Add to Finder Toolbar" = "เพิ่มในแถบเครื่องมือ Finder";
 "Restart Finder to add the button?" = "เริ่ม Finder ใหม่เพื่อเพิ่มปุ่มหรือไม่";
 "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder จะอ่านการตั้งค่าแถบเครื่องมือเฉพาะตอนเริ่มทำงาน จึงจะปิดแล้วเปิดใหม่ หน้าต่าง Finder ของคุณจะกลับมาเปิดอีกครั้ง";
 "Restart Finder" = "เริ่ม Finder ใหม่";
 "Show in Finder…" = "แสดงใน Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "กด ⌘ ค้างไว้แล้วลาก “FolderJump” จากหน้าต่าง Finder นั้นไปที่แถบเครื่องมือ Finder";
+"Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "กด ⌘ ค้างไว้แล้วลาก “Hopsheet” จากหน้าต่าง Finder นั้นไปที่แถบเครื่องมือ Finder";

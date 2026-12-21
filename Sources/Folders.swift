@@ -142,7 +142,7 @@ enum Folders {
     // 第一行回傳視窗數，之後每行是 file:// 網址，或 ERR: 開頭的錯誤
     private static let finderWindowsScript = """
     set out to {}
-    -- Finder 卡住（例如網路磁碟沒回應）時最多等 3 秒，不要讓 FolderJump 跟著卡住
+    -- Finder 卡住（例如網路磁碟沒回應）時最多等 3 秒，不要讓 Hopsheet 跟著卡住
     with timeout of 3 seconds
         tell application "Finder"
             set n to count of Finder windows
@@ -207,7 +207,7 @@ enum Folders {
         return result
     }
 
-    /// 最近使用：先放 FolderJump 自己跳過的，再補 Finder 的最近資料夾（可在設定中關閉）
+    /// 最近使用：先放 Hopsheet 自己跳過的，再補 Finder 的最近資料夾（可在設定中關閉）
     /// 某個 App 前面那份文件的路徑（文件型 App 會在視窗上標出它開著的檔案）
     static func frontDocument(of pid: pid_t) -> String? {
         let app = AX.app(pid)

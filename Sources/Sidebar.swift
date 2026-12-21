@@ -219,7 +219,7 @@ final class SidebarController: NSObject {
                                                           name: NSWorkspace.didActivateApplicationNotification,
                                                           object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
-                                               name: .folderJumpSettingsChanged, object: nil)
+                                               name: .hopsheetSettingsChanged, object: nil)
     }
 
     // 設定改變（語言、寬度、區塊…）：下次顯示或現在就重新排版

@@ -1,4 +1,4 @@
-/* FolderJump — fil */
+/* Hopsheet — fil */
 
 "(No history yet)" = "(Wala pang history)";
 "(No open folders)" = "(Walang nakabukas na folder)";
@@ -24,9 +24,9 @@
 "Favorites are kept." = "Mananatili ang mga paborito.";
 "Finder Windows" = "Mga Window ng Finder";
 "Finder windows: %@, error: %@" = "Mga window ng Finder: %@, error: %@";
-"FolderJump Diagnostics" = "FolderJump Diagnostics";
-"FolderJump Settings" = "Mga Setting ng FolderJump";
-"FolderJump version: %@" = "Bersyon ng FolderJump: %@";
+"Hopsheet Diagnostics" = "Hopsheet Diagnostics";
+"Hopsheet Settings" = "Mga Setting ng Hopsheet";
+"Hopsheet version: %@" = "Bersyon ng Hopsheet: %@";
 "Frontmost windows (front to back):" = "Mga window sa pinakaharap (mula harap pabalik):";
 "General" = "Pangkalahatan";
 "Include Finder's recent folders" = "Isama ang mga kamakailang folder ng Finder";
@@ -41,9 +41,9 @@
 "Off" = "Naka-off";
 "Open Automation Settings…" = "Buksan ang Automation Settings…";
 "Open Settings" = "Buksan ang Settings";
-"Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again." = "Buksan ang System Settings → Privacy & Security → Accessibility, i-on ang FolderJump, at subukang muli.";
+"Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again." = "Buksan ang System Settings → Privacy & Security → Accessibility, i-on ang Hopsheet, at subukang muli.";
 "Position:" = "Posisyon:";
-"Quit FolderJump" = "Ihinto ang FolderJump";
+"Quit Hopsheet" = "Ihinto ang Hopsheet";
 "Recent" = "Kamakailan";
 "Recent folders to show:" = "Bilang ng kamakailang folder:";
 "Relaunch Now" = "I-relaunch Ngayon";
@@ -107,12 +107,12 @@
 "Recent log:" = "Kamakailang log:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "Kung may hindi gumagana, pindutin ang Kopyahin at i-paste ito kung saan mo iniuulat ang problema.";
 "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "Maraming app ang gumagamit na ng %@. Kapag ginawang global shortcut, hindi na ito gagana sa bawat app. Subukang magdagdag ng ⌃ o ⌥.";
-"FolderJump Permissions" = "Mga Pahintulot ng FolderJump";
-"FolderJump needs two permissions" = "Kailangan ng FolderJump ng dalawang pahintulot";
+"Hopsheet Permissions" = "Mga Pahintulot ng Hopsheet";
+"Hopsheet needs two permissions" = "Kailangan ng Hopsheet ng dalawang pahintulot";
 "Accessibility" = "Accessibility";
-"Lets FolderJump see Open/Save dialogs and fill in the folder path." = "Hinahayaan ang FolderJump na makita ang mga Open/Save dialog at ilagay ang path ng folder.";
+"Lets Hopsheet see Open/Save dialogs and fill in the folder path." = "Hinahayaan ang Hopsheet na makita ang mga Open/Save dialog at ilagay ang path ng folder.";
 "Automation → Finder" = "Automation → Finder";
-"Lets FolderJump read which folders your Finder windows show." = "Hinahayaan ang FolderJump na mabasa kung aling mga folder ang ipinapakita ng iyong mga Finder window.";
+"Lets Hopsheet read which folders your Finder windows show." = "Hinahayaan ang Hopsheet na mabasa kung aling mga folder ang ipinapakita ng iyong mga Finder window.";
 "Done" = "Tapos";
 "You can open this again from the menu bar icon → Permissions…" = "Mabubuksan mo ulit ito mula sa icon sa menu bar → Mga Pahintulot…";
 "Allowed" = "Pinapayagan";
@@ -127,10 +127,10 @@
 "Tip: drag folders from Finder into this list to add them." = "Tip: i-drag ang mga folder mula sa Finder papunta sa listahang ito para idagdag.";
 "Finder toolbar:" = "Finder toolbar:";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Nasa Finder toolbar na ang button. I-click ito para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder.";
-"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Nagdadagdag ng FolderJump button sa toolbar ng Finder. I-click ito para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder.";
+"Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Nagdadagdag ng Hopsheet button sa toolbar ng Finder. I-click ito para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder.";
 "Add to Finder Toolbar" = "Idagdag sa Finder Toolbar";
 "Restart Finder to add the button?" = "I-restart ang Finder para idagdag ang button?";
 "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Binabasa lang ng Finder ang toolbar nito kapag nagsisimula, kaya magsasara ito at magbubukas ulit. Magbubukas ulit ang iyong mga Finder window.";
 "Restart Finder" = "I-restart ang Finder";
 "Show in Finder…" = "Ipakita sa Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "Pindutin nang matagal ang ⌘ at i-drag ang “FolderJump” mula sa Finder window na iyon papunta sa Finder toolbar.";
+"Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "Pindutin nang matagal ang ⌘ at i-drag ang “Hopsheet” mula sa Finder window na iyon papunta sa Finder toolbar.";

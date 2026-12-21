@@ -1,4 +1,4 @@
-/* FolderJump — id */
+/* Hopsheet — id */
 
 "(No history yet)" = "(Belum ada riwayat)";
 "(No open folders)" = "(Tidak ada folder yang terbuka)";
@@ -24,9 +24,9 @@
 "Favorites are kept." = "Favorit tetap disimpan.";
 "Finder Windows" = "Jendela Finder";
 "Finder windows: %@, error: %@" = "Jumlah jendela Finder: %@, kesalahan: %@";
-"FolderJump Diagnostics" = "Diagnostik FolderJump";
-"FolderJump Settings" = "Pengaturan FolderJump";
-"FolderJump version: %@" = "Versi FolderJump: %@";
+"Hopsheet Diagnostics" = "Diagnostik Hopsheet";
+"Hopsheet Settings" = "Pengaturan Hopsheet";
+"Hopsheet version: %@" = "Versi Hopsheet: %@";
 "Frontmost windows (front to back):" = "Jendela paling depan (dari depan ke belakang):";
 "General" = "Umum";
 "Include Finder's recent folders" = "Sertakan folder terbaru Finder";
@@ -41,9 +41,9 @@
 "Off" = "Mati";
 "Open Automation Settings…" = "Buka Pengaturan Otomatisasi…";
 "Open Settings" = "Buka Pengaturan";
-"Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again." = "Buka Pengaturan Sistem → Privasi & Keamanan → Aksesibilitas, nyalakan FolderJump, lalu coba lagi.";
+"Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again." = "Buka Pengaturan Sistem → Privasi & Keamanan → Aksesibilitas, nyalakan Hopsheet, lalu coba lagi.";
 "Position:" = "Posisi:";
-"Quit FolderJump" = "Keluar dari FolderJump";
+"Quit Hopsheet" = "Keluar dari Hopsheet";
 "Recent" = "Terbaru";
 "Recent folders to show:" = "Jumlah folder terbaru:";
 "Relaunch Now" = "Buka Ulang Sekarang";
@@ -107,12 +107,12 @@
 "Recent log:" = "Log terbaru:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "Jika ada yang tidak berfungsi, tekan Salin lalu tempel di tempat Anda melaporkan masalah.";
 "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "Banyak app sudah memakai %@. Sebagai pintasan global, fungsi aslinya tidak berfungsi di semua app. Pertimbangkan menambahkan ⌃ atau ⌥.";
-"FolderJump Permissions" = "Izin FolderJump";
-"FolderJump needs two permissions" = "FolderJump memerlukan dua izin";
+"Hopsheet Permissions" = "Izin Hopsheet";
+"Hopsheet needs two permissions" = "Hopsheet memerlukan dua izin";
 "Accessibility" = "Aksesibilitas";
-"Lets FolderJump see Open/Save dialogs and fill in the folder path." = "Memungkinkan FolderJump melihat dialog Buka/Simpan dan mengisi jalur folder.";
+"Lets Hopsheet see Open/Save dialogs and fill in the folder path." = "Memungkinkan Hopsheet melihat dialog Buka/Simpan dan mengisi jalur folder.";
 "Automation → Finder" = "Otomatisasi → Finder";
-"Lets FolderJump read which folders your Finder windows show." = "Memungkinkan FolderJump membaca folder yang ditampilkan jendela Finder.";
+"Lets Hopsheet read which folders your Finder windows show." = "Memungkinkan Hopsheet membaca folder yang ditampilkan jendela Finder.";
 "Done" = "Selesai";
 "You can open this again from the menu bar icon → Permissions…" = "Anda bisa membukanya lagi dari ikon bar menu → Izin…";
 "Allowed" = "Diizinkan";
@@ -127,10 +127,10 @@
 "Tip: drag folders from Finder into this list to add them." = "Tips: seret folder dari Finder ke daftar ini untuk menambahkannya.";
 "Finder toolbar:" = "Bar alat Finder:";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Tombol sudah ada di bar alat Finder. Klik untuk menambahkan folder saat ini ke Favorit, menyalin jalurnya, atau membuka folder terbaru atau favorit.";
-"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Menambahkan tombol FolderJump ke bar alat Finder. Klik untuk menambahkan folder saat ini ke Favorit, menyalin jalurnya, atau membuka folder terbaru atau favorit.";
+"Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Menambahkan tombol Hopsheet ke bar alat Finder. Klik untuk menambahkan folder saat ini ke Favorit, menyalin jalurnya, atau membuka folder terbaru atau favorit.";
 "Add to Finder Toolbar" = "Tambahkan ke Bar Alat Finder";
 "Restart Finder to add the button?" = "Mulai ulang Finder untuk menambahkan tombol?";
 "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder hanya membaca bar alatnya saat dimulai, jadi Finder akan keluar lalu terbuka lagi. Jendela Finder Anda akan terbuka kembali.";
 "Restart Finder" = "Mulai Ulang Finder";
 "Show in Finder…" = "Tampilkan di Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "Tahan ⌘ dan seret “FolderJump” dari jendela Finder itu ke bar alat Finder.";
+"Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "Tahan ⌘ dan seret “Hopsheet” dari jendela Finder itu ke bar alat Finder.";

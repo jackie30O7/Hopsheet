@@ -13,8 +13,8 @@ enum FinderScript {
     }
 
     /// 所有 AppleScript 都排在同一個佇列，一次只跑一個（NSAppleScript 不適合同時從多個執行緒使用）
-    private static let queue = DispatchQueue(label: "local.folderjump.applescript", qos: .userInitiated)
-    private static let log = Logger(subsystem: "local.folderjump", category: "applescript")
+    private static let queue = DispatchQueue(label: "app.hopsheet.applescript", qos: .userInitiated)
+    private static let log = Logger(subsystem: "app.hopsheet", category: "applescript")
 
     /// 等結果回來（用在打開選單這類本來就要等的地方）
     static func runSync(_ source: String) -> Output {

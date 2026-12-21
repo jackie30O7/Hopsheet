@@ -1,4 +1,4 @@
-/* FolderJump — fa */
+/* Hopsheet — fa */
 
 "(No history yet)" = "(هنوز سابقه‌ای نیست)";
 "(No open folders)" = "(هیچ پوشهٔ بازی وجود ندارد)";
@@ -24,9 +24,9 @@
 "Favorites are kept." = "علاقه‌مندی‌ها حفظ می‌شوند.";
 "Finder Windows" = "پنجره‌های Finder";
 "Finder windows: %@, error: %@" = "تعداد پنجره‌های Finder: %@، خطا: %@";
-"FolderJump Diagnostics" = "عیب‌یابی FolderJump";
-"FolderJump Settings" = "تنظیمات FolderJump";
-"FolderJump version: %@" = "نسخهٔ FolderJump: %@";
+"Hopsheet Diagnostics" = "عیب‌یابی Hopsheet";
+"Hopsheet Settings" = "تنظیمات Hopsheet";
+"Hopsheet version: %@" = "نسخهٔ Hopsheet: %@";
 "Frontmost windows (front to back):" = "جلوترین پنجره‌ها (از جلو به عقب):";
 "General" = "عمومی";
 "Include Finder's recent folders" = "شامل پوشه‌های اخیر Finder";
@@ -41,9 +41,9 @@
 "Off" = "خاموش";
 "Open Automation Settings…" = "باز کردن تنظیمات «خودکارسازی»…";
 "Open Settings" = "باز کردن تنظیمات";
-"Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again." = "تنظیمات سیستم ← حریم خصوصی و امنیت ← دسترس‌پذیری را باز کنید، FolderJump را روشن کنید و دوباره امتحان کنید.";
+"Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again." = "تنظیمات سیستم ← حریم خصوصی و امنیت ← دسترس‌پذیری را باز کنید، Hopsheet را روشن کنید و دوباره امتحان کنید.";
 "Position:" = "موقعیت:";
-"Quit FolderJump" = "خروج از FolderJump";
+"Quit Hopsheet" = "خروج از Hopsheet";
 "Recent" = "اخیر";
 "Recent folders to show:" = "تعداد پوشه‌های اخیر:";
 "Relaunch Now" = "اجرای دوباره اکنون";
@@ -107,12 +107,12 @@
 "Recent log:" = "گزارش اخیر:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "اگر چیزی کار نمی‌کند، «کپی» را بزنید و این را جایی که مشکل را گزارش می‌دهید بچسبانید.";
 "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "بسیاری از برنامه‌ها خودشان از %@ استفاده می‌کنند. به‌عنوان میان‌بر سراسری، در همهٔ برنامه‌ها کار نخواهد کرد. بهتر است ⌃ یا ⌥ اضافه کنید.";
-"FolderJump Permissions" = "مجوزهای FolderJump";
-"FolderJump needs two permissions" = "FolderJump به دو مجوز نیاز دارد";
+"Hopsheet Permissions" = "مجوزهای Hopsheet";
+"Hopsheet needs two permissions" = "Hopsheet به دو مجوز نیاز دارد";
 "Accessibility" = "دسترس‌پذیری";
-"Lets FolderJump see Open/Save dialogs and fill in the folder path." = "به FolderJump اجازه می‌دهد پنجره‌های باز کردن/ذخیره را ببیند و مسیر پوشه را وارد کند.";
+"Lets Hopsheet see Open/Save dialogs and fill in the folder path." = "به Hopsheet اجازه می‌دهد پنجره‌های باز کردن/ذخیره را ببیند و مسیر پوشه را وارد کند.";
 "Automation → Finder" = "خودکارسازی → Finder";
-"Lets FolderJump read which folders your Finder windows show." = "به FolderJump اجازه می‌دهد بخواند پنجره‌های Finder کدام پوشه‌ها را نشان می‌دهند.";
+"Lets Hopsheet read which folders your Finder windows show." = "به Hopsheet اجازه می‌دهد بخواند پنجره‌های Finder کدام پوشه‌ها را نشان می‌دهند.";
 "Done" = "تمام";
 "You can open this again from the menu bar icon → Permissions…" = "می‌توانید دوباره از نماد نوار منو → مجوزها… بازش کنید.";
 "Allowed" = "مجاز";
@@ -127,10 +127,10 @@
 "Tip: drag folders from Finder into this list to add them." = "نکته: پوشه‌ها را از Finder به این فهرست بکشید تا افزوده شوند.";
 "Finder toolbar:" = "نوار ابزار Finder:";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "دکمه در نوار ابزار Finder است. با کلیک روی آن می‌توانید پوشهٔ فعلی را به موارد دلخواه بیفزایید، مسیرش را کپی کنید یا به پوشه‌ای اخیر یا دلخواه بروید.";
-"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "یک دکمهٔ FolderJump به نوار ابزار Finder می‌افزاید. با کلیک روی آن می‌توانید پوشهٔ فعلی را به موارد دلخواه بیفزایید، مسیرش را کپی کنید یا به پوشه‌ای اخیر یا دلخواه بروید.";
+"Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "یک دکمهٔ Hopsheet به نوار ابزار Finder می‌افزاید. با کلیک روی آن می‌توانید پوشهٔ فعلی را به موارد دلخواه بیفزایید، مسیرش را کپی کنید یا به پوشه‌ای اخیر یا دلخواه بروید.";
 "Add to Finder Toolbar" = "افزودن به نوار ابزار Finder";
 "Restart Finder to add the button?" = "Finder برای افزودن دکمه دوباره راه‌اندازی شود؟";
 "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder نوار ابزارش را فقط هنگام شروع می‌خواند، پس بسته و دوباره باز می‌شود. پنجره‌های Finder دوباره باز می‌شوند.";
 "Restart Finder" = "راه‌اندازی دوبارهٔ Finder";
 "Show in Finder…" = "نمایش در Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "کلید ⌘ را نگه دارید و «FolderJump» را از آن پنجرهٔ Finder به نوار ابزار Finder بکشید.";
+"Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "کلید ⌘ را نگه دارید و «Hopsheet» را از آن پنجرهٔ Finder به نوار ابزار Finder بکشید.";

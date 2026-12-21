@@ -5,7 +5,7 @@
 //   https://github.com/stanczykwyatt/right-folder
 //   Copyright (c) 2026 stanczykwyatt — MIT License（全文見 THIRD_PARTY_NOTICES.md）
 // 參考的原始檔：Sources/RightFolder/DialogWatcher.swift
-// 調整：只負責「通知有變化」，判斷是不是對話框仍交給 FolderJump 原本的 DialogFinder
+// 調整：只負責「通知有變化」，判斷是不是對話框仍交給 Hopsheet 原本的 DialogFinder
 //       （它也認得系統 openAndSavePanelService 裡的對話框）。
 
 import Cocoa

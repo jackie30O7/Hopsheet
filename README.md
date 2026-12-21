@@ -1,13 +1,15 @@
-# FolderJump
+# Hopsheet
+
+*Formerly FolderJump.*
 
 **English** · [繁體中文](README.zh-TW.md)
 
 A free, open-source menu-bar app for macOS that adds a sidebar next to every Open, Save and Download dialog. Click a folder in the sidebar and the dialog jumps straight there — no more digging through folders.
 
-It covers the one feature many people bought [Default Folder X](https://www.stclairsoft.com/DefaultFolderX/) for. FolderJump is an independent project and is not affiliated with St. Clair Software.
+It covers the one feature many people bought [Default Folder X](https://www.stclairsoft.com/DefaultFolderX/) for. Hopsheet is an independent project and is not affiliated with St. Clair Software.
 
 <!-- Add a screenshot here: drag an image into the GitHub editor and paste the link below -->
-<!-- ![FolderJump sidebar](screenshot.png) -->
+<!-- ![Hopsheet sidebar](screenshot.png) -->
 
 ## Features
 
@@ -17,7 +19,7 @@ It covers the one feature many people bought [Default Folder X](https://www.stcl
   - **Recent** — folders you jumped to, plus Finder's own recent folders
   - **Favorites** — folders you pin yourself
 - **Right-click any folder** to add it to or remove it from Favorites, or show it in Finder.
-- **Finder toolbar button:** click **Settings… → General → Add to Finder Toolbar** (Finder restarts once to pick it up), or use **Show in Finder…** and ⌘-drag “FolderJump” into the toolbar yourself. Clicking it shows a menu next to the pointer: add the current folder to Favorites (or remove it), copy its path, or make that Finder window go to a favorite or recent folder (1–9 pick the first nine). The button is a tiny helper app that FolderJump keeps in `~/Library/Application Support/FolderJump/`, so it keeps working after FolderJump is updated.
+- **Finder toolbar button:** click **Settings… → General → Add to Finder Toolbar** (Finder restarts once to pick it up), or use **Show in Finder…** and ⌘-drag “Hopsheet” into the toolbar yourself. Clicking it shows a menu next to the pointer: add the current folder to Favorites (or remove it), copy its path, or make that Finder window go to a favorite or recent folder (1–9 pick the first nine). The button is a tiny helper app that Hopsheet keeps in `~/Library/Application Support/Hopsheet/`, so it keeps working after Hopsheet is updated.
 - **Drag folders from Finder into the list in Settings… → Favorites** to add them. You can also drop them on the menu bar icon (it shows a checkmark when they're added, a star if they already were), but stop on the icon itself: pushing against the top edge of the screen opens Mission Control.
 - **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the mouse pointer.
 - **Jump to Finder window shortcut** (off by default, set it in **Settings… → General**): sends the Open/Save dialog in front straight to the frontmost Finder window, with no menu.
@@ -39,12 +41,12 @@ It covers the one feature many people bought [Default Folder X](https://www.stcl
 
 ### Option A — Download
 
-1. Download `FolderJump.zip` from the [Releases](../../releases) page and unzip it.
-2. Move `FolderJump.app` to your Applications folder and open it.
+1. Download `Hopsheet.zip` from the [Releases](../../releases) page and unzip it.
+2. Move `Hopsheet.app` to your Applications folder and open it.
 3. The app is not notarized by Apple, so macOS will block it the first time. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
    Alternatively, run this in Terminal:
    ```
-   xattr -dr com.apple.quarantine /Applications/FolderJump.app
+   xattr -dr com.apple.quarantine /Applications/Hopsheet.app
    ```
 
 ### Option B — Build from source
@@ -52,32 +54,32 @@ It covers the one feature many people bought [Default Folder X](https://www.stcl
 Needs the Xcode Command Line Tools (`xcode-select --install`).
 
 ```
-git clone https://github.com/<your-username>/FolderJump.git
-cd FolderJump
+git clone https://github.com/<your-username>/Hopsheet.git
+cd Hopsheet
 bash build.sh
 ```
 
-Then move `FolderJump.app` to Applications and open it.
+Then move `Hopsheet.app` to Applications and open it.
 
 ## Permissions
 
-FolderJump asks for two permissions. Both are needed. When one is missing (for example the first launch on a new Mac), a **Permissions** window opens and shows each one with a button that asks for it or opens the right page of System Settings; it updates by itself as you allow them. You can open it again from the menu bar icon → **Permissions…** (marked ⚠️ while something is missing).
+Hopsheet asks for two permissions. Both are needed. When one is missing (for example the first launch on a new Mac), a **Permissions** window opens and shows each one with a button that asks for it or opens the right page of System Settings; it updates by itself as you allow them. You can open it again from the menu bar icon → **Permissions…** (marked ⚠️ while something is missing).
 
 | Permission | Where | Why |
 |---|---|---|
 | **Accessibility** | System Settings → Privacy & Security → Accessibility | To type the folder path into the dialog for you |
 | **Automation → Finder** | Asked on first launch (click Allow) | To read which folders are open in Finder (current macOS doesn't expose them through Accessibility) |
 
-**After updating or rebuilding the app**, remove FolderJump from the Accessibility list with the “−” button and add it again, otherwise the old permission no longer applies.
+**After updating or rebuilding the app**, remove Hopsheet from the Accessibility list with the “−” button and add it again, otherwise the old permission no longer applies.
 
-**Building it yourself and tired of that?** Put a code-signing certificate named `Local Code Signing` in your login keychain (any self-signed one works; it doesn't need to be trusted). `build.sh` signs with it when it's there, so every build keeps the same identity and the permission stays. Use another name with `FOLDERJUMP_SIGN_IDENTITY="My Cert" bash build.sh`.
+**Building it yourself and tired of that?** Put a code-signing certificate named `Local Code Signing` in your login keychain (any self-signed one works; it doesn't need to be trusted). `build.sh` signs with it when it's there, so every build keeps the same identity and the permission stays. Use another name with `HOPSHEET_SIGN_IDENTITY="My Cert" bash build.sh`.
 
-To start FolderJump automatically, turn on **Settings… → General → Launch at login**.
+To start Hopsheet automatically, turn on **Settings… → General → Launch at login**.
 
 ## How it works
 
 - It listens for window events from the frontmost app through the Accessibility API, so the sidebar appears as soon as a dialog opens; a light check runs every 0.5 s as a safety net, and every 0.2 s while the sidebar is showing so it follows the dialog. It checks whether the frontmost window is a file dialog. On current macOS these dialogs run in the system process `openAndSavePanelService`; on older systems it falls back to the Accessibility API.
-- Finder's folders are read with a small AppleScript. FolderJump tries the Accessibility API first, but current Finder windows don't report their folder there. The script runs on a background queue, so a slow Finder doesn't freeze the sidebar.
+- Finder's folders are read with a small AppleScript. Hopsheet tries the Accessibility API first, but current Finder windows don't report their folder there. The script runs on a background queue, so a slow Finder doesn't freeze the sidebar.
 - To jump, it presses ⇧⌘G (Go to Folder), waits for that field to take focus, puts the path in it directly through the Accessibility API, checks it, and only then presses Return. The clipboard isn't touched. Keys follow your keyboard layout (Dvorak, AZERTY…). For apps whose dialog the Accessibility API can't see, it falls back to pasting the path, then restores your clipboard (can be turned off).
 - In the shortcut menu, press 1–9 to pick one of the first nine folders. Hold ⌥ to open a folder in Finder instead (⌥1–⌥9 work too).
 - **Recent** also learns folders you pick by hand: after a save or open, if the app's front window now shows a different file (TextEdit, Pages, Preview and other document apps do), that file's folder is added. Temporary and cache folders are skipped. Turn it off in **Settings… → Advanced**.
@@ -86,7 +88,7 @@ To start FolderJump automatically, turn on **Settings… → General → Launch 
 - Right-click a folder in the sidebar to copy its path, or remove it from Recent. A removed folder comes back once you jump to it again, or all at once with **Settings… → Advanced → Show Removed Recent Folders Again**.
 - If you pick a folder when no Open/Save dialog is in front, it opens in Finder instead, so no keys are sent to your document.
 - Favorites follow their folder when it's renamed or moved (local disks only). Reorder them with the ▲▼ buttons in **Settings… → Favorites**.
-- Give a favorite a shorter name with the ✏️ button in Settings or **Rename…** in the sidebar's right-click menu. Only the name shown in FolderJump changes, not the folder.
+- Give a favorite a shorter name with the ✏️ button in Settings or **Rename…** in the sidebar's right-click menu. Only the name shown in Hopsheet changes, not the folder.
 - **Export Favorites…** / **Import Favorites…** move your favorites (and their names) to another Mac as a JSON file. Folders inside your home folder are mapped to the other Mac's home folder; folders that don't exist there are skipped and counted.
 - Firefox and Thunderbird dialogs, which the Accessibility API can't see, are recognized because the window server shows a window that Accessibility doesn't list; jumps there use the paste method.
 - To hide the sidebar in one app, open the menu-bar menu while that app is in front and choose **Hide Sidebar in “App”**. Choose it again to show it there again. **Settings… → Sidebar** lists those apps, and you can remove them there.
@@ -94,11 +96,11 @@ To start FolderJump automatically, turn on **Settings… → General → Launch 
 
 Source layout: `Sources/main.swift` (app, menu bar, shortcut menu), `Sources/Sidebar.swift` (the sidebar), `Sources/DialogFinder.swift` (finding Open/Save dialogs), `Sources/Folders.swift` (Finder windows, recent folders), `Sources/FinderScript.swift` (background AppleScript), `Sources/Jumper.swift` (jumping, keyboard), `Sources/Watcher.swift` (window events), `Sources/Shortcut.swift` (recordable shortcut), `Sources/Settings.swift` (stored settings, favorites, language, login item), `Sources/SettingsWindow.swift` (the settings window), `Sources/Log.swift`, `Resources/<lang>.lproj` (translations).
 
-Tests: `bash Tests/run.sh` checks favorites (names, renames, export/import), shortcut storage and text chunking. It uses its own settings domain and never touches your FolderJump settings.
+Tests: `bash Tests/run.sh` checks favorites (names, renames, export/import), shortcut storage and text chunking. It uses its own settings domain and never touches your Hopsheet settings.
 
 ## Troubleshooting
 
-Open a Save dialog, then click the menu-bar icon → **Diagnostics…** → **Copy**. Include that text when you open an issue. It lists the front windows, permissions, your main settings and FolderJump's log from the last 30 minutes (what each jump did and why one failed). The log never contains folder paths.
+Open a Save dialog, then click the menu-bar icon → **Diagnostics…** → **Copy**. Include that text when you open an issue. It lists the front windows, permissions, your main settings and Hopsheet's log from the last 30 minutes (what each jump did and why one failed). The log never contains folder paths.
 
 ## Limitations
 

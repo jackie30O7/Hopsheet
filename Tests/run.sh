@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT="$(mktemp -d)"
-NAME="folderjump-tests"
+NAME="hopsheet-tests"
 trap 'rm -rf "$OUT"; defaults delete "$NAME" >/dev/null 2>&1 || true' EXIT
 SOURCES=$(ls Sources/*.swift | grep -v '/main.swift$')
 # shellcheck disable=SC2086

@@ -1,4 +1,4 @@
-/* FolderJump — tr */
+/* Hopsheet — tr */
 
 "(No history yet)" = "(Henüz geçmiş yok)";
 "(No open folders)" = "(Açık klasör yok)";
@@ -24,9 +24,9 @@
 "Favorites are kept." = "Favoriler korunur.";
 "Finder Windows" = "Finder Pencereleri";
 "Finder windows: %@, error: %@" = "Finder pencereleri: %@, hata: %@";
-"FolderJump Diagnostics" = "FolderJump Tanılama";
-"FolderJump Settings" = "FolderJump Ayarları";
-"FolderJump version: %@" = "FolderJump sürümü: %@";
+"Hopsheet Diagnostics" = "Hopsheet Tanılama";
+"Hopsheet Settings" = "Hopsheet Ayarları";
+"Hopsheet version: %@" = "Hopsheet sürümü: %@";
 "Frontmost windows (front to back):" = "En öndeki pencereler (önden arkaya):";
 "General" = "Genel";
 "Include Finder's recent folders" = "Finder'ın son klasörlerini dahil et";
@@ -41,9 +41,9 @@
 "Off" = "Kapalı";
 "Open Automation Settings…" = "“Otomasyon” Ayarlarını Aç…";
 "Open Settings" = "Ayarları Aç";
-"Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again." = "Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik'i açın, FolderJump'ı etkinleştirin ve yeniden deneyin.";
+"Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again." = "Sistem Ayarları → Gizlilik ve Güvenlik → Erişilebilirlik'i açın, Hopsheet'ı etkinleştirin ve yeniden deneyin.";
 "Position:" = "Konum:";
-"Quit FolderJump" = "FolderJump'tan Çık";
+"Quit Hopsheet" = "Hopsheet'tan Çık";
 "Recent" = "Son Kullanılanlar";
 "Recent folders to show:" = "Gösterilecek son klasör sayısı:";
 "Relaunch Now" = "Şimdi Yeniden Başlat";
@@ -107,12 +107,12 @@
 "Recent log:" = "Son günlük:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "Bir şey çalışmazsa Kopyala’ya basın ve bunu sorunu bildirdiğiniz yere yapıştırın.";
 "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "Birçok uygulama zaten %@ kullanıyor. Genel kısayol olunca tüm uygulamalarda çalışmaz olur. ⌃ veya ⌥ eklemeyi düşünün.";
-"FolderJump Permissions" = "FolderJump İzinleri";
-"FolderJump needs two permissions" = "FolderJump’ın iki izne ihtiyacı var";
+"Hopsheet Permissions" = "Hopsheet İzinleri";
+"Hopsheet needs two permissions" = "Hopsheet’ın iki izne ihtiyacı var";
 "Accessibility" = "Erişilebilirlik";
-"Lets FolderJump see Open/Save dialogs and fill in the folder path." = "FolderJump’ın Aç/Kaydet pencerelerini görmesini ve klasör yolunu girmesini sağlar.";
+"Lets Hopsheet see Open/Save dialogs and fill in the folder path." = "Hopsheet’ın Aç/Kaydet pencerelerini görmesini ve klasör yolunu girmesini sağlar.";
 "Automation → Finder" = "Otomasyon → Finder";
-"Lets FolderJump read which folders your Finder windows show." = "FolderJump’ın Finder pencerelerinin hangi klasörleri gösterdiğini okumasını sağlar.";
+"Lets Hopsheet read which folders your Finder windows show." = "Hopsheet’ın Finder pencerelerinin hangi klasörleri gösterdiğini okumasını sağlar.";
 "Done" = "Bitti";
 "You can open this again from the menu bar icon → Permissions…" = "Bunu menü çubuğu simgesi → İzinler… ile tekrar açabilirsiniz.";
 "Allowed" = "İzin verildi";
@@ -127,10 +127,10 @@
 "Tip: drag folders from Finder into this list to add them." = "İpucu: Eklemek için klasörleri Finder’dan bu listeye sürükleyin.";
 "Finder toolbar:" = "Finder araç çubuğu:";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Düğme Finder araç çubuğunda. Tıklayarak geçerli klasörü Favorilere ekleyebilir, yolunu kopyalayabilir veya son kullanılan ya da favori bir klasöre gidebilirsiniz.";
-"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Finder araç çubuğuna bir FolderJump düğmesi ekler. Tıklayarak geçerli klasörü Favorilere ekleyebilir, yolunu kopyalayabilir veya son kullanılan ya da favori bir klasöre gidebilirsiniz.";
+"Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Finder araç çubuğuna bir Hopsheet düğmesi ekler. Tıklayarak geçerli klasörü Favorilere ekleyebilir, yolunu kopyalayabilir veya son kullanılan ya da favori bir klasöre gidebilirsiniz.";
 "Add to Finder Toolbar" = "Finder Araç Çubuğuna Ekle";
 "Restart Finder to add the button?" = "Düğmeyi eklemek için Finder yeniden başlatılsın mı?";
 "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder araç çubuğunu yalnızca açılırken okur; bu yüzden kapanıp yeniden açılacak. Finder pencereleriniz yeniden açılacak.";
 "Restart Finder" = "Finder’ı Yeniden Başlat";
 "Show in Finder…" = "Finder’da Göster…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "⌘ tuşunu basılı tutup o Finder penceresindeki “FolderJump”ı Finder araç çubuğuna sürükleyin.";
+"Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "⌘ tuşunu basılı tutup o Finder penceresindeki “Hopsheet”ı Finder araç çubuğuna sürükleyin.";

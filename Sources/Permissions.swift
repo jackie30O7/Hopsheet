@@ -1,5 +1,5 @@
-// Permissions.swift — 檢查 FolderJump 需要的兩個權限，並帶使用者打開
-// Permissions.swift — checks the two permissions FolderJump needs and helps grant them
+// Permissions.swift — 檢查 Hopsheet 需要的兩個權限，並帶使用者打開
+// Permissions.swift — checks the two permissions Hopsheet needs and helps grant them
 
 import Cocoa
 import ApplicationServices
@@ -70,16 +70,16 @@ final class PermissionsWindowController: NSObject, NSWindowDelegate {
     private func build() {
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 520, height: 300),
                               styleMask: [.titled, .closable], backing: .buffered, defer: false)
-        window.title = L("FolderJump Permissions")
+        window.title = L("Hopsheet Permissions")
         window.isReleasedWhenClosed = false
         window.delegate = self
 
-        let title = NSTextField(labelWithString: L("FolderJump needs two permissions"))
+        let title = NSTextField(labelWithString: L("Hopsheet needs two permissions"))
         title.font = .boldSystemFont(ofSize: 15)
 
         let accessibilityRow = row(
             name: L("Accessibility"),
-            detail: L("Lets FolderJump see Open/Save dialogs and fill in the folder path."),
+            detail: L("Lets Hopsheet see Open/Save dialogs and fill in the folder path."),
             status: accessibilityStatus, button: accessibilityButton) {
                 // 第一次會跳出系統提示；之後只能到系統設定裡開
                 let options = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
@@ -87,7 +87,7 @@ final class PermissionsWindowController: NSObject, NSWindowDelegate {
             }
         let automationRow = row(
             name: L("Automation → Finder"),
-            detail: L("Lets FolderJump read which folders your Finder windows show."),
+            detail: L("Lets Hopsheet read which folders your Finder windows show."),
             status: automationStatus, button: automationButton) { [weak self] in
                 switch Permissions.automation(askIfNeeded: false) {
                 case .notAsked:

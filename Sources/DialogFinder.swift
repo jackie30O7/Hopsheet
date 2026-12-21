@@ -32,7 +32,7 @@ enum DialogFinder {
         return result
     }
 
-    /// 由前到後列出一般層級的視窗（排除 FolderJump 自己與太小的視窗）
+    /// 由前到後列出一般層級的視窗（排除 Hopsheet 自己與太小的視窗）
     static func frontWindows(max: Int) -> [WindowInfo] {
         let myPid = ProcessInfo.processInfo.processIdentifier
         guard let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements],
@@ -67,7 +67,7 @@ enum DialogFinder {
     // MARK: Gecko（Firefox 系列）的對話框
     // 判斷方式參考 yazi-pick（https://github.com/WANAB3/yazi-pick，MIT，見 THIRD_PARTY_NOTICES.md）：
     // 視窗伺服器看得到的視窗比輔助使用 API 列出的多，多出來的那個就是看不到的對話框。
-    // FolderJump 另外限制只對 Gecko 程式、而且最前面的視窗必須是輔助使用 API 列不出來的那一個，避免誤判。
+    // Hopsheet 另外限制只對 Gecko 程式、而且最前面的視窗必須是輔助使用 API 列不出來的那一個，避免誤判。
 
     private static var geckoCache: [pid_t: Bool] = [:]
 
@@ -176,7 +176,7 @@ enum DialogFinder {
         }
         lines.append(L("Automation → Finder") + ": " + automation)
         if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
-            lines.append(String(format: L("FolderJump version: %@"), version))
+            lines.append(String(format: L("Hopsheet version: %@"), version))
         }
         lines.append("macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)")
         return lines.joined(separator: "\n")

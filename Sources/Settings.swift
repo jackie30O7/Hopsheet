@@ -7,7 +7,7 @@ import ServiceManagement
 
 extension Notification.Name {
     /// 任何設定改變時發出；側邊欄、快捷鍵、設定視窗會各自更新
-    static let folderJumpSettingsChanged = Notification.Name("FolderJumpSettingsChanged")
+    static let hopsheetSettingsChanged = Notification.Name("HopsheetSettingsChanged")
 }
 
 // MARK: - 儲存的設定與資料（UserDefaults）
@@ -25,7 +25,7 @@ enum Store {
 
     /// 通知其他部分「設定變了」
     static func changed() {
-        NotificationCenter.default.post(name: .folderJumpSettingsChanged, object: nil)
+        NotificationCenter.default.post(name: .hopsheetSettingsChanged, object: nil)
     }
 
     // 資料
@@ -43,7 +43,7 @@ enum Store {
         }
     }
 
-    // MARK: 我的最愛的自訂名稱（只改 FolderJump 裡顯示的名稱，不改真正的資料夾）
+    // MARK: 我的最愛的自訂名稱（只改 Hopsheet 裡顯示的名稱，不改真正的資料夾）
 
     private static var favoriteNames: [String: String] {
         get { defaults.dictionary(forKey: "favoriteNames") as? [String: String] ?? [:] }
@@ -297,7 +297,7 @@ enum FavoritesFile {
     }
 
     struct Payload: Codable {
-        var app = "FolderJump"
+        var app = "Hopsheet"
         var version = 1
         /// 匯出那台 Mac 的家目錄，匯入時把它換成這台的家目錄
         var home: String

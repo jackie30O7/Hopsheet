@@ -1,6 +1,6 @@
 // 自動測試：bash Tests/run.sh
 // 只測不需要畫面、權限的部分（設定、我的最愛、快捷鍵、文字切段）。
-// 使用獨立的設定網域，不會動到你正在用的 FolderJump 設定。
+// 使用獨立的設定網域，不會動到你正在用的 Hopsheet 設定。
 
 import Cocoa
 import Carbon

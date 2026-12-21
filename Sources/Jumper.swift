@@ -7,7 +7,7 @@
 //   Copyright (c) 2026 stanczykwyatt — MIT License（全文見 THIRD_PARTY_NOTICES.md）
 // 參考的原始檔：Sources/FolderCore/GoTo.swift、Sources/FolderCore/Jumper.swift、
 //               Sources/RightFolder/Navigator.swift、Sources/RightFolder/AX.swift
-// 調整：併成單一檔案、找不到對話框時退回 FolderJump 原本的剪貼簿做法、套用 FolderJump 的跳轉速度設定。
+// 調整：併成單一檔案、找不到對話框時退回 Hopsheet 原本的剪貼簿做法、套用 Hopsheet 的跳轉速度設定。
 
 import Cocoa
 import Carbon
@@ -16,7 +16,7 @@ import Carbon
 
 @MainActor
 enum AX {
-    /// 等待其他 App 回應的上限；App 當掉時不會拖住 FolderJump
+    /// 等待其他 App 回應的上限；App 當掉時不會拖住 Hopsheet
     static let timeout: Float = 0.3
 
     static func app(_ pid: pid_t) -> AXUIElement {
@@ -183,7 +183,7 @@ enum Keys {
 enum Jumper {
     /// 讓最前面 App 的存檔／開啟視窗跳到 path。
     /// 先用精準做法；這個 App 的對話框輔助使用 API 看不到時（例如部分 Firefox、Java 程式），
-    /// 改用 FolderJump 原本的剪貼簿做法。
+    /// 改用 Hopsheet 原本的剪貼簿做法。
     static func go(to path: String) {
         guard AXIsProcessTrusted() else {
             showPermissionAlert()
@@ -325,7 +325,7 @@ enum Jumper {
         }
     }
 
-    // MARK: 備用做法：⇧⌘G → 全選 → 貼上 → Enter（FolderJump 2.3 的做法）
+    // MARK: 備用做法：⇧⌘G → 全選 → 貼上 → Enter（Hopsheet 2.3 的做法）
 
     private static var busyUntil = Date.distantPast
 
@@ -396,7 +396,7 @@ enum Jumper {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
         alert.messageText = L("Accessibility permission required")
-        alert.informativeText = L("Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again.")
+        alert.informativeText = L("Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again.")
         alert.addButton(withTitle: L("Open Settings"))
         alert.addButton(withTitle: L("Cancel"))
         if alert.runModal() == .alertFirstButtonReturn,

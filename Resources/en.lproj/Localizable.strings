@@ -1,4 +1,4 @@
-/* FolderJump — en */
+/* Hopsheet — en */
 
 "(No history yet)" = "(No history yet)";
 "(No open folders)" = "(No open folders)";
@@ -24,9 +24,9 @@
 "Favorites are kept." = "Favorites are kept.";
 "Finder Windows" = "Finder Windows";
 "Finder windows: %@, error: %@" = "Finder windows: %@, error: %@";
-"FolderJump Diagnostics" = "FolderJump Diagnostics";
-"FolderJump Settings" = "FolderJump Settings";
-"FolderJump version: %@" = "FolderJump version: %@";
+"Hopsheet Diagnostics" = "Hopsheet Diagnostics";
+"Hopsheet Settings" = "Hopsheet Settings";
+"Hopsheet version: %@" = "Hopsheet version: %@";
 "Frontmost windows (front to back):" = "Frontmost windows (front to back):";
 "General" = "General";
 "Include Finder's recent folders" = "Include Finder's recent folders";
@@ -41,9 +41,9 @@
 "Off" = "Off";
 "Open Automation Settings…" = "Open Automation Settings…";
 "Open Settings" = "Open Settings";
-"Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again." = "Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again.";
+"Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again." = "Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again.";
 "Position:" = "Position:";
-"Quit FolderJump" = "Quit FolderJump";
+"Quit Hopsheet" = "Quit Hopsheet";
 "Recent" = "Recent";
 "Recent folders to show:" = "Recent folders to show:";
 "Relaunch Now" = "Relaunch Now";
@@ -107,12 +107,12 @@
 "Recent log:" = "Recent log:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "If something doesn't work, press Copy and paste this where you report the problem.";
 "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥.";
-"FolderJump Permissions" = "FolderJump Permissions";
-"FolderJump needs two permissions" = "FolderJump needs two permissions";
+"Hopsheet Permissions" = "Hopsheet Permissions";
+"Hopsheet needs two permissions" = "Hopsheet needs two permissions";
 "Accessibility" = "Accessibility";
-"Lets FolderJump see Open/Save dialogs and fill in the folder path." = "Lets FolderJump see Open/Save dialogs and fill in the folder path.";
+"Lets Hopsheet see Open/Save dialogs and fill in the folder path." = "Lets Hopsheet see Open/Save dialogs and fill in the folder path.";
 "Automation → Finder" = "Automation → Finder";
-"Lets FolderJump read which folders your Finder windows show." = "Lets FolderJump read which folders your Finder windows show.";
+"Lets Hopsheet read which folders your Finder windows show." = "Lets Hopsheet read which folders your Finder windows show.";
 "Done" = "Done";
 "You can open this again from the menu bar icon → Permissions…" = "You can open this again from the menu bar icon → Permissions…";
 "Allowed" = "Allowed";
@@ -127,10 +127,10 @@
 "Tip: drag folders from Finder into this list to add them." = "Tip: drag folders from Finder into this list to add them.";
 "Finder toolbar:" = "Finder toolbar:";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder.";
-"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder.";
+"Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder.";
 "Add to Finder Toolbar" = "Add to Finder Toolbar";
 "Restart Finder to add the button?" = "Restart Finder to add the button?";
 "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen.";
 "Restart Finder" = "Restart Finder";
 "Show in Finder…" = "Show in Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar.";
+"Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar.";

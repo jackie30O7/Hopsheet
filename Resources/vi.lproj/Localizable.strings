@@ -1,4 +1,4 @@
-/* FolderJump — vi */
+/* Hopsheet — vi */
 
 "(No history yet)" = "(Chưa có lịch sử)";
 "(No open folders)" = "(Không có thư mục nào đang mở)";
@@ -24,9 +24,9 @@
 "Favorites are kept." = "Mục ưa thích sẽ được giữ lại.";
 "Finder Windows" = "Cửa sổ Finder";
 "Finder windows: %@, error: %@" = "Số cửa sổ Finder: %@, lỗi: %@";
-"FolderJump Diagnostics" = "Chẩn đoán FolderJump";
-"FolderJump Settings" = "Cài đặt FolderJump";
-"FolderJump version: %@" = "Phiên bản FolderJump: %@";
+"Hopsheet Diagnostics" = "Chẩn đoán Hopsheet";
+"Hopsheet Settings" = "Cài đặt Hopsheet";
+"Hopsheet version: %@" = "Phiên bản Hopsheet: %@";
 "Frontmost windows (front to back):" = "Các cửa sổ phía trước nhất (từ trước ra sau):";
 "General" = "Chung";
 "Include Finder's recent folders" = "Bao gồm thư mục gần đây của Finder";
@@ -41,9 +41,9 @@
 "Off" = "Tắt";
 "Open Automation Settings…" = "Mở cài đặt Tự động hóa…";
 "Open Settings" = "Mở Cài đặt";
-"Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again." = "Mở Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Trợ năng, bật FolderJump, rồi thử lại.";
+"Open System Settings → Privacy & Security → Accessibility, turn on Hopsheet, then try again." = "Mở Cài đặt hệ thống → Quyền riêng tư & Bảo mật → Trợ năng, bật Hopsheet, rồi thử lại.";
 "Position:" = "Vị trí:";
-"Quit FolderJump" = "Thoát FolderJump";
+"Quit Hopsheet" = "Thoát Hopsheet";
 "Recent" = "Gần đây";
 "Recent folders to show:" = "Số thư mục gần đây hiển thị:";
 "Relaunch Now" = "Mở lại ngay";
@@ -107,12 +107,12 @@
 "Recent log:" = "Nhật ký gần đây:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "Nếu có gì không hoạt động, hãy bấm Sao chép rồi dán vào nơi bạn báo lỗi.";
 "Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "Nhiều ứng dụng đã dùng %@. Đặt làm phím tắt toàn cục sẽ khiến nó ngừng hoạt động trong mọi ứng dụng. Nên thêm ⌃ hoặc ⌥.";
-"FolderJump Permissions" = "Quyền của FolderJump";
-"FolderJump needs two permissions" = "FolderJump cần hai quyền";
+"Hopsheet Permissions" = "Quyền của Hopsheet";
+"Hopsheet needs two permissions" = "Hopsheet cần hai quyền";
 "Accessibility" = "Trợ năng";
-"Lets FolderJump see Open/Save dialogs and fill in the folder path." = "Cho phép FolderJump thấy hộp thoại Mở/Lưu và điền đường dẫn thư mục.";
+"Lets Hopsheet see Open/Save dialogs and fill in the folder path." = "Cho phép Hopsheet thấy hộp thoại Mở/Lưu và điền đường dẫn thư mục.";
 "Automation → Finder" = "Tự động hóa → Finder";
-"Lets FolderJump read which folders your Finder windows show." = "Cho phép FolderJump đọc các thư mục mà cửa sổ Finder đang hiển thị.";
+"Lets Hopsheet read which folders your Finder windows show." = "Cho phép Hopsheet đọc các thư mục mà cửa sổ Finder đang hiển thị.";
 "Done" = "Xong";
 "You can open this again from the menu bar icon → Permissions…" = "Bạn có thể mở lại từ biểu tượng trên thanh menu → Quyền…";
 "Allowed" = "Đã cho phép";
@@ -127,10 +127,10 @@
 "Tip: drag folders from Finder into this list to add them." = "Mẹo: kéo thư mục từ Finder vào danh sách này để thêm.";
 "Finder toolbar:" = "Thanh công cụ Finder:";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Nút đã có trên thanh công cụ Finder. Bấm vào nó để thêm thư mục hiện tại vào Mục ưa thích, sao chép đường dẫn, hoặc đi tới thư mục gần đây hay ưa thích.";
-"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Thêm nút FolderJump vào thanh công cụ Finder. Bấm vào nó để thêm thư mục hiện tại vào Mục ưa thích, sao chép đường dẫn, hoặc đi tới thư mục gần đây hay ưa thích.";
+"Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Thêm nút Hopsheet vào thanh công cụ Finder. Bấm vào nó để thêm thư mục hiện tại vào Mục ưa thích, sao chép đường dẫn, hoặc đi tới thư mục gần đây hay ưa thích.";
 "Add to Finder Toolbar" = "Thêm vào thanh công cụ Finder";
 "Restart Finder to add the button?" = "Khởi động lại Finder để thêm nút?";
 "Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder chỉ đọc thanh công cụ khi khởi động, nên nó sẽ thoát rồi mở lại. Các cửa sổ Finder của bạn sẽ mở lại.";
 "Restart Finder" = "Khởi động lại Finder";
 "Show in Finder…" = "Hiển thị trong Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "Giữ ⌘ và kéo “FolderJump” từ cửa sổ Finder đó vào thanh công cụ Finder.";
+"Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "Giữ ⌘ và kéo “Hopsheet” từ cửa sổ Finder đó vào thanh công cụ Finder.";
