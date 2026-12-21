@@ -16,9 +16,42 @@ enum FinderScript {
     private static let queue = DispatchQueue(label: "app.hopsheet.applescript", qos: .userInitiated)
     private static let log = Logger(subsystem: "app.hopsheet", category: "applescript")
 
-    /// 等結果回來（用在打開選單這類本來就要等的地方）
-    static func runSync(_ source: String) -> Output {
-        queue.sync { execute(source) }
+    /// 等結果回來，但最多等 wait 秒：Finder 很忙（例如正在拷貝到網路磁碟）時不讓畫面卡住。
+    /// 等不到就回傳 nil；之後結果回來時，在主執行緒呼叫 late（如果有給）
+    static func run(_ source: String, waitAtMost wait: TimeInterval,
+                    late: (@MainActor @Sendable (Output) -> Void)? = nil) -> Output? {
+        let box = ResultBox()
+        queue.async {
+            let output = execute(source)
+            if box.finish(output) == false, let late {
+                DispatchQueue.main.async { MainActor.assumeIsolated { late(output) } }
+            }
+        }
+        if box.semaphore.wait(timeout: .now() + wait) == .success { return box.output }
+        if box.giveUp() { return box.output }   // 剛好在放棄的同時完成
+        log.notice("Finder did not answer within \(wait, format: .fixed(precision: 1)) s")
+        return nil
+    }
+
+    /// 背景執行緒和等待的一方之間交換結果（用鎖保護）
+    private final class ResultBox: @unchecked Sendable {
+        let semaphore = DispatchSemaphore(value: 0)
+        private let lock = NSLock()
+        private var waiting = true
+        private(set) var output: Output?
+        /// 背景執行緒完成時呼叫。回傳 true 表示等待的一方還在等
+        func finish(_ value: Output) -> Bool {
+            lock.lock(); defer { lock.unlock() }
+            output = value
+            if waiting { semaphore.signal(); return true }
+            return false
+        }
+        /// 等待的一方放棄時呼叫。回傳 true 表示結果其實已經到了
+        func giveUp() -> Bool {
+            lock.lock(); defer { lock.unlock() }
+            waiting = false
+            return output != nil
+        }
     }
 
     /// 在背景執行，完成後在主執行緒呼叫 done

@@ -100,7 +100,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         Store.repairFavorites()
         var seen = Set<String>()
         local = []
-        let aliased = Store.folderAliases.keys.filter { FileManager.default.fileExists(atPath: $0) }.sorted()
+        let aliased = Store.folderAliases.keys.filter { PathCheck.exists($0) }.sorted()
         for (paths, source) in [(finder, L("Finder Windows")), (Folders.recent(), L("Recent")), (Store.favorites, L("Favorites")), (aliased, L("Aliases"))] {
             for p in paths where seen.insert(p).inserted { local.append(Result(path: p, source: source)) }
         }

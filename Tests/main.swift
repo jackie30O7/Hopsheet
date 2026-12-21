@@ -272,6 +272,29 @@ MainActor.assumeIsolated {
     check("錄在數字鍵盤上的快捷鍵留在數字鍵盤", numpad.currentKeyCode == 83)
 }
 
+// Finder 很忙時不能卡住：用一段要跑 2 秒的 AppleScript 模擬
+MainActor.assumeIsolated {
+    var lateArrived = false
+    let start = Date()
+    let quick = FinderScript.run("delay 2\nreturn \"done\"", waitAtMost: 0.3, late: { output in
+        lateArrived = output.text == "done"
+    })
+    let waited = Date().timeIntervalSince(start)
+    check("Finder 很忙：最多等 0.3 秒就放棄（實際 \(String(format: "%.2f", waited)) 秒）", quick == nil && waited < 0.8)
+    RunLoop.main.run(until: Date().addingTimeInterval(2.5))
+    check("Finder 很忙：晚到的結果之後還是會送回來", lateArrived)
+    let fast = FinderScript.run("return \"hi\"", waitAtMost: 2)
+    check("Finder 正常：等得到結果", fast?.text == "hi")
+}
+// 網路磁碟：/Volumes 底下的路徑在背景檢查，主執行緒不用等
+MainActor.assumeIsolated {
+    let gone = "/Volumes/Hopsheet-Test-Missing-\(UUID().uuidString)/Work"
+    check("網路磁碟：第一次先當作存在，不在主執行緒等", PathCheck.isFolder(gone))
+    RunLoop.main.run(until: Date().addingTimeInterval(1))
+    check("網路磁碟：背景檢查完後知道它不存在", !PathCheck.isFolder(gone))
+    check("本機路徑照常直接檢查", PathCheck.isFolder(NSHomeDirectory()) && !PathCheck.isFolder(NSHomeDirectory() + "/不存在-\(UUID().uuidString)"))
+}
+
 // 資料夾別名
 check("別名用逗號、頓號分開", Store.parseAliases("wk, 工作、 proj ; ") == ["wk", "工作", "proj"])
 check("別名去掉重複（不分大小寫）", Store.parseAliases("WK, wk, Wk") == ["WK"])

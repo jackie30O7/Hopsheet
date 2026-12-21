@@ -112,12 +112,13 @@ enum Store {
     /// 也幫舊版留下、還沒有 bookmark 的我的最愛補上。回傳清單有沒有變。
     private static var bookmarkTried = Set<String>()
 
-    @discardableResult
+    @MainActor @discardableResult
     static func repairFavorites() -> Bool {
         let list = favorites
         let marks = favoriteBookmarks
         var updated = list
-        for (index, path) in list.enumerated() where !FileManager.default.fileExists(atPath: path) {
+        // 網路磁碟上的路徑在背景檢查（PathCheck），斷線時不會卡住
+        for (index, path) in list.enumerated() where !PathCheck.exists(path) {
             guard let data = marks[path], let moved = FavoriteBookmarks.resolve(data),
                   moved != path, !updated.contains(moved) else { continue }
             updated[index] = moved

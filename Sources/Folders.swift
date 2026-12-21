@@ -23,7 +23,15 @@ enum Folders {
         if let cached = lastFinderResult, Date().timeIntervalSince(cached.time) < 1.5 {
             return (cached.paths, cached.error)
         }
-        let result = parseFinderWindows(FinderScript.runSync(finderWindowsScript))
+        // Finder 很忙時最多等 0.6 秒；等不到就先用上一次讀到的，晚到的結果存起來給下次用
+        guard let output = FinderScript.run(finderWindowsScript, waitAtMost: 0.6, late: { output in
+            let result = parseFinderWindows(output)
+            lastFinderResult = (result.0, result.1, Date())
+        }) else {
+            Log.app.notice("Finder is busy; using the last known Finder windows")
+            return (lastFinderResult?.paths ?? [], nil)
+        }
+        let result = parseFinderWindows(output)
         lastFinderResult = (result.0, result.1, Date())
         return result
     }
@@ -119,7 +127,10 @@ enum Folders {
             end tell
         end timeout
         """
-        let output = FinderScript.runSync(source)
+        guard let output = FinderScript.run(source, waitAtMost: 1.0) else {
+            Log.finderClick.notice("AppleScript: Finder is busy")
+            return nil
+        }
         if output.errorNumber != 0 {
             Log.finderClick.notice("AppleScript: Finder front window failed (\(output.errorNumber))")
             return nil
@@ -237,11 +248,47 @@ enum Folders {
         var seen = Set(Store.hiddenRecent)
         var out: [String] = []
         for path in sources {
-            guard isFolder(path), seen.insert(path).inserted else { continue }
+            guard PathCheck.isFolder(path), seen.insert(path).inserted else { continue }
             out.append(path)
             if out.count >= limit { break }
         }
         return out
+    }
+}
+
+/// 檢查資料夾是否存在，但不讓斷線的網路磁碟卡住畫面：/Volumes 底下的路徑在背景檢查，
+/// 主執行緒先用上次的結果（還沒檢查過就先當作存在）
+@MainActor
+enum PathCheck {
+    private static var cache: [String: (exists: Bool, time: Date)] = [:]
+    private static var pending = Set<String>()
+    private static let queue = DispatchQueue(label: "app.hopsheet.pathcheck", qos: .utility)
+
+    nonisolated static func isSlowPath(_ path: String) -> Bool {
+        path.hasPrefix("/Volumes/") || path.hasPrefix("/Network/")
+    }
+
+    static func isFolder(_ path: String) -> Bool {
+        guard isSlowPath(path) else { return Folders.isFolder(path) }
+        if let hit = cache[path], Date().timeIntervalSince(hit.time) < 30 { return hit.exists }
+        if pending.insert(path).inserted {
+            queue.async {
+                var isDir: ObjCBool = false
+                let exists = FileManager.default.fileExists(atPath: path, isDirectory: &isDir) && isDir.boolValue
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated {
+                        pending.remove(path)
+                        cache[path] = (exists, Date())
+                    }
+                }
+            }
+        }
+        return cache[path]?.exists ?? true
+    }
+
+    static func exists(_ path: String) -> Bool {
+        guard isSlowPath(path) else { return FileManager.default.fileExists(atPath: path) }
+        return isFolder(path)
     }
 }
 

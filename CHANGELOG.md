@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.11.2
+
+- Fixed: menus, Search Folders and the Finder toolbar menu could freeze for several seconds while Finder was busy (for example copying to a network drive). Hopsheet now waits at most a moment, uses the Finder windows it read last, and picks up the new answer when Finder replies.
+- Fixed: a recent or favorite folder on a network drive that had disconnected could make the sidebar and menus hang. Folders under /Volumes are now checked in the background.
+
 ## 4.11.1
 
 - Fixed: with French, Belgian, Czech, Slovak or Lithuanian keyboard layouts, the number keys 1–9 in the shortcut menu and the Finder toolbar menu did nothing (only the numeric keypad worked), and a shortcut with a number could move to the numeric keypad.
@@ -117,6 +122,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.11.2
+
+- 修正：Finder 很忙時（例如正在拷貝到網路磁碟），選單、搜尋資料夾和 Finder 工具列選單可能卡住好幾秒。現在 Hopsheet 只會稍等一下，先用上一次讀到的 Finder 視窗，Finder 回應後再更新。
+- 修正：最近使用或我的最愛裡有已斷線的網路磁碟資料夾時，側邊欄和選單可能卡住。現在 /Volumes 底下的資料夾會在背景檢查。
 
 ## 4.11.1
 
