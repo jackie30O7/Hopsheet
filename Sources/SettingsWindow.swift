@@ -336,6 +336,7 @@ final class SettingsWindowController: NSObject {
                 DispatchQueue.main.async { Store.changed() }
             }
             remove.setContentCompressionResistancePriority(.required, for: .horizontal)
+            remove.setContentHuggingPriority(.required, for: .horizontal)
 
             // 調整順序：側邊欄與選單裡的我的最愛也照這個順序
             let up = symbolButton("chevron.up", L("Move Up")) { Self.moveFavorite(path, by: -1) }
@@ -347,7 +348,7 @@ final class SettingsWindowController: NSObject {
             line.orientation = .horizontal
             line.spacing = 8
             line.setHuggingPriority(.defaultLow, for: .horizontal)
-            text.setHuggingPriority(.defaultLow, for: .horizontal)
+            text.setHuggingPriority(.init(1), for: .horizontal)
             list.addArrangedSubview(line)
             line.widthAnchor.constraint(equalTo: list.widthAnchor).isActive = true
         }
@@ -370,6 +371,8 @@ final class SettingsWindowController: NSObject {
         button.bezelStyle = .accessoryBarAction
         button.toolTip = label
         button.setContentCompressionResistancePriority(.required, for: .horizontal)
+        button.setContentHuggingPriority(.required, for: .horizontal)
+        button.widthAnchor.constraint(equalToConstant: 32).isActive = true
         bind(button) { _ in handler() }
         return button
     }
