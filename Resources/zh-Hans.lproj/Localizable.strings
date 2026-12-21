@@ -183,3 +183,9 @@
 "See what changed in this version on GitHub." = "到 GitHub 看看这一版改了什么。";
 "What's New" = "新功能";
 "OK" = "好";
+"Search Folders" = "搜索文件夹";
+"Search Folders…" = "搜索文件夹…";
+"Type part of a folder name" = "输入文件夹名称的一部分";
+"Searching…" = "正在搜索…";
+"No folders found" = "找不到文件夹";
+"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return：跳过去 · ⌥Return：在访达中打开 · Esc：关闭";

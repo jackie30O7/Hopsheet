@@ -183,3 +183,9 @@
 "See what changed in this version on GitHub." = "Consulta en GitHub qué cambió en esta versión.";
 "What's New" = "Novedades";
 "OK" = "Aceptar";
+"Search Folders" = "Buscar carpetas";
+"Search Folders…" = "Buscar carpetas…";
+"Type part of a folder name" = "Escribe parte del nombre de una carpeta";
+"Searching…" = "Buscando…";
+"No folders found" = "No se encontraron carpetas";
+"Return: jump · ⌥Return: open in Finder · Esc: close" = "Retorno: ir · ⌥Retorno: abrir en el Finder · Esc: cerrar";

@@ -183,3 +183,9 @@
 "See what changed in this version on GitHub." = "אפשר לראות ב־GitHub מה השתנה בגרסה הזו.";
 "What's New" = "מה חדש";
 "OK" = "אישור";
+"Search Folders" = "חיפוש תיקיות";
+"Search Folders…" = "חיפוש תיקיות…";
+"Type part of a folder name" = "יש להקליד חלק משם התיקייה";
+"Searching…" = "מחפש…";
+"No folders found" = "לא נמצאו תיקיות";
+"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: מעבר · ⌥Return: פתיחה ב־Finder · Esc: סגירה";

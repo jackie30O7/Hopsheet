@@ -183,3 +183,9 @@
 "See what changed in this version on GitHub." = "See what changed in this version on GitHub.";
 "What's New" = "What's New";
 "OK" = "OK";
+"Search Folders" = "Search Folders";
+"Search Folders…" = "Search Folders…";
+"Type part of a folder name" = "Type part of a folder name";
+"Searching…" = "Searching…";
+"No folders found" = "No folders found";
+"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: jump · ⌥Return: open in Finder · Esc: close";

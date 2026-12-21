@@ -183,3 +183,9 @@
 "See what changed in this version on GitHub." = "Посмотрите на GitHub, что изменилось в этой версии.";
 "What's New" = "Что нового";
 "OK" = "ОК";
+"Search Folders" = "Поиск папок";
+"Search Folders…" = "Поиск папок…";
+"Type part of a folder name" = "Введите часть имени папки";
+"Searching…" = "Поиск…";
+"No folders found" = "Папки не найдены";
+"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: перейти · ⌥Return: открыть в Finder · Esc: закрыть";

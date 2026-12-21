@@ -42,6 +42,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var sidebar: SidebarController!
     private var settingsWindow: SettingsWindowController?
     private var permissionsWindow: PermissionsWindowController?
+    private var search: FolderSearchController?
+    private var dialogBeforeMenu = false            // 打開選單前，前面有沒有存檔／開啟視窗
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Migration.run()        // 舊名 FolderJump 的設定搬過來（只做一次）
@@ -207,6 +209,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // 按快捷鍵：在滑鼠位置跳出資料夾清單
     func showPopupMenu() {
         targetApp = currentFrontApp()
+        dialogBeforeMenu = DialogFinder.currentDialogFrame() != nil
         let menu = NSMenu()
         addFolderItems(to: menu)
         // 前 9 個資料夾可以直接按 1–9 選
@@ -221,7 +224,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 menu.items[next].keyEquivalentModifierMask = .option
             }
         }
+        // 最上面：搜尋資料夾（按 F）
+        let searchItem = ClosureMenuItem(title: L("Search Folders…")) { [weak self] in self?.openSearch() }
+        searchItem.keyEquivalent = "f"
+        searchItem.keyEquivalentModifierMask = []
+        menu.insertItem(searchItem, at: 0)
+        if menu.numberOfItems > 1 { menu.insertItem(.separator(), at: 1) }
         present(menu, returnTo: targetApp)
+    }
+
+    /// 搜尋資料夾視窗。選好之後：前面有存檔視窗就跳過去，沒有就在 Finder 打開
+    func openSearch() {
+        let app = targetApp
+        let hadDialog = dialogBeforeMenu
+        search?.onFinish = nil
+        let parked = NSApp.windows.filter { $0.isVisible && !($0 is NSPanel) }
+        parked.forEach { $0.orderOut(nil) }
+        NSApp.activate(ignoringOtherApps: true)
+        let controller = FolderSearchController()
+        controller.onFinish = { [weak self] path, openInFinder in
+            self?.search = nil
+            if !parked.isEmpty { self?.putBack(parked, behind: app) }
+            guard let path else { app?.activate(options: []); return }
+            if openInFinder || !hadDialog {
+                NSWorkspace.shared.open(URL(fileURLWithPath: path))
+                return
+            }
+            app?.activate(options: [])
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { Jumper.go(to: path) }
+        }
+        search = controller
+        controller.show()
     }
 
     /// 在滑鼠位置跳出選單。跳出選單要先讓 Hopsheet 變成作用中，這會把開著的設定視窗一起帶到前面，
@@ -255,7 +288,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // 點選單列圖示：每次打開都重新整理
     func menuNeedsUpdate(_ menu: NSMenu) {
         targetApp = currentFrontApp()
+        dialogBeforeMenu = DialogFinder.currentDialogFrame() != nil
         menu.removeAllItems()
+        menu.addItem(ClosureMenuItem(title: L("Search Folders…")) { [weak self] in self?.openSearch() })
+        menu.addItem(.separator())
         addFolderItems(to: menu)
         menu.addItem(.separator())
 

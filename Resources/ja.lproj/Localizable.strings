@@ -183,3 +183,9 @@
 "See what changed in this version on GitHub." = "このバージョンの変更点を GitHub で確認できます。";
 "What's New" = "新機能";
 "OK" = "OK";
+"Search Folders" = "フォルダを検索";
+"Search Folders…" = "フォルダを検索…";
+"Type part of a folder name" = "フォルダ名の一部を入力";
+"Searching…" = "検索中…";
+"No folders found" = "フォルダが見つかりません";
+"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return：移動 · ⌥Return：Finder で開く · Esc：閉じる";

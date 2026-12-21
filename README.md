@@ -12,6 +12,7 @@
 
 ## Features
 
+- **Search Folders** — type part of a folder name to find it in Finder windows, Recent, Favorites or anywhere Spotlight knows about, then press Return to jump there (press F in the shortcut menu).
 - **Sidebar that follows the dialog** — appears beside any Open/Save/Download dialog and moves with it.
   - **Finder Windows** — every folder open in Finder
   - **Recent** — folders you jumped to or saved into, plus Finder's recent folders

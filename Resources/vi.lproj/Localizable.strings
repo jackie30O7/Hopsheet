@@ -183,3 +183,9 @@
 "See what changed in this version on GitHub." = "Xem những thay đổi của phiên bản này trên GitHub.";
 "What's New" = "Có gì mới";
 "OK" = "OK";
+"Search Folders" = "Tìm thư mục";
+"Search Folders…" = "Tìm thư mục…";
+"Type part of a folder name" = "Nhập một phần tên thư mục";
+"Searching…" = "Đang tìm…";
+"No folders found" = "Không tìm thấy thư mục";
+"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: chuyển đến · ⌥Return: mở trong Finder · Esc: đóng";

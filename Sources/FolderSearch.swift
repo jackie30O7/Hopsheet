@@ -1,0 +1,250 @@
+// FolderSearch.swift — 搜尋資料夾：輸入名稱的一部分，從 Finder 視窗、最近使用、我的最愛和 Spotlight 找出資料夾。
+// ↑↓ 選擇，Return 跳過去（沒有存檔視窗時在 Finder 打開），⌥Return 在 Finder 打開，Esc 關閉。
+// FolderSearch.swift — type part of a folder name to find it among Finder windows, Recent, Favorites
+// and Spotlight. ↑↓ select, Return jumps (or opens in Finder when no dialog is up), ⌥Return opens in Finder.
+import AppKit
+
+@MainActor
+final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableViewDataSource, NSTableViewDelegate, NSWindowDelegate {
+    struct Result: Equatable { let path: String; let source: String }
+
+    /// path, openInFinder；nil 代表取消
+    var onFinish: ((String?, Bool) -> Void)?
+
+    private let panel: NSPanel
+    private let field = NSSearchField()
+    private let table = NSTableView()
+    private let status = NSTextField(labelWithString: "")
+    private var local: [Result] = []          // 打開時讀一次的 Finder 視窗、最近使用、我的最愛
+    private var results: [Result] = []
+    private var query: NSMetadataQuery?
+    private var pending: DispatchWorkItem?
+    private var finished = false
+
+    static let maxSpotlight = 40
+
+    override init() {
+        panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 560, height: 380),
+                        styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)
+        super.init()
+        panel.title = L("Search Folders")
+        panel.titlebarAppearsTransparent = true
+        panel.isFloatingPanel = true
+        panel.level = .modalPanel
+        panel.hidesOnDeactivate = false
+        panel.isReleasedWhenClosed = false
+        panel.delegate = self
+
+        field.placeholderString = L("Type part of a folder name")
+        field.font = .systemFont(ofSize: 18)
+        field.delegate = self
+        field.sendsSearchStringImmediately = true
+        field.translatesAutoresizingMaskIntoConstraints = false
+
+        let column = NSTableColumn(identifier: .init("folder"))
+        table.addTableColumn(column)
+        table.headerView = nil
+        table.rowHeight = 40
+        table.style = .plain
+        table.dataSource = self
+        table.delegate = self
+        table.target = self
+        table.doubleAction = #selector(doubleClicked)
+        let scroll = NSScrollView()
+        scroll.documentView = table
+        scroll.hasVerticalScroller = true
+        scroll.drawsBackground = false
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+
+        status.font = .systemFont(ofSize: 11)
+        status.textColor = .secondaryLabelColor
+        status.lineBreakMode = .byTruncatingTail
+        status.translatesAutoresizingMaskIntoConstraints = false
+
+        let content = panel.contentView!
+        content.addSubview(field); content.addSubview(scroll); content.addSubview(status)
+        NSLayoutConstraint.activate([
+            field.topAnchor.constraint(equalTo: content.topAnchor, constant: 34),
+            field.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 16),
+            field.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -16),
+            scroll.topAnchor.constraint(equalTo: field.bottomAnchor, constant: 10),
+            scroll.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 8),
+            scroll.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -8),
+            status.topAnchor.constraint(equalTo: scroll.bottomAnchor, constant: 6),
+            status.leadingAnchor.constraint(equalTo: content.leadingAnchor, constant: 16),
+            status.trailingAnchor.constraint(equalTo: content.trailingAnchor, constant: -16),
+            status.bottomAnchor.constraint(equalTo: content.bottomAnchor, constant: -10),
+        ])
+    }
+
+    func show() {
+        let (finder, _) = Folders.finderWindows()
+        Store.repairFavorites()
+        var seen = Set<String>()
+        local = []
+        for (paths, source) in [(finder, L("Finder Windows")), (Folders.recent(), L("Recent")), (Store.favorites, L("Favorites"))] {
+            for p in paths where seen.insert(p).inserted { local.append(Result(path: p, source: source)) }
+        }
+        update(spotlight: [])
+        panel.center()
+        panel.makeKeyAndOrderFront(nil)
+        panel.makeFirstResponder(field)
+    }
+
+    // MARK: 搜尋
+
+    func controlTextDidChange(_ obj: Notification) {
+        pending?.cancel()
+        let work = DispatchWorkItem { [weak self] in self?.runSearch() }
+        pending = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15, execute: work)
+        update(spotlight: [])
+    }
+
+    private var text: String { field.stringValue.trimmingCharacters(in: .whitespaces) }
+
+    /// 名稱或路徑包含輸入的文字（不分大小寫、全半形與重音）
+    nonisolated static func matches(_ path: String, name: String, query: String) -> Bool {
+        let q = query.trimmingCharacters(in: .whitespaces)
+        if q.isEmpty { return true }
+        let opts: String.CompareOptions = [.caseInsensitive, .diacriticInsensitive, .widthInsensitive]
+        return name.range(of: q, options: opts) != nil || path.range(of: q, options: opts) != nil
+    }
+
+    /// Spotlight 結果要排除的位置：隱藏資料夾、資源庫、App 這類套件裡面
+    nonisolated static func isNoise(_ path: String) -> Bool {
+        let parts = path.split(separator: "/")
+        if parts.contains(where: { $0.hasPrefix(".") }) { return true }
+        if parts.contains(where: { $0.hasSuffix(".app") || $0.hasSuffix(".bundle") || $0.hasSuffix(".framework") }) { return true }
+        if path.hasPrefix(NSHomeDirectory() + "/Library/") || path.hasPrefix("/System/") || path.hasPrefix("/Library/") { return true }
+        return false
+    }
+
+    private func runSearch() {
+        query?.stop()
+        query = nil
+        let q = text
+        guard q.count >= 2 else { update(spotlight: []); return }
+        let mq = NSMetadataQuery()
+        mq.predicate = NSPredicate(format: "kMDItemContentTypeTree == 'public.folder' && kMDItemFSName LIKE[cd] %@", "*\(q)*")
+        mq.searchScopes = [NSMetadataQueryUserHomeScope, NSMetadataQueryLocalComputerScope]
+        NotificationCenter.default.addObserver(self, selector: #selector(queryFinished(_:)), name: .NSMetadataQueryDidFinishGathering, object: mq)
+        query = mq
+        status.stringValue = L("Searching…")
+        mq.start()
+    }
+
+    @objc private func queryFinished(_ note: Notification) {
+        guard let mq = note.object as? NSMetadataQuery, mq === query else { return }
+        mq.disableUpdates()
+        var found: [String] = []
+        for i in 0..<mq.resultCount {
+            guard let item = mq.result(at: i) as? NSMetadataItem,
+                  let path = item.value(forAttribute: NSMetadataItemPathKey) as? String,
+                  !Self.isNoise(path) else { continue }
+            found.append(path)
+            if found.count >= 400 { break }
+        }
+        mq.stop()
+        // 名稱越短（越接近輸入的字）、路徑越淺的排越前面
+        found.sort {
+            let a = ($0 as NSString).lastPathComponent.count, b = ($1 as NSString).lastPathComponent.count
+            return a != b ? a < b : $0.split(separator: "/").count < $1.split(separator: "/").count
+        }
+        update(spotlight: Array(found.prefix(Self.maxSpotlight)))
+    }
+
+    private func update(spotlight: [String]) {
+        let q = text
+        var list = local.filter { Self.matches($0.path, name: Store.displayName(for: $0.path), query: q) }
+        let known = Set(list.map(\.path))
+        list += spotlight.filter { !known.contains($0) }.map { Result(path: $0, source: "Spotlight") }
+        results = list
+        table.reloadData()
+        if !results.isEmpty { table.selectRowIndexes([0], byExtendingSelection: false); table.scrollRowToVisible(0) }
+        if q.count >= 2 && query != nil && spotlight.isEmpty && (query?.isGathering ?? false) {
+            status.stringValue = L("Searching…")
+        } else if results.isEmpty {
+            status.stringValue = q.isEmpty ? L("Type part of a folder name") : L("No folders found")
+        } else {
+            status.stringValue = L("Return: jump · ⌥Return: open in Finder · Esc: close")
+        }
+    }
+
+    // MARK: 鍵盤
+
+    func control(_ control: NSControl, textView: NSTextView, doCommandBy selector: Selector) -> Bool {
+        switch selector {
+        case #selector(NSResponder.moveDown(_:)): move(1); return true
+        case #selector(NSResponder.moveUp(_:)): move(-1); return true
+        case #selector(NSResponder.insertNewline(_:)):
+            choose(openInFinder: NSEvent.modifierFlags.contains(.option)); return true
+        case #selector(NSResponder.cancelOperation(_:)): finish(nil, false); return true
+        default: return false
+        }
+    }
+
+    private func move(_ delta: Int) {
+        guard !results.isEmpty else { return }
+        let row = min(max(table.selectedRow + delta, 0), results.count - 1)
+        table.selectRowIndexes([row], byExtendingSelection: false)
+        table.scrollRowToVisible(row)
+    }
+
+    @objc private func doubleClicked() { choose(openInFinder: NSEvent.modifierFlags.contains(.option)) }
+
+    private func choose(openInFinder: Bool) {
+        let row = table.selectedRow
+        guard row >= 0, row < results.count else { NSSound.beep(); return }
+        finish(results[row].path, openInFinder)
+    }
+
+    private func finish(_ path: String?, _ openInFinder: Bool) {
+        guard !finished else { return }
+        finished = true
+        query?.stop()
+        NotificationCenter.default.removeObserver(self)
+        panel.orderOut(nil)
+        onFinish?(path, openInFinder)
+    }
+
+    func windowWillClose(_ notification: Notification) { finish(nil, false) }
+
+    // MARK: 表格
+
+    func numberOfRows(in tableView: NSTableView) -> Int { results.count }
+
+    func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
+        let r = results[row]
+        let cell = NSTableCellView()
+        let icon = NSImageView(image: NSWorkspace.shared.icon(forFile: r.path))
+        icon.imageScaling = .scaleProportionallyUpOrDown
+        let name = NSTextField(labelWithString: Store.displayName(for: r.path))
+        name.font = .systemFont(ofSize: 13, weight: .medium)
+        name.lineBreakMode = .byTruncatingTail
+        let path = NSTextField(labelWithString: (r.path as NSString).abbreviatingWithTildeInPath)
+        path.font = .systemFont(ofSize: 11)
+        path.textColor = .secondaryLabelColor
+        path.lineBreakMode = .byTruncatingMiddle
+        let source = NSTextField(labelWithString: r.source)
+        source.font = .systemFont(ofSize: 10)
+        source.textColor = .tertiaryLabelColor
+        source.alignment = .right
+        source.setContentCompressionResistancePriority(.required, for: .horizontal)
+        for v in [icon, name, path, source] { v.translatesAutoresizingMaskIntoConstraints = false; cell.addSubview(v) }
+        NSLayoutConstraint.activate([
+            icon.leadingAnchor.constraint(equalTo: cell.leadingAnchor, constant: 8),
+            icon.centerYAnchor.constraint(equalTo: cell.centerYAnchor),
+            icon.widthAnchor.constraint(equalToConstant: 28), icon.heightAnchor.constraint(equalToConstant: 28),
+            name.leadingAnchor.constraint(equalTo: icon.trailingAnchor, constant: 8),
+            name.topAnchor.constraint(equalTo: cell.topAnchor, constant: 3),
+            name.trailingAnchor.constraint(lessThanOrEqualTo: source.leadingAnchor, constant: -8),
+            path.leadingAnchor.constraint(equalTo: name.leadingAnchor),
+            path.topAnchor.constraint(equalTo: name.bottomAnchor, constant: 1),
+            path.trailingAnchor.constraint(equalTo: cell.trailingAnchor, constant: -8),
+            source.trailingAnchor.constraint(equalTo: cell.trailingAnchor, constant: -8),
+            source.centerYAnchor.constraint(equalTo: name.centerYAnchor),
+        ])
+        return cell
+    }
+}

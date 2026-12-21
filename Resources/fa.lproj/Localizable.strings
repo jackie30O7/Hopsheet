@@ -183,3 +183,9 @@
 "See what changed in this version on GitHub." = "تغییرات این نسخه را در GitHub ببینید.";
 "What's New" = "تازه‌ها";
 "OK" = "تأیید";
+"Search Folders" = "جستجوی پوشه‌ها";
+"Search Folders…" = "جستجوی پوشه‌ها…";
+"Type part of a folder name" = "بخشی از نام پوشه را تایپ کنید";
+"Searching…" = "در حال جستجو…";
+"No folders found" = "پوشه‌ای پیدا نشد";
+"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: رفتن · ⌥Return: باز کردن در Finder · Esc: بستن";

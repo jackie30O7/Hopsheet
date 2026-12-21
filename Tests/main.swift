@@ -138,5 +138,17 @@ check("4.3.1 不比 4.3.1 新", !Updater.isNewer("4.3.1", than: "4.3.1"))
 check("4.3 和 4.3.0 一樣", !Updater.isNewer("4.3", than: "4.3.0"))
 check("4.3.0 不比 4.3.1 新", !Updater.isNewer("4.3.0", than: "4.3.1"))
 
+// 搜尋資料夾
+check("搜尋不分大小寫", FolderSearchController.matches("/x/Projects", name: "Projects", query: "proj"))
+check("搜尋比對路徑", FolderSearchController.matches("/Users/a/Work/2026", name: "2026", query: "work"))
+check("搜尋忽略全形", FolderSearchController.matches("/x/ABC", name: "ABC", query: "ＡＢ"))
+check("搜尋中文", FolderSearchController.matches("/x/家庭照片", name: "家庭照片", query: "照片"))
+check("不相符就不列出", !FolderSearchController.matches("/x/Music", name: "Music", query: "photo"))
+check("空白查詢列出全部", FolderSearchController.matches("/x/Music", name: "Music", query: "  "))
+check("隱藏資料夾不列出", FolderSearchController.isNoise("/Users/a/.cache/stuff"))
+check("App 裡面不列出", FolderSearchController.isNoise("/Applications/Safari.app/Contents"))
+check("資源庫不列出", FolderSearchController.isNoise(NSHomeDirectory() + "/Library/Caches"))
+check("一般資料夾會列出", !FolderSearchController.isNoise(NSHomeDirectory() + "/Documents/Work"))
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

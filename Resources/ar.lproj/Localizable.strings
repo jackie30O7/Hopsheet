@@ -183,3 +183,9 @@
 "See what changed in this version on GitHub." = "اطّلع على GitHub على ما تغيّر في هذا الإصدار.";
 "What's New" = "ما الجديد";
 "OK" = "حسنًا";
+"Search Folders" = "البحث عن مجلدات";
+"Search Folders…" = "البحث عن مجلدات…";
+"Type part of a folder name" = "اكتب جزءًا من اسم المجلد";
+"Searching…" = "جارٍ البحث…";
+"No folders found" = "لم يُعثر على مجلدات";
+"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: انتقال · ⌥Return: فتح في Finder · Esc: إغلاق";

@@ -4,6 +4,9 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.6.0
+- New: **Search Folders**. Press F in the shortcut menu (or pick it from the menu bar), type part of a folder name and press Return. It searches Finder windows, Recent, Favorites and Spotlight; the dialog jumps there, or the folder opens in Finder when no dialog is open. ⌥Return always opens it in Finder.
+
 ## 4.5.0
 - Downloading an update shows a window with a progress bar and a Cancel button.
 - After an update, Hopsheet tells you its new version and links to what changed.
@@ -54,6 +57,9 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.6.0
+- 新增**搜尋資料夾**：在快捷鍵選單按 F（或從選單列選），輸入資料夾名稱的一部分再按 Return。會從 Finder 視窗、最近使用、我的最愛和 Spotlight 裡找；有存檔視窗就跳過去，沒有的話在 Finder 打開。⌥Return 一律在 Finder 打開。
 
 ## 4.5.0
 - 下載更新時會顯示進度條視窗，也可以取消。

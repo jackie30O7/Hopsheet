@@ -183,3 +183,9 @@
 "See what changed in this version on GitHub." = "Lihat perubahan di versi ini di GitHub.";
 "What's New" = "Yang Baru";
 "OK" = "OK";
+"Search Folders" = "Cari Folder";
+"Search Folders…" = "Cari Folder…";
+"Type part of a folder name" = "Ketik sebagian nama folder";
+"Searching…" = "Mencari…";
+"No folders found" = "Folder tidak ditemukan";
+"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: lompat · ⌥Return: buka di Finder · Esc: tutup";

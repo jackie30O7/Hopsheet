@@ -183,3 +183,9 @@
 "See what changed in this version on GitHub." = "GitHub पर देखें कि इस संस्करण में क्या बदला।";
 "What's New" = "नया क्या है";
 "OK" = "ठीक है";
+"Search Folders" = "फ़ोल्डर खोजें";
+"Search Folders…" = "फ़ोल्डर खोजें…";
+"Type part of a folder name" = "फ़ोल्डर के नाम का कुछ हिस्सा टाइप करें";
+"Searching…" = "खोजा जा रहा है…";
+"No folders found" = "कोई फ़ोल्डर नहीं मिला";
+"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: वहाँ जाएँ · ⌥Return: Finder में खोलें · Esc: बंद करें";
