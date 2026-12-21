@@ -17,6 +17,7 @@ It covers the one feature many people bought [Default Folder X](https://www.stcl
   - **Recent** — folders you jumped to, plus Finder's own recent folders
   - **Favorites** — folders you pin yourself
 - **Right-click any folder** to add it to or remove it from Favorites, or show it in Finder.
+- **Finder toolbar button:** click **Settings… → General → Show Toolbar Button in Finder…**, then hold ⌘ and drag “FolderJump” into the Finder toolbar. Clicking it shows a menu next to the pointer: add the current folder to Favorites (or remove it), copy its path, or make that Finder window go to a favorite or recent folder (1–9 pick the first nine). The button is a tiny helper app that FolderJump keeps in `~/Library/Application Support/FolderJump/`, so it keeps working after FolderJump is updated.
 - **Drag folders from Finder into the list in Settings… → Favorites** to add them. You can also drop them on the menu bar icon (it shows a checkmark when they're added, a star if they already were), but stop on the icon itself: pushing against the top edge of the screen opens Mission Control.
 - **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the mouse pointer.
 - **Jump to Finder window shortcut** (off by default, set it in **Settings… → General**): sends the Open/Save dialog in front straight to the frontmost Finder window, with no menu.

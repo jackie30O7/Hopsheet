@@ -125,3 +125,6 @@
 "Permissions…" = "İzinler…";
 "Added to Favorites" = "Favorilere eklendi";
 "Tip: drag folders from Finder into this list to add them." = "İpucu: Eklemek için klasörleri Finder’dan bu listeye sürükleyin.";
+"Finder toolbar:" = "Finder araç çubuğu:";
+"Show Toolbar Button in Finder…" = "Araç Çubuğu Düğmesini Finder’da Göster…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "⌘ tuşunu basılı tutup o Finder penceresindeki “FolderJump”ı Finder araç çubuğuna sürükleyin. Tıklayarak geçerli klasörü Favorilere ekleyebilir, yolunu kopyalayabilir veya son kullanılan ya da favori bir klasöre gidebilirsiniz.";

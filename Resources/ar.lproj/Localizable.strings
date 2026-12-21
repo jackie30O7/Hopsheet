@@ -125,3 +125,6 @@
 "Permissions…" = "الأذونات…";
 "Added to Favorites" = "تمت الإضافة إلى المفضلة";
 "Tip: drag folders from Finder into this list to add them." = "تلميح: اسحب المجلدات من Finder إلى هذه القائمة لإضافتها.";
+"Finder toolbar:" = "شريط أدوات Finder:";
+"Show Toolbar Button in Finder…" = "إظهار زر شريط الأدوات في Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "اضغط مع الاستمرار على ⌘ واسحب ”FolderJump“ من نافذة Finder تلك إلى شريط أدوات Finder. انقر عليه لإضافة المجلد الحالي إلى المفضلة أو نسخ مساره أو الانتقال إلى مجلد حديث أو مفضل.";

@@ -125,3 +125,6 @@
 "Permissions…" = "Permissions…";
 "Added to Favorites" = "Added to Favorites";
 "Tip: drag folders from Finder into this list to add them." = "Tip: drag folders from Finder into this list to add them.";
+"Finder toolbar:" = "Finder toolbar:";
+"Show Toolbar Button in Finder…" = "Show Toolbar Button in Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder.";

@@ -125,3 +125,6 @@
 "Permissions…" = "アクセス許可…";
 "Added to Favorites" = "お気に入りに追加しました";
 "Tip: drag folders from Finder into this list to add them." = "ヒント：Finder からフォルダをこのリストにドラッグすると追加できます。";
+"Finder toolbar:" = "Finder ツールバー：";
+"Show Toolbar Button in Finder…" = "ツールバーボタンを Finder で表示…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "⌘ キーを押しながら、その Finder ウインドウの「FolderJump」を Finder のツールバーへドラッグします。クリックすると、現在のフォルダをお気に入りに追加したり、パスをコピーしたり、最近使ったフォルダやお気に入りへ移動したりできます。";

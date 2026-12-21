@@ -125,3 +125,6 @@
 "Permissions…" = "權限…";
 "Added to Favorites" = "已加入我的最愛";
 "Tip: drag folders from Finder into this list to add them." = "小技巧：把 Finder 裡的資料夾拖進這個清單，就會加入我的最愛。";
+"Finder toolbar:" = "Finder 工具列：";
+"Show Toolbar Button in Finder…" = "在 Finder 中顯示工具列按鈕…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "按住 ⌘，把那個 Finder 視窗裡的「FolderJump」拖進 Finder 工具列。點它就能把目前的資料夾加入我的最愛、拷貝路徑，或跳到最近使用、我的最愛的資料夾。";

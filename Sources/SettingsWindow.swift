@@ -52,7 +52,7 @@ final class SettingsWindowController: NSObject {
     private var startFoldersList: NSStackView?
 
     private let windowWidth: CGFloat = 540
-    private let windowHeight: CGFloat = 540
+    private let windowHeight: CGFloat = 600
 
     override init() {
         super.init()
@@ -219,6 +219,13 @@ final class SettingsWindowController: NSObject {
         }
         let shortcut = row([recorder, reset])
 
+        // Finder 工具列按鈕：打開放小 App 的資料夾，讓使用者按住 ⌘ 拖進工具列
+        let toolbarButton = button(L("Show Toolbar Button in Finder…")) {
+            FinderToolbar.installHelper()
+            NSWorkspace.shared.activateFileViewerSelecting([FinderToolbar.installedHelper])
+        }
+        let toolbarNote = note(L("Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder."))
+
         return grid([
             [label(L("Language:")), language],
             [empty(), relaunchNote],
@@ -230,7 +237,10 @@ final class SettingsWindowController: NSObject {
             [empty(), shortcutNote],
             [empty(), spacer()],
             [label(L("Jump to Finder window:")), finderRecorder],
-            [empty(), finderNote]
+            [empty(), finderNote],
+            [empty(), spacer()],
+            [label(L("Finder toolbar:")), toolbarButton],
+            [empty(), toolbarNote]
         ])
     }
 

@@ -125,3 +125,6 @@
 "Permissions…" = "Permisos…";
 "Added to Favorites" = "Añadido a Favoritos";
 "Tip: drag folders from Finder into this list to add them." = "Consejo: arrastra carpetas desde el Finder a esta lista para añadirlas.";
+"Finder toolbar:" = "Barra de herramientas del Finder:";
+"Show Toolbar Button in Finder…" = "Mostrar el botón de la barra de herramientas en el Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Mantén pulsada ⌘ y arrastra “FolderJump” desde esa ventana del Finder a la barra de herramientas del Finder. Haz clic en él para añadir la carpeta actual a Favoritos, copiar su ruta o ir a una carpeta reciente o favorita.";

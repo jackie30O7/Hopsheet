@@ -45,6 +45,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         Localization.apply()   // 套用設定中選的語言
+        FinderToolbar.installHelper()
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let img = NSImage(systemSymbolName: "folder", accessibilityDescription: "FolderJump") {
@@ -77,6 +78,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
             if !Permissions.allGranted { self?.openPermissions() }
         }
+    }
+
+    // folderjump://finder-toolbar：Finder 工具列按鈕被點了
+    func application(_ application: NSApplication, open urls: [URL]) {
+        for url in urls where url.scheme == "folderjump" && url.host == FinderToolbar.urlHost {
+            showFinderToolbarMenu()
+        }
+    }
+
+    /// 在滑鼠旁跳出 Finder 工具列選單
+    func showFinderToolbarMenu() {
+        let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first
+        targetApp = finder
+        present(FinderToolbar.menu(target: self), returnTo: finder)
     }
 
     // 再次打開 App（例如在「應用程式」裡雙擊）時，顯示設定視窗
@@ -188,15 +203,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 menu.items[next].keyEquivalentModifierMask = .option
             }
         }
-        // 跳出選單要先讓 FolderJump 變成作用中，這會把開著的設定視窗一起帶到前面。
-        // 所以先把它們暫時收起來，選單關掉後再放回原本那個 App 的視窗後面
+        present(menu, returnTo: targetApp)
+    }
+
+    /// 在滑鼠位置跳出選單。跳出選單要先讓 FolderJump 變成作用中，這會把開著的設定視窗一起帶到前面，
+    /// 所以先把它們暫時收起來，選單關掉後再放回原本那個 App 的視窗後面
+    private func present(_ menu: NSMenu, returnTo app: NSRunningApplication?) {
         let wasActive = NSApp.isActive
         let parked = wasActive ? [] : NSApp.windows.filter { $0.isVisible && !($0 is NSPanel) }
         parked.forEach { $0.orderOut(nil) }
         NSApp.activate(ignoringOtherApps: true)
         let picked = menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
-        if !picked { targetApp?.activate(options: []) }  // 取消就把焦點還回去
-        if !parked.isEmpty { putBack(parked, behind: targetApp) }
+        if !picked { app?.activate(options: []) }  // 取消就把焦點還回去
+        if !parked.isEmpty { putBack(parked, behind: app) }
     }
 
     private func putBack(_ windows: [NSWindow], behind app: NSRunningApplication?) {

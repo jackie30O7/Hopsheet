@@ -125,3 +125,6 @@
 "Permissions…" = "Mga Pahintulot…";
 "Added to Favorites" = "Naidagdag sa Mga Paborito";
 "Tip: drag folders from Finder into this list to add them." = "Tip: i-drag ang mga folder mula sa Finder papunta sa listahang ito para idagdag.";
+"Finder toolbar:" = "Finder toolbar:";
+"Show Toolbar Button in Finder…" = "Ipakita ang Toolbar Button sa Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Pindutin nang matagal ang ⌘ at i-drag ang “FolderJump” mula sa Finder window na iyon papunta sa Finder toolbar. I-click ito para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder.";

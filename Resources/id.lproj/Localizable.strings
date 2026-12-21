@@ -125,3 +125,6 @@
 "Permissions…" = "Izin…";
 "Added to Favorites" = "Ditambahkan ke Favorit";
 "Tip: drag folders from Finder into this list to add them." = "Tips: seret folder dari Finder ke daftar ini untuk menambahkannya.";
+"Finder toolbar:" = "Bar alat Finder:";
+"Show Toolbar Button in Finder…" = "Tampilkan Tombol Bar Alat di Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Tahan ⌘ dan seret “FolderJump” dari jendela Finder itu ke bar alat Finder. Klik untuk menambahkan folder saat ini ke Favorit, menyalin jalurnya, atau membuka folder terbaru atau favorit.";
