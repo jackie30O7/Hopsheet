@@ -210,4 +210,4 @@
 "Search in “%@”" = "Cerca in “%@”";
 "No subfolders" = "Nessuna sottocartella";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Invio: vai · Tab: guarda dentro · ⌥Invio: apri nel Finder · Esc: chiudi";
-"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: guarda dentro · ←: indietro · Invio: vai · Esc: chiudi";
+"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: guarda dentro · ← o Elimina: indietro · Invio: vai · Esc: chiudi";

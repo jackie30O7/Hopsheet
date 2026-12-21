@@ -210,4 +210,4 @@
 "Search in “%@”" = "Maghanap sa “%@”";
 "No subfolders" = "Walang subfolder";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: pumunta · Tab: tingnan ang loob · ⌥Return: buksan sa Finder · Esc: isara";
-"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: tingnan ang loob · ←: bumalik · Return: pumunta · Esc: isara";
+"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: tingnan ang loob · ← o Delete: bumalik · Return: pumunta · Esc: isara";

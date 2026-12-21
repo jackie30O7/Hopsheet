@@ -375,7 +375,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         } else if results.isEmpty {
             status.stringValue = "📂 " + place + " · " + L("No folders found")
         } else {
-            status.stringValue = "📂 " + place + " · " + L("Tab: look inside · ←: back · Return: jump · Esc: close")
+            status.stringValue = "📂 " + place + " · " + L("Tab: look inside · ← or Delete: back · Return: jump · Esc: close")
         }
     }
 
@@ -395,8 +395,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             guard textView.selectedRange.location >= (textView.string as NSString).length,
                   textView.selectedRange.length == 0 else { return false }
             drillIn(); return true
-        case #selector(NSResponder.moveLeft(_:)):
-            // 搜尋框是空的、而且在資料夾裡，才回上一層
+        case #selector(NSResponder.moveLeft(_:)), #selector(NSResponder.deleteBackward(_:)):
+            // 搜尋框是空的、而且在資料夾裡，← 或 Delete 才回上一層；不然照常移動游標／刪字
             guard textView.string.isEmpty, base != nil else { return false }
             goBack(); return true
         default: return false

@@ -210,4 +210,4 @@
 "Search in “%@”" = "“%@” में खोजें";
 "No subfolders" = "कोई सबफ़ोल्डर नहीं";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: वहाँ जाएँ · Tab: अंदर देखें · ⌥Return: Finder में खोलें · Esc: बंद करें";
-"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: अंदर देखें · ←: वापस · Return: वहाँ जाएँ · Esc: बंद करें";
+"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: अंदर देखें · ← या Delete: वापस · Return: वहाँ जाएँ · Esc: बंद करें";

@@ -210,4 +210,4 @@
 "Search in “%@”" = "Rechercher dans « %@ »";
 "No subfolders" = "Aucun sous-dossier";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Retour : y aller · Tab : voir l’intérieur · ⌥Retour : ouvrir dans le Finder · Échap : fermer";
-"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab : voir l’intérieur · ← : revenir · Retour : y aller · Échap : fermer";
+"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab : voir l’intérieur · ← ou Suppr : revenir · Retour : y aller · Échap : fermer";

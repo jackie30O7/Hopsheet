@@ -6,11 +6,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 ## 4.9.0
 
-- New: look inside folders from Search Folders. Select a result and press Tab (or → at the end of the text) to list its subfolders, keep typing to filter them, and go deeper; press ← in an empty box (or ⇧Tab) to go back up. The first row, “This folder”, jumps to the folder you are in.
+- New: look inside folders from Search Folders. Select a result and press Tab (or → at the end of the text) to list its subfolders, keep typing to filter them, and go deeper; press ← or Delete in an empty box (or ⇧Tab) to go back up. The first row, “This folder”, jumps to the folder you are in.
 
 ## 4.9.0
 
-- 新增：在「搜尋資料夾」裡看資料夾的內容。選一個結果按 Tab（或在文字最後面按 →），就會列出它的子資料夾，可以繼續輸入篩選、再往下一層；搜尋框是空的時候按 ←（或 ⇧Tab）回到上一層。第一列「此資料夾」會跳到目前所在的資料夾。
+- 新增：在「搜尋資料夾」裡看資料夾的內容。選一個結果按 Tab（或在文字最後面按 →），就會列出它的子資料夾，可以繼續輸入篩選、再往下一層；搜尋框是空的時候按 ← 或 Delete（或 ⇧Tab）回到上一層。第一列「此資料夾」會跳到目前所在的資料夾。
 
 ## 4.8.0
 

@@ -210,4 +210,4 @@
 "Search in “%@”" = "Search in “%@”";
 "No subfolders" = "No subfolders";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close";
-"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: look inside · ←: back · Return: jump · Esc: close";
+"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: look inside · ← or Delete: back · Return: jump · Esc: close";

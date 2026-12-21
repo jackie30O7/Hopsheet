@@ -210,4 +210,4 @@
 "Search in “%@”" = "Искать в «%@»";
 "No subfolders" = "Нет вложенных папок";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: перейти · Tab: заглянуть внутрь · ⌥Return: открыть в Finder · Esc: закрыть";
-"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab: заглянуть внутрь · ←: назад · Return: перейти · Esc: закрыть";
+"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: заглянуть внутрь · ← или Delete: назад · Return: перейти · Esc: закрыть";

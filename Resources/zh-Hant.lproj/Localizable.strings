@@ -210,4 +210,4 @@
 "Search in “%@”" = "在「%@」裡搜尋";
 "No subfolders" = "沒有子資料夾";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return：跳過去 · Tab：看裡面 · ⌥Return：在 Finder 中打開 · Esc：關閉";
-"Tab: look inside · ←: back · Return: jump · Esc: close" = "Tab：看裡面 · ←：上一層 · Return：跳過去 · Esc：關閉";
+"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab：看裡面 · ← 或 Delete：上一層 · Return：跳過去 · Esc：關閉";
