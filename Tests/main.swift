@@ -177,6 +177,14 @@ check("縮寫 dcm 找到 Documents", fs.matches("/Users/me/Documents", name: "Do
 check("縮寫第一個字要相同", !fs.matches("/Users/me/Documents", name: "Documents", query: "cms"))
 check("縮寫排在一般比對後面", fs.score("/x/Documents", name: "Documents", aliases: [], query: "dcm") == 5)
 
+// Spotlight 條件：一個、多個關鍵字和特殊字元都不能讓 Spotlight 丟例外（4.7.0 只輸入一個字就當掉）
+for terms in [["d"], ["Doc"], ["Desk", "Doc"], ["a", "b", "c"], ["it's", "\"q\"", "*", "報告"]] {
+    let mq = NSMetadataQuery()
+    mq.predicate = FolderSearchController.spotlightPredicate(terms: terms)
+    mq.searchScopes = [NSMetadataQueryUserHomeScope]
+    check("Spotlight 條件可用：\(terms)", mq.predicate != nil)
+}
+
 // 資料夾別名
 check("別名用逗號、頓號分開", Store.parseAliases("wk, 工作、 proj ; ") == ["wk", "工作", "proj"])
 check("別名去掉重複（不分大小寫）", Store.parseAliases("WK, wk, Wk") == ["WK"])

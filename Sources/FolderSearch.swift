@@ -189,6 +189,14 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         return false
     }
 
+    /// 用一個格式字串組出條件。不能用只有一項的 NSCompoundPredicate(or:)，
+    /// Spotlight 轉換它時會丟出例外、讓整個 App 當掉（只輸入一個關鍵字時就會發生）
+    nonisolated static func spotlightPredicate<S: StringProtocol>(terms: [S]) -> NSPredicate {
+        let names = Array(repeating: "kMDItemFSName LIKE[cd] %@", count: terms.count).joined(separator: " || ")
+        return NSPredicate(format: "kMDItemContentTypeTree == 'public.folder' && (\(names))",
+                           argumentArray: terms.map { "*\($0)*" })
+    }
+
     private func runSearch() {
         query?.stop()
         query = nil
@@ -199,12 +207,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             .compactMap { $0.split(separator: "/").last.map(String.init) }
             .filter { !$0.isEmpty }
         guard !terms.isEmpty else { update(spotlight: []); return }
-        let names = NSCompoundPredicate(orPredicateWithSubpredicates: terms.map {
-            NSPredicate(format: "kMDItemFSName LIKE[cd] %@", "*\($0)*")
-        })
-        mq.predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
-            NSPredicate(format: "kMDItemContentTypeTree == 'public.folder'"), names
-        ])
+        mq.predicate = Self.spotlightPredicate(terms: terms)
         mq.searchScopes = [NSMetadataQueryUserHomeScope, NSMetadataQueryLocalComputerScope]
         NotificationCenter.default.addObserver(self, selector: #selector(queryFinished(_:)), name: .NSMetadataQueryDidFinishGathering, object: mq)
         query = mq

@@ -4,6 +4,14 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.7.1
+
+- Fixed: Search Folders crashed Hopsheet as soon as you typed a single word.
+
+## 4.7.1
+
+- 修正：在「搜尋資料夾」只輸入一個關鍵字時，Hopsheet 會當掉關閉。
+
 ## 4.7.0
 
 - Smarter Search Folders: type several words separated by spaces (all must match, in any order), type `doc/rep` to find a folder named like "rep" inside one named like "doc", or type an abbreviation such as `dcm` to find "Documents". Abbreviation matches are listed after ordinary ones.
