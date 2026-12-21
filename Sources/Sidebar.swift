@@ -33,7 +33,10 @@ final class RowView: NSView {
     private var hovering = false {
         didSet {
             needsDisplay = true
-            if hovering, hasSubfolders == nil { hasSubfolders = SubfolderMenu.hasSubfolders(path) }
+            if hovering, hasSubfolders == nil {
+                // 網路磁碟讀資料夾可能很慢：不先檢查，直接顯示 ›
+                hasSubfolders = SubfolderMenu.isLocal(path) ? SubfolderMenu.hasSubfolders(path) : true
+            }
             chevron.isHidden = !(hovering && hasSubfolders == true)
             if !hovering { cancelSubfolderTimer() }
         }
@@ -42,6 +45,13 @@ final class RowView: NSView {
     private var hasSubfolders: Bool?
     private let chevron = NSImageView()
     private var subfolderTimer: Timer?
+    /// 選單剛關掉、游標還停在 › 上：等游標離開 › 才可以再展開
+    private var waitForLeave = false
+
+    func resetHover() {
+        hovering = false
+        waitForLeave = false
+    }
     /// 右邊這麼寬的範圍算是「移到 › 上」
     private static let chevronZone: CGFloat = 26
 
@@ -105,12 +115,13 @@ final class RowView: NSView {
         let point = convert(event.locationInWindow, from: nil)
         let onChevron = hasSubfolders == true && point.x >= bounds.maxX - Self.chevronZone
         if onChevron {
-            guard subfolderTimer == nil else { return }
+            guard subfolderTimer == nil, !waitForLeave else { return }
             // 稍等一下再展開，游標只是路過時不會跳出來
             subfolderTimer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: false) { [weak self] _ in
                 MainActor.assumeIsolated { self?.showSubfolders() }
             }
         } else {
+            waitForLeave = false
             cancelSubfolderTimer()
         }
     }
@@ -122,9 +133,11 @@ final class RowView: NSView {
 
     private func showSubfolders() {
         subfolderTimer = nil
-        guard let menu = subfolderMenuProvider?(path) else { return }
+        // 側邊欄剛好收起來了（對話框關掉）就不要跳出選單
+        guard window?.isVisible == true, let menu = subfolderMenuProvider?(path) else { return }
         // 從這一列的右上角往外展開，和一般選單的子選單一樣
         menu.popUp(positioning: nil, at: NSPoint(x: bounds.maxX, y: isFlipped ? bounds.minY : bounds.maxY), in: self)
+        waitForLeave = true
         // 選單關掉後，依游標現在的位置更新外觀
         if let window {
             let point = convert(window.mouseLocationOutsideOfEventStream, from: nil)
@@ -298,10 +311,16 @@ final class SidebarController: NSObject {
         if found != nil, let front, front.bundleIdentifier != "com.apple.finder",
            front.processIdentifier != ProcessInfo.processInfo.processIdentifier {
             lastDialog = (front.processIdentifier, Date())
+        } else if found == nil, let last = lastDialog, front?.processIdentifier == last.pid {
+            // 對話框已經關了（同一個 App 還在前面）：之後點 Finder 視窗不該再把它叫回來
+            lastDialog = nil
         }
         trackSaves(dialogOpen: found != nil, front: front)
         guard wantSidebar, let dialog = found else {
-            if panel.isVisible { panel.orderOut(nil) }
+            if panel.isVisible {
+                panel.orderOut(nil)
+                resetRowHover()
+            }
             setPollInterval(found != nil ? Self.visibleInterval : Self.idleInterval)
             return
         }
@@ -471,6 +490,15 @@ final class SidebarController: NSObject {
         label.font = .systemFont(ofSize: 12)
         label.textColor = .tertiaryLabelColor
         return label
+    }
+
+    /// 側邊欄收起來時，游標還停著的那一列不要一直亮著
+    private func resetRowHover() {
+        var views: [NSView] = panel.contentView.map { [$0] } ?? []
+        while let view = views.popLast() {
+            if let row = view as? RowView { row.resetHover() }
+            views.append(contentsOf: view.subviews)
+        }
     }
 
     // MARK: 記住存檔的資料夾

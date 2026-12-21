@@ -191,6 +191,12 @@ enum Jumper {
         }
         guard let app = NSWorkspace.shared.frontmostApplication,
               app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
+        // 連點兩下時不要同時跑兩次：第二次的 Return 可能直接按到「儲存」
+        guard Date() >= busyUntil else {
+            Log.jump.notice("Ignored a second jump while one is running")
+            return
+        }
+        busyUntil = Date().addingTimeInterval(1.0)
         Store.addHistory(path)
 
         let pid = app.processIdentifier
@@ -321,7 +327,20 @@ enum Jumper {
 
     // MARK: 備用做法：⇧⌘G → 全選 → 貼上 → Enter（FolderJump 2.3 的做法）
 
+    private static var busyUntil = Date.distantPast
+
+    /// 同一個 App 還在最前面，而且有存檔／開啟視窗（Finder 本身的「前往資料夾」不需要對話框）
+    private static func dialogStillFront(_ pid: pid_t?) -> Bool {
+        guard let front = NSWorkspace.shared.frontmostApplication, front.processIdentifier == pid else { return false }
+        return front.bundleIdentifier == "com.apple.finder" || DialogFinder.currentDialogFrame() != nil
+    }
+
     static func legacyGo(to path: String) {
+        let pid = NSWorkspace.shared.frontmostApplication?.processIdentifier
+        guard dialogStillFront(pid) else {
+            Log.jump.notice("Fallback: no dialog in front, nothing typed")
+            return
+        }
         let pb = NSPasteboard.general
         let saved: [[NSPasteboard.PasteboardType: Data]] = (pb.pasteboardItems ?? []).map { item in
             var dict = [NSPasteboard.PasteboardType: Data]()
@@ -341,22 +360,34 @@ enum Jumper {
         let factor = Store.jumpDelayFactor
         let restore = Store.restoreClipboard
 
+        let putBack = {
+            guard restore else { return }
+            pb.clearContents()
+            let items: [NSPasteboardItem] = saved.map { dict in
+                let item = NSPasteboardItem()
+                for (type, data) in dict { item.setData(data, forType: type) }
+                return item
+            }
+            if !items.isEmpty { pb.writeObjects(items) }
+        }
+
         Keys.press(Keys.code(for: "g", command: true), [.maskCommand, .maskShift])
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.5 * factor) {
+            // 每一步之前都確認對話框還在，避免把 ⌘A ⌘V 或 Return 送進文件裡
+            guard dialogStillFront(pid) else {
+                Log.jump.notice("Fallback: dialog went away before pasting")
+                putBack()
+                return
+            }
             Keys.press(Keys.code(for: "a", command: true), [.maskCommand])
             Keys.press(Keys.code(for: "v", command: true), [.maskCommand])
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.25 * factor) {
-                Keys.press(kVK_Return, [])
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                    guard restore else { return }
-                    pb.clearContents()
-                    let items: [NSPasteboardItem] = saved.map { dict in
-                        let item = NSPasteboardItem()
-                        for (type, data) in dict { item.setData(data, forType: type) }
-                        return item
-                    }
-                    if !items.isEmpty { pb.writeObjects(items) }
+                if dialogStillFront(pid) {
+                    Keys.press(kVK_Return, [])
+                } else {
+                    Log.jump.notice("Fallback: dialog went away before Return")
                 }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) { putBack() }
             }
         }
     }

@@ -41,6 +41,8 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
             addItem(.separator())
         }
         let children = Self.subfolders(of: folder)
+        // 網路磁碟：不逐一檢查每個子資料夾還有沒有下一層，一律可以再展開
+        let local = Self.isLocal(folder)
         if children.isEmpty {
             let none = NSMenuItem(title: L("No Subfolders"), action: nil, keyEquivalent: "")
             none.isEnabled = false
@@ -50,7 +52,7 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
         for child in children.prefix(Self.limit) {
             let name = FileManager.default.displayName(atPath: child)
             let item: NSMenuItem
-            if Self.hasSubfolders(child) {
+            if !local || Self.hasSubfolders(child) {
                 item = NSMenuItem(title: name, action: nil, keyEquivalent: "")
                 item.submenu = SubfolderMenu(folder: child, includeSelf: true, onPick: onPick)
             } else {
@@ -86,6 +88,12 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
         }
         .map(\.path)
         .sorted { ($0 as NSString).lastPathComponent.localizedStandardCompare(($1 as NSString).lastPathComponent) == .orderedAscending }
+    }
+
+    static func isLocal(_ path: String) -> Bool {
+        var info = statfs()
+        guard statfs(path, &info) == 0 else { return false }
+        return (info.f_flags & UInt32(MNT_LOCAL)) != 0
     }
 
     static func hasSubfolders(_ folder: String) -> Bool {

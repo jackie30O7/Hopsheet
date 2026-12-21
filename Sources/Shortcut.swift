@@ -194,6 +194,25 @@ final class ShortcutRecorder: NSButton {
 
     override func viewWillMove(toWindow newWindow: NSWindow?) {
         if newWindow == nil, isRecording { stop() }
+        if let window, let windowObserver {
+            NotificationCenter.default.removeObserver(windowObserver, name: nil, object: window)
+            self.windowObserver = nil
+        }
         super.viewWillMove(toWindow: newWindow)
+    }
+
+    private var windowObserver: NSObjectProtocol?
+
+    // 關掉設定視窗、換語言重建視窗、或切到別的 App 時，都結束錄製，
+    // 不然全域快捷鍵會一直停用，按鍵也會一直被這個按鈕攔下
+    override func viewDidMoveToWindow() {
+        super.viewDidMoveToWindow()
+        guard let window else { return }
+        windowObserver = NotificationCenter.default.addObserver(
+            forName: NSWindow.didResignKeyNotification, object: window, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated {
+                if let self, self.isRecording { self.stop() }
+            }
+        }
     }
 }

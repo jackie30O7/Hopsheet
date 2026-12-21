@@ -79,6 +79,8 @@ enum Store {
 
     /// 把已經不在原路徑、但 bookmark 找得到新位置的我的最愛改成新路徑。
     /// 也幫舊版留下、還沒有 bookmark 的我的最愛補上。回傳清單有沒有變。
+    private static var bookmarkTried = Set<String>()
+
     @discardableResult
     static func repairFavorites() -> Bool {
         let list = favorites
@@ -95,8 +97,10 @@ enum Store {
             if let name = names.removeValue(forKey: old) { names[new] = name }
         }
         favoriteNames = names
-        let missingMarks = list.contains { marks[$0] == nil }
+        // 網路磁碟上的我的最愛不建 bookmark；這次執行中試過一次就不再試，免得每次都重寫清單
+        let missingMarks = list.contains { marks[$0] == nil && !bookmarkTried.contains($0) }
         if updated != list || missingMarks {
+            bookmarkTried.formUnion(updated)
             favorites = updated   // setter 會替新路徑建立 bookmark、清掉舊的
         }
         return updated != list

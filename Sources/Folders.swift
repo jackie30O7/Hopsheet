@@ -110,12 +110,14 @@ enum Folders {
 
     private static func finderFrontWindowViaAppleScript() -> (path: String, frame: CGRect)? {
         let source = """
-        tell application "Finder"
-            if (count of Finder windows) is 0 then return ""
-            set w to Finder window 1
-            set b to bounds of w
-            return ((URL of (target of w)) as text) & linefeed & (item 1 of b) & "," & (item 2 of b) & "," & (item 3 of b) & "," & (item 4 of b)
-        end tell
+        with timeout of 3 seconds
+            tell application "Finder"
+                if (count of Finder windows) is 0 then return ""
+                set w to Finder window 1
+                set b to bounds of w
+                return ((URL of (target of w)) as text) & linefeed & (item 1 of b) & "," & (item 2 of b) & "," & (item 3 of b) & "," & (item 4 of b)
+            end tell
+        end timeout
         """
         let output = FinderScript.runSync(source)
         if output.errorNumber != 0 {
@@ -140,16 +142,19 @@ enum Folders {
     // 第一行回傳視窗數，之後每行是 file:// 網址，或 ERR: 開頭的錯誤
     private static let finderWindowsScript = """
     set out to {}
-    tell application "Finder"
-        set n to count of Finder windows
-        repeat with i from 1 to n
-            try
-                set end of out to (URL of (target of Finder window i)) as text
-            on error e
-                set end of out to "ERR:" & e
-            end try
-        end repeat
-    end tell
+    -- Finder 卡住（例如網路磁碟沒回應）時最多等 3 秒，不要讓 FolderJump 跟著卡住
+    with timeout of 3 seconds
+        tell application "Finder"
+            set n to count of Finder windows
+            repeat with i from 1 to n
+                try
+                    set end of out to (URL of (target of Finder window i)) as text
+                on error e
+                    set end of out to "ERR:" & e
+                end try
+            end repeat
+        end tell
+    end timeout
     set AppleScript's text item delimiters to linefeed
     return (n as text) & linefeed & (out as text)
     """
