@@ -174,11 +174,45 @@ extension FinderToolbar {
         CFPreferencesSetAppValue(toolbarKey, config as CFDictionary, finderDomain)
         guard CFPreferencesAppSynchronize(finderDomain) else { return false }
         Log.app.notice("Added the toolbar button to Finder's toolbar; restarting Finder")
-        // Finder 只在啟動時讀工具列設定
-        let killall = Process()
-        killall.executableURL = URL(fileURLWithPath: "/usr/bin/killall")
-        killall.arguments = ["Finder"]
-        try? killall.run()
+        restartFinder()   // Finder 只在啟動時讀工具列設定
         return true
+    }
+
+    /// 第一次打開 Hopsheet 時自動加到 Finder 工具列（只做一次；之後使用者移除了也不會再加回去）
+    static func addOnFirstLaunch() {
+        let key = "finderToolbarAutoAdded"
+        guard !UserDefaults.standard.bool(forKey: key) else { return }
+        UserDefaults.standard.set(true, forKey: key)
+        guard !isInFinderToolbar else { return }
+        _ = addToFinderToolbar()
+    }
+
+    /// 溫和地重新啟動 Finder：先請它正常結束（讓它有機會存好狀態），3 秒內沒結束才強制結束，最後再打開
+    private static func restartFinder() {
+        guard let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first else {
+            launchFinder()
+            return
+        }
+        _ = finder.terminate()
+        let deadline = Date().addingTimeInterval(3)
+        func check() {
+            if finder.isTerminated {
+                launchFinder()
+            } else if Date() >= deadline {
+                _ = finder.forceTerminate()   // 系統會自動把 Finder 重新打開
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { launchFinder() }
+            } else {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { check() }
+            }
+        }
+        check()
+    }
+
+    private static func launchFinder() {
+        guard NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").isEmpty,
+              let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.finder") else { return }
+        let config = NSWorkspace.OpenConfiguration()
+        config.activates = false
+        NSWorkspace.shared.openApplication(at: url, configuration: config)
     }
 }

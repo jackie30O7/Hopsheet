@@ -48,6 +48,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         Localization.apply()   // 套用設定中選的語言
         FinderToolbar.installHelper()
         Migration.updateOldToolbarHelper()
+        // 第一次打開時自動把按鈕加到 Finder 工具列（稍等一下，讓 App 先啟動好）
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) { FinderToolbar.addOnFirstLaunch() }
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         if let img = NSImage(systemSymbolName: "folder", accessibilityDescription: "Hopsheet") {
