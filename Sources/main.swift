@@ -1,0 +1,819 @@
+// FolderJump — 在 macOS 存檔／開啟視窗旁邊加一條側邊欄，一鍵跳到資料夾
+// FolderJump — a sidebar next to macOS Open/Save dialogs: jump to any folder in one click
+//
+// 功能：
+//   • 存檔／開啟視窗出現時，旁邊自動出現側邊欄，跟著視窗移動
+//   • 側邊欄三區：Finder 開著的資料夾、最近使用、我的最愛（點一下就跳過去）
+//   • 側邊欄任一資料夾按右鍵：加入／移除我的最愛、在 Finder 中打開
+//   • 設定視窗：語言、快捷鍵、側邊欄外觀、我的最愛、跳轉速度…（見 Settings.swift、SettingsWindow.swift）
+//   • 快捷鍵（預設 ⌃⌥F）與選單列圖示
+
+import Cocoa
+import Carbon
+import Darwin
+
+// MARK: - 全域快捷鍵的 C 回呼（Carbon API 需要 C 函式指標）
+
+enum HotKey {
+    static let handler: EventHandlerUPP = { _, _, userData in
+        guard let userData = userData else { return OSStatus(eventNotHandledErr) }
+        let delegate = Unmanaged<AppDelegate>.fromOpaque(userData).takeUnretainedValue()
+        DispatchQueue.main.async { delegate.showPopupMenu() }
+        return noErr
+    }
+}
+
+// MARK: - 資料夾來源
+
+@MainActor
+enum Folders {
+    static func isFolder(_ path: String) -> Bool {
+        var isDir: ObjCBool = false
+        return FileManager.default.fileExists(atPath: path, isDirectory: &isDir) && isDir.boolValue
+    }
+
+    /// 用 AppleScript 問 Finder 目前每個視窗的路徑（每個視窗取目前顯示的分頁）
+    static func finderWindows() -> ([String], String?) {
+        // 第一行回傳視窗數，之後每行是 file:// 網址，或 ERR: 開頭的錯誤
+        let source = """
+        set out to {}
+        tell application "Finder"
+            set n to count of Finder windows
+            repeat with i from 1 to n
+                try
+                    set end of out to (URL of (target of Finder window i)) as text
+                on error e
+                    set end of out to "ERR:" & e
+                end try
+            end repeat
+        end tell
+        set AppleScript's text item delimiters to linefeed
+        return (n as text) & linefeed & (out as text)
+        """
+        var error: NSDictionary?
+        let result = NSAppleScript(source: source)?.executeAndReturnError(&error)
+        if let error = error {
+            let num = error[NSAppleScript.errorNumber] as? Int ?? 0
+            if num == -1743 { return ([], L("No permission to control Finder (-1743)")) }
+            let msg = error[NSAppleScript.errorMessage] as? String ?? L("Unknown error")
+            return ([], "\(msg) (\(num))")
+        }
+        let lines = (result?.stringValue ?? "").split(separator: "\n").map(String.init)
+        let windowCount = lines.first ?? "?"
+        var seen = Set<String>()
+        var paths: [String] = []
+        var errors: [String] = []
+        for line in lines.dropFirst() {
+            if line.hasPrefix("ERR:") {
+                errors.append(String(line.dropFirst(4)))
+            } else if let url = URL(string: line), url.isFileURL {
+                let path = url.path
+                if seen.insert(path).inserted { paths.append(path) }
+            } else if !line.isEmpty {
+                errors.append(String(format: L("Could not parse: %@"), line))
+            }
+        }
+        if paths.isEmpty && !errors.isEmpty {
+            return ([], String(format: L("Finder windows: %@, error: %@"), windowCount, errors[0]))
+        }
+        return (paths, nil)
+    }
+
+    /// Finder「前往 → 最近使用的檔案夾」的清單
+    static func finderRecent() -> [String] {
+        guard let items = CFPreferencesCopyAppValue("FXRecentFolders" as CFString,
+                                                    "com.apple.finder" as CFString) as? [[String: Any]] else {
+            return []
+        }
+        var result: [String] = []
+        for item in items {
+            guard let data = item["file-bookmark"] as? Data else { continue }
+            var stale = false
+            if let url = try? URL(resolvingBookmarkData: data,
+                                  options: [.withoutUI, .withoutMounting],
+                                  relativeTo: nil,
+                                  bookmarkDataIsStale: &stale) {
+                result.append(url.path)
+            }
+        }
+        return result
+    }
+
+    /// 最近使用：先放 FolderJump 自己跳過的，再補 Finder 的最近資料夾（可在設定中關閉）
+    static func recent() -> [String] {
+        let limit = Store.recentLimit
+        let sources = Store.history + (Store.includeFinderRecent ? finderRecent() : [])
+        var seen = Set<String>()
+        var out: [String] = []
+        for path in sources {
+            guard isFolder(path), seen.insert(path).inserted else { continue }
+            out.append(path)
+            if out.count >= limit { break }
+        }
+        return out
+    }
+}
+
+// MARK: - 讓存檔視窗跳到某個資料夾
+
+@MainActor
+enum Jumper {
+    /// 模擬：⇧⌘G →（全選）→ 貼上路徑 → Enter，然後還原剪貼簿
+    static func go(to path: String) {
+        guard AXIsProcessTrusted() else {
+            showPermissionAlert()
+            return
+        }
+        Store.addHistory(path)
+
+        let pb = NSPasteboard.general
+        let saved: [[NSPasteboard.PasteboardType: Data]] = (pb.pasteboardItems ?? []).map { item in
+            var dict = [NSPasteboard.PasteboardType: Data]()
+            for type in item.types {
+                if let data = item.data(forType: type) { dict[type] = data }
+            }
+            return dict
+        }
+        pb.clearContents()
+        pb.setString(path, forType: .string)
+
+        // 跳轉速度：設定中的「快／標準／慢」會調整每一步之間的等待時間
+        let factor = Store.jumpDelayFactor
+        let restore = Store.restoreClipboard
+
+        pressKey(kVK_ANSI_G, [.maskCommand, .maskShift])
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5 * factor) {
+            pressKey(kVK_ANSI_A, [.maskCommand])
+            pressKey(kVK_ANSI_V, [.maskCommand])
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25 * factor) {
+                pressKey(kVK_Return, [])
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    guard restore else { return }
+                    pb.clearContents()
+                    let items: [NSPasteboardItem] = saved.map { dict in
+                        let item = NSPasteboardItem()
+                        for (type, data) in dict { item.setData(data, forType: type) }
+                        return item
+                    }
+                    if !items.isEmpty { pb.writeObjects(items) }
+                }
+            }
+        }
+    }
+
+    static func pressKey(_ keyCode: Int, _ flags: CGEventFlags) {
+        let src = CGEventSource(stateID: .hidSystemState)
+        for isDown in [true, false] {
+            let event = CGEvent(keyboardEventSource: src, virtualKey: CGKeyCode(keyCode), keyDown: isDown)
+            event?.flags = flags
+            event?.post(tap: .cghidEventTap)
+        }
+    }
+
+    static func showPermissionAlert() {
+        NSApp.activate(ignoringOtherApps: true)
+        let alert = NSAlert()
+        alert.messageText = L("Accessibility permission required")
+        alert.informativeText = L("Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again.")
+        alert.addButton(withTitle: L("Open Settings"))
+        alert.addButton(withTitle: L("Cancel"))
+        if alert.runModal() == .alertFirstButtonReturn,
+           let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+}
+
+// MARK: - 偵測存檔／開啟視窗的位置
+
+@MainActor
+enum DialogFinder {
+    struct WindowInfo {
+        let pid: pid_t
+        let owner: String
+        let rect: CGRect   // 螢幕座標（左上角為原點）
+    }
+
+    private static var serviceCache: [pid_t: Bool] = [:]
+
+    static func processPath(_ pid: pid_t) -> String {
+        var buffer = [CChar](repeating: 0, count: 4096)
+        let length = proc_pidpath(pid, &buffer, UInt32(buffer.count))
+        return length > 0 ? String(cString: buffer) : ""
+    }
+
+    /// 新版 macOS 的存檔視窗跑在系統的 openAndSavePanelService 程序裡
+    static func isPanelService(pid: pid_t, owner: String) -> Bool {
+        if let cached = serviceCache[pid] { return cached }
+        let key = (processPath(pid) + " " + owner).lowercased()
+        let result = key.contains("openandsavepanel") || key.contains("open and save panel")
+        if serviceCache.count > 300 { serviceCache.removeAll() }
+        serviceCache[pid] = result
+        return result
+    }
+
+    /// 由前到後列出一般層級的視窗（排除 FolderJump 自己與太小的視窗）
+    static func frontWindows(max: Int) -> [WindowInfo] {
+        let myPid = ProcessInfo.processInfo.processIdentifier
+        guard let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements],
+                                                    kCGNullWindowID) as? [[String: Any]] else { return [] }
+        var out: [WindowInfo] = []
+        for info in list {
+            guard (info[kCGWindowLayer as String] as? Int) == 0,
+                  let pid = info[kCGWindowOwnerPID as String] as? pid_t, pid != myPid,
+                  let boundsDict = info[kCGWindowBounds as String] as? NSDictionary,
+                  let rect = CGRect(dictionaryRepresentation: boundsDict as CFDictionary),
+                  rect.width >= 120, rect.height >= 80,
+                  (info[kCGWindowAlpha as String] as? Double ?? 1) > 0.01 else { continue }
+            let owner = info[kCGWindowOwnerName as String] as? String ?? "?"
+            out.append(WindowInfo(pid: pid, owner: owner, rect: rect))
+            if out.count >= max { break }
+        }
+        return out
+    }
+
+    /// 最前面的視窗是存檔／開啟視窗時，回傳它的位置（Cocoa 座標）
+    static func currentDialogFrame() -> NSRect? {
+        guard let front = frontWindows(max: 1).first else { return nil }
+        if isPanelService(pid: front.pid, owner: front.owner) {
+            return toCocoa(front.rect)
+        }
+        // 舊版 macOS：對話框在 App 自己的程序裡，用輔助使用 API 檢查
+        return accessibilityDialogFrame(pid: front.pid)
+    }
+
+    private static func accessibilityDialogFrame(pid: pid_t) -> NSRect? {
+        guard AXIsProcessTrusted() else { return nil }
+        let app = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(app, 0.1)
+        guard let window: AXUIElement = attribute(app, kAXFocusedWindowAttribute) else { return nil }
+        var candidates = [window]
+        if let children: [AXUIElement] = attribute(window, kAXChildrenAttribute) {
+            candidates += children.filter { (attribute($0, kAXRoleAttribute) as String?) == "AXSheet" }
+        }
+        for element in candidates {
+            let identifier: String? = attribute(element, kAXIdentifierAttribute)
+            if identifier == "save-panel" || identifier == "open-panel" {
+                return frame(of: element)
+            }
+        }
+        return nil
+    }
+
+    private static func attribute<T>(_ element: AXUIElement, _ name: String) -> T? {
+        var value: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success,
+              let value = value else { return nil }
+        return value as? T
+    }
+
+    private static func frame(of element: AXUIElement) -> NSRect? {
+        var position: CFTypeRef?
+        var size: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(element, kAXPositionAttribute as CFString, &position) == .success,
+              AXUIElementCopyAttributeValue(element, kAXSizeAttribute as CFString, &size) == .success,
+              let position = position, let size = size,
+              CFGetTypeID(position) == AXValueGetTypeID(),
+              CFGetTypeID(size) == AXValueGetTypeID() else { return nil }
+        var point = CGPoint.zero
+        var dimensions = CGSize.zero
+        AXValueGetValue(position as! AXValue, .cgPoint, &point)
+        AXValueGetValue(size as! AXValue, .cgSize, &dimensions)
+        return toCocoa(CGRect(origin: point, size: dimensions))
+    }
+
+    /// 螢幕座標（左上原點）→ Cocoa 座標（左下原點）
+    static func toCocoa(_ rect: CGRect) -> NSRect {
+        let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
+        return NSRect(x: rect.minX, y: primaryHeight - rect.maxY, width: rect.width, height: rect.height)
+    }
+
+    /// 診斷用：列出最前面幾個視窗與偵測結果
+    static func diagnostics() -> String {
+        var lines = [L("Frontmost windows (front to back):")]
+        for window in frontWindows(max: 5) {
+            let exe = (processPath(window.pid) as NSString).lastPathComponent
+            let mark = isPanelService(pid: window.pid, owner: window.owner) ? " ✅" + L("dialog service") : ""
+            lines.append("• \(window.owner) [\(exe)] \(Int(window.rect.width))×\(Int(window.rect.height))\(mark)")
+        }
+        lines.append(L("Detection: ") + (currentDialogFrame() == nil ? L("no dialog detected") : L("dialog detected")))
+        lines.append(L("Accessibility permission: ") + (AXIsProcessTrusted() ? L("granted") : L("not granted")))
+        if let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String {
+            lines.append(String(format: L("FolderJump version: %@"), version))
+        }
+        lines.append("macOS: \(ProcessInfo.processInfo.operatingSystemVersionString)")
+        return lines.joined(separator: "\n")
+    }
+}
+
+// MARK: - 小工具：帶閉包的選單項目
+
+final class ClosureMenuItem: NSMenuItem {
+    private let handler: () -> Void
+
+    init(title: String, handler: @escaping () -> Void) {
+        self.handler = handler
+        super.init(title: title, action: #selector(run), keyEquivalent: "")
+        target = self
+    }
+
+    required init(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    @objc private func run() { handler() }
+}
+
+// MARK: - 側邊欄的一列（資料夾）
+
+final class RowView: NSView {
+    let path: String
+    var onClick: ((String) -> Void)?
+    var menuProvider: ((String) -> NSMenu)?
+    private var hovering = false { didSet { needsDisplay = true } }
+
+    init(path: String) {
+        self.path = path
+        super.init(frame: .zero)
+        translatesAutoresizingMaskIntoConstraints = false
+
+        let image = NSWorkspace.shared.icon(forFile: path)
+        image.size = NSSize(width: 16, height: 16)
+        let icon = NSImageView(image: image)
+        let name = NSTextField(labelWithString: FileManager.default.displayName(atPath: path))
+        name.font = .systemFont(ofSize: 13)
+        name.lineBreakMode = .byTruncatingTail
+        name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        toolTip = (path as NSString).abbreviatingWithTildeInPath
+
+        for view in [icon, name] as [NSView] {
+            view.translatesAutoresizingMaskIntoConstraints = false
+            addSubview(view)
+        }
+        NSLayoutConstraint.activate([
+            heightAnchor.constraint(equalToConstant: 24),
+            icon.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 6),
+            icon.centerYAnchor.constraint(equalTo: centerYAnchor),
+            icon.widthAnchor.constraint(equalToConstant: 16),
+            icon.heightAnchor.constraint(equalToConstant: 16),
+            name.leadingAnchor.constraint(equalTo: icon.trailingAnchor, constant: 6),
+            name.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -6),
+            name.centerYAnchor.constraint(equalTo: centerYAnchor)
+        ])
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    // 整列都當成可點的區域，第一下點擊就有效（視窗不必先被啟用）
+    override func hitTest(_ point: NSPoint) -> NSView? { frame.contains(point) ? self : nil }
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        for area in trackingAreas { removeTrackingArea(area) }
+        addTrackingArea(NSTrackingArea(rect: .zero,
+                                       options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+                                       owner: self, userInfo: nil))
+    }
+
+    override func mouseEntered(with event: NSEvent) { hovering = true }
+    override func mouseExited(with event: NSEvent) { hovering = false }
+    override func mouseDown(with event: NSEvent) {}
+
+    override func mouseUp(with event: NSEvent) {
+        if bounds.contains(convert(event.locationInWindow, from: nil)) {
+            onClick?(path)
+        }
+    }
+
+    override func rightMouseDown(with event: NSEvent) {
+        if let menu = menuProvider?(path) {
+            NSMenu.popUpContextMenu(menu, with: event, for: self)
+        }
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        guard hovering else { return }
+        NSColor.controlAccentColor.withAlphaComponent(0.3).setFill()
+        NSBezierPath(roundedRect: bounds, xRadius: 5, yRadius: 5).fill()
+    }
+}
+
+final class FlippedView: NSView {
+    override var isFlipped: Bool { true }
+}
+
+// MARK: - 側邊欄視窗：不搶焦點、浮在最上層
+
+final class SidebarPanel: NSPanel {
+    override var canBecomeKey: Bool { false }
+    override var canBecomeMain: Bool { false }
+}
+
+// MARK: - 側邊欄控制：偵測對話框、貼齊、更新內容
+
+@MainActor
+final class SidebarController: NSObject {
+    private let panel = SidebarPanel(contentRect: NSRect(x: 0, y: 0, width: 230, height: 400),
+                                     styleMask: [.borderless, .nonactivatingPanel],
+                                     backing: .buffered, defer: false)
+    private let stack = NSStackView()
+    private var timer: Timer?
+    private var lastFrame = NSRect.zero
+    private var lastData: [[String]] = []
+    private var finderCache: [String] = []
+    private var recentCache: [String] = []
+    private var lastFinderRefresh = Date.distantPast
+
+    private var width: CGFloat { CGFloat(Store.sidebarWidth) }
+    private let gap: CGFloat = 8
+
+    override init() {
+        super.init()
+        buildChrome()
+        let timer = Timer(timeInterval: 0.2, target: self, selector: #selector(tick),
+                          userInfo: nil, repeats: true)
+        RunLoop.main.add(timer, forMode: .common)
+        self.timer = timer
+        NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
+                                               name: .folderJumpSettingsChanged, object: nil)
+    }
+
+    // 設定改變（語言、寬度、區塊…）：下次顯示或現在就重新排版
+    @objc private func settingsChanged() {
+        lastData = []
+        lastFrame = .zero
+        // 稍後再重建，避免在使用者正點著側邊欄某一列時把那一列移除
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, self.panel.isVisible else { return }
+            self.refresh(full: true)
+        }
+    }
+
+    private func buildChrome() {
+        panel.isFloatingPanel = true
+        panel.level = .floating
+        panel.hidesOnDeactivate = false
+        panel.becomesKeyOnlyIfNeeded = true
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.hasShadow = true
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
+
+        let background = NSVisualEffectView()
+        background.material = .popover
+        background.blendingMode = .behindWindow
+        background.state = .active
+        background.wantsLayer = true
+        background.layer?.cornerRadius = 10
+        background.layer?.masksToBounds = true
+        panel.contentView = background
+
+        let scroll = NSScrollView()
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        scroll.drawsBackground = false
+        scroll.hasVerticalScroller = true
+        scroll.autohidesScrollers = true
+        scroll.borderType = .noBorder
+        background.addSubview(scroll)
+
+        let document = FlippedView()
+        document.translatesAutoresizingMaskIntoConstraints = false
+        scroll.documentView = document
+
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 2
+        stack.edgeInsets = NSEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        document.addSubview(stack)
+
+        let clip = scroll.contentView
+        NSLayoutConstraint.activate([
+            scroll.topAnchor.constraint(equalTo: background.topAnchor),
+            scroll.bottomAnchor.constraint(equalTo: background.bottomAnchor),
+            scroll.leadingAnchor.constraint(equalTo: background.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: background.trailingAnchor),
+
+            document.topAnchor.constraint(equalTo: clip.topAnchor),
+            document.leadingAnchor.constraint(equalTo: clip.leadingAnchor),
+            document.widthAnchor.constraint(equalTo: clip.widthAnchor),
+
+            stack.topAnchor.constraint(equalTo: document.topAnchor),
+            stack.leadingAnchor.constraint(equalTo: document.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: document.trailingAnchor),
+            stack.bottomAnchor.constraint(equalTo: document.bottomAnchor)
+        ])
+    }
+
+    // 每 0.2 秒檢查一次：最前面是不是存檔視窗、它在哪裡
+    @objc private func tick() {
+        let anySection = Store.showFinderSection || Store.showRecentSection || Store.showFavoritesSection
+        guard Store.showSidebar, anySection, let dialog = DialogFinder.currentDialogFrame() else {
+            if panel.isVisible { panel.orderOut(nil) }
+            return
+        }
+        if !panel.isVisible {
+            refresh(full: true)
+        } else if Date().timeIntervalSince(lastFinderRefresh) > 3 {
+            refresh(full: false)
+        }
+        place(nextTo: dialog)
+        if !panel.isVisible { panel.orderFrontRegardless() }
+    }
+
+    /// full = true 時連「最近使用」也重新讀取
+    func refresh(full: Bool) {
+        lastFinderRefresh = Date()
+        finderCache = Store.showFinderSection ? Folders.finderWindows().0 : []
+        if full { recentCache = Store.showRecentSection ? Folders.recent() : [] }
+        let data = [finderCache, recentCache, Store.favorites]
+        if data != lastData {
+            lastData = data
+            rebuild(data)
+        }
+    }
+
+    private func place(nextTo dialog: NSRect) {
+        let screen = NSScreen.screens.first { $0.frame.intersects(dialog) } ?? NSScreen.main
+        let visible = screen?.visibleFrame ?? dialog
+        let height = min(max(dialog.height, 260), visible.height)
+
+        // 位置：自動（右邊優先，放不下就放左邊）、固定右邊、固定左邊
+        var x: CGFloat
+        switch Store.sidebarPosition {
+        case 1:
+            x = dialog.maxX + gap
+        case 2:
+            x = dialog.minX - gap - width
+        default:
+            x = dialog.maxX + gap
+            if x + width > visible.maxX { x = dialog.minX - gap - width }
+        }
+        x = min(max(x, visible.minX), visible.maxX - width)
+
+        var y = dialog.maxY - height   // 上緣對齊對話框
+        y = max(y, visible.minY)
+        if y + height > visible.maxY { y = visible.maxY - height }
+
+        let frame = NSRect(x: x, y: y, width: width, height: height)
+        if frame != lastFrame {
+            panel.setFrame(frame, display: true)
+            lastFrame = frame
+        }
+    }
+
+    private func rebuild(_ data: [[String]]) {
+        for view in stack.arrangedSubviews { view.removeFromSuperview() }
+        let titles = [L("Finder Windows"), L("Recent"), L("Favorites")]
+        let emptyTexts = [L("(No open folders)"), L("(No history yet)"), L("(Right-click a folder to add)")]
+        let visible = [Store.showFinderSection, Store.showRecentSection, Store.showFavoritesSection]
+        for (index, paths) in data.enumerated() where visible[index] {
+            if let last = stack.arrangedSubviews.last { stack.setCustomSpacing(10, after: last) }
+            stack.addArrangedSubview(header(titles[index]))
+            if paths.isEmpty {
+                stack.addArrangedSubview(note(emptyTexts[index]))
+            }
+            for path in paths {
+                let row = RowView(path: path)
+                row.onClick = { [weak self] path in
+                    Jumper.go(to: path)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }
+                }
+                row.menuProvider = { [weak self] path in self?.contextMenu(for: path) ?? NSMenu() }
+                stack.addArrangedSubview(row)
+                row.widthAnchor.constraint(equalTo: stack.widthAnchor, constant: -16).isActive = true
+            }
+        }
+    }
+
+    private func header(_ text: String) -> NSView {
+        let label = NSTextField(labelWithString: text)
+        label.font = .systemFont(ofSize: 11, weight: .semibold)
+        label.textColor = .secondaryLabelColor
+        return label
+    }
+
+    private func note(_ text: String) -> NSView {
+        let label = NSTextField(labelWithString: text)
+        label.font = .systemFont(ofSize: 12)
+        label.textColor = .tertiaryLabelColor
+        return label
+    }
+
+    private func contextMenu(for path: String) -> NSMenu {
+        let menu = NSMenu()
+        let isFavorite = Store.favorites.contains(path)
+        menu.addItem(ClosureMenuItem(title: isFavorite ? L("Remove from Favorites") : L("Add to Favorites")) {
+            Store.toggleFavorite(path)   // 會發出設定變更通知，側邊欄隨後自動重建
+        })
+        menu.addItem(ClosureMenuItem(title: L("Show in Finder")) {
+            NSWorkspace.shared.open(URL(fileURLWithPath: path))
+        })
+        return menu
+    }
+}
+
+// MARK: - App 主體：選單列圖示、快捷鍵
+
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
+    private var statusItem: NSStatusItem!
+    private var hotKeyRef: EventHotKeyRef?
+    private var hotKeyHandlerInstalled = false
+    private var registeredHotKey: HotKeyPreset?
+    private var targetApp: NSRunningApplication?   // 存檔視窗所屬的 App
+    private var sidebar: SidebarController!
+    private var settingsWindow: SettingsWindowController?
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        Localization.apply()   // 套用設定中選的語言
+
+        statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        if let img = NSImage(systemSymbolName: "folder", accessibilityDescription: "FolderJump") {
+            statusItem.button?.image = img
+        } else {
+            statusItem.button?.title = "📂"
+        }
+        let menu = NSMenu()
+        menu.delegate = self
+        statusItem.menu = menu
+
+        registerHotKey()
+        sidebar = SidebarController()
+        NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
+                                               name: .folderJumpSettingsChanged, object: nil)
+
+        // 第一次開啟時，請系統跳出「輔助使用」授權提示
+        let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
+        _ = AXIsProcessTrustedWithOptions(opts)
+
+        // 啟動時先問一次 Finder，讓「控制 Finder」的授權視窗在選單外跳出來
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            _ = Folders.finderWindows()
+        }
+    }
+
+    // 再次打開 App（例如在「應用程式」裡雙擊）時，顯示設定視窗
+    func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
+        openSettings()
+        return false
+    }
+
+    @objc private func settingsChanged() {
+        if registeredHotKey != HotKeyPreset.current { registerHotKey() }
+    }
+
+    func openSettings() {
+        if settingsWindow == nil { settingsWindow = SettingsWindowController() }
+        settingsWindow?.show()
+    }
+
+    // MARK: 快捷鍵（在設定中可以換或關閉）
+
+    private func registerHotKey() {
+        if !hotKeyHandlerInstalled {
+            var spec = EventTypeSpec(eventClass: OSType(kEventClassKeyboard),
+                                     eventKind: UInt32(kEventHotKeyPressed))
+            InstallEventHandler(GetApplicationEventTarget(), HotKey.handler, 1, &spec,
+                                Unmanaged.passUnretained(self).toOpaque(), nil)
+            hotKeyHandlerInstalled = true
+        }
+        if let ref = hotKeyRef {
+            UnregisterEventHotKey(ref)
+            hotKeyRef = nil
+        }
+        let preset = HotKeyPreset.current
+        registeredHotKey = preset
+        guard let keyCode = preset.keyCode else { return }
+        let id = EventHotKeyID(signature: OSType(0x464A4D50), id: 1) // "FJMP"
+        RegisterEventHotKey(UInt32(keyCode), UInt32(controlKey | optionKey), id,
+                            GetApplicationEventTarget(), 0, &hotKeyRef)
+    }
+
+    // 按快捷鍵：在滑鼠位置跳出資料夾清單
+    func showPopupMenu() {
+        targetApp = currentFrontApp()
+        let menu = NSMenu()
+        addFolderItems(to: menu)
+        NSApp.activate(ignoringOtherApps: true)
+        let picked = menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
+        if !picked { targetApp?.activate(options: []) }  // 取消就把焦點還回去
+    }
+
+    // 點選單列圖示：每次打開都重新整理
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        targetApp = currentFrontApp()
+        menu.removeAllItems()
+        addFolderItems(to: menu)
+        menu.addItem(.separator())
+
+        let toggle = ClosureMenuItem(title: L("Show Sidebar Next to Save Dialogs")) {
+            Store.showSidebar.toggle()
+            Store.changed()
+        }
+        toggle.state = Store.showSidebar ? .on : .off
+        menu.addItem(toggle)
+        let settings = ClosureMenuItem(title: L("Settings…")) { [weak self] in self?.openSettings() }
+        settings.keyEquivalent = ","
+        menu.addItem(settings)
+        menu.addItem(ClosureMenuItem(title: L("Diagnostics…")) { [weak self] in self?.showDiagnostics() })
+
+        menu.addItem(.separator())
+        let preset = HotKeyPreset.current
+        if preset != .off {
+            let hint = NSMenuItem(title: String(format: L("Shortcut: %@"), preset.label),
+                                  action: nil, keyEquivalent: "")
+            hint.isEnabled = false
+            menu.addItem(hint)
+        }
+        menu.addItem(NSMenuItem(title: L("Quit FolderJump"),
+                                action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+    }
+
+    private func currentFrontApp() -> NSRunningApplication? {
+        let app = NSWorkspace.shared.frontmostApplication
+        return app?.bundleIdentifier == Bundle.main.bundleIdentifier ? nil : app
+    }
+
+    // MARK: 選單裡的資料夾清單
+
+    private func addFolderItems(to menu: NSMenu) {
+        let (finder, errorText) = Folders.finderWindows()
+        if let errorText = errorText {
+            let err = NSMenuItem(title: "⚠️ " + String(format: L("Can't read Finder: %@"), errorText), action: nil, keyEquivalent: "")
+            err.isEnabled = false
+            menu.addItem(err)
+            menu.addItem(ClosureMenuItem(title: L("Open Automation Settings…")) {
+                if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation") {
+                    NSWorkspace.shared.open(url)
+                }
+            })
+        } else {
+            addSection(L("Finder Windows"), finder, to: menu)
+        }
+        addSection(L("Recent"), Folders.recent(), to: menu)
+        addSection(L("Favorites"), Store.favorites, to: menu)
+    }
+
+    private func addSection(_ title: String, _ paths: [String], to menu: NSMenu) {
+        guard !paths.isEmpty else { return }
+        if !menu.items.isEmpty { menu.addItem(.separator()) }
+        let header = NSMenuItem(title: title, action: nil, keyEquivalent: "")
+        header.isEnabled = false
+        menu.addItem(header)
+        for path in paths {
+            let name = FileManager.default.displayName(atPath: path)
+            let shortPath = (path as NSString).abbreviatingWithTildeInPath
+            let item = NSMenuItem(title: name, action: #selector(pick(_:)), keyEquivalent: "")
+            let attributed = NSMutableAttributedString(string: name)
+            attributed.append(NSAttributedString(string: "   \(shortPath)", attributes: [
+                .foregroundColor: NSColor.secondaryLabelColor,
+                .font: NSFont.menuFont(ofSize: 11)
+            ]))
+            item.attributedTitle = attributed
+            item.target = self
+            item.representedObject = path
+            item.toolTip = path
+            let icon = NSWorkspace.shared.icon(forFile: path)
+            icon.size = NSSize(width: 16, height: 16)
+            item.image = icon
+            menu.addItem(item)
+        }
+    }
+
+    @objc private func pick(_ sender: NSMenuItem) {
+        guard let path = sender.representedObject as? String else { return }
+        targetApp?.activate(options: [])
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { Jumper.go(to: path) }
+    }
+
+    // MARK: 診斷
+
+    private func showDiagnostics() {
+        let text = DialogFinder.diagnostics()   // 先抓資料，再跳出視窗
+        NSApp.activate(ignoringOtherApps: true)
+        let alert = NSAlert()
+        alert.messageText = L("FolderJump Diagnostics")
+        alert.informativeText = text
+        alert.addButton(withTitle: L("Copy"))
+        alert.addButton(withTitle: L("Close"))
+        if alert.runModal() == .alertFirstButtonReturn {
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(text, forType: .string)
+        }
+    }
+}
+
+// 程式進入點：明確在主執行緒上建立 App
+MainActor.assumeIsolated {
+    let app = NSApplication.shared
+    let delegate = AppDelegate()
+    app.delegate = delegate
+    app.setActivationPolicy(.accessory)   // 只出現在選單列，不佔 Dock
+    withExtendedLifetime(delegate) {
+        app.run()
+    }
+}

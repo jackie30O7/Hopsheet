@@ -1,0 +1,97 @@
+# FolderJump
+
+**English** · [繁體中文](README.zh-TW.md)
+
+A free, open-source menu-bar app for macOS that adds a sidebar next to every Open, Save and Download dialog. Click a folder in the sidebar and the dialog jumps straight there — no more digging through folders.
+
+It covers the one feature many people bought [Default Folder X](https://www.stclairsoft.com/DefaultFolderX/) for. FolderJump is an independent project and is not affiliated with St. Clair Software.
+
+<!-- Add a screenshot here: drag an image into the GitHub editor and paste the link below -->
+<!-- ![FolderJump sidebar](screenshot.png) -->
+
+## Features
+
+- **Sidebar that follows the dialog** — appears beside any Open/Save/Download dialog and moves with it. If there is no room on the right, it docks on the left.
+- **Three sections, one click each**
+  - **Finder Windows** — every folder currently open in Finder
+  - **Recent** — folders you jumped to, plus Finder's own recent folders
+  - **Favorites** — folders you pin yourself
+- **Right-click any folder** to add it to or remove it from Favorites, or show it in Finder.
+- **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the mouse pointer.
+- **Settings window** — open it from the menu-bar icon → **Settings…** (⌘,), or by opening the app again:
+  - **General:** language, launch at login, keyboard shortcut (⌃⌥F / ⌃⌥J / ⌃⌥G / ⌃⌥Space / off)
+  - **Sidebar:** on/off, position (automatic / right / left), width, which sections to show, how many recent folders, whether to include Finder's recent folders
+  - **Favorites:** add and remove favorite folders
+  - **Advanced:** jump speed (choose *Slow* if a dialog sometimes doesn't jump), restore clipboard after jumping, clear history, reset settings
+- **20 languages**, chosen in Settings (or follow the system). Arabic, Hebrew and Persian use a right-to-left layout:
+  English · 繁體中文 · 简体中文 · 日本語 · 한국어 · ไทย · Filipino · Tiếng Việt · Bahasa Indonesia · Deutsch · Français · Italiano · Español · Português · Русский · हिन्दी · العربية · עברית · فارسی · Türkçe
+- Small native app: plain Swift, no dependencies, nothing sent over the network.
+
+## Requirements
+
+- macOS 14 Sonoma or later
+- Apple Silicon or Intel Mac
+
+## Install
+
+### Option A — Download
+
+1. Download `FolderJump.zip` from the [Releases](../../releases) page and unzip it.
+2. Move `FolderJump.app` to your Applications folder and open it.
+3. The app is not notarized by Apple, so macOS will block it the first time. Go to **System Settings → Privacy & Security**, scroll down and click **Open Anyway**.
+   Alternatively, run this in Terminal:
+   ```
+   xattr -dr com.apple.quarantine /Applications/FolderJump.app
+   ```
+
+### Option B — Build from source
+
+Needs the Xcode Command Line Tools (`xcode-select --install`).
+
+```
+git clone https://github.com/<your-username>/FolderJump.git
+cd FolderJump
+bash build.sh
+```
+
+Then move `FolderJump.app` to Applications and open it.
+
+## Permissions
+
+FolderJump asks for two permissions. Both are needed:
+
+| Permission | Where | Why |
+|---|---|---|
+| **Accessibility** | System Settings → Privacy & Security → Accessibility | To type the folder path into the dialog for you |
+| **Automation → Finder** | Asked on first launch (click Allow) | To read which folders are open in Finder |
+
+**After updating or rebuilding the app**, remove FolderJump from the Accessibility list with the “−” button and add it again, otherwise the old permission no longer applies.
+
+To start FolderJump automatically, turn on **Settings… → General → Launch at login**.
+
+## How it works
+
+- Every 0.2 s it checks whether the frontmost window is a file dialog. On current macOS these dialogs run in the system process `openAndSavePanelService`; on older systems it falls back to the Accessibility API.
+- The folder list from Finder comes from a small AppleScript.
+- To jump, it presses ⇧⌘G (Go to Folder) in the dialog, pastes the path and presses Return. Your clipboard is restored afterwards (can be turned off).
+
+Source layout: `Sources/main.swift` (sidebar, dialog detection, jumping, menu), `Sources/Settings.swift` (stored settings, language, shortcut, login item), `Sources/SettingsWindow.swift` (the settings window), `Resources/<lang>.lproj` (translations).
+
+## Troubleshooting
+
+Open a Save dialog, then click the menu-bar icon → **Diagnostics…** → **Copy**. Include that text when you open an issue.
+
+## Limitations
+
+- For a Finder window with several tabs, only the visible tab is listed.
+- Clicking a Finder window behind the dialog to jump there (like Default Folder X does) is not supported yet.
+
+## Contributing
+
+Issues and pull requests are welcome. Translations were drafted with AI help, so corrections from native speakers are especially appreciated.
+
+To add a language, copy `Resources/en.lproj` to a new folder named after the language code (for example `Resources/uk.lproj` for Ukrainian), then translate the right-hand side of each line in both `.strings` files. `build.sh` picks up new folders automatically.
+
+## License
+
+[MIT](LICENSE)

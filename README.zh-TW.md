@@ -1,0 +1,97 @@
+# FolderJump
+
+[English](README.md) · **繁體中文**
+
+免費、開源的 macOS 選單列小工具。它會在每個「開啟」、「儲存」、「下載」視窗旁邊加一條側邊欄，點一下資料夾，對話框就直接跳過去，不用再一層一層找。
+
+很多人買 [Default Folder X](https://www.stclairsoft.com/DefaultFolderX/) 主要就是為了這個功能。FolderJump 是獨立專案，與 St. Clair Software 沒有任何關係。
+
+<!-- 在這裡放截圖：把圖片拖進 GitHub 編輯器，再把連結貼到下面 -->
+<!-- ![FolderJump 側邊欄](screenshot.png) -->
+
+## 功能
+
+- **跟著對話框走的側邊欄**：開啟、儲存、下載視窗出現時自動出現，視窗移動時跟著移動；右邊放不下就貼在左邊。
+- **三個區塊，點一下就跳**
+  - **Finder 視窗**：Finder 目前開著的所有資料夾
+  - **最近使用**：你跳過的資料夾，加上 Finder 的「最近使用的檔案夾」
+  - **我的最愛**：自己釘選的資料夾
+- **在任何資料夾按右鍵**：加入或移除我的最愛、在 Finder 中打開。
+- **快捷鍵**（預設 ⌃⌥F）：在滑鼠位置跳出同樣的清單。
+- **設定視窗**：從選單列圖示 → **設定…**（⌘,）打開，或再打開一次 App 也會出現：
+  - **一般**：語言、登入時啟動、快捷鍵（⌃⌥F / ⌃⌥J / ⌃⌥G / ⌃⌥Space / 停用）
+  - **側邊欄**：開關、位置（自動／右邊／左邊）、寬度、要顯示哪些區塊、最近使用顯示幾個、是否包含 Finder 的最近資料夾
+  - **我的最愛**：新增、移除常用資料夾
+  - **進階**：跳轉速度（偶爾跳不過去時選「慢」）、跳轉後還原剪貼簿、清除紀錄、重設設定
+- **20 種語言**，可在設定中自己選（也可以跟隨系統）。阿拉伯文、希伯來文、波斯文會使用由右到左的版面：
+  English · 繁體中文 · 简体中文 · 日本語 · 한국어 · ไทย · Filipino · Tiếng Việt · Bahasa Indonesia · Deutsch · Français · Italiano · Español · Português · Русский · हिन्दी · العربية · עברית · فارسی · Türkçe
+- 原生小程式：純 Swift、沒有任何外部套件、不會連網。
+
+## 系統需求
+
+- macOS 14 Sonoma 以上
+- Apple Silicon 或 Intel Mac
+
+## 安裝
+
+### 方法 A：直接下載
+
+1. 到 [Releases](../../releases) 頁面下載 `FolderJump.zip`，解壓縮。
+2. 把 `FolderJump.app` 移到「應用程式」資料夾，打開它。
+3. 因為這個 App 沒有經過 Apple 公證，第一次打開會被擋下。請到 **系統設定 → 隱私權與安全性**，往下捲，按 **強制打開**。
+   或在終端機執行：
+   ```
+   xattr -dr com.apple.quarantine /Applications/FolderJump.app
+   ```
+
+### 方法 B：自己編譯
+
+需要先安裝 Xcode 指令列工具（`xcode-select --install`）。
+
+```
+git clone https://github.com/<你的帳號>/FolderJump.git
+cd FolderJump
+bash build.sh
+```
+
+完成後把 `FolderJump.app` 移到「應用程式」並打開。
+
+## 權限
+
+FolderJump 需要兩個權限，缺一不可：
+
+| 權限 | 位置 | 用途 |
+|---|---|---|
+| **輔助使用** | 系統設定 → 隱私權與安全性 → 輔助使用 | 幫你在對話框裡輸入資料夾路徑 |
+| **自動化 → Finder** | 第一次開啟時會詢問，按「允許」 | 讀取 Finder 開著哪些資料夾 |
+
+**更新或重新編譯 App 之後**，要到「輔助使用」用「−」把 FolderJump 刪掉再重新加入，不然舊的權限會失效。
+
+想開機自動啟動，打開 **設定… → 一般 → 登入時啟動**。
+
+## 運作原理
+
+- 每 0.2 秒檢查最前面的視窗是不是檔案對話框。新版 macOS 的對話框跑在系統程序 `openAndSavePanelService` 裡；舊版系統則改用輔助使用 API 判斷。
+- Finder 的資料夾清單是用一小段 AppleScript 讀取的。
+- 跳轉時，它會在對話框按 ⇧⌘G（前往資料夾）、貼上路徑、按 Enter，之後自動還原剪貼簿（可在設定中關閉）。
+
+程式結構：`Sources/main.swift`（側邊欄、偵測對話框、跳轉、選單）、`Sources/Settings.swift`（設定值、語言、快捷鍵、登入項目）、`Sources/SettingsWindow.swift`（設定視窗）、`Resources/<語言>.lproj`（翻譯）。
+
+## 疑難排解
+
+打開一個存檔視窗，點選單列圖示 → **診斷資訊…** → **複製**。回報問題時請附上這段文字。
+
+## 限制
+
+- Finder 視窗有多個分頁時，只會列出目前顯示的那個分頁。
+- 還不支援「直接點背景的 Finder 視窗就跳過去」（Default Folder X 有這個功能）。
+
+## 參與貢獻
+
+歡迎開 Issue 或 Pull Request。翻譯是在 AI 協助下完成的，特別歡迎母語使用者幫忙修正。
+
+想新增語言：把 `Resources/en.lproj` 複製成以語言代碼命名的新資料夾（例如烏克蘭文是 `Resources/uk.lproj`），翻譯兩個 `.strings` 檔裡每一行等號右邊的文字即可，`build.sh` 會自動把新語言包進去。
+
+## 授權
+
+[MIT](LICENSE)

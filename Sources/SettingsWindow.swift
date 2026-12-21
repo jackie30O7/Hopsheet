@@ -1,0 +1,456 @@
+// SettingsWindow.swift — 設定視窗：一般、側邊欄、我的最愛、進階
+// Settings window with four tabs: General, Sidebar, Favorites, Advanced
+
+import Cocoa
+
+/// 讓按鈕、選單等控制項可以直接用閉包處理事件
+final class ControlAction: NSObject {
+    private let handler: (NSControl) -> Void
+
+    init(_ handler: @escaping (NSControl) -> Void) {
+        self.handler = handler
+    }
+
+    @objc func run(_ sender: NSControl) { handler(sender) }
+}
+
+@MainActor
+final class SettingsWindowController: NSObject {
+    private var window: NSWindow?
+    private var tabView: NSTabView?
+    private var selectedTab = 0
+    private var actions: [ControlAction] = []
+    private var favoritesList: NSStackView?
+
+    private let windowWidth: CGFloat = 540
+    private let windowHeight: CGFloat = 430
+
+    override init() {
+        super.init()
+        NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
+                                               name: .folderJumpSettingsChanged, object: nil)
+    }
+
+    func show() {
+        if window == nil { build(origin: nil) }
+        NSApp.activate(ignoringOtherApps: true)
+        window?.makeKeyAndOrderFront(nil)
+    }
+
+    // 我的最愛可能從側邊欄改變，設定視窗開著時同步更新清單
+    @objc private func settingsChanged() {
+        reloadFavorites()
+    }
+
+    // MARK: - 建立視窗
+
+    private func build(origin: NSPoint?) {
+        actions.removeAll()
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: windowWidth, height: windowHeight),
+                              styleMask: [.titled, .closable],
+                              backing: .buffered, defer: false)
+        window.title = L("FolderJump Settings")
+        window.isReleasedWhenClosed = false
+
+        let tabs = NSTabView()
+        tabs.addTabViewItem(tab(L("General"), generalPane(), fill: false))
+        tabs.addTabViewItem(tab(L("Sidebar"), sidebarPane(), fill: false))
+        tabs.addTabViewItem(tab(L("Favorites"), favoritesPane(), fill: true))
+        tabs.addTabViewItem(tab(L("Advanced"), advancedPane(), fill: false))
+        tabs.selectTabViewItem(at: min(selectedTab, tabs.numberOfTabViewItems - 1))
+        window.contentView = tabs
+
+        if let origin = origin {
+            window.setFrameOrigin(origin)
+        } else {
+            window.center()
+        }
+        self.window = window
+        self.tabView = tabs
+        reloadFavorites()
+    }
+
+    /// 換語言後重建整個視窗，保留目前的分頁與位置
+    private func rebuild() {
+        let old = window
+        if let tabs = tabView, let item = tabs.selectedTabViewItem {
+            selectedTab = tabs.indexOfTabViewItem(item)
+        }
+        build(origin: old?.frame.origin)
+        window?.makeKeyAndOrderFront(nil)
+        old?.orderOut(nil)
+    }
+
+    private func tab(_ title: String, _ content: NSView, fill: Bool) -> NSTabViewItem {
+        let item = NSTabViewItem(identifier: title)
+        item.label = title
+        let container = NSView()
+        content.translatesAutoresizingMaskIntoConstraints = false
+        container.addSubview(content)
+        var constraints = [
+            content.topAnchor.constraint(equalTo: container.topAnchor, constant: 18),
+            content.leadingAnchor.constraint(equalTo: container.leadingAnchor, constant: 24)
+        ]
+        if fill {
+            constraints += [
+                content.trailingAnchor.constraint(equalTo: container.trailingAnchor, constant: -24),
+                content.bottomAnchor.constraint(equalTo: container.bottomAnchor, constant: -18)
+            ]
+        } else {
+            constraints += [
+                content.trailingAnchor.constraint(lessThanOrEqualTo: container.trailingAnchor, constant: -24),
+                content.bottomAnchor.constraint(lessThanOrEqualTo: container.bottomAnchor, constant: -18)
+            ]
+        }
+        NSLayoutConstraint.activate(constraints)
+        item.view = container
+        return item
+    }
+
+    // MARK: - 一般
+
+    private func generalPane() -> NSView {
+        // 語言
+        let languageNames = [L("System Default")] + Localization.languages.map { $0.name }
+        let currentIndex = (Localization.languages.firstIndex { $0.code == Store.language }).map { $0 + 1 } ?? 0
+        let language = popup(languageNames, currentIndex) { [weak self] index in
+            Store.language = index == 0 ? "" : Localization.languages[index - 1].code
+            Localization.apply()
+            Store.changed()
+            // 等這次點選處理完，再用新語言重建視窗
+            DispatchQueue.main.async { self?.rebuild() }
+        }
+        let relaunchNote = note(L("Some changes, such as right-to-left layout, apply after relaunching."))
+        let relaunch = button(L("Relaunch Now")) { Relauncher.relaunch() }
+
+        // 登入時啟動
+        let login = checkbox(L("Launch at login"), LoginItem.isEnabled) { [weak self] on in
+            do {
+                try LoginItem.set(on)
+            } catch {
+                self?.showError(String(format: L("Could not change the login item: %@"),
+                                       error.localizedDescription))
+            }
+        }
+
+        // 快捷鍵
+        let presets = HotKeyPreset.allCases
+        let shortcut = popup(presets.map { $0.label }, HotKeyPreset.current.rawValue) { index in
+            Store.hotKey = presets[index].rawValue
+            Store.changed()
+        }
+
+        return grid([
+            [label(L("Language:")), language],
+            [empty(), relaunchNote],
+            [empty(), relaunch],
+            [empty(), spacer()],
+            [empty(), login],
+            [empty(), spacer()],
+            [label(L("Keyboard shortcut:")), shortcut]
+        ])
+    }
+
+    // MARK: - 側邊欄
+
+    private func sidebarPane() -> NSView {
+        let show = checkbox(L("Show Sidebar Next to Save Dialogs"), Store.showSidebar) { on in
+            Store.showSidebar = on
+            Store.changed()
+        }
+
+        let position = popup([L("Automatic"), L("Right"), L("Left")], Store.sidebarPosition) { index in
+            Store.sidebarPosition = index
+            Store.changed()
+        }
+
+        let widthValue = label("\(Store.sidebarWidth) pt")
+        let width = NSSlider(value: Double(Store.sidebarWidth), minValue: 180, maxValue: 360,
+                             target: nil, action: nil)
+        width.isContinuous = true
+        width.widthAnchor.constraint(equalToConstant: 200).isActive = true
+        bind(width) { control in
+            let value = Int((control.doubleValue / 10).rounded()) * 10
+            Store.sidebarWidth = value
+            widthValue.stringValue = "\(value) pt"
+            Store.changed()
+        }
+
+        let sections = NSStackView(views: [
+            checkbox(L("Finder Windows"), Store.showFinderSection) { on in
+                Store.showFinderSection = on
+                Store.changed()
+            },
+            checkbox(L("Recent"), Store.showRecentSection) { on in
+                Store.showRecentSection = on
+                Store.changed()
+            },
+            checkbox(L("Favorites"), Store.showFavoritesSection) { on in
+                Store.showFavoritesSection = on
+                Store.changed()
+            }
+        ])
+        sections.orientation = .vertical
+        sections.alignment = .leading
+        sections.spacing = 6
+
+        let countValue = label("\(Store.recentLimit)")
+        let stepper = NSStepper()
+        stepper.minValue = 3
+        stepper.maxValue = 20
+        stepper.increment = 1
+        stepper.valueWraps = false
+        stepper.integerValue = Store.recentLimit
+        bind(stepper) { control in
+            let value = control.integerValue
+            Store.recentLimit = value
+            countValue.stringValue = "\(value)"
+            Store.changed()
+        }
+
+        let finderRecent = checkbox(L("Include Finder's recent folders"), Store.includeFinderRecent) { on in
+            Store.includeFinderRecent = on
+            Store.changed()
+        }
+
+        return grid([
+            [empty(), show],
+            [empty(), spacer()],
+            [label(L("Position:")), position],
+            [label(L("Width:")), row([width, widthValue])],
+            [label(L("Show sections:")), sections],
+            [empty(), spacer()],
+            [label(L("Recent folders to show:")), row([countValue, stepper])],
+            [empty(), finderRecent]
+        ])
+    }
+
+    // MARK: - 我的最愛
+
+    private func favoritesPane() -> NSView {
+        let list = NSStackView()
+        list.orientation = .vertical
+        list.alignment = .leading
+        list.spacing = 4
+        list.translatesAutoresizingMaskIntoConstraints = false
+        favoritesList = list
+
+        let document = FlippedView()
+        document.translatesAutoresizingMaskIntoConstraints = false
+        document.addSubview(list)
+
+        let scroll = NSScrollView()
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        scroll.hasVerticalScroller = true
+        scroll.autohidesScrollers = true
+        scroll.borderType = .bezelBorder
+        scroll.documentView = document
+
+        let clip = scroll.contentView
+        NSLayoutConstraint.activate([
+            document.topAnchor.constraint(equalTo: clip.topAnchor),
+            document.leadingAnchor.constraint(equalTo: clip.leadingAnchor),
+            document.widthAnchor.constraint(equalTo: clip.widthAnchor),
+            list.topAnchor.constraint(equalTo: document.topAnchor, constant: 8),
+            list.leadingAnchor.constraint(equalTo: document.leadingAnchor, constant: 8),
+            list.trailingAnchor.constraint(equalTo: document.trailingAnchor, constant: -8),
+            list.bottomAnchor.constraint(equalTo: document.bottomAnchor, constant: -8)
+        ])
+
+        let add = button(L("Add Favorites…")) { [weak self] in self?.addFavorites() }
+
+        let pane = NSStackView(views: [scroll, add])
+        pane.orientation = .vertical
+        pane.alignment = .leading
+        pane.spacing = 12
+        scroll.widthAnchor.constraint(equalTo: pane.widthAnchor).isActive = true
+        scroll.heightAnchor.constraint(greaterThanOrEqualToConstant: 200).isActive = true
+        return pane
+    }
+
+    private func reloadFavorites() {
+        guard let list = favoritesList else { return }
+        for view in list.arrangedSubviews { view.removeFromSuperview() }
+        let favorites = Store.favorites
+        if favorites.isEmpty {
+            list.addArrangedSubview(note(L("No favorites yet.")))
+            return
+        }
+        for path in favorites {
+            let image = NSWorkspace.shared.icon(forFile: path)
+            image.size = NSSize(width: 18, height: 18)
+            let icon = NSImageView(image: image)
+            icon.widthAnchor.constraint(equalToConstant: 18).isActive = true
+
+            let name = NSTextField(labelWithString: FileManager.default.displayName(atPath: path))
+            name.lineBreakMode = .byTruncatingTail
+            let location = NSTextField(labelWithString: (path as NSString).abbreviatingWithTildeInPath)
+            location.font = .systemFont(ofSize: 11)
+            location.textColor = .secondaryLabelColor
+            location.lineBreakMode = .byTruncatingMiddle
+            let text = NSStackView(views: [name, location])
+            text.orientation = .vertical
+            text.alignment = .leading
+            text.spacing = 0
+            text.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+            name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+            location.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+
+            let remove = button(L("Remove")) {
+                Store.favorites = Store.favorites.filter { $0 != path }
+                // 等按鈕事件處理完，再更新清單（會移除這顆按鈕）
+                DispatchQueue.main.async { Store.changed() }
+            }
+            remove.setContentCompressionResistancePriority(.required, for: .horizontal)
+
+            let line = NSStackView(views: [icon, text, remove])
+            line.orientation = .horizontal
+            line.spacing = 8
+            line.setHuggingPriority(.defaultLow, for: .horizontal)
+            text.setHuggingPriority(.defaultLow, for: .horizontal)
+            list.addArrangedSubview(line)
+            line.widthAnchor.constraint(equalTo: list.widthAnchor).isActive = true
+        }
+    }
+
+    private func addFavorites() {
+        let panel = NSOpenPanel()
+        panel.canChooseDirectories = true
+        panel.canChooseFiles = false
+        panel.allowsMultipleSelection = true
+        panel.prompt = L("Add to Favorites")
+        guard panel.runModal() == .OK else { return }
+        var list = Store.favorites
+        for url in panel.urls where !list.contains(url.path) {
+            list.append(url.path)
+        }
+        Store.favorites = list
+        Store.changed()
+    }
+
+    // MARK: - 進階
+
+    private func advancedPane() -> NSView {
+        let speed = popup([L("Fast"), L("Normal"), L("Slow")], Store.jumpSpeed) { index in
+            Store.jumpSpeed = index
+            Store.changed()
+        }
+        let speedNote = note(L("Choose Slow if the dialog sometimes doesn't jump."))
+
+        let clipboard = checkbox(L("Restore clipboard after jumping"), Store.restoreClipboard) { on in
+            Store.restoreClipboard = on
+            Store.changed()
+        }
+
+        let clear = button(L("Clear Recent History")) {
+            Store.history = []
+            Store.changed()
+        }
+
+        let reset = button(L("Reset All Settings…")) { [weak self] in self?.confirmReset() }
+
+        return grid([
+            [label(L("Jump speed:")), speed],
+            [empty(), speedNote],
+            [empty(), spacer()],
+            [empty(), clipboard],
+            [empty(), spacer()],
+            [empty(), clear],
+            [empty(), reset]
+        ])
+    }
+
+    private func confirmReset() {
+        let alert = NSAlert()
+        alert.messageText = L("Reset all settings?")
+        alert.informativeText = L("Favorites are kept.")
+        alert.addButton(withTitle: L("Reset"))
+        alert.addButton(withTitle: L("Cancel"))
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+        Store.resetSettings()
+        Localization.apply()
+        Store.changed()
+        DispatchQueue.main.async { [weak self] in self?.rebuild() }
+    }
+
+    private func showError(_ text: String) {
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = text
+        alert.addButton(withTitle: L("Close"))
+        alert.runModal()
+        DispatchQueue.main.async { [weak self] in self?.rebuild() }   // 讓勾選框回到實際狀態
+    }
+
+    // MARK: - 小工具
+
+    private func bind(_ control: NSControl, _ handler: @escaping (NSControl) -> Void) {
+        let action = ControlAction(handler)
+        actions.append(action)
+        control.target = action
+        control.action = #selector(ControlAction.run(_:))
+    }
+
+    private func label(_ text: String) -> NSTextField {
+        NSTextField(labelWithString: text)
+    }
+
+    private func note(_ text: String) -> NSTextField {
+        let field = NSTextField(wrappingLabelWithString: text)
+        field.font = .systemFont(ofSize: 11)
+        field.textColor = .secondaryLabelColor
+        field.preferredMaxLayoutWidth = 320
+        return field
+    }
+
+    private func empty() -> NSView { NSGridCell.emptyContentView }
+
+    private func spacer() -> NSView {
+        let view = NSView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        view.heightAnchor.constraint(equalToConstant: 4).isActive = true
+        return view
+    }
+
+    private func row(_ views: [NSView]) -> NSStackView {
+        let stack = NSStackView(views: views)
+        stack.orientation = .horizontal
+        stack.spacing = 8
+        return stack
+    }
+
+    private func checkbox(_ title: String, _ isOn: Bool, _ change: @escaping (Bool) -> Void) -> NSButton {
+        let box = NSButton(checkboxWithTitle: title, target: nil, action: nil)
+        box.state = isOn ? .on : .off
+        bind(box) { control in change((control as? NSButton)?.state == .on) }
+        return box
+    }
+
+    private func popup(_ items: [String], _ selected: Int, _ change: @escaping (Int) -> Void) -> NSPopUpButton {
+        let menuButton = NSPopUpButton(frame: .zero, pullsDown: false)
+        for title in items {
+            menuButton.menu?.addItem(NSMenuItem(title: title, action: nil, keyEquivalent: ""))
+        }
+        menuButton.selectItem(at: max(0, min(selected, items.count - 1)))
+        bind(menuButton) { control in
+            change((control as? NSPopUpButton)?.indexOfSelectedItem ?? 0)
+        }
+        return menuButton
+    }
+
+    private func button(_ title: String, _ handler: @escaping () -> Void) -> NSButton {
+        let button = NSButton(title: title, target: nil, action: nil)
+        button.bezelStyle = .rounded
+        bind(button) { _ in handler() }
+        return button
+    }
+
+    private func grid(_ rows: [[NSView]]) -> NSGridView {
+        let grid = NSGridView(views: rows)
+        grid.rowSpacing = 10
+        grid.columnSpacing = 12
+        grid.column(at: 0).xPlacement = .trailing
+        grid.rowAlignment = .firstBaseline
+        return grid
+    }
+}
