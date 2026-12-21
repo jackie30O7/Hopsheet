@@ -17,6 +17,7 @@ It covers the one feature many people bought [Default Folder X](https://www.stcl
   - **Recent** — folders you jumped to, plus Finder's own recent folders
   - **Favorites** — folders you pin yourself
 - **Right-click any folder** to add it to or remove it from Favorites, or show it in Finder.
+- **Drag folders from Finder onto the menu bar icon** to add them to Favorites. The icon shows a checkmark when they're added (a star if they already were).
 - **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the mouse pointer.
 - **Jump to Finder window shortcut** (off by default, set it in **Settings… → General**): sends the Open/Save dialog in front straight to the frontmost Finder window, with no menu.
 - **Settings window** — open it from the menu-bar icon → **Settings…** (⌘,), or by opening the app again:

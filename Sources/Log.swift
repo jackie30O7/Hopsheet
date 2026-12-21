@@ -7,6 +7,7 @@ import os
 enum Log {
     static let finderClick = Logger(subsystem: "local.folderjump", category: "finderClick")
     static let jump = Logger(subsystem: "local.folderjump", category: "jump")
+    static let app = Logger(subsystem: "local.folderjump", category: "app")
 }
 
 import OSLog

@@ -55,6 +55,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
+        // 把資料夾拖到圖示上就加入我的最愛
+        if let button = statusItem.button {
+            let drop = StatusDropView(frame: button.bounds)
+            drop.onDrop = { [weak self] folders in self?.addDroppedFavorites(folders) }
+            button.addSubview(drop)
+        }
 
         registerHotKey()
         sidebar = SidebarController()
@@ -90,6 +96,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func inputSourceChanged() {
         registerHotKey()
+    }
+
+    /// 拖到選單列圖示上的資料夾：還不在我的最愛的才加入，圖示短暫打勾表示完成
+    private func addDroppedFavorites(_ folders: [String]) {
+        let new = folders.filter { !Store.favorites.contains($0) }
+        if !new.isEmpty {
+            Store.favorites += new
+            Store.changed()
+        }
+        Log.app.notice("Dropped \(folders.count) folder(s) on the menu bar icon, \(new.count) added to favorites")
+        guard let button = statusItem.button else { return }
+        let original = button.image
+        let symbol = new.isEmpty ? "star.fill" : "checkmark.circle.fill"
+        button.image = NSImage(systemSymbolName: symbol, accessibilityDescription: L("Added to Favorites"))
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { button.image = original }
     }
 
     func openPermissions() {
