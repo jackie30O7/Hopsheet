@@ -12,12 +12,27 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    # Run on both kinds of Mac: Apple silicon and Intel.
+    # 兩種 Mac 都跑：Apple 晶片和 Intel。
+    strategy:
+      fail-fast: false   # one failing doesn't cancel the other / 一邊失敗不會取消另一邊
+      matrix:
+        include:
+          - name: Apple silicon
+            runner: macos-latest
+          - name: Intel
+            runner: macos-26-intel
+    name: Build and test (${{ matrix.name }})
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v4
+      - name: Show the machine
+        run: echo "$(uname -m) · macOS $(sw_vers -productVersion)"
       - name: Build (ad-hoc signed)
         run: bash build.sh
       - name: Check the app's signature
         run: codesign --verify --deep --strict Hopsheet.app
-      - name: Run tests
+      - name: Check the app runs on both kinds of Mac
+        run: lipo -archs Hopsheet.app/Contents/MacOS/Hopsheet | grep -q 'x86_64 arm64'
+      - name: Run tests (on this machine's own architecture)
         run: bash Tests/run.sh
