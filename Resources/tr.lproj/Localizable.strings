@@ -146,3 +146,9 @@
 "Work from top to bottom. The first two are required; the others are optional and can wait." = "Yukarıdan aşağıya ilerleyin. İlk ikisi gerekli; diğerleri isteğe bağlıdır ve bekleyebilir.";
 "Required" = "Gerekli";
 "Optional" = "İsteğe bağlı";
+"About Hopsheet" = "Hopsheet Hakkında";
+"Uninstall Hopsheet…" = "Hopsheet’i Kaldır…";
+"Uninstall Hopsheet?" = "Hopsheet kaldırılsın mı?";
+"Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet, Finder araç çubuğundaki düğmesini kaldıracak (Finder yeniden başlar), girişte açılmayı durduracak, yardımcı dosyalarını silecek ve kendini Çöp Sepeti’ne taşıyacak.";
+"Also delete my settings and Favorites" = "Ayarlarımı ve Favorilerimi de sil";
+"Uninstall" = "Kaldır";

@@ -627,7 +627,9 @@ final class SettingsWindowController: NSObject {
             [empty(), reset],
             [empty(), spacer()],
             [label(L("Start folders:")), startFolders],
-            [empty(), startNote]
+            [empty(), startNote],
+            [empty(), spacer()],
+            [empty(), button(L("Uninstall Hopsheet…")) { Uninstaller.confirmAndRun() }]
         ])
     }
 

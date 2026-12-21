@@ -146,3 +146,9 @@
 "Work from top to bottom. The first two are required; the others are optional and can wait." = "由上到下依序完成。前兩項是必要的，其他是選用的，可以之後再設定。";
 "Required" = "必要";
 "Optional" = "選用";
+"About Hopsheet" = "關於 Hopsheet";
+"Uninstall Hopsheet…" = "解除安裝 Hopsheet…";
+"Uninstall Hopsheet?" = "要解除安裝 Hopsheet 嗎？";
+"Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet 會移除 Finder 工具列上的按鈕（Finder 會重新啟動）、停止登入時啟動、刪除輔助檔案，並把自己丟到垃圾桶。";
+"Also delete my settings and Favorites" = "同時刪除我的設定和我的最愛";
+"Uninstall" = "解除安裝";

@@ -146,3 +146,9 @@
 "Work from top to bottom. The first two are required; the others are optional and can wait." = "Procedi dall’alto verso il basso. I primi due sono obbligatori; gli altri sono facoltativi e possono aspettare.";
 "Required" = "Obbligatorio";
 "Optional" = "Facoltativo";
+"About Hopsheet" = "Informazioni su Hopsheet";
+"Uninstall Hopsheet…" = "Disinstalla Hopsheet…";
+"Uninstall Hopsheet?" = "Disinstallare Hopsheet?";
+"Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet rimuoverà il suo pulsante dalla barra strumenti del Finder (il Finder si riavvia), smetterà di aprirsi al login, eliminerà i file di supporto e si sposterà nel Cestino.";
+"Also delete my settings and Favorites" = "Elimina anche le mie impostazioni e i preferiti";
+"Uninstall" = "Disinstalla";

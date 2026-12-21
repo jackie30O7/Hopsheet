@@ -50,11 +50,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         Migration.updateOldToolbarHelper()
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        if let img = NSImage(systemSymbolName: "folder", accessibilityDescription: "Hopsheet") {
-            statusItem.button?.image = img
-        } else {
-            statusItem.button?.title = "📂"
-        }
+        statusItem.button?.image = MenuBarIcon.make()
         let menu = NSMenu()
         menu.delegate = self
         statusItem.menu = menu
@@ -289,8 +285,23 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             hint.isEnabled = false
             menu.addItem(hint)
         }
+        menu.addItem(ClosureMenuItem(title: L("About Hopsheet")) { [weak self] in self?.showAbout() })
         menu.addItem(NSMenuItem(title: L("Quit Hopsheet"),
                                 action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
+    }
+
+    /// 「關於 Hopsheet」：版本、版權，以及第三方程式碼的授權聲明
+    private func showAbout() {
+        var options: [NSApplication.AboutPanelOptionKey: Any] = [:]
+        if let url = Bundle.main.url(forResource: "THIRD_PARTY_NOTICES", withExtension: "md"),
+           let text = try? String(contentsOf: url, encoding: .utf8) {
+            options[.credits] = NSAttributedString(string: text, attributes: [
+                .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+                .foregroundColor: NSColor.secondaryLabelColor,
+            ])
+        }
+        NSApp.activate(ignoringOtherApps: true)
+        NSApp.orderFrontStandardAboutPanel(options: options)
     }
 
     private func currentFrontApp() -> NSRunningApplication? {

@@ -146,3 +146,9 @@
 "Work from top to bottom. The first two are required; the others are optional and can wait." = "위에서부터 차례로 진행하십시오. 처음 두 항목은 필수이며 나머지는 선택 사항이라 나중에 해도 됩니다.";
 "Required" = "필수";
 "Optional" = "선택";
+"About Hopsheet" = "Hopsheet에 관하여";
+"Uninstall Hopsheet…" = "Hopsheet 제거…";
+"Uninstall Hopsheet?" = "Hopsheet를 제거하겠습니까?";
+"Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet가 Finder 도구 막대 버튼을 제거하고(Finder가 재시동됨), 로그인 시 열기를 끄고, 도우미 파일을 삭제한 다음 자신을 휴지통으로 옮깁니다.";
+"Also delete my settings and Favorites" = "설정과 즐겨찾기도 삭제";
+"Uninstall" = "제거";

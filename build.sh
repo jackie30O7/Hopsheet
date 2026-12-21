@@ -9,7 +9,7 @@ set -e
 cd "$(dirname "$0")"
 
 APP="Hopsheet.app"
-VERSION="4.2.0"
+VERSION="4.3.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 
@@ -54,6 +54,7 @@ PLIST
 
 # Translations: every Resources/<lang>.lproj folder is included automatically
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
+cp THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"   # shown in About Hopsheet
 LOCALIZATIONS=""
 for dir in Resources/*.lproj; do
     LOCALIZATIONS+="        <string>$(basename "$dir" .lproj)</string>"$'\n'

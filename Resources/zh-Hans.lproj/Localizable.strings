@@ -146,3 +146,9 @@
 "Work from top to bottom. The first two are required; the others are optional and can wait." = "请从上到下依次完成。前两项是必需的，其他是可选的，可以以后再设置。";
 "Required" = "必需";
 "Optional" = "可选";
+"About Hopsheet" = "关于 Hopsheet";
+"Uninstall Hopsheet…" = "卸载 Hopsheet…";
+"Uninstall Hopsheet?" = "要卸载 Hopsheet 吗？";
+"Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet 会移除访达工具栏上的按钮（访达会重新启动）、停止登录时打开、删除辅助文件，并把自己移到废纸篓。";
+"Also delete my settings and Favorites" = "同时删除我的设置和个人收藏";
+"Uninstall" = "卸载";

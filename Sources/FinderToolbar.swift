@@ -129,20 +129,46 @@ extension FinderToolbar {
     /// Finder 工具列上「自訂項目（App、檔案）」的識別碼，後面有一個空格
     private static let customItemID = "com.apple.finder.loc "
 
+    /// 這個工具列項目是不是 Hopsheet 的小 App（新的或舊名 FolderJump 的）
+    private static func isOurItem(_ value: Any) -> Bool {
+        guard let item = value as? [String: Any], let string = item["_CFURLString"] as? String,
+              let url = URL(string: string) else { return false }
+        let trim = CharacterSet(charactersIn: "/")
+        let targets = [installedHelper, Migration.oldHelper].map { $0.standardizedFileURL.path.trimmingCharacters(in: trim) }
+        // 檔案 ID 形式（file:///.file/id=…）也要能比對
+        let path = ((url as NSURL).filePathURL ?? url).standardizedFileURL.path
+        return targets.contains(path.trimmingCharacters(in: trim))
+    }
+
     /// Finder 工具列裡是不是已經有工具列小 App
     static var isInFinderToolbar: Bool {
         guard let config = CFPreferencesCopyAppValue(toolbarKey, finderDomain) as? [String: Any],
               let plists = config["TB Item Plists"] as? [String: Any] else { return false }
-        let targets = [installedHelper, Migration.oldHelper].map {
-            $0.standardizedFileURL.path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        return plists.values.contains(where: isOurItem)
+    }
+
+    /// 從 Finder 工具列拿掉 Hopsheet 的按鈕（解除安裝時用）。有拿掉就重新啟動 Finder
+    @discardableResult
+    static func removeFromFinderToolbar() -> Bool {
+        guard var config = CFPreferencesCopyAppValue(toolbarKey, finderDomain) as? [String: Any],
+              var ids = config["TB Item Identifiers"] as? [String],
+              let oldPlists = config["TB Item Plists"] as? [String: Any] else { return false }
+        let ours = Set(oldPlists.compactMap { key, value in isOurItem(value) ? Int(key) : nil })
+        guard !ours.isEmpty else { return false }
+        var plists: [String: Any] = [:]
+        var newIDs: [String] = []
+        for (index, id) in ids.enumerated() where !ours.contains(index) {
+            if let value = oldPlists[String(index)] { plists[String(newIDs.count)] = value }
+            newIDs.append(id)
         }
-        return plists.values.contains { value in
-            guard let item = value as? [String: Any], let string = item["_CFURLString"] as? String,
-                  let url = URL(string: string) else { return false }
-            // 檔案 ID 形式（file:///.file/id=…）也要能比對
-            let path = ((url as NSURL).filePathURL ?? url).standardizedFileURL.path
-            return targets.contains(path.trimmingCharacters(in: CharacterSet(charactersIn: "/")))
-        }
+        ids = newIDs
+        config["TB Item Identifiers"] = ids
+        config["TB Item Plists"] = plists
+        CFPreferencesSetAppValue(toolbarKey, config as CFDictionary, finderDomain)
+        guard CFPreferencesAppSynchronize(finderDomain) else { return false }
+        Log.app.notice("Removed the toolbar button from Finder's toolbar; restarting Finder")
+        restartFinder()
+        return true
     }
 
     /// 把工具列小 App 加到 Finder 工具列（放在「上一頁／下一頁」後面），再重新啟動 Finder 讓它生效
@@ -179,7 +205,7 @@ extension FinderToolbar {
     }
 
     /// 溫和地重新啟動 Finder：先請它正常結束（讓它有機會存好狀態），3 秒內沒結束才強制結束，最後再打開
-    private static func restartFinder() {
+    static func restartFinder() {
         guard let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first else {
             launchFinder()
             return

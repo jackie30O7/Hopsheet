@@ -146,3 +146,9 @@
 "Work from top to bottom. The first two are required; the others are optional and can wait." = "Làm lần lượt từ trên xuống. Hai mục đầu là bắt buộc; các mục còn lại là tùy chọn và có thể làm sau.";
 "Required" = "Bắt buộc";
 "Optional" = "Tùy chọn";
+"About Hopsheet" = "Giới thiệu Hopsheet";
+"Uninstall Hopsheet…" = "Gỡ cài đặt Hopsheet…";
+"Uninstall Hopsheet?" = "Gỡ cài đặt Hopsheet?";
+"Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet sẽ gỡ nút trên thanh công cụ Finder (Finder sẽ khởi động lại), ngừng mở khi đăng nhập, xóa các tệp trợ giúp và tự chuyển vào Thùng rác.";
+"Also delete my settings and Favorites" = "Xóa luôn cài đặt và Mục ưa thích của tôi";
+"Uninstall" = "Gỡ cài đặt";
