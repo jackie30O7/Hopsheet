@@ -211,3 +211,4 @@
 "No subfolders" = "Sem subpastas";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: ir · Tab: ver o interior · ⌥Return: abrir no Finder · Esc: fechar";
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: ver o interior · ← ou Apagar: voltar · Return: ir · Esc: fechar";
+"Copied “%@”" = "“%@” copiado";

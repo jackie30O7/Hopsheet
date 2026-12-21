@@ -211,3 +211,4 @@
 "No subfolders" = "زیرپوشه‌ای ندارد";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: رفتن · Tab: دیدن داخل · ⌥Return: باز کردن در Finder · Esc: بستن";
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: دیدن داخل · ← یا Delete: بازگشت · Return: رفتن · Esc: بستن";
+"Copied “%@”" = "«%@» کپی شد";

@@ -211,3 +211,4 @@
 "No subfolders" = "Alt klasör yok";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: git · Tab: içine bak · ⌥Return: Finder’da aç · Esc: kapat";
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: içine bak · ← veya Delete: geri · Return: git · Esc: kapat";
+"Copied “%@”" = "“%@” kopyalandı";

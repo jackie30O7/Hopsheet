@@ -75,7 +75,8 @@ enum Store {
     // MARK: 資料夾別名（給「搜尋資料夾」用；任何資料夾都能設，一個資料夾可以有好幾個）
 
     static var folderAliases: [String: [String]] {
-        get { defaults.dictionary(forKey: "folderAliases") as? [String: [String]] ?? [:] }
+        // 一筆一筆轉，有一筆格式不對也不會整份讀不到（之後存回去就把其他的蓋掉了）
+        get { (defaults.dictionary(forKey: "folderAliases") ?? [:]).compactMapValues { $0 as? [String] } }
         set { defaults.set(newValue, forKey: "folderAliases") }
     }
 
@@ -294,7 +295,7 @@ enum Store {
 
     /// 每個資料夾跳過幾次（搜尋資料夾用來把常用的排前面）
     static var useCounts: [String: Int] {
-        get { defaults.dictionary(forKey: "useCounts") as? [String: Int] ?? [:] }
+        get { (defaults.dictionary(forKey: "useCounts") ?? [:]).compactMapValues { $0 as? Int } }
         set { defaults.set(newValue, forKey: "useCounts") }
     }
 
@@ -304,8 +305,11 @@ enum Store {
         history = Array(list.prefix(30))
         var counts = useCounts
         counts[path, default: 0] += 1
-        if counts.count > 300 {   // 只留最常用的 300 個
-            counts = Dictionary(uniqueKeysWithValues: counts.sorted { $0.value > $1.value }.prefix(300).map { ($0.key, $0.value) })
+        if counts.count > 300 {
+            // 只留最常用的 300 個，但這次跳的一定留著；其他的次數減半，新資料夾才有機會排上來
+            let others = counts.filter { $0.key != path }.sorted { $0.value > $1.value }.prefix(299)
+            counts = Dictionary(uniqueKeysWithValues: others.map { ($0.key, max(1, $0.value / 2)) })
+            counts[path] = 1
         }
         useCounts = counts
         // 又跳到這個資料夾了，就讓它重新出現在「最近使用」
@@ -394,7 +398,7 @@ enum FavoritesFile {
             if path == payload.home || path.hasPrefix(payload.home + "/") {
                 path = NSHomeDirectory() + path.dropFirst(payload.home.count)
             }
-            guard FileManager.default.fileExists(atPath: path) else { continue }
+            guard FileManager.default.fileExists(atPath: path) else { missing += 1; continue }
             aliases[path] = Store.parseAliases(((aliases[path] ?? []) + list).joined(separator: ","))
         }
         Store.folderAliases = aliases

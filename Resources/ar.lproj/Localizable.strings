@@ -211,3 +211,4 @@
 "No subfolders" = "لا توجد مجلدات فرعية";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: انتقال · Tab: عرض المحتوى · ⌥Return: فتح في Finder · Esc: إغلاق";
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: عرض المحتوى · ← أو Delete: رجوع · Return: انتقال · Esc: إغلاق";
+"Copied “%@”" = "تم نسخ “%@”";

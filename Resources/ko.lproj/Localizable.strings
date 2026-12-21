@@ -211,3 +211,4 @@
 "No subfolders" = "하위 폴더 없음";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: 이동 · Tab: 안쪽 보기 · ⌥Return: Finder에서 열기 · Esc: 닫기";
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: 안쪽 보기 · ← 또는 Delete: 뒤로 · Return: 이동 · Esc: 닫기";
+"Copied “%@”" = "“%@” 복사됨";

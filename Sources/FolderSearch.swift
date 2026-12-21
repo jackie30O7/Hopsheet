@@ -26,16 +26,18 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     private var keyMonitor: Any?
     /// 鑽進某個資料夾時：目前在哪個資料夾、它的子資料夾，以及回上一層要恢復的狀態
     private var base: String?
-    private var children: [String] = []
+    private var children: [(path: String, name: String)] = []
     private var trail: [(base: String?, text: String)] = []
     private var listing = 0
     private var childrenLoaded = false
 
     static let maxSpotlight = 40
+    nonisolated private static let home = NSHomeDirectory()
+    private static let frameName = "HopsheetSearchWindow"
 
     override init() {
         panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 560, height: 380),
-                        styleMask: [.titled, .closable, .fullSizeContentView], backing: .buffered, defer: false)
+                        styleMask: [.titled, .closable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
         super.init()
         panel.title = L("Search Folders")
         panel.titlebarAppearsTransparent = true
@@ -44,6 +46,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         panel.hidesOnDeactivate = false
         panel.isReleasedWhenClosed = false
         panel.delegate = self
+        panel.minSize = NSSize(width: 420, height: 260)
 
         field.placeholderString = L("Type part of a folder name")
         field.font = .systemFont(ofSize: 18)
@@ -52,7 +55,9 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         field.translatesAutoresizingMaskIntoConstraints = false
 
         let column = NSTableColumn(identifier: .init("folder"))
+        column.resizingMask = .autoresizingMask
         table.addTableColumn(column)
+        table.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
         table.headerView = nil
         table.rowHeight = 40
         table.style = .plain
@@ -101,13 +106,32 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         }
         update(spotlight: [])
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
-            guard let self, event.window === self.panel,
+            guard let self, event.window === self.panel, self.panel.attachedSheet == nil,
                   event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command,
-                  event.charactersIgnoringModifiers?.lowercased() == "e" else { return event }
-            self.editAliases(row: self.table.selectedRow)
-            return nil
+                  let key = event.charactersIgnoringModifiers?.lowercased() else { return event }
+            switch key {
+            case "e":
+                self.editAliases(row: self.table.selectedRow)
+                return nil
+            case "c":
+                // 搜尋框裡有選取文字就照常拷貝文字
+                if let editor = self.field.currentEditor(), editor.selectedRange.length > 0 { return event }
+                self.copyPath(row: self.table.selectedRow)
+                return nil
+            default:
+                // ⌘1–⌘9 直接選第幾個結果（用實體按鍵判斷，鍵盤配置不同也一樣）
+                if let index = Self.numberKeyCodes.firstIndex(of: event.keyCode) {
+                    guard index < self.results.count else { NSSound.beep(); return nil }
+                    self.finish(self.results[index].path, false)
+                    return nil
+                }
+                return event
+            }
         }
-        panel.center()
+        // 記住上次的大小和位置；第一次打開，或那個螢幕已經不在了，就放在中間
+        let restored = panel.setFrameUsingName(Self.frameName)
+        panel.setFrameAutosaveName(Self.frameName)
+        if !restored || !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(panel.frame) }) { panel.center() }
         panel.makeKeyAndOrderFront(nil)
         panel.makeFirstResponder(field)
     }
@@ -191,7 +215,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         let parts = path.split(separator: "/")
         if parts.contains(where: { $0.hasPrefix(".") }) { return true }
         if parts.contains(where: { $0.hasSuffix(".app") || $0.hasSuffix(".bundle") || $0.hasSuffix(".framework") }) { return true }
-        let home = NSHomeDirectory()
+        let home = Self.home
         if path.hasPrefix(home + "/Library/CloudStorage/") || path.hasPrefix(home + "/Library/Mobile Documents/") { return false }
         if path.hasPrefix(home + "/Library/") || path.hasPrefix("/System/") || path.hasPrefix("/Library/") { return true }
         if path.contains("/node_modules/") || path.contains("/go/pkg/mod/") || path.contains("/Pods/") { return true }
@@ -203,48 +227,60 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     nonisolated static func spotlightPredicate<S: StringProtocol>(terms: [S]) -> NSPredicate {
         let names = Array(repeating: "kMDItemFSName LIKE[cd] %@", count: terms.count).joined(separator: " || ")
         return NSPredicate(format: "kMDItemContentTypeTree == 'public.folder' && (\(names))",
-                           argumentArray: terms.map { "*\($0)*" })
+                           argumentArray: terms.map { "*\(spotlightSafe(String($0)))*" })
+    }
+
+    /// Spotlight 不接受 '（查詢會直接失敗），* ? \\ 又會被當成萬用字元或跳脫字元：都換成「任一個字」
+    nonisolated static func spotlightSafe(_ term: String) -> String {
+        String(term.map { "'*?\\".contains($0) ? "?" : $0 })
+    }
+
+    /// 要交給 Spotlight 的關鍵字：每個字取「/」後面最後一段，少於 2 個字的不送（會比對到幾萬個資料夾）
+    nonisolated static func spotlightTerms(_ query: String) -> [String] {
+        query.split(whereSeparator: { $0.isWhitespace })
+            .compactMap { $0.split(separator: "/").last.map(String.init) }
+            .filter { $0.count >= 2 && $0.contains(where: { !"'*?\\".contains($0) }) }
     }
 
     private func runSearch() {
         query?.stop()
         query = nil
         guard base == nil else { return }
-        let q = text
-        guard q.count >= 2 else { update(spotlight: []); return }
-        let mq = NSMetadataQuery()
-        let terms = q.split(whereSeparator: { $0.isWhitespace })
-            .compactMap { $0.split(separator: "/").last.map(String.init) }
-            .filter { !$0.isEmpty }
+        let terms = Self.spotlightTerms(text)
         guard !terms.isEmpty else { update(spotlight: []); return }
+        let mq = NSMetadataQuery()
         mq.predicate = Self.spotlightPredicate(terms: terms)
         mq.searchScopes = [NSMetadataQueryUserHomeScope, NSMetadataQueryLocalComputerScope]
         NotificationCenter.default.addObserver(self, selector: #selector(queryFinished(_:)), name: .NSMetadataQueryDidFinishGathering, object: mq)
         query = mq
         status.stringValue = L("Searching…")
-        mq.start()
+        if !mq.start() {
+            Log.jump.error("Spotlight query did not start")
+            NotificationCenter.default.removeObserver(self, name: .NSMetadataQueryDidFinishGathering, object: mq)
+            query = nil
+            update(spotlight: [])
+        }
     }
 
     @objc private func queryFinished(_ note: Notification) {
         guard let mq = note.object as? NSMetadataQuery, mq === query else { return }
         mq.disableUpdates()
-        var found: [String] = []
-        for i in 0..<mq.resultCount {
+        let q = text
+        let allAliases = Store.folderAliases   // 只讀一次，不要每個結果都讀設定
+        var found: [(score: Int, name: Int, depth: Int, path: String)] = []
+        // 最多看 5000 個結果，免得比對到幾萬個資料夾時卡住畫面
+        for i in 0..<min(mq.resultCount, 5000) {
             guard let item = mq.result(at: i) as? NSMetadataItem,
                   let path = item.value(forAttribute: NSMetadataItemPathKey) as? String,
-                  !Self.isNoise(path),
-                  Self.score(path, name: (path as NSString).lastPathComponent, aliases: Store.aliases(for: path), query: text) != nil
-            else { continue }
-            found.append(path)
-            if found.count >= 400 { break }
+                  !Self.isNoise(path) else { continue }
+            let name = (path as NSString).lastPathComponent
+            guard let s = Self.score(path, name: name, aliases: allAliases[path] ?? [], query: q) else { continue }
+            found.append((s, name.count, path.split(separator: "/").count, path))
         }
         mq.stop()
-        // 名稱越短（越接近輸入的字）、路徑越淺的排越前面
-        found.sort {
-            let a = ($0 as NSString).lastPathComponent.count, b = ($1 as NSString).lastPathComponent.count
-            return a != b ? a < b : $0.split(separator: "/").count < $1.split(separator: "/").count
-        }
-        update(spotlight: Array(found.prefix(Self.maxSpotlight)))
+        // 比對越準、名稱越短、路徑越淺的排越前面（先全部排序再取前面幾個）
+        found.sort { ($0.score, $0.name, $0.depth) < ($1.score, $1.name, $1.depth) }
+        update(spotlight: found.prefix(Self.maxSpotlight).map(\.path))
     }
 
     private func update(spotlight: [String]) {
@@ -334,10 +370,10 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         update(spotlight: [])
         // 網路磁碟可能很慢，在背景讀
         DispatchQueue.global(qos: .userInitiated).async { [weak self] in
-            let found = Self.subfolders(of: path)
+            let found = Self.subfolders(of: path).map { ($0, FileManager.default.displayName(atPath: $0)) }
             DispatchQueue.main.async {
                 guard let self, generation == self.listing, self.base == path else { return }
-                self.children = found
+                self.children = found.map { (path: $0.0, name: Store.customName(for: $0.0) ?? $0.1) }
                 self.childrenLoaded = true
                 self.update(spotlight: [])
             }
@@ -354,11 +390,9 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         let q = text
         var list: [Result] = []
         if q.isEmpty { list.append(Result(path: base, source: L("This folder"))) }
-        for path in children {
-            let name = Store.displayName(for: path)
-            if Self.score(name, name: name, aliases: Store.aliases(for: path), query: q) != nil {
-                list.append(Result(path: path, source: ""))
-            }
+        let allAliases = Store.folderAliases
+        for child in children where Self.score(child.name, name: child.name, aliases: allAliases[child.path] ?? [], query: q) != nil {
+            list.append(Result(path: child.path, source: ""))
         }
         results = list
         table.reloadData()
@@ -398,6 +432,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         case #selector(NSResponder.moveLeft(_:)), #selector(NSResponder.deleteBackward(_:)):
             // 搜尋框是空的、而且在資料夾裡，← 或 Delete 才回上一層；不然照常移動游標／刪字
             guard textView.string.isEmpty, base != nil else { return false }
+            // 按住不放時鍵盤會一直重複，只認第一下，不然會一路退好幾層、連原本的搜尋文字都刪掉
+            if NSApp.currentEvent?.isARepeat == true { return true }
             goBack(); return true
         default: return false
         }
@@ -425,6 +461,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
         keyMonitor = nil
         NotificationCenter.default.removeObserver(self)
+        if let sheet = panel.attachedSheet { panel.endSheet(sheet, returnCode: .cancel) }
         panel.orderOut(nil)
         onFinish?(path, openInFinder)
     }
@@ -434,6 +471,16 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     /// 關掉視窗（等同按 Esc）
     func close() { finish(nil, false) }
 
+    /// 正在編輯別名（sheet 開著）
+    var isEditing: Bool { panel.attachedSheet != nil }
+
+    /// 視窗已經開著時再叫一次：拉到前面就好
+    func focus() {
+        NSApp.activate(ignoringOtherApps: true)
+        panel.makeKeyAndOrderFront(nil)
+        if panel.attachedSheet == nil { panel.makeFirstResponder(field) }
+    }
+
     /// 跟 Spotlight 一樣：點了視窗外面就關掉。編輯別名的 sheet 開著時不算
     func windowDidResignKey(_ notification: Notification) {
         DispatchQueue.main.async { [weak self] in
@@ -441,6 +488,17 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             self.closedByClickingAway = true
             self.finish(nil, false)
         }
+    }
+
+    /// 鍵盤上 1–9 的實體按鍵代碼
+    private static let numberKeyCodes: [UInt16] = [18, 19, 20, 21, 23, 22, 26, 28, 25]
+
+    private func copyPath(row: Int) {
+        guard row >= 0, row < results.count else { NSSound.beep(); return }
+        let path = results[row].path
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(path, forType: .string)
+        status.stringValue = String(format: L("Copied “%@”"), (path as NSString).abbreviatingWithTildeInPath)
     }
 
     // MARK: 別名
@@ -469,6 +527,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             Store.changed()
             self?.refresh(keeping: path)
         })
+        menu.addItem(ClosureMenuItem(title: L("Copy Path")) { [weak self] in self?.copyPath(row: row) })
         menu.addItem(ClosureMenuItem(title: L("Open in Finder")) { [weak self] in self?.finish(path, true) })
     }
 
@@ -486,7 +545,12 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         guard row >= 0, row < results.count else { NSSound.beep(); return }
         let path = results[row].path
         AliasEditor.prompt(for: path, sheetFor: panel) { [weak self] in
-            guard let self else { return }
+            guard let self, !self.finished else { return }
+            if !NSApp.isActive {   // sheet 開著時使用者點了別的 App
+                self.closedByClickingAway = true
+                self.finish(nil, false)
+                return
+            }
             // 新設別名的資料夾（例如來自 Spotlight）也放進本機清單
             if !Store.aliases(for: path).isEmpty, !self.local.contains(where: { $0.path == path }) {
                 self.local.append(Result(path: path, source: L("Aliases")))
@@ -520,7 +584,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         if Store.favorites.contains(r.path) {
             info.append(NSAttributedString(string: "♥ ", attributes: [.foregroundColor: NSColor.systemPink, .font: NSFont.systemFont(ofSize: 12, weight: .bold)]))
         }
-        let rest = [aliases.isEmpty ? "" : "🏷 " + aliases.joined(separator: ", "), r.source]
+        let rest = [aliases.isEmpty ? "" : "🏷 " + aliases.joined(separator: ", "), r.source, row < 9 ? "⌘\(row + 1)" : ""]
             .filter { !$0.isEmpty }.joined(separator: "  ·  ")
         info.append(NSAttributedString(string: rest, attributes: [.foregroundColor: NSColor.tertiaryLabelColor, .font: small]))
         source.attributedStringValue = info

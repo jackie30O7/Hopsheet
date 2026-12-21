@@ -184,7 +184,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// 第三組快捷鍵：直接打開「搜尋資料夾」，不必先叫出選單再按 F。再按一次就關掉
     func showSearchFromShortcut() {
         if let search {
-            search.close()
+            if !search.isEditing { search.close() }   // 正在編輯別名時不要關
             return
         }
         targetApp = currentFrontApp()
@@ -251,6 +251,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// 搜尋資料夾視窗。選好之後：前面有存檔視窗就跳過去，沒有就在 Finder 打開
     func openSearch() {
+        // 已經開著就拉到前面，不要再開一個（舊的會留下收起來的設定視窗、還會忘記要回哪個 App）
+        if let search { search.focus(); return }
         let app = targetApp
         let hadDialog = dialogBeforeMenu
         search?.onFinish = nil

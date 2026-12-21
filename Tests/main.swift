@@ -197,6 +197,24 @@ do {
     try? fm.removeItem(atPath: dir)
 }
 
+// Spotlight 關鍵字的特殊字元與長度（' 會讓 Spotlight 查詢直接失敗；單一個字會比對到幾萬個資料夾）
+check("撇號換成任一字", FolderSearchController.spotlightSafe("bob's") == "bob?s")
+check("萬用字元也換掉", FolderSearchController.spotlightSafe("a*b?c\\d") == "a?b?c?d")
+check("少於 2 個字不送 Spotlight", FolderSearchController.spotlightTerms("a e") == [])
+check("只有萬用字元的不送 Spotlight", FolderSearchController.spotlightTerms("** ??") == [])
+check("取路徑最後一段", FolderSearchController.spotlightTerms("doc/rep work") == ["rep", "work"])
+do {
+    let started = { (terms: [String]) -> Bool in
+        let mq = NSMetadataQuery()
+        mq.predicate = FolderSearchController.spotlightPredicate(terms: terms)
+        mq.searchScopes = [NSMetadataQueryUserHomeScope]
+        defer { mq.stop() }
+        return mq.start()
+    }
+    check("有撇號的查詢能開始", started(["bob's"]))
+    check("有撇號的多個關鍵字能開始", started(["it's", "ab"]))
+}
+
 // 資料夾別名
 check("別名用逗號、頓號分開", Store.parseAliases("wk, 工作、 proj ; ") == ["wk", "工作", "proj"])
 check("別名去掉重複（不分大小寫）", Store.parseAliases("WK, wk, Wk") == ["WK"])

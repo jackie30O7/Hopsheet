@@ -4,6 +4,26 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.10.0
+
+- Search Folders: the window can be resized and remembers its size and position; ⌘1–⌘9 pick a result directly; ⌘C (or right-click → Copy Path) copies the selected folder's path.
+- Fixed: typing an apostrophe (e.g. `bob's`) stopped Spotlight results and left "Searching…" on screen.
+- Fixed: two one-letter words (or `**`) could freeze the window for a second or more.
+- Fixed: holding Delete inside a folder jumped back several levels and erased what you had typed.
+- Fixed: opening Search Folders again while it was open left Settings hidden and forgot which app to return to.
+- Fixed: the search shortcut could close the window while you were editing aliases, losing the edit.
+- Faster browsing of slow or network folders, better Spotlight ranking, and "most used" folders keep learning after 300 folders.
+
+## 4.10.0
+
+- 搜尋資料夾：視窗可以調整大小，會記住大小和位置；按 ⌘1–⌘9 直接選結果；⌘C（或右鍵 → 拷貝路徑）拷貝選取資料夾的路徑。
+- 修正：輸入撇號（例如 `bob's`）時 Spotlight 會完全沒有結果，畫面一直停在「正在搜尋…」。
+- 修正：輸入兩個單一字母（或 `**`）時，視窗可能卡住一秒以上。
+- 修正：在資料夾裡按住 Delete 會一路退好幾層，還把原本輸入的文字刪掉。
+- 修正：搜尋視窗開著時再打開一次，設定視窗會不見，也會忘記要回到哪個 App。
+- 修正：正在編輯別名時按搜尋快捷鍵，視窗會被關掉，剛改的別名也沒存。
+- 瀏覽很慢的資料夾或網路磁碟時更順，Spotlight 結果排序更準，「常用」的資料夾超過 300 個之後也會繼續學習。
+
 ## 4.9.0
 
 - New: look inside folders from Search Folders. Select a result and press Tab (or → at the end of the text) to list its subfolders, keep typing to filter them, and go deeper; press ← or Delete in an empty box (or ⇧Tab) to go back up. The first row, “This folder”, jumps to the folder you are in.

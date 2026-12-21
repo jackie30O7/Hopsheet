@@ -211,3 +211,4 @@
 "No subfolders" = "ไม่มีโฟลเดอร์ย่อย";
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: ไปที่โฟลเดอร์ · Tab: ดูข้างใน · ⌥Return: เปิดใน Finder · Esc: ปิด";
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: ดูข้างใน · ← หรือ Delete: ย้อนกลับ · Return: ไปที่โฟลเดอร์ · Esc: ปิด";
+"Copied “%@”" = "คัดลอก “%@” แล้ว";
