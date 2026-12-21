@@ -213,8 +213,8 @@
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: ver o interior · ← ou Apagar: voltar · Return: ir · Esc: fechar";
 "Copied “%@”" = "“%@” copiado";
 
-"Hopsheet Help…" = "Ajuda…";
-"Hopsheet Help" = "Ajuda do Hopsheet";
+"User Guide…" = "Guia do usuário…";
+"Hopsheet User Guide" = "Guia do usuário do Hopsheet";
 "Version History…" = "Histórico de versões…";
 "Version History" = "Histórico de versões";
 "See what changed in this version." = "Veja o que mudou nesta versão.";

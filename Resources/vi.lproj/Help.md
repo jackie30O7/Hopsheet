@@ -1,4 +1,4 @@
-# Trợ giúp Hopsheet
+# Hướng dẫn sử dụng Hopsheet
 
 Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại Mở, Lưu và Tải về. Ứng dụng nằm trên thanh menu.
 
@@ -42,7 +42,7 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - Bấm nút trong bất kỳ cửa sổ Finder nào để thêm thư mục hiện tại vào Mục ưa thích, sao chép đường dẫn, hoặc đi đến thư mục gần đây hay ưa thích (ở đây cũng dùng được 1–9).
 
 ## Biểu tượng trên thanh menu
-- Liệt kê các thư mục của bạn, và mở Tìm thư mục, Cài đặt, Quyền, Chẩn đoán, Trợ giúp, Báo lỗi, Kiểm tra bản cập nhật, Giới thiệu, Có gì mới và Thoát.
+- Liệt kê các thư mục của bạn, và mở Tìm thư mục, Cài đặt, Quyền, Chẩn đoán, Hướng dẫn sử dụng, Báo lỗi, Kiểm tra bản cập nhật, Giới thiệu, Lịch sử phiên bản và Thoát.
 - Thả thư mục lên biểu tượng để thêm vào Mục ưa thích.
 
 ## Cài đặt
@@ -63,7 +63,7 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 
 ## Cập nhật
 - Kiểm tra bản cập nhật… tìm phiên bản mới trên GitHub. Hopsheet cũng có thể tự kiểm tra mỗi ngày một lần (Cài đặt → Chung). Bản cập nhật được tải về, kiểm tra chữ ký, thay thế ứng dụng rồi mở lại.
-- Có gì mới liệt kê các thay đổi của mọi phiên bản.
+- Lịch sử phiên bản liệt kê các thay đổi của mọi phiên bản.
 
 ## Sự cố
 - Mở một hộp thoại Lưu, rồi chọn biểu tượng trên thanh menu → Chẩn đoán… → Sao chép, và dán vào báo cáo lỗi (biểu tượng trên thanh menu → Báo lỗi…).

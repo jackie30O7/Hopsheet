@@ -1,4 +1,4 @@
-# Hopsheet Yardımı
+# Hopsheet Kullanım Kılavuzu
 
 Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hızla ulaşmanızı sağlar. Menü çubuğunda yaşar.
 
@@ -42,7 +42,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - Herhangi bir Finder penceresinde düğmeye tıklayarak geçerli klasörü Favoriler’e ekleyebilir, yolunu kopyalayabilir ya da son kullanılan veya favori bir klasöre gidebilirsiniz (1–9 burada da çalışır).
 
 ## Menü çubuğu simgesi
-- Klasörlerinizi listeler; Klasör Ara, Ayarlar, İzinler, Tanılama, Yardım, Hata Bildir, Güncellemeleri Denetle, Hakkında, Yenilikler ve Çık öğelerini açar.
+- Klasörlerinizi listeler; Klasör Ara, Ayarlar, İzinler, Tanılama, Kullanım Kılavuzu, Hata Bildir, Güncellemeleri Denetle, Hakkında, Sürüm Geçmişi ve Çık öğelerini açar.
 - Klasörleri simgenin üzerine bırakarak Favoriler’e ekleyin.
 
 ## Ayarlar
@@ -63,7 +63,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 
 ## Güncellemeler
 - Güncellemeleri Denetle… GitHub’da yeni bir sürüm arar. Hopsheet günde bir kez de denetleyebilir (Ayarlar → Genel). Güncellemeler indirilir, imzası denetlenir, uygulama değiştirilir ve yeniden başlatılır.
-- Yenilikler her sürümdeki değişiklikleri listeler.
+- Sürüm Geçmişi her sürümdeki değişiklikleri listeler.
 
 ## Sorunlar
 - Bir Kaydet iletişim kutusu açın, ardından menü çubuğu simgesi → Tanılama… → Kopyala’yı seçin ve bir hata raporuna yapıştırın (menü çubuğu simgesi → Hata Bildir…).

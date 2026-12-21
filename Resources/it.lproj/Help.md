@@ -1,4 +1,4 @@
-# Aiuto di Hopsheet
+# Guida all’uso di Hopsheet
 
 Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dialogo Apri, Salva e Scarica. Vive nella barra dei menu.
 
@@ -42,7 +42,7 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 - Fai clic su di esso in qualsiasi finestra del Finder per aggiungere la cartella attuale ai Preferiti, copiarne il percorso o andare a una cartella recente o preferita (anche qui funzionano 1–9).
 
 ## Icona nella barra dei menu
-- Elenca le tue cartelle e apre Cerca cartelle, Impostazioni, Autorizzazioni, Diagnostica, Aiuto, Segnala un bug, Controlla aggiornamenti, Informazioni, Novità ed Esci.
+- Elenca le tue cartelle e apre Cerca cartelle, Impostazioni, Autorizzazioni, Diagnostica, Guida all’uso, Segnala un bug, Controlla aggiornamenti, Informazioni, Cronologia versioni ed Esci.
 - Trascina le cartelle sull’icona per aggiungerle ai Preferiti.
 
 ## Impostazioni
@@ -63,7 +63,7 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 
 ## Aggiornamenti
 - Controlla aggiornamenti… cerca una nuova versione su GitHub. Hopsheet può anche controllare una volta al giorno (Impostazioni → Generali). Gli aggiornamenti vengono scaricati, la firma viene verificata, l’app viene sostituita e riaperta.
-- Novità elenca le modifiche di ogni versione.
+- Cronologia versioni elenca le modifiche di ogni versione.
 
 ## Problemi
 - Apri una finestra di dialogo Salva, poi icona nella barra dei menu → Diagnostica… → Copia, e incolla il testo in una segnalazione di bug (icona nella barra dei menu → Segnala un bug…).

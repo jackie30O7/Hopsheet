@@ -1,4 +1,4 @@
-# Hopsheet Help
+# Hopsheet User Guide
 
 Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. It lives in the menu bar.
 
@@ -42,7 +42,7 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - Click it in any Finder window to add the current folder to Favorites, copy its path, or go to a recent or favorite folder (1–9 work here too).
 
 ## Menu bar icon
-- Lists your folders, and opens Search Folders, Settings, Permissions, Diagnostics, Help, Report a Bug, Check for Updates, About, What's New and Quit.
+- Lists your folders, and opens Search Folders, Settings, Permissions, Diagnostics, User Guide, Report a Bug, Check for Updates, About, Version History and Quit.
 - Drop folders on the icon to add them to Favorites.
 
 ## Settings
@@ -63,7 +63,7 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 
 ## Updates
 - Check for Updates… looks for a new version on GitHub. Hopsheet can also check once a day (Settings → General). Updates download, check the signature, replace the app and relaunch.
-- What's New lists the changes in every version.
+- Version History lists the changes in every version.
 
 ## Problems
 - Open a Save dialog, then menu bar icon → Diagnostics… → Copy, and paste it into a bug report (menu bar icon → Report a Bug…).

@@ -1,4 +1,4 @@
-# Bantuan Hopsheet
+# Panduan Pengguna Hopsheet
 
 Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpan, dan Unduh. Aplikasinya ada di bar menu.
 
@@ -42,7 +42,7 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - Klik tombol ini di jendela Finder mana pun untuk menambahkan folder saat ini ke Favorit, menyalin jalurnya, atau membuka folder terbaru atau favorit (1–9 juga berfungsi di sini).
 
 ## Ikon bar menu
-- Menampilkan folder Anda, serta membuka Cari Folder, Pengaturan, Izin, Diagnostik, Bantuan, Laporkan Bug, Periksa Pembaruan, Tentang, Yang Baru, dan Keluar.
+- Menampilkan folder Anda, serta membuka Cari Folder, Pengaturan, Izin, Diagnostik, Panduan Pengguna, Laporkan Bug, Periksa Pembaruan, Tentang, Riwayat Versi, dan Keluar.
 - Jatuhkan folder ke ikon untuk menambahkannya ke Favorit.
 
 ## Pengaturan
@@ -63,7 +63,7 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 
 ## Pembaruan
 - Periksa Pembaruan… mencari versi baru di GitHub. Hopsheet juga bisa memeriksa sekali sehari (Pengaturan → Umum). Pembaruan diunduh, tanda tangannya diperiksa, aplikasi diganti, lalu dibuka ulang.
-- Yang Baru menampilkan perubahan di setiap versi.
+- Riwayat Versi menampilkan perubahan di setiap versi.
 
 ## Masalah
 - Buka dialog Simpan, lalu ikon bar menu → Diagnostik… → Salin, dan tempelkan ke laporan bug (ikon bar menu → Laporkan Bug…).

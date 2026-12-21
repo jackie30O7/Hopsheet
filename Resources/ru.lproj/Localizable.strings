@@ -213,8 +213,8 @@
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: заглянуть внутрь · ← или Delete: назад · Return: перейти · Esc: закрыть";
 "Copied “%@”" = "Скопировано: «%@»";
 
-"Hopsheet Help…" = "Справка…";
-"Hopsheet Help" = "Справка Hopsheet";
+"User Guide…" = "Руководство пользователя…";
+"Hopsheet User Guide" = "Руководство пользователя Hopsheet";
 "Version History…" = "История версий…";
 "Version History" = "История версий";
 "See what changed in this version." = "Посмотрите, что изменилось в этой версии.";

@@ -213,8 +213,8 @@
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: look inside · ← or Delete: back · Return: jump · Esc: close";
 "Copied “%@”" = "Copied “%@”";
 
-"Hopsheet Help…" = "Hopsheet Help…";
-"Hopsheet Help" = "Hopsheet Help";
+"User Guide…" = "User Guide…";
+"Hopsheet User Guide" = "Hopsheet User Guide";
 "Version History…" = "Version History…";
 "Version History" = "Version History";
 "See what changed in this version." = "See what changed in this version.";

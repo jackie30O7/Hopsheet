@@ -6,7 +6,7 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 ## 4.11.0
 
-- New: **Hopsheet Help…** in the menu bar menu lists every feature, in your language (all 20 languages).
+- New: **User Guide…** in the menu bar menu lists every feature, in your language (all 20 languages). The same guide is online in [docs/manual](docs/manual/README.md).
 - New: **Version History…** in the menu bar menu shows what changed in every version, right inside Hopsheet. The "updated" notice after an update opens it too.
 
 ## 4.10.3
@@ -109,7 +109,7 @@ Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/l
 
 ## 4.11.0
 
-- 新增：選單列選單裡的**使用說明…**，用你的語言列出所有功能（20 種語言都有）。
+- 新增：選單列選單裡的**使用說明…**，用你的語言列出所有功能（20 種語言都有）。線上版在 [docs/manual](docs/manual/README.md)。
 - 新增：選單列選單裡的**版本更新紀錄…**，直接在 Hopsheet 裡看每一版改了什麼。更新完成後的提示也會打開它。
 
 ## 4.10.3

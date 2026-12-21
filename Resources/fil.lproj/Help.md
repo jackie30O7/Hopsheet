@@ -1,4 +1,4 @@
-# Tulong sa Hopsheet
+# Gabay sa Paggamit ng Hopsheet
 
 Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open, Save at Download. Nasa menu bar ito.
 
@@ -42,7 +42,7 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - I-click ito sa kahit anong window ng Finder para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder (gumagana rin dito ang 1–9).
 
 ## Icon sa menu bar
-- Nakalista rito ang mga folder mo, at dito binubuksan ang Maghanap ng Folder, Mga Setting, Mga Pahintulot, Diagnostics, Tulong, Mag-ulat ng Bug, Tingnan ang mga Update, Tungkol sa, Ano ang Bago at Ihinto.
+- Nakalista rito ang mga folder mo, at dito binubuksan ang Maghanap ng Folder, Mga Setting, Mga Pahintulot, Diagnostics, Gabay sa Paggamit, Mag-ulat ng Bug, Tingnan ang mga Update, Tungkol sa, Kasaysayan ng Bersyon at Ihinto.
 - I-drop ang mga folder sa icon para idagdag sa Mga Paborito.
 
 ## Mga Setting
@@ -63,7 +63,7 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 
 ## Mga Update
 - Hinahanap ng Tingnan ang mga Update… ang bagong bersyon sa GitHub. Puwede ring tumingin ang Hopsheet isang beses kada araw (Mga Setting → Pangkalahatan). Dina-download ang update, sinusuri ang signature, pinapalitan ang app at muling inilulunsad.
-- Nakalista sa Ano ang Bago ang mga pagbabago sa bawat bersyon.
+- Nakalista sa Kasaysayan ng Bersyon ang mga pagbabago sa bawat bersyon.
 
 ## Mga Problema
 - Magbukas ng Save na dialog, saka icon sa menu bar → Diagnostics… → Kopyahin, at i-paste ito sa ulat ng bug (icon sa menu bar → Mag-ulat ng Bug…).

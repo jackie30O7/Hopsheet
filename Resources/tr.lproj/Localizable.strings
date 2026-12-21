@@ -213,8 +213,8 @@
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: içine bak · ← veya Delete: geri · Return: git · Esc: kapat";
 "Copied “%@”" = "“%@” kopyalandı";
 
-"Hopsheet Help…" = "Yardım…";
-"Hopsheet Help" = "Hopsheet Yardımı";
+"User Guide…" = "Kullanım Kılavuzu…";
+"Hopsheet User Guide" = "Hopsheet Kullanım Kılavuzu";
 "Version History…" = "Sürüm Geçmişi…";
 "Version History" = "Sürüm Geçmişi";
 "See what changed in this version." = "Bu sürümde nelerin değiştiğine göz atın.";

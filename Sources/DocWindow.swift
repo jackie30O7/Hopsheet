@@ -20,7 +20,7 @@ enum DocWindow {
         let url = Localization.bundle.url(forResource: "Help", withExtension: "md")
             ?? Bundle.main.url(forResource: "Help", withExtension: "md", subdirectory: nil, localization: "en")
         let text = url.flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? ""
-        show(id: "help", title: L("Hopsheet Help"), markdown: text)
+        show(id: "help", title: L("Hopsheet User Guide"), markdown: text)
     }
 
     /// 版本更新紀錄：中文介面顯示中文那一半，其他語言顯示英文

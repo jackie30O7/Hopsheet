@@ -213,8 +213,8 @@
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab：看裡面 · ← 或 Delete：上一層 · Return：跳過去 · Esc：關閉";
 "Copied “%@”" = "已拷貝「%@」";
 
-"Hopsheet Help…" = "使用說明…";
-"Hopsheet Help" = "Hopsheet 使用說明";
+"User Guide…" = "使用說明…";
+"Hopsheet User Guide" = "Hopsheet 使用說明";
 "Version History…" = "版本更新紀錄…";
 "Version History" = "版本更新紀錄";
 "See what changed in this version." = "看看這一版改了什麼。";

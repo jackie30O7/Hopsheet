@@ -1,4 +1,4 @@
-# Ayuda de Hopsheet
+# Guía de uso de Hopsheet
 
 Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de diálogo de Abrir, Guardar y Descargar. Vive en la barra de menús.
 
@@ -42,7 +42,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - Haz clic en él en cualquier ventana del Finder para añadir la carpeta actual a Favoritos, copiar su ruta o ir a una carpeta reciente o favorita (1–9 también funcionan aquí).
 
 ## Icono de la barra de menús
-- Muestra tus carpetas y abre Buscar carpetas, Ajustes, Permisos, Diagnóstico, Ayuda, Informar de un error, Buscar actualizaciones, Acerca de, Novedades y Salir.
+- Muestra tus carpetas y abre Buscar carpetas, Ajustes, Permisos, Diagnóstico, Guía de uso, Informar de un error, Buscar actualizaciones, Acerca de, Historial de versiones y Salir.
 - Suelta carpetas sobre el icono para añadirlas a Favoritos.
 
 ## Ajustes
@@ -63,7 +63,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 
 ## Actualizaciones
 - Buscar actualizaciones… busca una nueva versión en GitHub. Hopsheet también puede comprobarlo una vez al día (Ajustes → General). Las actualizaciones se descargan, se verifica su firma, se reemplaza la app y se vuelve a abrir.
-- Novedades muestra los cambios de cada versión.
+- Historial de versiones muestra los cambios de cada versión.
 
 ## Problemas
 - Abre un cuadro de diálogo de Guardar y luego icono de la barra de menús → Diagnóstico… → Copiar, y pégalo en un informe de error (icono de la barra de menús → Informar de un error…).

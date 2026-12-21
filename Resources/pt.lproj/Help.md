@@ -1,4 +1,4 @@
-# Ajuda do Hopsheet
+# Guia do usuário do Hopsheet
 
 O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Abrir, Guardar e Descarregar. Fica na barra de menus.
 
@@ -42,7 +42,7 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - Clique nele em qualquer janela do Finder para adicionar a pasta atual aos Favoritos, copiar o caminho ou ir para uma pasta recente ou favorita (1–9 também funcionam aqui).
 
 ## Ícone na barra de menus
-- Mostra as suas pastas e abre Procurar pastas, Ajustes, Permissões, Diagnóstico, Ajuda, Comunicar um erro, Procurar atualizações, Acerca, Novidades e Encerrar.
+- Mostra as suas pastas e abre Procurar pastas, Ajustes, Permissões, Diagnóstico, Guia do usuário, Comunicar um erro, Procurar atualizações, Acerca, Histórico de versões e Encerrar.
 - Largue pastas sobre o ícone para as adicionar aos Favoritos.
 
 ## Ajustes
@@ -63,7 +63,7 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 
 ## Atualizações
 - Procurar atualizações… procura uma nova versão no GitHub. O Hopsheet também pode verificar uma vez por dia (Ajustes → Geral). As atualizações são descarregadas, a assinatura é verificada, a app é substituída e reaberta.
-- Novidades lista as alterações de cada versão.
+- Histórico de versões lista as alterações de cada versão.
 
 ## Problemas
 - Abra uma caixa de diálogo Guardar, depois ícone na barra de menus → Diagnóstico… → Copiar, e cole num relatório de erro (ícone na barra de menus → Comunicar um erro…).

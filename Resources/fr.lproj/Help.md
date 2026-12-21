@@ -1,4 +1,4 @@
-# Aide de Hopsheet
+# Guide d’utilisation de Hopsheet
 
 Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les zones de dialogue Ouvrir, Enregistrer et Télécharger. Il se trouve dans la barre des menus.
 
@@ -42,7 +42,7 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 - Cliquez dessus dans n’importe quelle fenêtre du Finder pour ajouter le dossier actuel aux Favoris, copier son chemin ou aller à un dossier récent ou favori (1–9 fonctionnent ici aussi).
 
 ## Icône de la barre des menus
-- Affiche vos dossiers et ouvre Rechercher des dossiers, Réglages, Autorisations, Diagnostic, Aide, Signaler un bug, Rechercher des mises à jour, À propos, Nouveautés et Quitter.
+- Affiche vos dossiers et ouvre Rechercher des dossiers, Réglages, Autorisations, Diagnostic, Guide d’utilisation, Signaler un bug, Rechercher des mises à jour, À propos, Historique des versions et Quitter.
 - Déposez des dossiers sur l’icône pour les ajouter aux Favoris.
 
 ## Réglages
@@ -63,7 +63,7 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 
 ## Mises à jour
 - Rechercher des mises à jour… cherche une nouvelle version sur GitHub. Hopsheet peut aussi vérifier une fois par jour (Réglages → Général). Les mises à jour sont téléchargées, leur signature est vérifiée, puis l’app est remplacée et relancée.
-- Nouveautés liste les changements de chaque version.
+- Historique des versions liste les changements de chaque version.
 
 ## Problèmes
 - Ouvrez une zone de dialogue Enregistrer, puis icône de la barre des menus → Diagnostic… → Copier, et collez le résultat dans un rapport de bug (icône de la barre des menus → Signaler un bug…).

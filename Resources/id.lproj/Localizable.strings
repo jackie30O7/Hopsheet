@@ -213,8 +213,8 @@
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: lihat isi · ← atau Delete: kembali · Return: lompat · Esc: tutup";
 "Copied “%@”" = "“%@” disalin";
 
-"Hopsheet Help…" = "Bantuan…";
-"Hopsheet Help" = "Bantuan Hopsheet";
+"User Guide…" = "Panduan Pengguna…";
+"Hopsheet User Guide" = "Panduan Pengguna Hopsheet";
 "Version History…" = "Riwayat Versi…";
 "Version History" = "Riwayat Versi";
 "See what changed in this version." = "Lihat apa saja yang berubah di versi ini.";

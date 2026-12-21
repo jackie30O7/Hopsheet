@@ -213,8 +213,8 @@
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab：中を見る · ← または Delete：戻る · Return：移動 · Esc：閉じる";
 "Copied “%@”" = "“%@”をコピーしました";
 
-"Hopsheet Help…" = "使い方…";
-"Hopsheet Help" = "Hopsheet の使い方";
+"User Guide…" = "使い方ガイド…";
+"Hopsheet User Guide" = "Hopsheet 使い方ガイド";
 "Version History…" = "バージョン履歴…";
 "Version History" = "バージョン履歴";
 "See what changed in this version." = "このバージョンの変更点をご覧ください。";

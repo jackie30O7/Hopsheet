@@ -1,4 +1,4 @@
-# Hopsheet-Hilfe
+# Hopsheet-Bedienungsanleitung
 
 Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnell jeden Ordner. Die App wohnt in der Menüleiste.
 
@@ -42,7 +42,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - Klicke in einem beliebigen Finder-Fenster darauf, um den aktuellen Ordner zu den Favoriten hinzuzufügen, seinen Pfad zu kopieren oder zu einem zuletzt benutzten oder favorisierten Ordner zu gehen (1–9 funktionieren auch hier).
 
 ## Menüleistensymbol
-- Zeigt deine Ordner an und öffnet „Ordner suchen“, „Einstellungen“, „Berechtigungen“, „Diagnose“, „Hilfe“, „Fehler melden“, „Nach Updates suchen“, „Über Hopsheet“, „Neuigkeiten“ und „Beenden“.
+- Zeigt deine Ordner an und öffnet „Ordner suchen“, „Einstellungen“, „Berechtigungen“, „Diagnose“, „Bedienungsanleitung“, „Fehler melden“, „Nach Updates suchen“, „Über Hopsheet“, „Versionsverlauf“ und „Beenden“.
 - Lege Ordner auf dem Symbol ab, um sie zu den Favoriten hinzuzufügen.
 
 ## Einstellungen
@@ -63,7 +63,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 
 ## Updates
 - „Nach Updates suchen …“ sucht auf GitHub nach einer neuen Version. Hopsheet kann auch einmal täglich prüfen („Einstellungen“ → „Allgemein“). Updates werden geladen, ihre Signatur wird geprüft, die App ersetzt und neu gestartet.
-- „Neuigkeiten“ listet die Änderungen jeder Version auf.
+- „Versionsverlauf“ listet die Änderungen jeder Version auf.
 
 ## Probleme
 - Öffne einen Sichern-Dialog, dann Menüleistensymbol → „Diagnose …“ → „Kopieren“ und füge den Text in eine Fehlermeldung ein (Menüleistensymbol → „Fehler melden …“).

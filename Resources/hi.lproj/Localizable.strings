@@ -213,8 +213,8 @@
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: अंदर देखें · ← या Delete: वापस · Return: वहाँ जाएँ · Esc: बंद करें";
 "Copied “%@”" = "“%@” कॉपी किया गया";
 
-"Hopsheet Help…" = "सहायता…";
-"Hopsheet Help" = "Hopsheet सहायता";
+"User Guide…" = "उपयोगकर्ता गाइड…";
+"Hopsheet User Guide" = "Hopsheet उपयोगकर्ता गाइड";
 "Version History…" = "संस्करण इतिहास…";
 "Version History" = "संस्करण इतिहास";
 "See what changed in this version." = "देखें कि इस संस्करण में क्या बदला है।";

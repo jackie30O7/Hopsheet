@@ -213,8 +213,8 @@
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: tingnan ang loob · ← o Delete: bumalik · Return: pumunta · Esc: isara";
 "Copied “%@”" = "Nakopya ang “%@”";
 
-"Hopsheet Help…" = "Gabay sa Paggamit…";
-"Hopsheet Help" = "Gabay sa Hopsheet";
+"User Guide…" = "Gabay sa Paggamit…";
+"Hopsheet User Guide" = "Gabay sa Paggamit ng Hopsheet";
 "Version History…" = "Kasaysayan ng Bersyon…";
 "Version History" = "Kasaysayan ng Bersyon";
 "See what changed in this version." = "Tingnan kung ano ang nagbago sa bersyong ito.";

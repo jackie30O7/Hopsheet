@@ -61,6 +61,7 @@ PLIST
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
 cp THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"   # shown in About Hopsheet
 cp CHANGELOG.md "$APP/Contents/Resources/"             # shown in Version History
+bash Tools/make_manual.sh                               # docs/manual/: the same guide for GitHub
 LOCALIZATIONS=""
 for dir in Resources/*.lproj; do
     LOCALIZATIONS+="        <string>$(basename "$dir" .lproj)</string>"$'\n'
