@@ -6,6 +6,9 @@
 # in-app updater accepts it (it only installs builds signed like the running copy).
 set -euo pipefail
 cd "$(dirname "$0")"
+# Also checks the signing certificate, the GitHub CLI and its sign-in, and that everything is pushed
+source Tools/preflight.sh
+preflight_release
 VERSION=$(sed -n 's/^VERSION="\(.*\)"/\1/p' build.sh)
 EN="${1:-Hopsheet $VERSION}"
 ZH="${2:-}"

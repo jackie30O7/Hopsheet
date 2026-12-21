@@ -41,15 +41,15 @@ macOS 14 Sonoma or later, Apple Silicon or Intel.
 
 ### Build from source
 
-Needs the Xcode Command Line Tools (`xcode-select --install`).
-
 ```bash
 git clone https://github.com/jackie30O7/Hopsheet.git
 cd Hopsheet
 bash build.sh
 ```
 
-`bash Tests/run.sh` runs the automated tests.
+You don't need to install anything first. `build.sh` checks for everything it needs (macOS 14+, Apple's Command Line Tools, Swift 5.9+). If something is missing, a window explains it and offers to install it, and the build continues by itself once it's ready. (If `git` itself isn't there yet, macOS offers the Command Line Tools as soon as you run `git clone`; or [download the source as a zip](https://github.com/jackie30O7/Hopsheet/archive/refs/heads/main.zip).)
+
+`bash Tests/run.sh` runs the automated tests. Maintainers publish a release with `bash release.sh "English notes" "繁體中文說明"`; it also checks the signing certificate, the GitHub CLI and its sign-in, and that every commit is pushed.
 
 ## Permissions
 

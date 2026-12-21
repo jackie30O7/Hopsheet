@@ -41,15 +41,15 @@ macOS 14 Sonoma 以上，Apple 晶片或 Intel 都可以。
 
 ### 從原始碼編譯
 
-需要 Xcode Command Line Tools（`xcode-select --install`）。
-
 ```bash
 git clone https://github.com/jackie30O7/Hopsheet.git
 cd Hopsheet
 bash build.sh
 ```
 
-`bash Tests/run.sh` 會執行自動測試。
+不需要先安裝任何東西。`build.sh` 會先檢查需要的一切（macOS 14 以上、Apple 的 Command Line Tools、Swift 5.9 以上）；缺少的話會跳出視窗說明並引導安裝，裝好後自動繼續編譯。（如果連 `git` 都還沒有，執行 `git clone` 時 macOS 就會提示安裝 Command Line Tools；也可以直接[下載原始碼 zip](https://github.com/jackie30O7/Hopsheet/archive/refs/heads/main.zip)。）
+
+`bash Tests/run.sh` 會執行自動測試。維護者用 `bash release.sh "英文說明" "繁體中文說明"` 發佈新版，它還會檢查簽名憑證、GitHub CLI 與登入狀態，以及所有 commit 是否都已推上 GitHub。
 
 ## 權限
 

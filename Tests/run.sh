@@ -2,6 +2,8 @@
 # 執行自動測試：bash Tests/run.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
+source Tools/preflight.sh
+preflight_build
 OUT="$(mktemp -d)"
 NAME="hopsheet-tests"
 trap 'rm -rf "$OUT"; defaults delete "$NAME" >/dev/null 2>&1 || true' EXIT

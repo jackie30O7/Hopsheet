@@ -8,6 +8,7 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 - Downloading an update shows a window with a progress bar and a Cancel button.
 - After an update, Hopsheet tells you its new version and links to what changed.
 - Every push and pull request is built and tested on GitHub Actions.
+- `build.sh`, `Tests/run.sh` and `release.sh` check their prerequisites first; anything missing (Command Line Tools, Swift, GitHub CLI and sign-in, signing certificate, unpushed commits) opens a window that explains it and offers to install or fix it.
 
 ## 4.4.0 — 2026-12-21
 - Check for updates from GitHub Releases (menu bar → Check for Updates…, or a daily automatic check). New builds install only if signed the same way as the running copy.
@@ -57,6 +58,7 @@ Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/l
 - 下載更新時會顯示進度條視窗，也可以取消。
 - 更新完成後，Hopsheet 會告訴你新的版本，並提供「這一版改了什麼」的連結。
 - 每次推送和 pull request 都會在 GitHub Actions 上自動編譯並測試。
+- `build.sh`、`Tests/run.sh`、`release.sh` 會先檢查前置條件；缺少的東西（Command Line Tools、Swift、GitHub CLI 與登入、簽名憑證、沒推送的 commit）會跳出視窗說明，並引導安裝或處理。
 
 ## 4.4.0 — 2026-12-21
 - 從 GitHub Releases 檢查更新（選單列 → 檢查更新…，或每天自動檢查）。只有和目前這份簽名相同的新版才會自動安裝。

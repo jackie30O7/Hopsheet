@@ -8,6 +8,10 @@
 set -e
 cd "$(dirname "$0")"
 
+# Check for macOS 14+, the Command Line Tools and Swift; offers to install what is missing
+source Tools/preflight.sh
+preflight_build
+
 APP="Hopsheet.app"
 VERSION="4.5.0"
 MIN_MACOS="14.0"

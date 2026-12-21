@@ -14,7 +14,7 @@ Use the [feature request form](https://github.com/jackie30O7/Hopsheet/issues/new
 Each language lives in `Resources/<code>.lproj/`. Fix a line by changing the text on the right of `=`. To add a language, copy `Resources/en.lproj` to a new folder named after the language code and translate both `.strings` files; `build.sh` picks it up automatically.
 
 ## Code
-1. `bash build.sh` builds `Hopsheet.app`; `bash Tests/run.sh` runs the tests. Both need only the Xcode Command Line Tools.
+1. `bash build.sh` builds `Hopsheet.app`; `bash Tests/run.sh` runs the tests. Both check their prerequisites first and offer to install anything missing.
 2. Keep changes small and focused, with a short description of what you tested.
 3. Don't add dependencies. Don't copy code from GPL-licensed or unlicensed projects; code from permissive licenses (MIT, BSD, Apache) needs a credit in `THIRD_PARTY_NOTICES.md`.
 4. By contributing you agree your work is released under the [MIT License](LICENSE).
@@ -37,7 +37,7 @@ Please be kind; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 每種語言放在 `Resources/<語言代碼>.lproj/`。要修正某一行，改 `=` 右邊的文字即可。要新增語言，把 `Resources/en.lproj` 複製成以語言代碼命名的新資料夾，翻譯裡面兩個 `.strings` 檔，`build.sh` 會自動納入。
 
 ## 程式碼
-1. `bash build.sh` 會編譯出 `Hopsheet.app`，`bash Tests/run.sh` 會執行測試，只需要 Xcode Command Line Tools。
+1. `bash build.sh` 會編譯出 `Hopsheet.app`，`bash Tests/run.sh` 會執行測試。兩者都會先檢查需要的工具，缺少的話會引導安裝。
 2. 每次修改盡量小而集中，並簡短說明你測了什麼。
 3. 不要加入相依套件。不要複製 GPL 授權或沒有授權的專案程式碼；寬鬆授權（MIT、BSD、Apache）的程式碼要在 `THIRD_PARTY_NOTICES.md` 註明出處。
 4. 提交貢獻即表示你同意以 [MIT 授權](LICENSE)釋出。
