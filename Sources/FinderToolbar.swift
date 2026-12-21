@@ -100,6 +100,7 @@ enum FinderToolbar {
             item.keyEquivalent = String(index + 1)
             item.keyEquivalentModifierMask = []
         }
+        Keys.addLayoutEquivalents(to: menu)
         return menu
     }
 

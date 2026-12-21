@@ -4,6 +4,14 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.10.3
+
+- Fixed: in the shortcut menu and the Finder toolbar menu, pressing 1–9, ⌥1–⌥9 or F did nothing while Zhuyin or another input method was on, or with keyboard layouts whose keys type other characters (Russian, Arabic, Hebrew, Greek, Thai, French AZERTY digits, and so on). ⌘ shortcuts in Search Folders also follow "Dvorak – QWERTY ⌘".
+
+## 4.10.3
+
+- 修正：開著注音等輸入法，或用按鍵會打出別的字的鍵盤配置（俄文、阿拉伯文、希伯來文、希臘文、泰文、法文 AZERTY 的數字鍵等）時，在快捷鍵選單和 Finder 工具列選單按 1–9、⌥1–⌥9 或 F 沒有反應。搜尋資料夾裡的 ⌘ 快捷鍵也支援「Dvorak – QWERTY ⌘」配置。
+
 ## 4.10.2
 
 - Fixed: ⌘C and ⌘E in Search Folders did nothing while a Chinese (e.g. Zhuyin) or other non-Latin input method was on.

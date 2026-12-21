@@ -215,6 +215,24 @@ do {
     check("有撇號的多個關鍵字能開始", started(["it's", "ab"]))
 }
 
+// 選單裡不按 ⌘ 的快捷鍵在其他鍵盤配置下也要按得到（注音的 1 是「ㄅ」、俄文的 F 是「а」、法文 AZERTY 的 1 是「&」）
+for (layout, fake) in [("注音", [kVK_ANSI_F: "ㄑ", kVK_ANSI_1: "ㄅ", kVK_ANSI_2: "ㄉ"]),
+                       ("俄文", [kVK_ANSI_F: "а", kVK_ANSI_1: "1", kVK_ANSI_2: "2"]),
+                       ("法文 AZERTY", [kVK_ANSI_F: "f", kVK_ANSI_1: "&", kVK_ANSI_2: "é"]),
+                       ("阿拉伯文", [kVK_ANSI_F: "ب", kVK_ANSI_1: "١", kVK_ANSI_2: "٢"])] {
+    let menu = NSMenu()
+    for (title, key, mask) in [("search", "f", NSEvent.ModifierFlags()), ("one", "1", []), ("oneFinder", "1", .option), ("two", "2", []), ("quit", "q", .command)] {
+        let item = NSMenuItem(title: title, action: nil, keyEquivalent: key); item.keyEquivalentModifierMask = mask; menu.addItem(item)
+    }
+    MainActor.assumeIsolated { Keys.addLayoutEquivalents(to: menu, typed: { fake[$0] }) }
+    let twins = menu.items.filter(\.isHidden)
+    let expected = [("search", fake[kVK_ANSI_F]!), ("one", fake[kVK_ANSI_1]!), ("oneFinder", fake[kVK_ANSI_1]!), ("two", fake[kVK_ANSI_2]!)]
+        .filter { pair in pair.1 != (pair.0 == "search" ? "f" : pair.0.hasPrefix("one") ? "1" : "2") }
+    check("\(layout)：替打出不同字的按鍵加分身", twins.map(\.title) == expected.map(\.0) && twins.map(\.keyEquivalent) == expected.map(\.1))
+    check("\(layout)：分身的快捷鍵在隱藏時也有效", twins.allSatisfy { $0.allowsKeyEquivalentWhenHidden })
+    check("\(layout)：⌥ 的項目保留 ⌥、⌘ 的項目不加分身", twins.first { $0.title == "oneFinder" }.map { $0.keyEquivalentModifierMask == .option } ?? (layout == "俄文") && !twins.contains { $0.title == "quit" })
+}
+
 // 資料夾別名
 check("別名用逗號、頓號分開", Store.parseAliases("wk, 工作、 proj ; ") == ["wk", "工作", "proj"])
 check("別名去掉重複（不分大小寫）", Store.parseAliases("WK, wk, Wk") == ["WK"])

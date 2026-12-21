@@ -109,7 +109,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             guard let self, event.window === self.panel, self.panel.attachedSheet == nil,
                   event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command,
                   // 用按鍵在英文字母配置上的字判斷：注音、倉頡等輸入法開著時，charactersIgnoringModifiers 會是「ㄏ」這類字
-                  let key = Keys.character(for: Int(event.keyCode)) ?? event.charactersIgnoringModifiers?.lowercased()
+                  let key = Keys.character(for: Int(event.keyCode), command: true) ?? event.charactersIgnoringModifiers?.lowercased()
             else { return event }
             switch key {
             case "e":

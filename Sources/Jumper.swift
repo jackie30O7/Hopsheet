@@ -99,11 +99,56 @@ enum Keys {
 
     /// 每個按鍵在目前配置下打出什麼字
     /// 某個按鍵在目前（英文字母）鍵盤配置上打出的字，小寫。打不出可見字元時回傳 nil
-    static func character(for keyCode: Int) -> String? {
-        guard let text = layoutTable(command: false)[UInt16(keyCode)]?.lowercased(), text.count == 1,
+    /// command = true：看「按住 ⌘」時打出的字（例如「Dvorak – QWERTY ⌘」按住 ⌘ 會變回 QWERTY）
+    static func character(for keyCode: Int, command: Bool = false) -> String? {
+        guard let text = layoutTable(command: command)[UInt16(keyCode)]?.lowercased(), text.count == 1,
               text.unicodeScalars.allSatisfy({ !CharacterSet.controlCharacters.contains($0)
                   && !CharacterSet.whitespaces.contains($0) }) else { return nil }
         return text
+    }
+
+    /// 某個按鍵在「現在正在用」的配置上打出的字（注音會是「ㄅ」、俄文會是「а」、法文 AZERTY 的 1 會是「&」）。
+    /// 選單裡不按修飾鍵的快捷鍵（1–9、F）要用這個字才對得上
+    static func typedCharacter(for keyCode: Int) -> String? {
+        guard let source = TISCopyCurrentKeyboardLayoutInputSource()?.takeRetainedValue() else { return nil }
+        let text = translate(source, command: false)[UInt16(keyCode)]
+        guard let text, text.count == 1,
+              text.unicodeScalars.allSatisfy({ !CharacterSet.controlCharacters.contains($0)
+                  && !CharacterSet.whitespaces.contains($0) }) else { return nil }
+        return text
+    }
+
+    /// 美式鍵盤上 1–9 和英文字母的按鍵代碼（找不到時用）
+    static func ansiCode(for character: Character) -> Int? {
+        let digits: [Character: Int] = ["1": kVK_ANSI_1, "2": kVK_ANSI_2, "3": kVK_ANSI_3, "4": kVK_ANSI_4, "5": kVK_ANSI_5,
+                                        "6": kVK_ANSI_6, "7": kVK_ANSI_7, "8": kVK_ANSI_8, "9": kVK_ANSI_9, "0": kVK_ANSI_0]
+        let letters: [Character: Int] = ["a": kVK_ANSI_A, "b": kVK_ANSI_B, "c": kVK_ANSI_C, "d": kVK_ANSI_D, "e": kVK_ANSI_E,
+                                         "f": kVK_ANSI_F, "g": kVK_ANSI_G, "h": kVK_ANSI_H, "i": kVK_ANSI_I, "j": kVK_ANSI_J,
+                                         "k": kVK_ANSI_K, "l": kVK_ANSI_L, "m": kVK_ANSI_M, "n": kVK_ANSI_N, "o": kVK_ANSI_O,
+                                         "p": kVK_ANSI_P, "q": kVK_ANSI_Q, "r": kVK_ANSI_R, "s": kVK_ANSI_S, "t": kVK_ANSI_T,
+                                         "u": kVK_ANSI_U, "v": kVK_ANSI_V, "w": kVK_ANSI_W, "x": kVK_ANSI_X, "y": kVK_ANSI_Y, "z": kVK_ANSI_Z]
+        return digits[character] ?? letters[Character(String(character).lowercased())]
+    }
+
+    /// 選單裡不按 ⌘ 的快捷鍵（1–9、F、⌥1–⌥9）在注音、俄文、阿拉伯文、法文 AZERTY 等配置下對不上，
+    /// 因為按下去的字是「ㄅ」「а」「&」。替每個這種項目加一個看不到、但快捷鍵照樣有效的分身，
+    /// 用這個鍵在目前配置上真正打出的字；選單上顯示的還是 1、F
+    @MainActor static func addLayoutEquivalents(to menu: NSMenu, typed typedFor: @MainActor (Int) -> String? = typedCharacter(for:)) {
+        for item in menu.items where !item.isHidden && item.keyEquivalent.count == 1 {
+            let mask = item.keyEquivalentModifierMask
+            guard mask.isEmpty || mask == .option, let latin = item.keyEquivalent.first,
+                  let code = findCode(for: latin) ?? ansiCode(for: latin),
+                  let typed = typedFor(code), typed != item.keyEquivalent else { continue }
+            let twin = ClosureMenuItem(title: item.title) { [weak item] in
+                guard let item, let action = item.action else { return }
+                NSApp.sendAction(action, to: item.target, from: item)
+            }
+            twin.keyEquivalent = typed
+            twin.keyEquivalentModifierMask = mask
+            twin.isHidden = true
+            twin.allowsKeyEquivalentWhenHidden = true
+            menu.addItem(twin)
+        }
     }
 
     /// 用「能打英文字母」的鍵盤配置：注音、倉頡、日文這類輸入法開著時，
@@ -111,7 +156,13 @@ enum Keys {
     private static func layoutTable(command: Bool) -> [UInt16: String] {
         guard let source = TISCopyCurrentASCIICapableKeyboardLayoutInputSource()?.takeRetainedValue()
                 ?? TISCopyCurrentKeyboardLayoutInputSource()?.takeRetainedValue(),
-              let pointer = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData) else { return [:] }
+              TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData) != nil else { return [:] }
+        return translate(source, command: command)
+    }
+
+    /// 某個鍵盤配置上每個按鍵打出的字
+    private static func translate(_ source: TISInputSource, command: Bool) -> [UInt16: String] {
+        guard let pointer = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData) else { return [:] }
         let data = Unmanaged<CFData>.fromOpaque(pointer).takeUnretainedValue() as Data
         var table: [UInt16: String] = [:]
         data.withUnsafeBytes { raw in

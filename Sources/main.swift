@@ -271,6 +271,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         searchItem.keyEquivalentModifierMask = []
         menu.insertItem(searchItem, at: 0)
         if menu.numberOfItems > 1 { menu.insertItem(.separator(), at: 1) }
+        Keys.addLayoutEquivalents(to: menu)   // 注音、俄文等配置下 1–9、F 也按得到
         present(menu, returnTo: targetApp)
     }
 
