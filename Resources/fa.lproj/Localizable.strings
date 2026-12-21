@@ -76,3 +76,12 @@
 "(None)" = "(هیچ)";
 "Move Up" = "انتقال به بالا";
 "Move Down" = "انتقال به پایین";
+"Rename…" = "تغییر نام…";
+"Rename Favorite" = "تغییر نام علاقه‌مندی";
+"Leave empty to use the folder's name." = "برای استفاده از نام پوشه خالی بگذارید.";
+"Rename" = "تغییر نام";
+"Export Favorites…" = "صدور علاقه‌مندی‌ها…";
+"Import Favorites…" = "ورود علاقه‌مندی‌ها…";
+"Imported: %1$d. Not found on this Mac: %2$d." = "وارد شد: %1$d. در این Mac پیدا نشد: %2$d.";
+"Could not read this file." = "این فایل خوانده نمی‌شود.";
+"Could not save the file: %@" = "ذخیرهٔ فایل ممکن نشد: %@";

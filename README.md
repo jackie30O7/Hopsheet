@@ -79,6 +79,8 @@ To start FolderJump automatically, turn on **Settings… → General → Launch 
 - In the shortcut menu, press 1–9 to pick one of the first nine folders.
 - If you pick a folder when no Open/Save dialog is in front, it opens in Finder instead, so no keys are sent to your document.
 - Favorites follow their folder when it's renamed or moved (local disks only). Reorder them with the ▲▼ buttons in **Settings… → Favorites**.
+- Give a favorite a shorter name with the ✏️ button in Settings or **Rename…** in the sidebar's right-click menu. Only the name shown in FolderJump changes, not the folder.
+- **Export Favorites…** / **Import Favorites…** move your favorites (and their names) to another Mac as a JSON file. Folders inside your home folder are mapped to the other Mac's home folder; folders that don't exist there are skipped and counted.
 - Firefox and Thunderbird dialogs, which the Accessibility API can't see, are recognized because the window server shows a window that Accessibility doesn't list; jumps there use the paste method.
 - To hide the sidebar in one app, open the menu-bar menu while that app is in front and choose **Hide Sidebar in “App”**. Choose it again to show it there again. **Settings… → Sidebar** lists those apps, and you can remove them there.
 - **Click a Finder window to send the dialog there** (Settings… → Advanced, off by default): while a dialog is open, click a Finder window behind it and the dialog jumps to that folder. It reacts only when the mouse is over that Finder window as Finder comes to the front, so switching to Finder with ⌘Tab while the pointer rests on a Finder window counts as a click too.

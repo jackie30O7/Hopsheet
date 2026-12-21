@@ -76,3 +76,12 @@
 "(None)" = "(कोई नहीं)";
 "Move Up" = "ऊपर ले जाएँ";
 "Move Down" = "नीचे ले जाएँ";
+"Rename…" = "नाम बदलें…";
+"Rename Favorite" = "पसंदीदा का नाम बदलें";
+"Leave empty to use the folder's name." = "फ़ोल्डर का नाम इस्तेमाल करने के लिए खाली छोड़ें।";
+"Rename" = "नाम बदलें";
+"Export Favorites…" = "पसंदीदा निर्यात करें…";
+"Import Favorites…" = "पसंदीदा आयात करें…";
+"Imported: %1$d. Not found on this Mac: %2$d." = "आयात किए गए: %1$d। इस Mac पर नहीं मिले: %2$d।";
+"Could not read this file." = "यह फ़ाइल पढ़ी नहीं जा सकी।";
+"Could not save the file: %@" = "फ़ाइल सहेजी नहीं जा सकी: %@";

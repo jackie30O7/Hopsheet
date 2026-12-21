@@ -76,3 +76,12 @@
 "(None)" = "(Wala)";
 "Move Up" = "Ilipat Pataas";
 "Move Down" = "Ilipat Pababa";
+"Rename…" = "Palitan ang Pangalan…";
+"Rename Favorite" = "Palitan ang Pangalan ng Paborito";
+"Leave empty to use the folder's name." = "Iwanang blangko para gamitin ang pangalan ng folder.";
+"Rename" = "Palitan";
+"Export Favorites…" = "I-export ang mga Paborito…";
+"Import Favorites…" = "I-import ang mga Paborito…";
+"Imported: %1$d. Not found on this Mac: %2$d." = "Na-import: %1$d. Hindi nakita sa Mac na ito: %2$d.";
+"Could not read this file." = "Hindi mabasa ang file na ito.";
+"Could not save the file: %@" = "Hindi ma-save ang file: %@";

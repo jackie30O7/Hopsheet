@@ -450,7 +450,7 @@ final class RowView: NSView {
         let image = NSWorkspace.shared.icon(forFile: path)
         image.size = NSSize(width: 16, height: 16)
         let icon = NSImageView(image: image)
-        let name = NSTextField(labelWithString: FileManager.default.displayName(atPath: path))
+        let name = NSTextField(labelWithString: Store.displayName(for: path))
         name.font = .systemFont(ofSize: 13)
         name.lineBreakMode = .byTruncatingTail
         name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
@@ -828,6 +828,12 @@ final class SidebarController: NSObject {
         menu.addItem(ClosureMenuItem(title: isFavorite ? L("Remove from Favorites") : L("Add to Favorites")) {
             Store.toggleFavorite(path)   // 會發出設定變更通知，側邊欄隨後自動重建
         })
+        if isFavorite {
+            menu.addItem(ClosureMenuItem(title: L("Rename…")) {
+                // 等選單關閉後再跳出視窗
+                DispatchQueue.main.async { FavoriteRenamer.prompt(for: path) }
+            })
+        }
         menu.addItem(ClosureMenuItem(title: L("Show in Finder")) {
             NSWorkspace.shared.open(URL(fileURLWithPath: path))
         })
@@ -1010,7 +1016,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         header.isEnabled = false
         menu.addItem(header)
         for path in paths {
-            let name = FileManager.default.displayName(atPath: path)
+            let name = Store.displayName(for: path)
             let shortPath = (path as NSString).abbreviatingWithTildeInPath
             let item = NSMenuItem(title: name, action: #selector(pick(_:)), keyEquivalent: "")
             let attributed = NSMutableAttributedString(string: name)

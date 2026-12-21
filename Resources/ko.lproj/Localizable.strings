@@ -76,3 +76,12 @@
 "(None)" = "(없음)";
 "Move Up" = "위로 이동";
 "Move Down" = "아래로 이동";
+"Rename…" = "이름 변경…";
+"Rename Favorite" = "즐겨찾기 이름 변경";
+"Leave empty to use the folder's name." = "비워 두면 폴더 이름을 사용합니다.";
+"Rename" = "이름 변경";
+"Export Favorites…" = "즐겨찾기 내보내기…";
+"Import Favorites…" = "즐겨찾기 가져오기…";
+"Imported: %1$d. Not found on this Mac: %2$d." = "%1$d개를 가져왔습니다. 이 Mac에서 찾을 수 없음: %2$d개.";
+"Could not read this file." = "이 파일을 읽을 수 없습니다.";
+"Could not save the file: %@" = "파일을 저장할 수 없습니다: %@";

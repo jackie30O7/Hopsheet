@@ -76,3 +76,12 @@
 "(None)" = "（無）";
 "Move Up" = "上移";
 "Move Down" = "下移";
+"Rename…" = "重新命名…";
+"Rename Favorite" = "重新命名我的最愛";
+"Leave empty to use the folder's name." = "留空就使用資料夾本身的名稱。";
+"Rename" = "重新命名";
+"Export Favorites…" = "匯出我的最愛…";
+"Import Favorites…" = "匯入我的最愛…";
+"Imported: %1$d. Not found on this Mac: %2$d." = "已匯入 %1$d 個，這台 Mac 上找不到 %2$d 個。";
+"Could not read this file." = "無法讀取這個檔案。";
+"Could not save the file: %@" = "無法儲存檔案：%@";

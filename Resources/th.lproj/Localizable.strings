@@ -76,3 +76,12 @@
 "(None)" = "(ไม่มี)";
 "Move Up" = "เลื่อนขึ้น";
 "Move Down" = "เลื่อนลง";
+"Rename…" = "เปลี่ยนชื่อ…";
+"Rename Favorite" = "เปลี่ยนชื่อรายการโปรด";
+"Leave empty to use the folder's name." = "เว้นว่างไว้เพื่อใช้ชื่อโฟลเดอร์";
+"Rename" = "เปลี่ยนชื่อ";
+"Export Favorites…" = "ส่งออกรายการโปรด…";
+"Import Favorites…" = "นำเข้ารายการโปรด…";
+"Imported: %1$d. Not found on this Mac: %2$d." = "นำเข้าแล้ว: %1$d ไม่พบใน Mac เครื่องนี้: %2$d";
+"Could not read this file." = "ไม่สามารถอ่านไฟล์นี้ได้";
+"Could not save the file: %@" = "ไม่สามารถบันทึกไฟล์: %@";

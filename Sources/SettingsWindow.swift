@@ -14,6 +14,33 @@ final class ControlAction: NSObject {
     @objc func run(_ sender: NSControl) { handler(sender) }
 }
 
+// MARK: - 幫我的最愛取一個顯示名稱
+
+@MainActor
+enum FavoriteRenamer {
+    /// 跳出改名視窗。從側邊欄叫出時，關掉後把焦點還給原本的 App（存檔視窗）
+    static func prompt(for path: String) {
+        let previous = NSWorkspace.shared.frontmostApplication
+        let returnFocus = previous?.processIdentifier != ProcessInfo.processInfo.processIdentifier
+        NSApp.activate(ignoringOtherApps: true)
+
+        let alert = NSAlert()
+        alert.messageText = L("Rename Favorite")
+        alert.informativeText = L("Leave empty to use the folder's name.")
+        let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 280, height: 24))
+        field.placeholderString = FileManager.default.displayName(atPath: path)
+        field.stringValue = Store.customName(for: path) ?? ""
+        alert.accessoryView = field
+        alert.addButton(withTitle: L("Rename"))
+        alert.addButton(withTitle: L("Cancel"))
+        alert.window.initialFirstResponder = field
+        if alert.runModal() == .alertFirstButtonReturn {
+            Store.setCustomName(field.stringValue, for: path)
+        }
+        if returnFocus { previous?.activate(options: []) }
+    }
+}
+
 @MainActor
 final class SettingsWindowController: NSObject {
     private var window: NSWindow?
@@ -291,8 +318,11 @@ final class SettingsWindowController: NSObject {
         ])
 
         let add = button(L("Add Favorites…")) { [weak self] in self?.addFavorites() }
+        let export = button(L("Export Favorites…")) { [weak self] in self?.exportFavorites() }
+        let importButton = button(L("Import Favorites…")) { [weak self] in self?.importFavorites() }
+        let buttons = row([add, export, importButton])
 
-        let pane = NSStackView(views: [scroll, add])
+        let pane = NSStackView(views: [scroll, buttons])
         pane.orientation = .vertical
         pane.alignment = .leading
         pane.spacing = 12
@@ -316,7 +346,7 @@ final class SettingsWindowController: NSObject {
             let icon = NSImageView(image: image)
             icon.widthAnchor.constraint(equalToConstant: 18).isActive = true
 
-            let name = NSTextField(labelWithString: FileManager.default.displayName(atPath: path))
+            let name = NSTextField(labelWithString: Store.displayName(for: path))
             name.lineBreakMode = .byTruncatingTail
             let location = NSTextField(labelWithString: (path as NSString).abbreviatingWithTildeInPath)
             location.font = .systemFont(ofSize: 11)
@@ -339,18 +369,48 @@ final class SettingsWindowController: NSObject {
             remove.setContentHuggingPriority(.required, for: .horizontal)
 
             // 調整順序：側邊欄與選單裡的我的最愛也照這個順序
+            let rename = symbolButton("pencil", L("Rename…")) { FavoriteRenamer.prompt(for: path) }
             let up = symbolButton("chevron.up", L("Move Up")) { Self.moveFavorite(path, by: -1) }
             up.isEnabled = index > 0
             let down = symbolButton("chevron.down", L("Move Down")) { Self.moveFavorite(path, by: 1) }
             down.isEnabled = index < favorites.count - 1
 
-            let line = NSStackView(views: [icon, text, up, down, remove])
+            let line = NSStackView(views: [icon, text, rename, up, down, remove])
             line.orientation = .horizontal
             line.spacing = 8
             line.setHuggingPriority(.defaultLow, for: .horizontal)
             text.setHuggingPriority(.init(1), for: .horizontal)
             list.addArrangedSubview(line)
             line.widthAnchor.constraint(equalTo: list.widthAnchor).isActive = true
+        }
+    }
+
+    private func exportFavorites() {
+        let panel = NSSavePanel()
+        panel.nameFieldStringValue = "FolderJump Favorites.json"
+        panel.allowedContentTypes = [.json]
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            try FavoritesFile.export(to: url)
+        } catch {
+            showError(String(format: L("Could not save the file: %@"), error.localizedDescription))
+        }
+    }
+
+    private func importFavorites() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.json]
+        panel.allowsMultipleSelection = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            let result = try FavoritesFile.importFavorites(from: url)
+            let alert = NSAlert()
+            alert.messageText = String(format: L("Imported: %1$d. Not found on this Mac: %2$d."),
+                                       result.added, result.missing)
+            alert.addButton(withTitle: L("Close"))
+            alert.runModal()
+        } catch {
+            showError(L("Could not read this file."))
         }
     }
 

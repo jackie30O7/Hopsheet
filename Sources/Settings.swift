@@ -39,7 +39,37 @@ enum Store {
                 if let data = FavoriteBookmarks.make(for: path) { marks[path] = data }
             }
             favoriteBookmarks = marks
+            favoriteNames = favoriteNames.filter { newValue.contains($0.key) }
         }
+    }
+
+    // MARK: 我的最愛的自訂名稱（只改 FolderJump 裡顯示的名稱，不改真正的資料夾）
+
+    private static var favoriteNames: [String: String] {
+        get { defaults.dictionary(forKey: "favoriteNames") as? [String: String] ?? [:] }
+        set { defaults.set(newValue, forKey: "favoriteNames") }
+    }
+
+    static func customName(for path: String) -> String? {
+        favoriteNames[path]
+    }
+
+    /// 側邊欄、選單、設定裡顯示的名稱：有自訂名稱就用它，否則用資料夾名稱
+    static func displayName(for path: String) -> String {
+        favoriteNames[path] ?? FileManager.default.displayName(atPath: path)
+    }
+
+    /// 設定自訂名稱；空白就恢復成資料夾名稱
+    static func setCustomName(_ name: String?, for path: String) {
+        var names = favoriteNames
+        let trimmed = name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if trimmed.isEmpty || trimmed == FileManager.default.displayName(atPath: path) {
+            names[path] = nil
+        } else {
+            names[path] = trimmed
+        }
+        favoriteNames = names
+        changed()
     }
 
     private static var favoriteBookmarks: [String: Data] {
@@ -59,6 +89,12 @@ enum Store {
                   moved != path, !updated.contains(moved) else { continue }
             updated[index] = moved
         }
+        // 自訂名稱跟著搬到新路徑
+        var names = favoriteNames
+        for (old, new) in zip(list, updated) where old != new {
+            if let name = names.removeValue(forKey: old) { names[new] = name }
+        }
+        favoriteNames = names
         let missingMarks = list.contains { marks[$0] == nil }
         if updated != list || missingMarks {
             favorites = updated   // setter 會替新路徑建立 bookmark、清掉舊的
@@ -188,6 +224,59 @@ enum Store {
         }
         favorites = list
         changed()
+    }
+}
+
+// MARK: - 匯出／匯入我的最愛（在多台 Mac 之間搬移）
+
+enum FavoritesFile {
+    struct Entry: Codable {
+        var path: String
+        var name: String?
+    }
+
+    struct Payload: Codable {
+        var app = "FolderJump"
+        var version = 1
+        /// 匯出那台 Mac 的家目錄，匯入時把它換成這台的家目錄
+        var home: String
+        var favorites: [Entry]
+    }
+
+    static func export(to url: URL) throws {
+        let entries = Store.favorites.map { Entry(path: $0, name: Store.customName(for: $0)) }
+        let payload = Payload(home: NSHomeDirectory(), favorites: entries)
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
+        try encoder.encode(payload).write(to: url, options: .atomic)
+    }
+
+    /// 回傳：加入幾個、這台 Mac 上找不到幾個（已經在清單裡的不算）
+    static func importFavorites(from url: URL) throws -> (added: Int, missing: Int) {
+        let payload = try JSONDecoder().decode(Payload.self, from: Data(contentsOf: url))
+        var list = Store.favorites
+        var names: [(String, String)] = []
+        var added = 0
+        var missing = 0
+        for entry in payload.favorites {
+            var path = entry.path
+            if path == payload.home || path.hasPrefix(payload.home + "/") {
+                path = NSHomeDirectory() + path.dropFirst(payload.home.count)
+            }
+            guard !list.contains(path) else { continue }
+            var isDir: ObjCBool = false
+            guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else {
+                missing += 1
+                continue
+            }
+            list.append(path)
+            if let name = entry.name { names.append((path, name)) }
+            added += 1
+        }
+        Store.favorites = list
+        for (path, name) in names { Store.setCustomName(name, for: path) }
+        Store.changed()
+        return (added, missing)
     }
 }
 

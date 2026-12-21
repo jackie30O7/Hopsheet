@@ -76,3 +76,12 @@
 "(None)" = "(Yok)";
 "Move Up" = "Yukarı Taşı";
 "Move Down" = "Aşağı Taşı";
+"Rename…" = "Yeniden Adlandır…";
+"Rename Favorite" = "Favoriyi Yeniden Adlandır";
+"Leave empty to use the folder's name." = "Klasör adını kullanmak için boş bırakın.";
+"Rename" = "Yeniden Adlandır";
+"Export Favorites…" = "Favorileri Dışa Aktar…";
+"Import Favorites…" = "Favorileri İçe Aktar…";
+"Imported: %1$d. Not found on this Mac: %2$d." = "İçe aktarılan: %1$d. Bu Mac’te bulunamayan: %2$d.";
+"Could not read this file." = "Bu dosya okunamıyor.";
+"Could not save the file: %@" = "Dosya kaydedilemedi: %@";

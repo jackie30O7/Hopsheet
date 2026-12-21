@@ -76,3 +76,12 @@
 "(None)" = "(Tidak ada)";
 "Move Up" = "Pindahkan ke Atas";
 "Move Down" = "Pindahkan ke Bawah";
+"Rename…" = "Ubah Nama…";
+"Rename Favorite" = "Ubah Nama Favorit";
+"Leave empty to use the folder's name." = "Biarkan kosong untuk memakai nama folder.";
+"Rename" = "Ubah Nama";
+"Export Favorites…" = "Ekspor Favorit…";
+"Import Favorites…" = "Impor Favorit…";
+"Imported: %1$d. Not found on this Mac: %2$d." = "Diimpor: %1$d. Tidak ditemukan di Mac ini: %2$d.";
+"Could not read this file." = "Tidak dapat membaca file ini.";
+"Could not save the file: %@" = "Tidak dapat menyimpan file: %@";

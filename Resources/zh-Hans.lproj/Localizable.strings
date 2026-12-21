@@ -76,3 +76,12 @@
 "(None)" = "（无）";
 "Move Up" = "上移";
 "Move Down" = "下移";
+"Rename…" = "重命名…";
+"Rename Favorite" = "重命名个人收藏";
+"Leave empty to use the folder's name." = "留空则使用文件夹本身的名称。";
+"Rename" = "重命名";
+"Export Favorites…" = "导出个人收藏…";
+"Import Favorites…" = "导入个人收藏…";
+"Imported: %1$d. Not found on this Mac: %2$d." = "已导入 %1$d 个，这台 Mac 上找不到 %2$d 个。";
+"Could not read this file." = "无法读取此文件。";
+"Could not save the file: %@" = "无法存储文件：%@";

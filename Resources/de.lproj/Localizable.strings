@@ -76,3 +76,12 @@
 "(None)" = "(Keine)";
 "Move Up" = "Nach oben";
 "Move Down" = "Nach unten";
+"Rename…" = "Umbenennen …";
+"Rename Favorite" = "Favorit umbenennen";
+"Leave empty to use the folder's name." = "Leer lassen, um den Ordnernamen zu verwenden.";
+"Rename" = "Umbenennen";
+"Export Favorites…" = "Favoriten exportieren …";
+"Import Favorites…" = "Favoriten importieren …";
+"Imported: %1$d. Not found on this Mac: %2$d." = "Importiert: %1$d. Auf diesem Mac nicht gefunden: %2$d.";
+"Could not read this file." = "Diese Datei kann nicht gelesen werden.";
+"Could not save the file: %@" = "Die Datei konnte nicht gesichert werden: %@";

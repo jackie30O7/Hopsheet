@@ -76,3 +76,12 @@
 "(None)" = "(Нет)";
 "Move Up" = "Переместить вверх";
 "Move Down" = "Переместить вниз";
+"Rename…" = "Переименовать…";
+"Rename Favorite" = "Переименовать избранное";
+"Leave empty to use the folder's name." = "Оставьте пустым, чтобы использовать имя папки.";
+"Rename" = "Переименовать";
+"Export Favorites…" = "Экспортировать избранное…";
+"Import Favorites…" = "Импортировать избранное…";
+"Imported: %1$d. Not found on this Mac: %2$d." = "Импортировано: %1$d. Не найдено на этом Mac: %2$d.";
+"Could not read this file." = "Не удается прочитать этот файл.";
+"Could not save the file: %@" = "Не удалось сохранить файл: %@";

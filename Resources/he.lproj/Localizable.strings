@@ -76,3 +76,12 @@
 "(None)" = "(אין)";
 "Move Up" = "העברה למעלה";
 "Move Down" = "העברה למטה";
+"Rename…" = "שינוי שם…";
+"Rename Favorite" = "שינוי שם מועדף";
+"Leave empty to use the folder's name." = "השאירו ריק כדי להשתמש בשם התיקייה.";
+"Rename" = "שינוי שם";
+"Export Favorites…" = "ייצוא מועדפים…";
+"Import Favorites…" = "ייבוא מועדפים…";
+"Imported: %1$d. Not found on this Mac: %2$d." = "יובאו: %1$d. לא נמצאו ב־Mac הזה: %2$d.";
+"Could not read this file." = "לא ניתן לקרוא את הקובץ הזה.";
+"Could not save the file: %@" = "לא ניתן לשמור את הקובץ: %@";
