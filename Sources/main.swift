@@ -59,6 +59,18 @@ enum Folders {
         return paths
     }
 
+    /// Finder 目前有焦點的視窗：顯示的資料夾與位置（左上原點座標）
+    static func finderFocusedWindow() -> (path: String, frame: CGRect)? {
+        guard AXIsProcessTrusted(),
+              let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first,
+              let window = AX.element(AX.app(finder.processIdentifier), kAXFocusedWindowAttribute),
+              AX.role(window) == "AXWindow",
+              let document = AX.string(window, kAXDocumentAttribute),
+              let url = URL(string: document), url.isFileURL, isFolder(url.path),
+              let frame = AX.frame(window) else { return nil }
+        return (url.path, frame)
+    }
+
     /// 用 AppleScript 問 Finder 目前每個視窗的路徑（每個視窗取目前顯示的分頁）
     static func finderWindowsViaAppleScript() -> ([String], String?) {
         // 第一行回傳視窗數，之後每行是 file:// 網址，或 ERR: 開頭的錯誤
@@ -439,6 +451,8 @@ final class SidebarController: NSObject {
     private var finderCache: [String] = []
     private var recentCache: [String] = []
     private var lastFinderRefresh = Date.distantPast
+    /// 最近一次看到存檔／開啟視窗的 App 與時間（給「點 Finder 視窗就跳過去」用）
+    private var lastDialog: (pid: pid_t, time: Date)?
 
     private var width: CGFloat { CGFloat(Store.sidebarWidth) }
     private let gap: CGFloat = 8
@@ -450,6 +464,9 @@ final class SidebarController: NSObject {
         // 前面的 App 開了新視窗、換焦點時立刻檢查，不必等下一次定時檢查
         watcher.onChange = { [weak self] in self?.tick() }
         watcher.start()
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(appActivated(_:)),
+                                                          name: NSWorkspace.didActivateApplicationNotification,
+                                                          object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
                                                name: .folderJumpSettingsChanged, object: nil)
     }
@@ -540,11 +557,16 @@ final class SidebarController: NSObject {
     // 檢查最前面是不是存檔視窗、它在哪裡（定時呼叫，也在收到視窗事件時呼叫）
     private func tick() {
         let anySection = Store.showFinderSection || Store.showRecentSection || Store.showFavoritesSection
-        let frontID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
-        let hiddenHere = frontID.map { Store.sidebarHiddenApps.contains($0) } ?? false
-        guard Store.showSidebar, anySection, !hiddenHere, let dialog = DialogFinder.currentDialogFrame() else {
+        let front = NSWorkspace.shared.frontmostApplication
+        let hiddenHere = front?.bundleIdentifier.map { Store.sidebarHiddenApps.contains($0) } ?? false
+        let wantSidebar = Store.showSidebar && anySection && !hiddenHere
+        let found = (wantSidebar || Store.clickFinderToJump) ? DialogFinder.currentDialogFrame() : nil
+        if found != nil, let front, front.bundleIdentifier != "com.apple.finder" {
+            lastDialog = (front.processIdentifier, Date())
+        }
+        guard wantSidebar, let dialog = found else {
             if panel.isVisible { panel.orderOut(nil) }
-            setPollInterval(Self.idleInterval)
+            setPollInterval(found != nil ? Self.visibleInterval : Self.idleInterval)
             return
         }
         if !panel.isVisible {
@@ -555,6 +577,31 @@ final class SidebarController: NSObject {
         place(nextTo: dialog)
         if !panel.isVisible { panel.orderFrontRegardless() }
         setPollInterval(Self.visibleInterval)
+    }
+
+    // MARK: 點背景的 Finder 視窗，就讓對話框跳過去
+
+    /// 對話框開著時 Finder 被叫到前面：如果滑鼠就在 Finder 那個視窗上（代表是點了它），
+    /// 把焦點還給對話框的 App，再跳到那個視窗的資料夾。
+    @objc private func appActivated(_ note: Notification) {
+        guard Store.clickFinderToJump,
+              let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
+              app.bundleIdentifier == "com.apple.finder",
+              let last = lastDialog, Date().timeIntervalSince(last.time) < 1.5,
+              let dialogApp = NSRunningApplication(processIdentifier: last.pid), !dialogApp.isTerminated else { return }
+        lastDialog = nil
+        let mouse = NSEvent.mouseLocation
+        let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
+        let point = CGPoint(x: mouse.x, y: primaryHeight - mouse.y)   // 換成左上原點座標
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+            guard NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder",
+                  let window = Folders.finderFocusedWindow(), window.frame.contains(point) else { return }
+            dialogApp.activate(options: [])
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3 * Store.jumpDelayFactor) {
+                guard NSWorkspace.shared.frontmostApplication?.processIdentifier == last.pid else { return }
+                Jumper.go(to: window.path)
+            }
+        }
     }
 
     /// full = true 時連「最近使用」也重新讀取

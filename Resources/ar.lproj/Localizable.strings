@@ -71,3 +71,6 @@
 "no dialog detected" = "لم يتم اكتشاف نافذة حوار";
 "not granted" = "غير ممنوح";
 "Hide Sidebar in “%@”" = "إخفاء الشريط الجانبي في “%@”";
+"Click a Finder window to send the dialog there" = "انقر على نافذة Finder لنقل مربع الحوار إليها";
+"Sidebar hidden in:" = "الشريط الجانبي مخفي في:";
+"(None)" = "(لا شيء)";

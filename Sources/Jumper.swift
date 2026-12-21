@@ -44,6 +44,17 @@ enum AX {
     static func role(_ element: AXUIElement) -> String? { string(element, kAXRoleAttribute) }
     static func subrole(_ element: AXUIElement) -> String? { string(element, kAXSubroleAttribute) }
 
+    /// 視窗的位置與大小（輔助使用 API 的座標：以主螢幕左上角為原點）
+    static func frame(_ element: AXUIElement) -> CGRect? {
+        guard let position = attribute(element, kAXPositionAttribute), let size = attribute(element, kAXSizeAttribute),
+              CFGetTypeID(position) == AXValueGetTypeID(), CFGetTypeID(size) == AXValueGetTypeID() else { return nil }
+        var point = CGPoint.zero
+        var extent = CGSize.zero
+        guard AXValueGetValue(position as! AXValue, .cgPoint, &point),
+              AXValueGetValue(size as! AXValue, .cgSize, &extent) else { return nil }
+        return CGRect(origin: point, size: extent)
+    }
+
     static func setValue(_ text: String, in element: AXUIElement) -> Bool {
         AXUIElementSetAttributeValue(element, kAXValueAttribute as CFString, text as CFString) == .success
     }

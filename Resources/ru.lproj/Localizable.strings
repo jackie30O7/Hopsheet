@@ -71,3 +71,6 @@
 "no dialog detected" = "диалоговое окно не обнаружено";
 "not granted" = "не предоставлено";
 "Hide Sidebar in “%@”" = "Скрывать боковую панель в «%@»";
+"Click a Finder window to send the dialog there" = "Щелчок по окну Finder переносит туда диалоговое окно";
+"Sidebar hidden in:" = "Боковая панель скрыта в:";
+"(None)" = "(Нет)";

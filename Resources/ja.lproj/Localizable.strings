@@ -71,3 +71,6 @@
 "no dialog detected" = "ダイアログは検出されませんでした";
 "not granted" = "なし";
 "Hide Sidebar in “%@”" = "「%@」ではサイドバーを隠す";
+"Click a Finder window to send the dialog there" = "Finder ウインドウをクリックすると、ダイアログがそこへ移動";
+"Sidebar hidden in:" = "サイドバーを隠す App：";
+"(None)" = "（なし）";

@@ -71,3 +71,6 @@
 "no dialog detected" = "nenhum diálogo detectado";
 "not granted" = "não concedida";
 "Hide Sidebar in “%@”" = "Ocultar a barra lateral em “%@”";
+"Click a Finder window to send the dialog there" = "Clique numa janela do Finder para levar a caixa de diálogo até lá";
+"Sidebar hidden in:" = "Barra lateral oculta em:";
+"(None)" = "(Nenhuma)";

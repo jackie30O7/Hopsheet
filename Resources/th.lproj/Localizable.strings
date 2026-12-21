@@ -71,3 +71,6 @@
 "no dialog detected" = "ไม่พบหน้าต่างโต้ตอบ";
 "not granted" = "ยังไม่อนุญาต";
 "Hide Sidebar in “%@”" = "ซ่อนแถบด้านข้างใน “%@”";
+"Click a Finder window to send the dialog there" = "คลิกหน้าต่าง Finder เพื่อให้กล่องโต้ตอบไปที่นั่น";
+"Sidebar hidden in:" = "ซ่อนแถบด้านข้างใน:";
+"(None)" = "(ไม่มี)";

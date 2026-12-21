@@ -153,6 +153,12 @@ enum Store {
         [0.6, 1.0, 1.7][min(max(jumpSpeed, 0), 2)]
     }
 
+    /// 對話框開著時點背景的 Finder 視窗，就讓對話框跳到那個資料夾（預設關閉）
+    static var clickFinderToJump: Bool {
+        get { bool("clickFinderToJump", false) }
+        set { defaults.set(newValue, forKey: "clickFinderToJump") }
+    }
+
     static var restoreClipboard: Bool {
         get { bool("restoreClipboard", true) }
         set { defaults.set(newValue, forKey: "restoreClipboard") }
@@ -162,7 +168,7 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps"] {
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump"] {
             defaults.removeObject(forKey: key)
         }
     }

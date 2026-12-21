@@ -71,3 +71,6 @@
 "no dialog detected" = "no dialog detected";
 "not granted" = "not granted";
 "Hide Sidebar in “%@”" = "Hide Sidebar in “%@”";
+"Click a Finder window to send the dialog there" = "Click a Finder window to send the dialog there";
+"Sidebar hidden in:" = "Sidebar hidden in:";
+"(None)" = "(None)";

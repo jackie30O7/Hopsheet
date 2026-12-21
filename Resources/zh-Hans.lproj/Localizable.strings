@@ -71,3 +71,6 @@
 "no dialog detected" = "未检测到对话框";
 "not granted" = "未授权";
 "Hide Sidebar in “%@”" = "在“%@”中隐藏侧边栏";
+"Click a Finder window to send the dialog there" = "点一下 Finder 窗口，就让对话框跳到那里";
+"Sidebar hidden in:" = "隐藏侧边栏的 App：";
+"(None)" = "（无）";

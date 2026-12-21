@@ -21,9 +21,10 @@ final class SettingsWindowController: NSObject {
     private var selectedTab = 0
     private var actions: [ControlAction] = []
     private var favoritesList: NSStackView?
+    private var hiddenAppsList: NSStackView?
 
     private let windowWidth: CGFloat = 540
-    private let windowHeight: CGFloat = 430
+    private let windowHeight: CGFloat = 480
 
     override init() {
         super.init()
@@ -40,6 +41,7 @@ final class SettingsWindowController: NSObject {
     // 我的最愛可能從側邊欄改變，設定視窗開著時同步更新清單
     @objc private func settingsChanged() {
         reloadFavorites()
+        reloadHiddenApps()
     }
 
     // MARK: - 建立視窗
@@ -68,6 +70,7 @@ final class SettingsWindowController: NSObject {
         self.window = window
         self.tabView = tabs
         reloadFavorites()
+        reloadHiddenApps()
     }
 
     /// 換語言後重建整個視窗，保留目前的分頁與位置
@@ -213,8 +216,15 @@ final class SettingsWindowController: NSObject {
             Store.changed()
         }
 
+        let hiddenApps = NSStackView()
+        hiddenApps.orientation = .vertical
+        hiddenApps.alignment = .leading
+        hiddenApps.spacing = 4
+        hiddenAppsList = hiddenApps
+
         return grid([
             [empty(), show],
+            [label(L("Sidebar hidden in:")), hiddenApps],
             [empty(), spacer()],
             [label(L("Position:")), position],
             [label(L("Width:")), row([width, widthValue])],
@@ -223,6 +233,29 @@ final class SettingsWindowController: NSObject {
             [label(L("Recent folders to show:")), row([countValue, stepper])],
             [empty(), finderRecent]
         ])
+    }
+
+    /// 在哪些 App 隱藏了側邊欄（從選單列選單設定），每個都可以移除
+    private func reloadHiddenApps() {
+        guard let list = hiddenAppsList else { return }
+        for view in list.arrangedSubviews { view.removeFromSuperview() }
+        let apps = Store.sidebarHiddenApps
+        if apps.isEmpty {
+            list.addArrangedSubview(note(L("(None)")))
+            return
+        }
+        for bundleID in apps {
+            var name = bundleID
+            if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) {
+                name = FileManager.default.displayName(atPath: url.path)
+                if name.hasSuffix(".app") { name = String(name.dropLast(4)) }
+            }
+            let remove = button(L("Remove")) {
+                // 等按鈕事件處理完再更新清單（會移除這顆按鈕）
+                DispatchQueue.main.async { Store.toggleSidebarHidden(bundleID) }
+            }
+            list.addArrangedSubview(row([label(name), remove]))
+        }
     }
 
     // MARK: - 我的最愛
@@ -343,6 +376,11 @@ final class SettingsWindowController: NSObject {
             Store.changed()
         }
 
+        let clickFinder = checkbox(L("Click a Finder window to send the dialog there"), Store.clickFinderToJump) { on in
+            Store.clickFinderToJump = on
+            Store.changed()
+        }
+
         let clear = button(L("Clear Recent History")) {
             Store.history = []
             Store.changed()
@@ -355,6 +393,7 @@ final class SettingsWindowController: NSObject {
             [empty(), speedNote],
             [empty(), spacer()],
             [empty(), clipboard],
+            [empty(), clickFinder],
             [empty(), spacer()],
             [empty(), clear],
             [empty(), reset]

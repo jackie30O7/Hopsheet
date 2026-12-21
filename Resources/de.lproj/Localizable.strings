@@ -71,3 +71,6 @@
 "no dialog detected" = "kein Dialog erkannt";
 "not granted" = "nicht erteilt";
 "Hide Sidebar in “%@”" = "Seitenleiste in „%@“ ausblenden";
+"Click a Finder window to send the dialog there" = "Auf ein Finder-Fenster klicken, um den Dialog dorthin zu bringen";
+"Sidebar hidden in:" = "Seitenleiste ausgeblendet in:";
+"(None)" = "(Keine)";

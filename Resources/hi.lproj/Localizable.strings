@@ -71,3 +71,6 @@
 "no dialog detected" = "कोई डायलॉग नहीं मिला";
 "not granted" = "नहीं दी गई";
 "Hide Sidebar in “%@”" = "“%@” में साइडबार छिपाएँ";
+"Click a Finder window to send the dialog there" = "Finder विंडो पर क्लिक करके संवाद को वहाँ ले जाएँ";
+"Sidebar hidden in:" = "इनमें साइडबार छिपा है:";
+"(None)" = "(कोई नहीं)";

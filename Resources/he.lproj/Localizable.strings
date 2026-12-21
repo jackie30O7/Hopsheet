@@ -71,3 +71,6 @@
 "no dialog detected" = "לא זוהתה תיבת דו-שיח";
 "not granted" = "לא ניתנה";
 "Hide Sidebar in “%@”" = "הסתרת סרגל הצד ב־“%@”";
+"Click a Finder window to send the dialog there" = "לחיצה על חלון Finder מעבירה את תיבת הדו־שיח אליו";
+"Sidebar hidden in:" = "סרגל הצד מוסתר ב־:";
+"(None)" = "(אין)";

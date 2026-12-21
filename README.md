@@ -80,7 +80,8 @@ To start FolderJump automatically, turn on **Settings… → General → Launch 
 - If you pick a folder when no Open/Save dialog is in front, it opens in Finder instead, so no keys are sent to your document.
 - Favorites follow their folder when it's renamed or moved (local disks only).
 - Firefox and Thunderbird dialogs, which the Accessibility API can't see, are recognized because the window server shows a window that Accessibility doesn't list; jumps there use the paste method.
-- To hide the sidebar in one app, open the menu-bar menu while that app is in front and choose **Hide Sidebar in “App”**. Choose it again to show it there again.
+- To hide the sidebar in one app, open the menu-bar menu while that app is in front and choose **Hide Sidebar in “App”**. Choose it again to show it there again. **Settings… → Sidebar** lists those apps, and you can remove them there.
+- **Click a Finder window to send the dialog there** (Settings… → Advanced, off by default): while a dialog is open, click a Finder window behind it and the dialog jumps to that folder. It reacts only when the mouse is over that Finder window as Finder comes to the front, so switching to Finder with ⌘Tab while the pointer rests on a Finder window counts as a click too.
 
 Source layout: `Sources/main.swift` (sidebar, dialog detection, menu), `Sources/Jumper.swift` (jumping, keyboard), `Sources/Watcher.swift` (window events), `Sources/Settings.swift` (stored settings, language, shortcut, login item), `Sources/SettingsWindow.swift` (the settings window), `Resources/<lang>.lproj` (translations).
 
@@ -91,7 +92,6 @@ Open a Save dialog, then click the menu-bar icon → **Diagnostics…** → **Co
 ## Limitations
 
 - For a Finder window with several tabs, only the visible tab is listed.
-- Clicking a Finder window behind the dialog to jump there (like Default Folder X does) is not supported yet.
 
 ## Contributing
 

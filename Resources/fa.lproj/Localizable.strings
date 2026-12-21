@@ -71,3 +71,6 @@
 "no dialog detected" = "کادر گفتگویی پیدا نشد";
 "not granted" = "داده نشده";
 "Hide Sidebar in “%@”" = "پنهان کردن نوار کناری در «%@»";
+"Click a Finder window to send the dialog there" = "با کلیک روی پنجرهٔ Finder، کادر گفتگو به آنجا برود";
+"Sidebar hidden in:" = "نوار کناری پنهان در:";
+"(None)" = "(هیچ)";

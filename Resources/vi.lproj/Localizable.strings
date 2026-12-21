@@ -71,3 +71,6 @@
 "no dialog detected" = "không phát hiện hộp thoại";
 "not granted" = "chưa cấp";
 "Hide Sidebar in “%@”" = "Ẩn thanh bên trong “%@”";
+"Click a Finder window to send the dialog there" = "Bấm vào cửa sổ Finder để đưa hộp thoại đến đó";
+"Sidebar hidden in:" = "Ẩn thanh bên trong:";
+"(None)" = "(Không có)";

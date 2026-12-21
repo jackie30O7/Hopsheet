@@ -71,3 +71,6 @@
 "no dialog detected" = "iletişim kutusu algılanmadı";
 "not granted" = "verilmedi";
 "Hide Sidebar in “%@”" = "“%@” içinde kenar çubuğunu gizle";
+"Click a Finder window to send the dialog there" = "İletişim kutusunu oraya götürmek için bir Finder penceresine tıklayın";
+"Sidebar hidden in:" = "Kenar çubuğunun gizlendiği yerler:";
+"(None)" = "(Yok)";

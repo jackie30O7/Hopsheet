@@ -80,7 +80,8 @@ FolderJump 一定需要「輔助使用」；「自動化」只是備用：
 - 前面沒有存檔／開啟視窗時選了資料夾，會改成在 Finder 打開它，不會把按鍵送進你正在編輯的文件。
 - 我的最愛的資料夾改名或搬走時會自動跟著更新（限本機磁碟）。
 - Firefox、Thunderbird 的對話框輔助使用 API 看不到，FolderJump 會比對視窗伺服器和輔助使用 API 列出的視窗來認出它，跳轉時改用貼上路徑的方式。
-- 想在某個 App 隱藏側邊欄：在那個 App 位於最前面時打開選單列選單，選 **在「App」中隱藏側邊欄**；再選一次就會恢復顯示。
+- 想在某個 App 隱藏側邊欄：在那個 App 位於最前面時打開選單列選單，選 **在「App」中隱藏側邊欄**；再選一次就會恢復顯示。**設定… → 側邊欄** 會列出這些 App，也可以在那裡移除。
+- **點一下 Finder 視窗，就讓對話框跳到那裡**（設定… → 進階，預設關閉）：對話框開著時點後面的 Finder 視窗，對話框就會跳到那個資料夾。判斷方式是 Finder 被叫到前面時，滑鼠剛好在那個 Finder 視窗上，所以用 ⌘Tab 切到 Finder、而滑鼠又剛好停在 Finder 視窗上時，也會被當成點擊。
 
 程式結構：`Sources/main.swift`（側邊欄、偵測對話框、選單）、`Sources/Jumper.swift`（跳轉、鍵盤）、`Sources/Watcher.swift`（視窗事件）、`Sources/Settings.swift`（設定值、語言、快捷鍵、登入項目）、`Sources/SettingsWindow.swift`（設定視窗）、`Resources/<語言>.lproj`（翻譯）。
 
@@ -91,7 +92,6 @@ FolderJump 一定需要「輔助使用」；「自動化」只是備用：
 ## 限制
 
 - Finder 視窗有多個分頁時，只會列出目前顯示的那個分頁。
-- 還不支援「直接點背景的 Finder 視窗就跳過去」（Default Folder X 有這個功能）。
 
 ## 參與貢獻
 
