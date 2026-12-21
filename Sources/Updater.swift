@@ -345,12 +345,9 @@ enum WhatsNew {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
         alert.messageText = String(format: L("Hopsheet is now version %@"), current)
-        alert.informativeText = L("See what changed in this version on GitHub.")
+        alert.informativeText = L("See what changed in this version.")
         alert.addButton(withTitle: L("What's New"))
         alert.addButton(withTitle: L("OK"))
-        if alert.runModal() == .alertFirstButtonReturn,
-           let url = URL(string: "https://github.com/\(Updater.repository)/releases/tag/v\(current)") {
-            NSWorkspace.shared.open(url)
-        }
+        if alert.runModal() == .alertFirstButtonReturn { DocWindow.showChangelog() }
     }
 }

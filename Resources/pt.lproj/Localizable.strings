@@ -212,3 +212,9 @@
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: ir · Tab: ver o interior · ⌥Return: abrir no Finder · Esc: fechar";
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: ver o interior · ← ou Apagar: voltar · Return: ir · Esc: fechar";
 "Copied “%@”" = "“%@” copiado";
+
+"Hopsheet Help…" = "Ajuda…";
+"Hopsheet Help" = "Ajuda do Hopsheet";
+"Version History…" = "Histórico de versões…";
+"Version History" = "Histórico de versões";
+"See what changed in this version." = "Veja o que mudou nesta versão.";

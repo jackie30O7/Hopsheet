@@ -26,6 +26,7 @@
 - **Setup window** on first launch that walks through each permission.
 - **Updates from GitHub Releases** — Check for Updates… in the menu, or a daily automatic check.
 - **20 languages**, with right-to-left layout for Arabic, Hebrew and Persian.
+- **Help and Version History** in the menu bar menu: every feature explained in your language, and what changed in each version.
 - Plain Swift, no dependencies.
 
 ## Requirements

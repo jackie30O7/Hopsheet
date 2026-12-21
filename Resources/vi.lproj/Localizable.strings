@@ -212,3 +212,9 @@
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: chuyển đến · Tab: xem bên trong · ⌥Return: mở trong Finder · Esc: đóng";
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: xem bên trong · ← hoặc Delete: quay lại · Return: chuyển đến · Esc: đóng";
 "Copied “%@”" = "Đã sao chép “%@”";
+
+"Hopsheet Help…" = "Hướng dẫn sử dụng…";
+"Hopsheet Help" = "Hướng dẫn Hopsheet";
+"Version History…" = "Lịch sử phiên bản…";
+"Version History" = "Lịch sử phiên bản";
+"See what changed in this version." = "Xem những thay đổi trong phiên bản này.";

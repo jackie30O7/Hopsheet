@@ -233,6 +233,31 @@ for (layout, fake) in [("注音", [kVK_ANSI_F: "ㄑ", kVK_ANSI_1: "ㄅ", kVK_ANS
     check("\(layout)：⌥ 的項目保留 ⌥、⌘ 的項目不加分身", twins.first { $0.title == "oneFinder" }.map { $0.keyEquivalentModifierMask == .option } ?? (layout == "俄文") && !twins.contains { $0.title == "quit" })
 }
 
+// 版本更新紀錄：從雙語 CHANGELOG 取出一種語言
+do {
+    let text = (try? String(contentsOfFile: "CHANGELOG.md", encoding: .utf8)) ?? ""
+    let en = DocWindow.changelogSection(text, chinese: false)
+    let zh = DocWindow.changelogSection(text, chinese: true)
+    check("更新紀錄：英文部分從版本開始、沒有中文", en.hasPrefix("## ") && en.range(of: "修正") == nil && en.contains("Fixed"))
+    check("更新紀錄：中文部分從版本開始、有中文", zh.hasPrefix("## ") && zh.contains("修正") && !zh.contains("# 更新紀錄"))
+    let enVersions = en.components(separatedBy: "\n").filter { $0.hasPrefix("## ") }
+    let zhVersions = zh.components(separatedBy: "\n").filter { $0.hasPrefix("## ") }
+    check("更新紀錄：兩種語言的版本一樣多", enVersions == zhVersions && enVersions.count > 10)
+}
+// 使用說明：每種語言都有，而且段落數一樣
+do {
+    let langs = (try? FileManager.default.contentsOfDirectory(atPath: "Resources")) ?? []
+    let count = { (lang: String) -> Int in
+        ((try? String(contentsOfFile: "Resources/\(lang)/Help.md", encoding: .utf8)) ?? "")
+            .components(separatedBy: "\n").filter { $0.hasPrefix("## ") }.count
+    }
+    let expected = count("en.lproj")
+    let wrong = langs.filter { $0.hasSuffix(".lproj") && count($0) != expected }
+    check("使用說明：20 種語言都有且段落數相同（不符：\(wrong.joined(separator: ", "))）", expected > 10 && wrong.isEmpty && langs.count == 20)
+    let rendered = MainActor.assumeIsolated { DocWindow.render("# T\n## S\n- **b** `c` [l](https://x.y)").string }
+    check("使用說明：標記會被拿掉", rendered == "T\nS\n•\tb c l\n")
+}
+
 // 資料夾別名
 check("別名用逗號、頓號分開", Store.parseAliases("wk, 工作、 proj ; ") == ["wk", "工作", "proj"])
 check("別名去掉重複（不分大小寫）", Store.parseAliases("WK, wk, Wk") == ["WK"])

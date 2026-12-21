@@ -373,9 +373,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             hint.isEnabled = false
             menu.addItem(hint)
         }
+        menu.addItem(ClosureMenuItem(title: L("Hopsheet Help…")) { DocWindow.showHelp() })
         menu.addItem(ClosureMenuItem(title: L("Report a Bug…")) { NSWorkspace.shared.open(About.bugReport) })
         menu.addItem(ClosureMenuItem(title: L("Check for Updates…")) { Updater.check(userInitiated: true) })
         menu.addItem(ClosureMenuItem(title: L("About Hopsheet")) { [weak self] in self?.showAbout() })
+        menu.addItem(ClosureMenuItem(title: L("Version History…")) { DocWindow.showChangelog() })
         menu.addItem(NSMenuItem(title: L("Quit Hopsheet"),
                                 action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }

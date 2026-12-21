@@ -212,3 +212,9 @@
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: رفتن · Tab: دیدن داخل · ⌥Return: باز کردن در Finder · Esc: بستن";
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: دیدن داخل · ← یا Delete: بازگشت · Return: رفتن · Esc: بستن";
 "Copied “%@”" = "«%@» کپی شد";
+
+"Hopsheet Help…" = "راهنما…";
+"Hopsheet Help" = "راهنمای Hopsheet";
+"Version History…" = "تاریخچهٔ نسخه‌ها…";
+"Version History" = "تاریخچهٔ نسخه‌ها";
+"See what changed in this version." = "ببینید در این نسخه چه چیزهایی تغییر کرده است.";

@@ -13,7 +13,7 @@ source Tools/preflight.sh
 preflight_build
 
 APP="Hopsheet.app"
-VERSION="4.10.3"
+VERSION="4.11.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 
@@ -60,6 +60,7 @@ PLIST
 # Translations: every Resources/<lang>.lproj folder is included automatically
 cp -R Resources/*.lproj "$APP/Contents/Resources/"
 cp THIRD_PARTY_NOTICES.md "$APP/Contents/Resources/"   # shown in About Hopsheet
+cp CHANGELOG.md "$APP/Contents/Resources/"             # shown in Version History
 LOCALIZATIONS=""
 for dir in Resources/*.lproj; do
     LOCALIZATIONS+="        <string>$(basename "$dir" .lproj)</string>"$'\n'

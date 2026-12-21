@@ -4,29 +4,22 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.11.0
+
+- New: **Hopsheet Help…** in the menu bar menu lists every feature, in your language (all 20 languages).
+- New: **Version History…** in the menu bar menu shows what changed in every version, right inside Hopsheet. The "updated" notice after an update opens it too.
+
 ## 4.10.3
 
 - Fixed: in the shortcut menu and the Finder toolbar menu, pressing 1–9, ⌥1–⌥9 or F did nothing while Zhuyin or another input method was on, or with keyboard layouts whose keys type other characters (Russian, Arabic, Hebrew, Greek, Thai, French AZERTY digits, and so on). ⌘ shortcuts in Search Folders also follow "Dvorak – QWERTY ⌘".
-
-## 4.10.3
-
-- 修正：開著注音等輸入法，或用按鍵會打出別的字的鍵盤配置（俄文、阿拉伯文、希伯來文、希臘文、泰文、法文 AZERTY 的數字鍵等）時，在快捷鍵選單和 Finder 工具列選單按 1–9、⌥1–⌥9 或 F 沒有反應。搜尋資料夾裡的 ⌘ 快捷鍵也支援「Dvorak – QWERTY ⌘」配置。
 
 ## 4.10.2
 
 - Fixed: ⌘C and ⌘E in Search Folders did nothing while a Chinese (e.g. Zhuyin) or other non-Latin input method was on.
 
-## 4.10.2
-
-- 修正：開著注音等中文（或其他非英文字母）輸入法時，在「搜尋資料夾」按 ⌘C、⌘E 沒有反應。
-
 ## 4.10.1
 
 - Fixed: ⌘C in Search Folders copied nothing. It now copies the selected folder's path (unless you selected part of the search text). ⌘C, ⌘V, ⌘X, ⌘A and ⌘Z also work in every Hopsheet text field now, such as the alias and rename boxes.
-
-## 4.10.1
-
-- 修正：在「搜尋資料夾」按 ⌘C 什麼都沒拷貝到。現在會拷貝選取資料夾的路徑（除非你只選了搜尋框裡的一部分文字）。另外，Hopsheet 所有輸入框（例如別名、改名）的 ⌘C、⌘V、⌘X、⌘A、⌘Z 現在都能用了。
 
 ## 4.10.0
 
@@ -38,55 +31,25 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 - Fixed: the search shortcut could close the window while you were editing aliases, losing the edit.
 - Faster browsing of slow or network folders, better Spotlight ranking, and "most used" folders keep learning after 300 folders.
 
-## 4.10.0
-
-- 搜尋資料夾：視窗可以調整大小，會記住大小和位置；按 ⌘1–⌘9 直接選結果；⌘C（或右鍵 → 拷貝路徑）拷貝選取資料夾的路徑。
-- 修正：輸入撇號（例如 `bob's`）時 Spotlight 會完全沒有結果，畫面一直停在「正在搜尋…」。
-- 修正：輸入兩個單一字母（或 `**`）時，視窗可能卡住一秒以上。
-- 修正：在資料夾裡按住 Delete 會一路退好幾層，還把原本輸入的文字刪掉。
-- 修正：搜尋視窗開著時再打開一次，設定視窗會不見，也會忘記要回到哪個 App。
-- 修正：正在編輯別名時按搜尋快捷鍵，視窗會被關掉，剛改的別名也沒存。
-- 瀏覽很慢的資料夾或網路磁碟時更順，Spotlight 結果排序更準，「常用」的資料夾超過 300 個之後也會繼續學習。
-
 ## 4.9.0
 
 - New: look inside folders from Search Folders. Select a result and press Tab (or → at the end of the text) to list its subfolders, keep typing to filter them, and go deeper; press ← or Delete in an empty box (or ⇧Tab) to go back up. The first row, “This folder”, jumps to the folder you are in.
-
-## 4.9.0
-
-- 新增：在「搜尋資料夾」裡看資料夾的內容。選一個結果按 Tab（或在文字最後面按 →），就會列出它的子資料夾，可以繼續輸入篩選、再往下一層；搜尋框是空的時候按 ← 或 Delete（或 ⇧Tab）回到上一層。第一列「此資料夾」會跳到目前所在的資料夾。
 
 ## 4.8.0
 
 - New: a global shortcut that opens Search Folders directly (Settings → General → Search Folders). Off by default; press it again to close the window.
 
-## 4.8.0
-
-- 新增「搜尋資料夾」專用的全域快捷鍵（設定 → 一般 → 搜尋資料夾），按下去直接打開搜尋視窗，再按一次就關閉。預設不設定。
-
 ## 4.7.2
 
 - Search Folders closes when you click outside it, like Spotlight. The window you clicked stays in front.
-
-## 4.7.2
-
-- 「搜尋資料夾」視窗跟 Spotlight 一樣，點一下視窗外面就會自動關閉，而且你點的那個視窗會留在前面。
 
 ## 4.7.1
 
 - Fixed: Search Folders crashed Hopsheet as soon as you typed a single word.
 
-## 4.7.1
-
-- 修正：在「搜尋資料夾」只輸入一個關鍵字時，Hopsheet 會當掉關閉。
-
 ## 4.7.0
 
 - Smarter Search Folders: type several words separated by spaces (all must match, in any order), type `doc/rep` to find a folder named like "rep" inside one named like "doc", or type an abbreviation such as `dcm` to find "Documents". Abbreviation matches are listed after ordinary ones.
-
-## 4.7.0
-
-- 搜尋資料夾更聰明：可以用空格輸入多個關鍵字（全部都要符合，順序不拘）；輸入 `doc/rep` 可以在名稱有 doc 的資料夾裡找名稱有 rep 的資料夾；也可以輸入縮寫，例如 `dcm` 找到「Documents」。縮寫比對到的會排在一般比對的後面。
 
 ## 4.6.0
 - New: **Search Folders**. Press F in the shortcut menu (or pick it from the menu bar), type part of a folder name and press Return. It searches Finder windows, Recent, Favorites and Spotlight; the dialog jumps there, or the folder opens in Finder when no dialog is open. ⌥Return always opens it in Finder.
@@ -143,6 +106,53 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.11.0
+
+- 新增：選單列選單裡的**使用說明…**，用你的語言列出所有功能（20 種語言都有）。
+- 新增：選單列選單裡的**版本更新紀錄…**，直接在 Hopsheet 裡看每一版改了什麼。更新完成後的提示也會打開它。
+
+## 4.10.3
+
+- 修正：開著注音等輸入法，或用按鍵會打出別的字的鍵盤配置（俄文、阿拉伯文、希伯來文、希臘文、泰文、法文 AZERTY 的數字鍵等）時，在快捷鍵選單和 Finder 工具列選單按 1–9、⌥1–⌥9 或 F 沒有反應。搜尋資料夾裡的 ⌘ 快捷鍵也支援「Dvorak – QWERTY ⌘」配置。
+
+## 4.10.2
+
+- 修正：開著注音等中文（或其他非英文字母）輸入法時，在「搜尋資料夾」按 ⌘C、⌘E 沒有反應。
+
+## 4.10.1
+
+- 修正：在「搜尋資料夾」按 ⌘C 什麼都沒拷貝到。現在會拷貝選取資料夾的路徑（除非你只選了搜尋框裡的一部分文字）。另外，Hopsheet 所有輸入框（例如別名、改名）的 ⌘C、⌘V、⌘X、⌘A、⌘Z 現在都能用了。
+
+## 4.10.0
+
+- 搜尋資料夾：視窗可以調整大小，會記住大小和位置；按 ⌘1–⌘9 直接選結果；⌘C（或右鍵 → 拷貝路徑）拷貝選取資料夾的路徑。
+- 修正：輸入撇號（例如 `bob's`）時 Spotlight 會完全沒有結果，畫面一直停在「正在搜尋…」。
+- 修正：輸入兩個單一字母（或 `**`）時，視窗可能卡住一秒以上。
+- 修正：在資料夾裡按住 Delete 會一路退好幾層，還把原本輸入的文字刪掉。
+- 修正：搜尋視窗開著時再打開一次，設定視窗會不見，也會忘記要回到哪個 App。
+- 修正：正在編輯別名時按搜尋快捷鍵，視窗會被關掉，剛改的別名也沒存。
+- 瀏覽很慢的資料夾或網路磁碟時更順，Spotlight 結果排序更準，「常用」的資料夾超過 300 個之後也會繼續學習。
+
+## 4.9.0
+
+- 新增：在「搜尋資料夾」裡看資料夾的內容。選一個結果按 Tab（或在文字最後面按 →），就會列出它的子資料夾，可以繼續輸入篩選、再往下一層；搜尋框是空的時候按 ← 或 Delete（或 ⇧Tab）回到上一層。第一列「此資料夾」會跳到目前所在的資料夾。
+
+## 4.8.0
+
+- 新增「搜尋資料夾」專用的全域快捷鍵（設定 → 一般 → 搜尋資料夾），按下去直接打開搜尋視窗，再按一次就關閉。預設不設定。
+
+## 4.7.2
+
+- 「搜尋資料夾」視窗跟 Spotlight 一樣，點一下視窗外面就會自動關閉，而且你點的那個視窗會留在前面。
+
+## 4.7.1
+
+- 修正：在「搜尋資料夾」只輸入一個關鍵字時，Hopsheet 會當掉關閉。
+
+## 4.7.0
+
+- 搜尋資料夾更聰明：可以用空格輸入多個關鍵字（全部都要符合，順序不拘）；輸入 `doc/rep` 可以在名稱有 doc 的資料夾裡找名稱有 rep 的資料夾；也可以輸入縮寫，例如 `dcm` 找到「Documents」。縮寫比對到的會排在一般比對的後面。
 
 ## 4.6.0
 - 新增**搜尋資料夾**：在快捷鍵選單按 F（或從選單列選），輸入資料夾名稱的一部分再按 Return。會從 Finder 視窗、最近使用、我的最愛和 Spotlight 裡找；有存檔視窗就跳過去，沒有的話在 Finder 打開。⌥Return 一律在 Finder 打開。

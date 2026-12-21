@@ -212,3 +212,9 @@
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: 이동 · Tab: 안쪽 보기 · ⌥Return: Finder에서 열기 · Esc: 닫기";
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: 안쪽 보기 · ← 또는 Delete: 뒤로 · Return: 이동 · Esc: 닫기";
 "Copied “%@”" = "“%@” 복사됨";
+
+"Hopsheet Help…" = "사용 설명서…";
+"Hopsheet Help" = "Hopsheet 사용 설명서";
+"Version History…" = "버전 기록…";
+"Version History" = "버전 기록";
+"See what changed in this version." = "이번 버전에서 바뀐 점을 확인하세요.";

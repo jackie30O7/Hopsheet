@@ -212,3 +212,9 @@
 "Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: מעבר · Tab: הצצה פנימה · ⌥Return: פתיחה ב־Finder · Esc: סגירה";
 "Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: הצצה פנימה · ← או Delete: חזרה · Return: מעבר · Esc: סגירה";
 "Copied “%@”" = "“%@” הועתק";
+
+"Hopsheet Help…" = "עזרה…";
+"Hopsheet Help" = "העזרה של Hopsheet";
+"Version History…" = "היסטוריית גרסאות…";
+"Version History" = "היסטוריית גרסאות";
+"See what changed in this version." = "ראו מה השתנה בגרסה זו.";
