@@ -85,3 +85,7 @@
 "Imported: %1$d. Not found on this Mac: %2$d." = "%1$d개를 가져왔습니다. 이 Mac에서 찾을 수 없음: %2$d개.";
 "Could not read this file." = "이 파일을 읽을 수 없습니다.";
 "Could not save the file: %@" = "파일을 저장할 수 없습니다: %@";
+"Click, then press the new shortcut. Esc cancels, Delete turns it off." = "클릭한 다음 새 단축키를 누르십시오. Esc는 취소, Delete는 끄기입니다.";
+"Press a shortcut…" = "단축키를 누르십시오…";
+"This shortcut can't be used. Try another one." = "이 단축키는 사용할 수 없습니다. 다른 단축키를 사용해 보십시오.";
+"Include ⌃, ⌥ or ⌘ (F keys work alone)." = "⌃, ⌥ 또는 ⌘를 포함하십시오(F 키는 단독으로 사용 가능).";

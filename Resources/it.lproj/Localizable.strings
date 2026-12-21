@@ -85,3 +85,7 @@
 "Imported: %1$d. Not found on this Mac: %2$d." = "Importati: %1$d. Non trovati su questo Mac: %2$d.";
 "Could not read this file." = "Impossibile leggere questo file.";
 "Could not save the file: %@" = "Impossibile salvare il file: %@";
+"Click, then press the new shortcut. Esc cancels, Delete turns it off." = "Fai clic, poi premi la nuova abbreviazione. Esc annulla, Elimina la disattiva.";
+"Press a shortcut…" = "Premi un’abbreviazione…";
+"This shortcut can't be used. Try another one." = "Questa abbreviazione non può essere usata. Provane un’altra.";
+"Include ⌃, ⌥ or ⌘ (F keys work alone)." = "Includi ⌃, ⌥ o ⌘ (i tasti F funzionano da soli).";

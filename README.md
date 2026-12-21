@@ -19,7 +19,7 @@ It covers the one feature many people bought [Default Folder X](https://www.stcl
 - **Right-click any folder** to add it to or remove it from Favorites, or show it in Finder.
 - **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the mouse pointer.
 - **Settings window** — open it from the menu-bar icon → **Settings…** (⌘,), or by opening the app again:
-  - **General:** language, launch at login, keyboard shortcut (⌃⌥F / ⌃⌥J / ⌃⌥G / ⌃⌥Space / off)
+  - **General:** language, launch at login, keyboard shortcut (click the button and press any combination with ⌃, ⌥ or ⌘, or an F key; Delete turns it off)
   - **Sidebar:** on/off, position (automatic / right / left), width, which sections to show, how many recent folders, whether to include Finder's recent folders
   - **Favorites:** add and remove favorite folders
   - **Advanced:** jump speed (choose *Slow* if a dialog sometimes doesn't jump), restore clipboard after jumping, clear history, reset settings
@@ -85,7 +85,9 @@ To start FolderJump automatically, turn on **Settings… → General → Launch 
 - To hide the sidebar in one app, open the menu-bar menu while that app is in front and choose **Hide Sidebar in “App”**. Choose it again to show it there again. **Settings… → Sidebar** lists those apps, and you can remove them there.
 - **Click a Finder window to send the dialog there** (Settings… → Advanced, off by default): while a dialog is open, click a Finder window behind it and the dialog jumps to that folder. It reacts only when the mouse is over that Finder window as Finder comes to the front, so switching to Finder with ⌘Tab while the pointer rests on a Finder window counts as a click too.
 
-Source layout: `Sources/main.swift` (sidebar, dialog detection, menu), `Sources/Jumper.swift` (jumping, keyboard), `Sources/Watcher.swift` (window events), `Sources/Settings.swift` (stored settings, language, shortcut, login item), `Sources/SettingsWindow.swift` (the settings window), `Resources/<lang>.lproj` (translations).
+Source layout: `Sources/main.swift` (app, menu bar, shortcut menu), `Sources/Sidebar.swift` (the sidebar), `Sources/DialogFinder.swift` (finding Open/Save dialogs), `Sources/Folders.swift` (Finder windows, recent folders), `Sources/FinderScript.swift` (background AppleScript), `Sources/Jumper.swift` (jumping, keyboard), `Sources/Watcher.swift` (window events), `Sources/Shortcut.swift` (recordable shortcut), `Sources/Settings.swift` (stored settings, favorites, language, login item), `Sources/SettingsWindow.swift` (the settings window), `Sources/Log.swift`, `Resources/<lang>.lproj` (translations).
+
+Tests: `bash Tests/run.sh` checks favorites (names, renames, export/import), shortcut storage and text chunking. It uses its own settings domain and never touches your FolderJump settings.
 
 ## Troubleshooting
 

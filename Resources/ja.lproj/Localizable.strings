@@ -85,3 +85,7 @@
 "Imported: %1$d. Not found on this Mac: %2$d." = "%1$d 件を読み込みました。この Mac で見つからないもの：%2$d 件。";
 "Could not read this file." = "このファイルを読み込めません。";
 "Could not save the file: %@" = "ファイルを保存できません：%@";
+"Click, then press the new shortcut. Esc cancels, Delete turns it off." = "クリックしてから新しいショートカットを押します。Esc でキャンセル、Delete でオフ。";
+"Press a shortcut…" = "ショートカットを押してください…";
+"This shortcut can't be used. Try another one." = "このショートカットは使えません。別のものを試してください。";
+"Include ⌃, ⌥ or ⌘ (F keys work alone)." = "⌃、⌥、⌘ のいずれかを含めてください（F キーは単独で使えます）。";

@@ -85,3 +85,7 @@
 "Imported: %1$d. Not found on this Mac: %2$d." = "Đã nhập: %1$d. Không tìm thấy trên máy Mac này: %2$d.";
 "Could not read this file." = "Không thể đọc tệp này.";
 "Could not save the file: %@" = "Không thể lưu tệp: %@";
+"Click, then press the new shortcut. Esc cancels, Delete turns it off." = "Bấm, rồi nhấn phím tắt mới. Esc để hủy, Delete để tắt.";
+"Press a shortcut…" = "Nhấn phím tắt…";
+"This shortcut can't be used. Try another one." = "Không dùng được phím tắt này. Hãy thử phím khác.";
+"Include ⌃, ⌥ or ⌘ (F keys work alone)." = "Cần có ⌃, ⌥ hoặc ⌘ (phím F có thể dùng riêng).";

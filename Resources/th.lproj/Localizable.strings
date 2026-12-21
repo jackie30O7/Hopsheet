@@ -85,3 +85,7 @@
 "Imported: %1$d. Not found on this Mac: %2$d." = "นำเข้าแล้ว: %1$d ไม่พบใน Mac เครื่องนี้: %2$d";
 "Could not read this file." = "ไม่สามารถอ่านไฟล์นี้ได้";
 "Could not save the file: %@" = "ไม่สามารถบันทึกไฟล์: %@";
+"Click, then press the new shortcut. Esc cancels, Delete turns it off." = "คลิก แล้วกดปุ่มลัดใหม่ Esc เพื่อยกเลิก Delete เพื่อปิด";
+"Press a shortcut…" = "กดปุ่มลัด…";
+"This shortcut can't be used. Try another one." = "ใช้ปุ่มลัดนี้ไม่ได้ ลองปุ่มอื่น";
+"Include ⌃, ⌥ or ⌘ (F keys work alone)." = "ต้องมี ⌃, ⌥ หรือ ⌘ (ปุ่ม F ใช้เดี่ยวได้)";

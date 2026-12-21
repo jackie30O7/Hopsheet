@@ -85,3 +85,7 @@
 "Imported: %1$d. Not found on this Mac: %2$d." = "İçe aktarılan: %1$d. Bu Mac’te bulunamayan: %2$d.";
 "Could not read this file." = "Bu dosya okunamıyor.";
 "Could not save the file: %@" = "Dosya kaydedilemedi: %@";
+"Click, then press the new shortcut. Esc cancels, Delete turns it off." = "Tıklayın, ardından yeni kısayolu basın. Esc iptal eder, Sil kapatır.";
+"Press a shortcut…" = "Bir kısayol basın…";
+"This shortcut can't be used. Try another one." = "Bu kısayol kullanılamıyor. Başka bir tane deneyin.";
+"Include ⌃, ⌥ or ⌘ (F keys work alone)." = "⌃, ⌥ veya ⌘ ekleyin (F tuşları tek başına çalışır).";

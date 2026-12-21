@@ -19,7 +19,7 @@
 - **在任何資料夾按右鍵**：加入或移除我的最愛、在 Finder 中打開。
 - **快捷鍵**（預設 ⌃⌥F）：在滑鼠位置跳出同樣的清單。
 - **設定視窗**：從選單列圖示 → **設定…**（⌘,）打開，或再打開一次 App 也會出現：
-  - **一般**：語言、登入時啟動、快捷鍵（⌃⌥F / ⌃⌥J / ⌃⌥G / ⌃⌥Space / 停用）
+  - **一般**：語言、登入時啟動、快捷鍵（按一下按鈕，再按下任何含 ⌃、⌥ 或 ⌘ 的組合，或單獨一個 F 鍵；按 Delete 關閉）
   - **側邊欄**：開關、位置（自動／右邊／左邊）、寬度、要顯示哪些區塊、最近使用顯示幾個、是否包含 Finder 的最近資料夾
   - **我的最愛**：新增、移除常用資料夾
   - **進階**：跳轉速度（偶爾跳不過去時選「慢」）、跳轉後還原剪貼簿、清除紀錄、重設設定
@@ -85,7 +85,9 @@ FolderJump 需要兩個權限，缺一不可：
 - 想在某個 App 隱藏側邊欄：在那個 App 位於最前面時打開選單列選單，選 **在「App」中隱藏側邊欄**；再選一次就會恢復顯示。**設定… → 側邊欄** 會列出這些 App，也可以在那裡移除。
 - **點一下 Finder 視窗，就讓對話框跳到那裡**（設定… → 進階，預設關閉）：對話框開著時點後面的 Finder 視窗，對話框就會跳到那個資料夾。判斷方式是 Finder 被叫到前面時，滑鼠剛好在那個 Finder 視窗上，所以用 ⌘Tab 切到 Finder、而滑鼠又剛好停在 Finder 視窗上時，也會被當成點擊。
 
-程式結構：`Sources/main.swift`（側邊欄、偵測對話框、選單）、`Sources/Jumper.swift`（跳轉、鍵盤）、`Sources/Watcher.swift`（視窗事件）、`Sources/Settings.swift`（設定值、語言、快捷鍵、登入項目）、`Sources/SettingsWindow.swift`（設定視窗）、`Resources/<語言>.lproj`（翻譯）。
+程式結構：`Sources/main.swift`（App 主體、選單列、快捷鍵選單）、`Sources/Sidebar.swift`（側邊欄）、`Sources/DialogFinder.swift`（找出存檔／開啟視窗）、`Sources/Folders.swift`（Finder 視窗、最近使用）、`Sources/FinderScript.swift`（背景執行 AppleScript）、`Sources/Jumper.swift`（跳轉、鍵盤）、`Sources/Watcher.swift`（視窗事件）、`Sources/Shortcut.swift`（可錄製的快捷鍵）、`Sources/Settings.swift`（設定值、我的最愛、語言、登入項目）、`Sources/SettingsWindow.swift`（設定視窗）、`Sources/Log.swift`、`Resources/<語言>.lproj`（翻譯）。
+
+自動測試：`bash Tests/run.sh` 會檢查我的最愛（名稱、改名、匯出／匯入）、快捷鍵的儲存和文字切段。它使用獨立的設定，不會動到你正在用的 FolderJump 設定。
 
 ## 疑難排解
 

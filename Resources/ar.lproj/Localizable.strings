@@ -85,3 +85,7 @@
 "Imported: %1$d. Not found on this Mac: %2$d." = "تم الاستيراد: %1$d. غير موجود على هذا الـ Mac: %2$d.";
 "Could not read this file." = "تعذرت قراءة هذا الملف.";
 "Could not save the file: %@" = "تعذر حفظ الملف: %@";
+"Click, then press the new shortcut. Esc cancels, Delete turns it off." = "انقر، ثم اضغط الاختصار الجديد. Esc للإلغاء، وDelete لإيقافه.";
+"Press a shortcut…" = "اضغط اختصارًا…";
+"This shortcut can't be used. Try another one." = "لا يمكن استخدام هذا الاختصار. جرّب اختصارًا آخر.";
+"Include ⌃, ⌥ or ⌘ (F keys work alone)." = "أضف ⌃ أو ⌥ أو ⌘ (مفاتيح F تعمل وحدها).";

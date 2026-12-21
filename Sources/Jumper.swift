@@ -87,12 +87,14 @@ enum Keys {
     /// 找出在目前鍵盤配置上打出某個字母的按鍵。
     /// command = true 時看「按住 ⌘」打出的字，像「Dvorak – QWERTY ⌘」這種配置兩者不同。
     static func code(for letter: Character, command: Bool = false) -> Int {
-        let wanted = String(letter).lowercased()
+        findCode(for: letter, command: command) ?? ansi[Character(String(letter).lowercased())] ?? kVK_ANSI_G
+    }
+
+    /// 同上，但找不到就回傳 nil
+    static func findCode(for character: Character, command: Bool = false) -> Int? {
+        let wanted = String(character).lowercased()
         let table = layoutTable(command: command)
-        if let found = table.filter({ $0.value.lowercased() == wanted }).keys.min() {
-            return Int(found)
-        }
-        return ansi[Character(wanted)] ?? kVK_ANSI_G
+        return table.filter({ $0.value.lowercased() == wanted }).keys.min().map(Int.init)
     }
 
     /// 每個按鍵在目前配置下打出什麼字

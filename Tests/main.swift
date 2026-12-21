@@ -1,0 +1,84 @@
+// 自動測試：bash Tests/run.sh
+// 只測不需要畫面、權限的部分（設定、我的最愛、快捷鍵、文字切段）。
+// 使用獨立的設定網域，不會動到你正在用的 FolderJump 設定。
+
+import Cocoa
+import Carbon
+
+var failures = 0
+func check(_ label: String, _ ok: Bool) {
+    print(ok ? "  OK   \(label)" : "  FAIL \(label)")
+    if !ok { failures += 1 }
+}
+
+let work = URL(fileURLWithPath: CommandLine.arguments[1])
+let fm = FileManager.default
+
+MainActor.assumeIsolated {
+    print("我的最愛：自訂名稱")
+    let a = work.appendingPathComponent("專案資料夾 A").path
+    let b = work.appendingPathComponent("B").path
+    for p in [a, b] { try! fm.createDirectory(atPath: p, withIntermediateDirectories: true) }
+    Store.favorites = [a, b]
+    Store.setCustomName("短名稱", for: a)
+    check("有自訂名稱就顯示它", Store.displayName(for: a) == "短名稱")
+    check("沒有自訂名稱就用資料夾名稱", Store.displayName(for: b) == "B")
+    Store.setCustomName("  ", for: b)
+    check("空白名稱不會存", Store.customName(for: b) == nil)
+
+    print("我的最愛：改名後跟著走")
+    let renamed = work.appendingPathComponent("專案資料夾 A（改名）").path
+    try! fm.moveItem(atPath: a, toPath: renamed)
+    check("找到新位置", Store.repairFavorites() && Store.favorites.first == renamed)
+    check("自訂名稱跟著搬過去", Store.displayName(for: renamed) == "短名稱")
+    let trashed = work.appendingPathComponent(".Trash/B").path
+    try! fm.createDirectory(atPath: work.appendingPathComponent(".Trash").path, withIntermediateDirectories: true)
+    try! fm.moveItem(atPath: b, toPath: trashed)
+    _ = Store.repairFavorites()
+    check("丟進垃圾桶的不算", !Store.favorites.contains(trashed))
+    try! fm.moveItem(atPath: trashed, toPath: b)
+
+    print("我的最愛：匯出／匯入")
+    Store.favorites = [renamed, b]
+    Store.setCustomName("短名稱", for: renamed)
+    let file = work.appendingPathComponent("fav.json")
+    try! FavoritesFile.export(to: file)
+    // 模擬另一台使用者名稱不同的 Mac
+    var json = try! String(contentsOf: file, encoding: .utf8)
+    json = json.replacingOccurrences(of: NSHomeDirectory(), with: "/Users/someone-else")
+    json = json.replacingOccurrences(of: "\"favorites\" : [", with: "\"favorites\" : [ { \"path\" : \"/Users/someone-else/不存在的資料夾\" },")
+    try! json.write(to: file, atomically: true, encoding: .utf8)
+    Store.favorites = []
+    let first = try! FavoritesFile.importFavorites(from: file)
+    check("家目錄換成這台 Mac 的", first.added == 2)
+    check("找不到的資料夾有算到", first.missing == 1)
+    check("自訂名稱還在", Store.displayName(for: renamed) == "短名稱")
+    let again = try! FavoritesFile.importFavorites(from: file)
+    check("再匯入一次不會重複", again.added == 0 && Store.favorites.count == 2)
+    try? "not json".write(to: file, atomically: true, encoding: .utf8)
+    check("壞掉的檔案會丟出錯誤", (try? FavoritesFile.importFavorites(from: file)) == nil)
+
+    print("快捷鍵")
+    check("預設是 ⌃⌥F", Store.shortcut == .default && Shortcut.default.label == "⌃⌥F")
+    UserDefaults.standard.set(4, forKey: "hotKey")
+    UserDefaults.standard.removeObject(forKey: "shortcut")
+    check("舊設定 ⌃⌥Space 會轉過來", Store.shortcut?.label == "⌃⌥Space")
+    UserDefaults.standard.set(0, forKey: "hotKey")
+    check("舊設定「關閉」會轉過來", Store.shortcut == nil)
+    let custom = Shortcut(keyCode: kVK_ANSI_K, modifiers: cmdKey | shiftKey, character: "k")
+    Store.shortcut = custom
+    check("自訂快捷鍵存得起來", Store.shortcut == custom)
+    check("顯示 ⇧⌘K", custom.label == "⇧⌘K")
+    Store.shortcut = nil
+    check("可以關閉", Store.shortcut == nil)
+    check("F5 的名稱", Shortcut(keyCode: kVK_F5, modifiers: 0, character: nil).label == "F5")
+
+    print("文字切段（跳轉時輸入路徑用）")
+    let path = "/Users/me/文件/👨‍👩‍👧 家庭照片/2026"
+    let pieces = Keys.chunks(path)
+    check("接起來和原本一樣", pieces.joined() == path)
+    check("每段最多 16 個 UTF-16 單位", pieces.allSatisfy { $0.utf16.count <= 16 })
+}
+
+print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
+exit(failures == 0 ? 0 : 1)

@@ -1,0 +1,430 @@
+// Sidebar.swift — 對話框旁邊的側邊欄：外觀、偵測、貼齊、點 Finder 視窗跳轉
+// Sidebar.swift — the sidebar beside dialogs: views, detection, placement, click-a-Finder-window
+
+import Cocoa
+import os
+
+// MARK: - 小工具：帶閉包的選單項目
+
+final class ClosureMenuItem: NSMenuItem {
+    private let handler: () -> Void
+
+    init(title: String, handler: @escaping () -> Void) {
+        self.handler = handler
+        super.init(title: title, action: #selector(run), keyEquivalent: "")
+        target = self
+    }
+
+    required init(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    @objc private func run() { handler() }
+}
+
+// MARK: - 側邊欄的一列（資料夾）
+
+final class RowView: NSView {
+    let path: String
+    var onClick: ((String) -> Void)?
+    var menuProvider: ((String) -> NSMenu)?
+    private var hovering = false { didSet { needsDisplay = true } }
+
+    init(path: String) {
+        self.path = path
+        super.init(frame: .zero)
+        translatesAutoresizingMaskIntoConstraints = false
+
+        let image = NSWorkspace.shared.icon(forFile: path)
+        image.size = NSSize(width: 16, height: 16)
+        let icon = NSImageView(image: image)
+        let name = NSTextField(labelWithString: Store.displayName(for: path))
+        name.font = .systemFont(ofSize: 13)
+        name.lineBreakMode = .byTruncatingTail
+        name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        toolTip = (path as NSString).abbreviatingWithTildeInPath
+
+        for view in [icon, name] as [NSView] {
+            view.translatesAutoresizingMaskIntoConstraints = false
+            addSubview(view)
+        }
+        NSLayoutConstraint.activate([
+            heightAnchor.constraint(equalToConstant: 24),
+            icon.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 6),
+            icon.centerYAnchor.constraint(equalTo: centerYAnchor),
+            icon.widthAnchor.constraint(equalToConstant: 16),
+            icon.heightAnchor.constraint(equalToConstant: 16),
+            name.leadingAnchor.constraint(equalTo: icon.trailingAnchor, constant: 6),
+            name.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -6),
+            name.centerYAnchor.constraint(equalTo: centerYAnchor)
+        ])
+    }
+
+    required init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    // 整列都當成可點的區域，第一下點擊就有效（視窗不必先被啟用）
+    override func hitTest(_ point: NSPoint) -> NSView? { frame.contains(point) ? self : nil }
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+
+    override func updateTrackingAreas() {
+        super.updateTrackingAreas()
+        for area in trackingAreas { removeTrackingArea(area) }
+        addTrackingArea(NSTrackingArea(rect: .zero,
+                                       options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+                                       owner: self, userInfo: nil))
+    }
+
+    override func mouseEntered(with event: NSEvent) { hovering = true }
+    override func mouseExited(with event: NSEvent) { hovering = false }
+    override func mouseDown(with event: NSEvent) {}
+
+    override func mouseUp(with event: NSEvent) {
+        if bounds.contains(convert(event.locationInWindow, from: nil)) {
+            onClick?(path)
+        }
+    }
+
+    override func rightMouseDown(with event: NSEvent) {
+        if let menu = menuProvider?(path) {
+            NSMenu.popUpContextMenu(menu, with: event, for: self)
+        }
+    }
+
+    override func draw(_ dirtyRect: NSRect) {
+        guard hovering else { return }
+        NSColor.controlAccentColor.withAlphaComponent(0.3).setFill()
+        NSBezierPath(roundedRect: bounds, xRadius: 5, yRadius: 5).fill()
+    }
+}
+
+final class FlippedView: NSView {
+    override var isFlipped: Bool { true }
+}
+
+// MARK: - 側邊欄視窗：不搶焦點、浮在最上層
+
+final class SidebarPanel: NSPanel {
+    override var canBecomeKey: Bool { false }
+    override var canBecomeMain: Bool { false }
+}
+
+// MARK: - 側邊欄控制：偵測對話框、貼齊、更新內容
+
+@MainActor
+final class SidebarController: NSObject {
+    private let panel = SidebarPanel(contentRect: NSRect(x: 0, y: 0, width: 230, height: 400),
+                                     styleMask: [.borderless, .nonactivatingPanel],
+                                     backing: .buffered, defer: false)
+    private let stack = NSStackView()
+    private var timer: Timer?
+    private var pollInterval: TimeInterval = 0
+    private let watcher = FrontAppWatcher()
+    /// 側邊欄顯示時每 0.2 秒檢查，好跟著對話框移動；沒顯示時靠事件通知，再加每 0.5 秒的保險檢查
+    private static let visibleInterval: TimeInterval = 0.2
+    private static let idleInterval: TimeInterval = 0.5
+    private var lastFrame = NSRect.zero
+    private var lastData: [[String]] = []
+    private var finderCache: [String] = []
+    private var recentCache: [String] = []
+    private var lastFinderRefresh = Date.distantPast
+    /// 最近一次看到存檔／開啟視窗的 App 與時間（給「點 Finder 視窗就跳過去」用）
+    private var lastDialog: (pid: pid_t, time: Date)?
+
+    private var width: CGFloat { CGFloat(Store.sidebarWidth) }
+    private let gap: CGFloat = 8
+
+    override init() {
+        super.init()
+        buildChrome()
+        setPollInterval(Self.idleInterval)
+        // 前面的 App 開了新視窗、換焦點時立刻檢查，不必等下一次定時檢查
+        watcher.onChange = { [weak self] in self?.tick() }
+        watcher.start()
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(appActivated(_:)),
+                                                          name: NSWorkspace.didActivateApplicationNotification,
+                                                          object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
+                                               name: .folderJumpSettingsChanged, object: nil)
+    }
+
+    // 設定改變（語言、寬度、區塊…）：下次顯示或現在就重新排版
+    @objc private func settingsChanged() {
+        lastData = []
+        lastFrame = .zero
+        // 稍後再重建，避免在使用者正點著側邊欄某一列時把那一列移除
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, self.panel.isVisible else { return }
+            self.refresh(full: true)
+        }
+    }
+
+    private func buildChrome() {
+        panel.isFloatingPanel = true
+        panel.level = .floating
+        panel.hidesOnDeactivate = false
+        panel.becomesKeyOnlyIfNeeded = true
+        panel.isOpaque = false
+        panel.backgroundColor = .clear
+        panel.hasShadow = true
+        panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
+
+        let background = NSVisualEffectView()
+        background.material = .popover
+        background.blendingMode = .behindWindow
+        background.state = .active
+        background.wantsLayer = true
+        background.layer?.cornerRadius = 10
+        background.layer?.masksToBounds = true
+        panel.contentView = background
+
+        let scroll = NSScrollView()
+        scroll.translatesAutoresizingMaskIntoConstraints = false
+        scroll.drawsBackground = false
+        scroll.hasVerticalScroller = true
+        scroll.autohidesScrollers = true
+        scroll.borderType = .noBorder
+        background.addSubview(scroll)
+
+        let document = FlippedView()
+        document.translatesAutoresizingMaskIntoConstraints = false
+        scroll.documentView = document
+
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 2
+        stack.edgeInsets = NSEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        document.addSubview(stack)
+
+        let clip = scroll.contentView
+        NSLayoutConstraint.activate([
+            scroll.topAnchor.constraint(equalTo: background.topAnchor),
+            scroll.bottomAnchor.constraint(equalTo: background.bottomAnchor),
+            scroll.leadingAnchor.constraint(equalTo: background.leadingAnchor),
+            scroll.trailingAnchor.constraint(equalTo: background.trailingAnchor),
+
+            document.topAnchor.constraint(equalTo: clip.topAnchor),
+            document.leadingAnchor.constraint(equalTo: clip.leadingAnchor),
+            document.widthAnchor.constraint(equalTo: clip.widthAnchor),
+
+            stack.topAnchor.constraint(equalTo: document.topAnchor),
+            stack.leadingAnchor.constraint(equalTo: document.leadingAnchor),
+            stack.trailingAnchor.constraint(equalTo: document.trailingAnchor),
+            stack.bottomAnchor.constraint(equalTo: document.bottomAnchor)
+        ])
+    }
+
+    private func setPollInterval(_ interval: TimeInterval) {
+        guard interval != pollInterval else { return }
+        pollInterval = interval
+        timer?.invalidate()
+        let timer = Timer(timeInterval: interval, target: self, selector: #selector(poll),
+                          userInfo: nil, repeats: true)
+        timer.tolerance = interval * 0.2
+        RunLoop.main.add(timer, forMode: .common)
+        self.timer = timer
+    }
+
+    @objc private func poll() {
+        watcher.ensureWatching()
+        tick()
+    }
+
+    // 檢查最前面是不是存檔視窗、它在哪裡（定時呼叫，也在收到視窗事件時呼叫）
+    private func tick() {
+        let anySection = Store.showFinderSection || Store.showRecentSection || Store.showFavoritesSection
+        let front = NSWorkspace.shared.frontmostApplication
+        let hiddenHere = front?.bundleIdentifier.map { Store.sidebarHiddenApps.contains($0) } ?? false
+        let wantSidebar = Store.showSidebar && anySection && !hiddenHere
+        let found = (wantSidebar || Store.clickFinderToJump) ? DialogFinder.currentDialogFrame() : nil
+        if found != nil, let front, front.bundleIdentifier != "com.apple.finder",
+           front.processIdentifier != ProcessInfo.processInfo.processIdentifier {
+            lastDialog = (front.processIdentifier, Date())
+        }
+        guard wantSidebar, let dialog = found else {
+            if panel.isVisible { panel.orderOut(nil) }
+            setPollInterval(found != nil ? Self.visibleInterval : Self.idleInterval)
+            return
+        }
+        if !panel.isVisible {
+            refresh(full: true)
+        } else if Date().timeIntervalSince(lastFinderRefresh) > 3 {
+            refresh(full: false)
+        }
+        place(nextTo: dialog)
+        if !panel.isVisible { panel.orderFrontRegardless() }
+        setPollInterval(Self.visibleInterval)
+    }
+
+    // MARK: 點背景的 Finder 視窗，就讓對話框跳過去
+
+    /// 對話框開著時 Finder 被叫到前面：如果滑鼠就在 Finder 那個視窗上（代表是點了它），
+    /// 把焦點還給對話框的 App，再跳到那個視窗的資料夾。
+    @objc private func appActivated(_ note: Notification) {
+        guard Store.clickFinderToJump,
+              let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication,
+              app.bundleIdentifier == "com.apple.finder" else { return }
+        guard let last = lastDialog else {
+            Log.finderClick.notice("Finder activated, but no dialog was seen recently")
+            return
+        }
+        let age = Date().timeIntervalSince(last.time)
+        guard age < 1.5, let dialogApp = NSRunningApplication(processIdentifier: last.pid), !dialogApp.isTerminated else {
+            Log.finderClick.notice("Finder activated, dialog seen \(age, format: .fixed(precision: 2)) s ago: too old or app gone")
+            return
+        }
+        lastDialog = nil
+        let mouse = NSEvent.mouseLocation
+        let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
+        let point = CGPoint(x: mouse.x, y: primaryHeight - mouse.y)   // 換成左上原點座標
+        Log.finderClick.notice("Finder activated after a dialog in pid \(last.pid)")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+            guard NSWorkspace.shared.frontmostApplication?.bundleIdentifier == "com.apple.finder" else {
+                Log.finderClick.notice("Finder is no longer in front")
+                return
+            }
+            guard let window = Folders.finderFocusedWindow() else {
+                Log.finderClick.notice("Could not read Finder's focused window")
+                return
+            }
+            guard window.frame.contains(point) else {
+                Log.finderClick.notice("Pointer is not over Finder's front window")
+                return
+            }
+            Log.finderClick.notice("Finder window found under the pointer")
+            // macOS 14 起，背景 App 用 activate() 叫別的 App 到前面常會被系統忽略，
+            // 所以同時用輔助使用 API 把它設為最前面
+            dialogApp.activate(options: [])
+            AXUIElementSetAttributeValue(AX.app(last.pid), kAXFrontmostAttribute as CFString, kCFBooleanTrue)
+            Task { @MainActor in
+                let deadline = ProcessInfo.processInfo.systemUptime + 1.0 * Store.jumpDelayFactor
+                while NSWorkspace.shared.frontmostApplication?.processIdentifier != last.pid {
+                    guard ProcessInfo.processInfo.systemUptime < deadline else {
+                        Log.finderClick.notice("The dialog's app did not come back to the front")
+                        return
+                    }
+                    try? await Task.sleep(for: .milliseconds(50))
+                }
+                // 讓對話框重新拿到焦點
+                try? await Task.sleep(for: .milliseconds(Int(200 * Store.jumpDelayFactor)))
+                Log.finderClick.notice("Dialog's app is in front again; jumping")
+                Jumper.go(to: window.path)
+            }
+        }
+    }
+
+    /// full = true 時連「最近使用」也重新讀取
+    func refresh(full: Bool) {
+        lastFinderRefresh = Date()
+        if full {
+            recentCache = Store.showRecentSection ? Folders.recent() : []
+            Store.repairFavorites()
+        }
+        if Store.showFinderSection {
+            // Finder 的清單在背景讀；先用上一次的結果顯示，讀到新的再更新
+            Folders.finderWindowsAsync { [weak self] paths, _ in
+                guard let self else { return }
+                self.finderCache = Store.showFinderSection ? paths : []
+                self.rebuildIfChanged()
+            }
+        } else {
+            finderCache = []
+        }
+        rebuildIfChanged()
+    }
+
+    private func rebuildIfChanged() {
+        let data = [finderCache, recentCache, Store.favorites]
+        if data != lastData {
+            lastData = data
+            rebuild(data)
+        }
+    }
+
+    private func place(nextTo dialog: NSRect) {
+        let screen = NSScreen.screens.first { $0.frame.intersects(dialog) } ?? NSScreen.main
+        let visible = screen?.visibleFrame ?? dialog
+        let height = min(max(dialog.height, 260), visible.height)
+
+        // 位置：自動（右邊優先，放不下就放左邊）、固定右邊、固定左邊
+        var x: CGFloat
+        switch Store.sidebarPosition {
+        case 1:
+            x = dialog.maxX + gap
+        case 2:
+            x = dialog.minX - gap - width
+        default:
+            x = dialog.maxX + gap
+            if x + width > visible.maxX { x = dialog.minX - gap - width }
+        }
+        x = min(max(x, visible.minX), visible.maxX - width)
+
+        var y = dialog.maxY - height   // 上緣對齊對話框
+        y = max(y, visible.minY)
+        if y + height > visible.maxY { y = visible.maxY - height }
+
+        let frame = NSRect(x: x, y: y, width: width, height: height)
+        if frame != lastFrame {
+            panel.setFrame(frame, display: true)
+            lastFrame = frame
+        }
+    }
+
+    private func rebuild(_ data: [[String]]) {
+        for view in stack.arrangedSubviews { view.removeFromSuperview() }
+        let titles = [L("Finder Windows"), L("Recent"), L("Favorites")]
+        let emptyTexts = [L("(No open folders)"), L("(No history yet)"), L("(Right-click a folder to add)")]
+        let visible = [Store.showFinderSection, Store.showRecentSection, Store.showFavoritesSection]
+        for (index, paths) in data.enumerated() where visible[index] {
+            if let last = stack.arrangedSubviews.last { stack.setCustomSpacing(10, after: last) }
+            stack.addArrangedSubview(header(titles[index]))
+            if paths.isEmpty {
+                stack.addArrangedSubview(note(emptyTexts[index]))
+            }
+            for path in paths {
+                let row = RowView(path: path)
+                row.onClick = { [weak self] path in
+                    Jumper.go(to: path)
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }
+                }
+                row.menuProvider = { [weak self] path in self?.contextMenu(for: path) ?? NSMenu() }
+                stack.addArrangedSubview(row)
+                row.widthAnchor.constraint(equalTo: stack.widthAnchor, constant: -16).isActive = true
+            }
+        }
+    }
+
+    private func header(_ text: String) -> NSView {
+        let label = NSTextField(labelWithString: text)
+        label.font = .systemFont(ofSize: 11, weight: .semibold)
+        label.textColor = .secondaryLabelColor
+        return label
+    }
+
+    private func note(_ text: String) -> NSView {
+        let label = NSTextField(labelWithString: text)
+        label.font = .systemFont(ofSize: 12)
+        label.textColor = .tertiaryLabelColor
+        return label
+    }
+
+    private func contextMenu(for path: String) -> NSMenu {
+        let menu = NSMenu()
+        let isFavorite = Store.favorites.contains(path)
+        menu.addItem(ClosureMenuItem(title: isFavorite ? L("Remove from Favorites") : L("Add to Favorites")) {
+            Store.toggleFavorite(path)   // 會發出設定變更通知，側邊欄隨後自動重建
+        })
+        if isFavorite {
+            menu.addItem(ClosureMenuItem(title: L("Rename…")) {
+                // 等選單關閉後再跳出視窗
+                DispatchQueue.main.async { FavoriteRenamer.prompt(for: path) }
+            })
+        }
+        menu.addItem(ClosureMenuItem(title: L("Show in Finder")) {
+            NSWorkspace.shared.open(URL(fileURLWithPath: path))
+        })
+        return menu
+    }
+}

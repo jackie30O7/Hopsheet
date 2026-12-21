@@ -85,3 +85,7 @@
 "Imported: %1$d. Not found on this Mac: %2$d." = "وارد شد: %1$d. در این Mac پیدا نشد: %2$d.";
 "Could not read this file." = "این فایل خوانده نمی‌شود.";
 "Could not save the file: %@" = "ذخیرهٔ فایل ممکن نشد: %@";
+"Click, then press the new shortcut. Esc cancels, Delete turns it off." = "کلیک کنید، سپس میان‌بر جدید را فشار دهید. Esc برای لغو، Delete برای خاموش کردن.";
+"Press a shortcut…" = "یک میان‌بر فشار دهید…";
+"This shortcut can't be used. Try another one." = "این میان‌بر قابل استفاده نیست. میان‌بر دیگری امتحان کنید.";
+"Include ⌃, ⌥ or ⌘ (F keys work alone)." = "⌃، ⌥ یا ⌘ را اضافه کنید (کلیدهای F به‌تنهایی کار می‌کنند).";

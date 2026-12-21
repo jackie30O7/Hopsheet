@@ -131,9 +131,20 @@ enum Store {
         set { defaults.set(newValue, forKey: "language") }
     }
 
-    static var hotKey: Int {
-        get { int("hotKey", HotKeyPreset.controlOptionF.rawValue) }
-        set { defaults.set(newValue, forKey: "hotKey") }
+    /// 全域快捷鍵；nil = 關閉
+    static var shortcut: Shortcut? {
+        get {
+            if let dict = defaults.dictionary(forKey: "shortcut") {
+                if dict["off"] as? Bool == true { return nil }
+                return Shortcut(dictionary: dict) ?? .default
+            }
+            // 2.9 以前的設定
+            if defaults.object(forKey: "hotKey") != nil {
+                return Shortcut.fromLegacyPreset(defaults.integer(forKey: "hotKey"))
+            }
+            return .default
+        }
+        set { defaults.set(newValue?.dictionary ?? ["off": true], forKey: "shortcut") }
     }
 
     // 側邊欄
@@ -202,7 +213,7 @@ enum Store {
 
     /// 重設所有設定（保留我的最愛與最近紀錄）
     static func resetSettings() {
-        for key in ["language", "hotKey", "showSidebar", "sidebarPosition", "sidebarWidth",
+        for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
                     "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump"] {
             defaults.removeObject(forKey: key)
@@ -362,41 +373,6 @@ func L(_ key: String) -> String {
 
 // MARK: - 快捷鍵選項
 
-enum HotKeyPreset: Int, CaseIterable {
-    case off, controlOptionF, controlOptionJ, controlOptionG, controlOptionSpace
-
-    static var current: HotKeyPreset { HotKeyPreset(rawValue: Store.hotKey) ?? .controlOptionF }
-
-    var label: String {
-        switch self {
-        case .off: return L("Off")
-        case .controlOptionF: return "⌃⌥F"
-        case .controlOptionJ: return "⌃⌥J"
-        case .controlOptionG: return "⌃⌥G"
-        case .controlOptionSpace: return "⌃⌥Space"
-        }
-    }
-
-    /// 快捷鍵的字母（依鍵盤配置找實際按鍵用）；空白鍵沒有
-    var letter: Character? {
-        switch self {
-        case .controlOptionF: return "f"
-        case .controlOptionJ: return "j"
-        case .controlOptionG: return "g"
-        case .off, .controlOptionSpace: return nil
-        }
-    }
-
-    var keyCode: Int? {
-        switch self {
-        case .off: return nil
-        case .controlOptionF: return kVK_ANSI_F
-        case .controlOptionJ: return kVK_ANSI_J
-        case .controlOptionG: return kVK_ANSI_G
-        case .controlOptionSpace: return kVK_Space
-        }
-    }
-}
 
 // MARK: - 登入時啟動
 

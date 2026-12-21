@@ -164,11 +164,33 @@ final class SettingsWindowController: NSObject {
         }
 
         // 快捷鍵
-        let presets = HotKeyPreset.allCases
-        let shortcut = popup(presets.map { $0.label }, HotKeyPreset.current.rawValue) { index in
-            Store.hotKey = presets[index].rawValue
-            Store.changed()
+        let recorder = ShortcutRecorder(Store.shortcut)
+        let shortcutNote = NSTextField(wrappingLabelWithString: L("Click, then press the new shortcut. Esc cancels, Delete turns it off."))
+        shortcutNote.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        shortcutNote.textColor = .secondaryLabelColor
+        let showNote: (String, Bool) -> Void = { text, warning in
+            shortcutNote.stringValue = text
+            shortcutNote.textColor = warning ? .systemRed : .secondaryLabelColor
         }
+        recorder.onChange = { shortcut in
+            Store.shortcut = shortcut
+            Store.changed()   // 這裡會重新註冊快捷鍵
+            if HotKeyStatus.failed {
+                showNote(L("This shortcut can't be used. Try another one."), true)
+            } else {
+                showNote(L("Click, then press the new shortcut. Esc cancels, Delete turns it off."), false)
+            }
+        }
+        recorder.onRejected = {
+            showNote(L("Include ⌃, ⌥ or ⌘ (F keys work alone)."), true)
+        }
+        let reset = button(L("Reset")) {
+            Store.shortcut = .default
+            Store.changed()
+            recorder.set(.default)
+            showNote(L("Click, then press the new shortcut. Esc cancels, Delete turns it off."), false)
+        }
+        let shortcut = row([recorder, reset])
 
         return grid([
             [label(L("Language:")), language],
@@ -177,7 +199,8 @@ final class SettingsWindowController: NSObject {
             [empty(), spacer()],
             [empty(), login],
             [empty(), spacer()],
-            [label(L("Keyboard shortcut:")), shortcut]
+            [label(L("Keyboard shortcut:")), shortcut],
+            [empty(), shortcutNote]
         ])
     }
 

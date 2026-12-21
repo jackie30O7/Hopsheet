@@ -85,3 +85,7 @@
 "Imported: %1$d. Not found on this Mac: %2$d." = "आयात किए गए: %1$d। इस Mac पर नहीं मिले: %2$d।";
 "Could not read this file." = "यह फ़ाइल पढ़ी नहीं जा सकी।";
 "Could not save the file: %@" = "फ़ाइल सहेजी नहीं जा सकी: %@";
+"Click, then press the new shortcut. Esc cancels, Delete turns it off." = "क्लिक करें, फिर नया शॉर्टकट दबाएँ। रद्द करने के लिए Esc, बंद करने के लिए Delete।";
+"Press a shortcut…" = "शॉर्टकट दबाएँ…";
+"This shortcut can't be used. Try another one." = "यह शॉर्टकट इस्तेमाल नहीं किया जा सकता। कोई दूसरा आज़माएँ।";
+"Include ⌃, ⌥ or ⌘ (F keys work alone)." = "⌃, ⌥ या ⌘ शामिल करें (F कुंजियाँ अकेले चलती हैं)।";

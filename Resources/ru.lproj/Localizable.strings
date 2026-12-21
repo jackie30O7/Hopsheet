@@ -85,3 +85,7 @@
 "Imported: %1$d. Not found on this Mac: %2$d." = "Импортировано: %1$d. Не найдено на этом Mac: %2$d.";
 "Could not read this file." = "Не удается прочитать этот файл.";
 "Could not save the file: %@" = "Не удалось сохранить файл: %@";
+"Click, then press the new shortcut. Esc cancels, Delete turns it off." = "Нажмите, затем введите новое сочетание клавиш. Esc — отмена, Delete — выключить.";
+"Press a shortcut…" = "Нажмите сочетание клавиш…";
+"This shortcut can't be used. Try another one." = "Это сочетание клавиш нельзя использовать. Попробуйте другое.";
+"Include ⌃, ⌥ or ⌘ (F keys work alone)." = "Добавьте ⌃, ⌥ или ⌘ (клавиши F можно использовать отдельно).";

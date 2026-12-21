@@ -85,3 +85,7 @@
 "Imported: %1$d. Not found on this Mac: %2$d." = "已导入 %1$d 个，这台 Mac 上找不到 %2$d 个。";
 "Could not read this file." = "无法读取此文件。";
 "Could not save the file: %@" = "无法存储文件：%@";
+"Click, then press the new shortcut. Esc cancels, Delete turns it off." = "点按，然后按下新的快捷键。按 Esc 取消，按 Delete 关闭快捷键。";
+"Press a shortcut…" = "请按下快捷键…";
+"This shortcut can't be used. Try another one." = "无法使用此快捷键，请换一个。";
+"Include ⌃, ⌥ or ⌘ (F keys work alone)." = "需要包含 ⌃、⌥ 或 ⌘（F 键可以单独使用）。";
