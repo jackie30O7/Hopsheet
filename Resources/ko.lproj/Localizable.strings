@@ -106,3 +106,4 @@
 "Settings:" = "설정:";
 "Recent log:" = "최근 기록:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "작동하지 않는 기능이 있으면 ‘복사’를 누르고 문제를 알리는 곳에 붙여 넣으십시오.";
+"Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "많은 앱이 %@을(를) 자체적으로 사용합니다. 전역 단축키로 설정하면 모든 앱에서 원래 기능이 작동하지 않습니다. ⌃ 또는 ⌥를 추가하는 것이 좋습니다.";

@@ -106,3 +106,4 @@
 "Settings:" = "設定：";
 "Recent log:" = "最近のログ：";
 "If something doesn't work, press Copy and paste this where you report the problem." = "うまく動かないときは「コピー」を押して、問題を報告する場所に貼り付けてください。";
+"Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "多くのアプリが %@ を使っています。グローバルショートカットにすると、すべてのアプリで本来の機能が使えなくなります。⌃ か ⌥ を加えることをおすすめします。";

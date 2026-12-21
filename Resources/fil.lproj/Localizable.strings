@@ -106,3 +106,4 @@
 "Settings:" = "Mga Setting:";
 "Recent log:" = "Kamakailang log:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "Kung may hindi gumagana, pindutin ang Kopyahin at i-paste ito kung saan mo iniuulat ang problema.";
+"Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "Maraming app ang gumagamit na ng %@. Kapag ginawang global shortcut, hindi na ito gagana sa bawat app. Subukang magdagdag ng ⌃ o ⌥.";

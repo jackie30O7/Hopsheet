@@ -106,3 +106,4 @@
 "Settings:" = "Cài đặt:";
 "Recent log:" = "Nhật ký gần đây:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "Nếu có gì không hoạt động, hãy bấm Sao chép rồi dán vào nơi bạn báo lỗi.";
+"Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "Nhiều ứng dụng đã dùng %@. Đặt làm phím tắt toàn cục sẽ khiến nó ngừng hoạt động trong mọi ứng dụng. Nên thêm ⌃ hoặc ⌥.";

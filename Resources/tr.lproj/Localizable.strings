@@ -106,3 +106,4 @@
 "Settings:" = "Ayarlar:";
 "Recent log:" = "Son günlük:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "Bir şey çalışmazsa Kopyala’ya basın ve bunu sorunu bildirdiğiniz yere yapıştırın.";
+"Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "Birçok uygulama zaten %@ kullanıyor. Genel kısayol olunca tüm uygulamalarda çalışmaz olur. ⌃ veya ⌥ eklemeyi düşünün.";

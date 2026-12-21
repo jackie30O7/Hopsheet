@@ -27,6 +27,13 @@ struct Shortcut: Equatable {
         return character == nil ? nil : Keys.character(for: keyCode)
     }
 
+    /// 只有 ⌘（或 ⌘⇧）加一個一般按鍵：⌘L、⌘S、⌘⇧T 這類組合幾乎每個 App 都有自己的用途
+    var isCommonAppShortcut: Bool {
+        let mods = modifiers & (controlKey | optionKey | shiftKey | cmdKey)
+        guard mods & cmdKey != 0, mods & (controlKey | optionKey) == 0 else { return false }
+        return !Self.functionKeys.contains(keyCode)
+    }
+
     @MainActor var label: String {
         var text = ""
         if modifiers & controlKey != 0 { text += "⌃" }

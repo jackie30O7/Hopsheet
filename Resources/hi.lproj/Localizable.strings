@@ -106,3 +106,4 @@
 "Settings:" = "सेटिंग्स:";
 "Recent log:" = "हाल का लॉग:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "अगर कुछ काम न करे, तो कॉपी दबाएँ और इसे वहाँ चिपकाएँ जहाँ आप समस्या बताते हैं।";
+"Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "कई ऐप पहले से %@ इस्तेमाल करते हैं। ग्लोबल शॉर्टकट बनाने पर यह हर ऐप में काम करना बंद कर देगा। ⌃ या ⌥ जोड़ने पर विचार करें।";

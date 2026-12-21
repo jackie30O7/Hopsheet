@@ -106,3 +106,4 @@
 "Settings:" = "设置：";
 "Recent log:" = "最近的记录：";
 "If something doesn't work, press Copy and paste this where you report the problem." = "如果有功能不正常，点按“拷贝”，再把内容粘贴到你报告问题的地方。";
+"Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "很多 App 本身就会用到 %@。设为全局快捷键后，它在所有 App 中原本的功能都会失效。建议加上 ⌃ 或 ⌥。";

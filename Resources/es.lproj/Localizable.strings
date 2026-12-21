@@ -106,3 +106,4 @@
 "Settings:" = "Ajustes:";
 "Recent log:" = "Registro reciente:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "Si algo no funciona, pulsa Copiar y pega esto donde informes del problema.";
+"Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "Muchas apps ya usan %@. Como atajo global dejará de funcionar en todas las apps. Te recomendamos añadir ⌃ o ⌥.";

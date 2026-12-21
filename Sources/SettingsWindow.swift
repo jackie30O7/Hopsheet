@@ -168,43 +168,54 @@ final class SettingsWindowController: NSObject {
 
         // 快捷鍵
         let recorder = ShortcutRecorder(Store.shortcut)
-        let shortcutNote = NSTextField(wrappingLabelWithString: L("Click, then press the new shortcut. Esc cancels, Delete turns it off."))
-        shortcutNote.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
-        shortcutNote.textColor = .secondaryLabelColor
-        let showNote: (String, Bool) -> Void = { text, warning in
-            shortcutNote.stringValue = text
-            shortcutNote.textColor = warning ? .systemRed : .secondaryLabelColor
+        let shortcutHelp = L("Click, then press the new shortcut. Esc cancels, Delete turns it off.")
+        let finderHelp = L("Sends the Open/Save dialog in front to the frontmost Finder window, without a menu.")
+        let shortcutNote = NSTextField(wrappingLabelWithString: shortcutHelp)
+        let finderNote = NSTextField(wrappingLabelWithString: finderHelp)
+        for note in [shortcutNote, finderNote] {
+            note.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+            note.textColor = .secondaryLabelColor
         }
-        let afterChange: (UInt32) -> Void = { id in
-            Store.changed()   // 這裡會重新註冊快捷鍵
+        let show: (NSTextField, String, Bool) -> Void = { field, text, warning in
+            field.stringValue = text
+            field.textColor = warning ? .systemRed : .secondaryLabelColor
+        }
+        // 註冊失敗 > 很多 App 在用的組合 > 一般說明
+        let describe: (Shortcut?, UInt32, NSTextField, String) -> Void = { shortcut, id, field, help in
             if HotKeyStatus.failed.contains(id) {
-                showNote(L("This shortcut can't be used. Try another one."), true)
+                show(field, L("This shortcut can't be used. Try another one."), true)
+            } else if let shortcut, shortcut.isCommonAppShortcut {
+                show(field, String(format: L("Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥."), shortcut.label), true)
             } else {
-                showNote(L("Click, then press the new shortcut. Esc cancels, Delete turns it off."), false)
+                show(field, help, false)
             }
         }
         recorder.onChange = { shortcut in
             Store.shortcut = shortcut
-            afterChange(HotKeyStatus.menuID)
+            Store.changed()   // 這裡會重新註冊快捷鍵
+            describe(shortcut, HotKeyStatus.menuID, shortcutNote, shortcutHelp)
         }
         recorder.onRejected = {
-            showNote(L("Include ⌃, ⌥ or ⌘ (F keys work alone)."), true)
+            show(shortcutNote, L("Include ⌃, ⌥ or ⌘ (F keys work alone)."), true)
         }
         // 第二組：直接跳到最前面的 Finder 視窗
         let finderRecorder = ShortcutRecorder(Store.finderShortcut)
         finderRecorder.onChange = { shortcut in
             Store.finderShortcut = shortcut
-            afterChange(HotKeyStatus.finderID)
+            Store.changed()
+            describe(shortcut, HotKeyStatus.finderID, finderNote, finderHelp)
         }
-        finderRecorder.onRejected = recorder.onRejected
-        let finderNote = NSTextField(wrappingLabelWithString: L("Sends the Open/Save dialog in front to the frontmost Finder window, without a menu."))
-        finderNote.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
-        finderNote.textColor = .secondaryLabelColor
+        finderRecorder.onRejected = {
+            show(finderNote, L("Include ⌃, ⌥ or ⌘ (F keys work alone)."), true)
+        }
+        // 打開設定時，已經設好的組合也檢查一次
+        describe(Store.shortcut, HotKeyStatus.menuID, shortcutNote, shortcutHelp)
+        describe(Store.finderShortcut, HotKeyStatus.finderID, finderNote, finderHelp)
         let reset = button(L("Reset")) {
             Store.shortcut = .default
             Store.changed()
             recorder.set(.default)
-            showNote(L("Click, then press the new shortcut. Esc cancels, Delete turns it off."), false)
+            describe(.default, HotKeyStatus.menuID, shortcutNote, shortcutHelp)
         }
         let shortcut = row([recorder, reset])
 

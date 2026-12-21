@@ -106,3 +106,4 @@
 "Settings:" = "Pengaturan:";
 "Recent log:" = "Log terbaru:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "Jika ada yang tidak berfungsi, tekan Salin lalu tempel di tempat Anda melaporkan masalah.";
+"Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "Banyak app sudah memakai %@. Sebagai pintasan global, fungsi aslinya tidak berfungsi di semua app. Pertimbangkan menambahkan ⌃ atau ⌥.";

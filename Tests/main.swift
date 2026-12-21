@@ -119,6 +119,12 @@ MainActor.assumeIsolated {
     Store.finderShortcut = nil
     check("第二組快捷鍵可以關閉", Store.finderShortcut == nil)
 
+    check("⌘L 算是常用組合", Shortcut(keyCode: kVK_ANSI_L, modifiers: cmdKey, character: "l").isCommonAppShortcut)
+    check("⌘⇧T 也算", Shortcut(keyCode: kVK_ANSI_T, modifiers: cmdKey | shiftKey, character: "t").isCommonAppShortcut)
+    check("⌃⌥F 不算", !Shortcut.default.isCommonAppShortcut)
+    check("⌥⌘T 不算", !Shortcut(keyCode: kVK_ANSI_T, modifiers: cmdKey | optionKey, character: "t").isCommonAppShortcut)
+    check("⌘F5 不算", !Shortcut(keyCode: kVK_F5, modifiers: cmdKey, character: nil).isCommonAppShortcut)
+
     print("文字切段（跳轉時輸入路徑用）")
     let path = "/Users/me/文件/👨‍👩‍👧 家庭照片/2026"
     let pieces = Keys.chunks(path)

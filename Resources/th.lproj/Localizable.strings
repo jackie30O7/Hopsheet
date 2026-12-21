@@ -106,3 +106,4 @@
 "Settings:" = "การตั้งค่า:";
 "Recent log:" = "บันทึกล่าสุด:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "หากมีบางอย่างไม่ทำงาน ให้กดคัดลอกแล้ววางในที่ที่คุณรายงานปัญหา";
+"Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "หลายแอปใช้ %@ อยู่แล้ว หากตั้งเป็นปุ่มลัดทั้งระบบ ฟังก์ชันเดิมจะใช้ไม่ได้ในทุกแอป แนะนำให้เพิ่ม ⌃ หรือ ⌥";

@@ -106,3 +106,4 @@
 "Settings:" = "Настройки:";
 "Recent log:" = "Последние записи журнала:";
 "If something doesn't work, press Copy and paste this where you report the problem." = "Если что-то не работает, нажмите «Скопировать» и вставьте это туда, где вы сообщаете о проблеме.";
+"Many apps use %@ themselves. As a global shortcut it stops working in every app. Consider adding ⌃ or ⌥." = "Многие приложения уже используют %@. Как глобальное сочетание оно перестанет работать во всех приложениях. Лучше добавить ⌃ или ⌥.";
