@@ -201,6 +201,9 @@ final class SidebarController: NSObject {
     private var watchedDialog: (pid: pid_t, before: String?)?
     /// 已經替哪個 App 目前這個對話框跳過起始資料夾（同一個對話框只跳一次）
     private var startFolderApplied: pid_t?
+    /// 對話框從什麼時候開始看不到。跳轉時「前往資料夾」小視窗會暫時蓋住對話框，
+    /// 要連續看不到一段時間才算真的關了，不然會一跳再跳
+    private var startFolderMissingSince: Date?
 
     private var width: CGFloat { CGFloat(Store.sidebarWidth) }
     private let gap: CGFloat = 8
@@ -503,9 +506,18 @@ final class SidebarController: NSObject {
               front.bundleIdentifier != "com.apple.finder" else { return }
         let pid = front.processIdentifier
         guard dialogOpen else {
-            if startFolderApplied == pid { startFolderApplied = nil }   // 對話框關了，下次再跳
+            guard startFolderApplied == pid else { return }
+            if let since = startFolderMissingSince {
+                if Date().timeIntervalSince(since) > 1.5 {
+                    startFolderApplied = nil   // 對話框真的關了，下一個對話框再跳
+                    startFolderMissingSince = nil
+                }
+            } else {
+                startFolderMissingSince = Date()
+            }
             return
         }
+        startFolderMissingSince = nil
         guard startFolderApplied != pid else { return }
         startFolderApplied = pid
         guard let bundleID = front.bundleIdentifier, let folder = Store.appStartFolders[bundleID],
