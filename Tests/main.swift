@@ -149,6 +149,10 @@ check("隱藏資料夾不列出", FolderSearchController.isNoise("/Users/a/.cach
 check("App 裡面不列出", FolderSearchController.isNoise("/Applications/Safari.app/Contents"))
 check("資源庫不列出", FolderSearchController.isNoise(NSHomeDirectory() + "/Library/Caches"))
 check("一般資料夾會列出", !FolderSearchController.isNoise(NSHomeDirectory() + "/Documents/Work"))
+check("雲端硬碟資料夾會列出", !FolderSearchController.isNoise(NSHomeDirectory() + "/Library/CloudStorage/ProtonDrive/Work"))
+check("iCloud 雲碟資料夾會列出", !FolderSearchController.isNoise(NSHomeDirectory() + "/Library/Mobile Documents/com~apple~CloudDocs/Work"))
+check("Go 套件快取不列出", FolderSearchController.isNoise(NSHomeDirectory() + "/go/pkg/mod/github.com/x"))
+check("node_modules 不列出", FolderSearchController.isNoise(NSHomeDirectory() + "/Code/app/node_modules/react"))
 
 // 資料夾別名
 check("別名用逗號、頓號分開", Store.parseAliases("wk, 工作、 proj ; ") == ["wk", "工作", "proj"])

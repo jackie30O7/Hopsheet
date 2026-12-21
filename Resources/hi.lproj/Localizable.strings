@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "फ़ोल्डरों को छोटे उपनाम दें, फिर फ़ोल्डर खोजें (शॉर्टकट मेनू में F) में उपनाम टाइप करने पर वे सबसे ऊपर दिखेंगे।";
 "Open in Finder" = "Finder में खोलें";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: वहाँ जाएँ · ⌥Return: Finder में खोलें · ⌘E: उपनाम · Esc: बंद करें";
+"Clear Aliases" = "उपनाम हटाएँ";

@@ -139,7 +139,10 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         let parts = path.split(separator: "/")
         if parts.contains(where: { $0.hasPrefix(".") }) { return true }
         if parts.contains(where: { $0.hasSuffix(".app") || $0.hasSuffix(".bundle") || $0.hasSuffix(".framework") }) { return true }
-        if path.hasPrefix(NSHomeDirectory() + "/Library/") || path.hasPrefix("/System/") || path.hasPrefix("/Library/") { return true }
+        let home = NSHomeDirectory()
+        if path.hasPrefix(home + "/Library/CloudStorage/") || path.hasPrefix(home + "/Library/Mobile Documents/") { return false }
+        if path.hasPrefix(home + "/Library/") || path.hasPrefix("/System/") || path.hasPrefix("/Library/") { return true }
+        if path.contains("/node_modules/") || path.contains("/go/pkg/mod/") || path.contains("/Pods/") { return true }
         return false
     }
 
@@ -248,7 +251,35 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         guard row >= 0, row < results.count else { return }
         let path = results[row].path
         menu.addItem(ClosureMenuItem(title: L("Edit Aliases…")) { [weak self] in self?.editAliases(row: row) })
+        let clear = ClosureMenuItem(title: L("Clear Aliases")) { [weak self] in
+            Store.setAliases([], for: path)
+            self?.refresh(keeping: path)
+        }
+        clear.isEnabled = !Store.aliases(for: path).isEmpty
+        if !clear.isEnabled { clear.action = nil }
+        menu.addItem(clear)
+        menu.addItem(.separator())
+        let isFavorite = Store.favorites.contains(path)
+        menu.addItem(ClosureMenuItem(title: isFavorite ? L("Remove from Favorites") : L("Add to Favorites")) { [weak self] in
+            if isFavorite {
+                Store.favorites = Store.favorites.filter { $0 != path }
+            } else {
+                Store.favorites += [path]
+            }
+            Store.changed()
+            self?.refresh(keeping: path)
+        })
         menu.addItem(ClosureMenuItem(title: L("Open in Finder")) { [weak self] in self?.finish(path, true) })
+    }
+
+    /// 重新整理清單，並保持選在同一個資料夾
+    private func refresh(keeping path: String) {
+        update(spotlight: lastSpotlight)
+        if let index = results.firstIndex(where: { $0.path == path }) {
+            table.selectRowIndexes([index], byExtendingSelection: false)
+            table.scrollRowToVisible(index)
+        }
+        panel.makeFirstResponder(field)
     }
 
     private func editAliases(row: Int) {
@@ -260,12 +291,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             if !Store.aliases(for: path).isEmpty, !self.local.contains(where: { $0.path == path }) {
                 self.local.append(Result(path: path, source: L("Aliases")))
             }
-            self.update(spotlight: self.lastSpotlight)
-            if let index = self.results.firstIndex(where: { $0.path == path }) {
-                self.table.selectRowIndexes([index], byExtendingSelection: false)
-                self.table.scrollRowToVisible(index)
-            }
-            self.panel.makeFirstResponder(self.field)
+            self.refresh(keeping: path)
         }
     }
 

@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "给文件夹取个简短的别名，在“搜索文件夹”（快捷键菜单按 F）中输入别名，它就会排在最前面。";
 "Open in Finder" = "在访达中打开";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return：跳过去 · ⌥Return：在访达中打开 · ⌘E：别名 · Esc：关闭";
+"Clear Aliases" = "清除别名";

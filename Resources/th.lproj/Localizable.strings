@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "ตั้งชื่อแทนสั้นๆ ให้โฟลเดอร์ แล้วพิมพ์ในค้นหาโฟลเดอร์ (กด F ในเมนูปุ่มลัด) โฟลเดอร์นั้นจะขึ้นเป็นอันดับแรก";
 "Open in Finder" = "เปิดใน Finder";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: ไปที่โฟลเดอร์ · ⌥Return: เปิดใน Finder · ⌘E: ชื่อแทน · Esc: ปิด";
+"Clear Aliases" = "ล้างชื่อแทน";

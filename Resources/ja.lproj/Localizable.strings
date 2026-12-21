@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "フォルダに短いエイリアスを付けると、「フォルダを検索」（ショートカットメニューで F）で入力したときに最初に表示されます。";
 "Open in Finder" = "Finder で開く";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return：移動 · ⌥Return：Finder で開く · ⌘E：エイリアス · Esc：閉じる";
+"Clear Aliases" = "エイリアスを消去";

@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Дайте папкам короткие псевдонимы: если ввести псевдоним в «Поиске папок» (F в меню сочетания клавиш), папка будет первой.";
 "Open in Finder" = "Открыть в Finder";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: перейти · ⌥Return: открыть в Finder · ⌘E: псевдонимы · Esc: закрыть";
+"Clear Aliases" = "Удалить псевдонимы";

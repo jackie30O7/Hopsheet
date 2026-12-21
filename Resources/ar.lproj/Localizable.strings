@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "أعطِ المجلدات أسماء مستعارة قصيرة، وعند كتابتها في البحث عن مجلدات (اضغط F في قائمة الاختصار) يظهر المجلد أولًا.";
 "Open in Finder" = "فتح في Finder";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: انتقال · ⌥Return: فتح في Finder · ⌘E: الأسماء المستعارة · Esc: إغلاق";
+"Clear Aliases" = "مسح الأسماء المستعارة";

@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "به پوشه‌ها نام مستعار کوتاه بدهید؛ با تایپ آن در جستجوی پوشه‌ها (F در منوی میان‌بر)، پوشه اول نمایش داده می‌شود.";
 "Open in Finder" = "باز کردن در Finder";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: رفتن · ⌥Return: باز کردن در Finder · ⌘E: نام‌های مستعار · Esc: بستن";
+"Clear Aliases" = "پاک کردن نام‌های مستعار";

@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Asigna alias cortos a las carpetas; al escribirlos en Buscar carpetas (F en el menú del atajo), la carpeta aparece primero.";
 "Open in Finder" = "Abrir en el Finder";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Retorno: ir · ⌥Retorno: abrir en el Finder · ⌘E: alias · Esc: cerrar";
+"Clear Aliases" = "Borrar alias";

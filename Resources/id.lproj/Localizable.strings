@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Beri folder alias pendek, lalu ketik aliasnya di Cari Folder (tekan F di menu pintasan) agar muncul paling atas.";
 "Open in Finder" = "Buka di Finder";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: lompat · ⌥Return: buka di Finder · ⌘E: alias · Esc: tutup";
+"Clear Aliases" = "Hapus Alias";

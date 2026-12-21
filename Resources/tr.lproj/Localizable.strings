@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Klasörlere kısa takma adlar verin; Klasör Ara’da (kısayol menüsünde F) yazdığınızda klasör en üstte görünür.";
 "Open in Finder" = "Finder’da Aç";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: git · ⌥Return: Finder’da aç · ⌘E: takma adlar · Esc: kapat";
+"Clear Aliases" = "Takma Adları Temizle";

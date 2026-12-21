@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Gib Ordnern kurze Aliasse. Tippst du einen Alias in „Ordner suchen“ (F im Kurzbefehlsmenü), erscheint der Ordner ganz oben.";
 "Open in Finder" = "Im Finder öffnen";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: springen · ⌥Return: im Finder öffnen · ⌘E: Aliasse · Esc: schließen";
+"Clear Aliases" = "Aliasse löschen";

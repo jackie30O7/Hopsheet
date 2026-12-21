@@ -202,3 +202,4 @@
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "אפשר לתת לתיקיות כינויים קצרים. הקלדת כינוי בחיפוש תיקיות (F בתפריט קיצור המקשים) תציג את התיקייה ראשונה.";
 "Open in Finder" = "פתיחה ב־Finder";
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: מעבר · ⌥Return: פתיחה ב־Finder · ⌘E: כינויים · Esc: סגירה";
+"Clear Aliases" = "ניקוי כינויים";
