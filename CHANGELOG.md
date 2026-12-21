@@ -4,6 +4,14 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.10.1
+
+- Fixed: ⌘C in Search Folders copied nothing. It now copies the selected folder's path (unless you selected part of the search text). ⌘C, ⌘V, ⌘X, ⌘A and ⌘Z also work in every Hopsheet text field now, such as the alias and rename boxes.
+
+## 4.10.1
+
+- 修正：在「搜尋資料夾」按 ⌘C 什麼都沒拷貝到。現在會拷貝選取資料夾的路徑（除非你只選了搜尋框裡的一部分文字）。另外，Hopsheet 所有輸入框（例如別名、改名）的 ⌘C、⌘V、⌘X、⌘A、⌘Z 現在都能用了。
+
 ## 4.10.0
 
 - Search Folders: the window can be resized and remembers its size and position; ⌘1–⌘9 pick a result directly; ⌘C (or right-click → Copy Path) copies the selected folder's path.

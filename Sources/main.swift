@@ -49,11 +49,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var search: FolderSearchController?
     private var dialogBeforeMenu = false            // 打開選單前，前面有沒有存檔／開啟視窗
 
+    /// 選單列 App 沒有看得到的主選單，但文字欄位的 ⌘C、⌘V、⌘X、⌘A、⌘Z 要靠「編輯」選單才會動。
+    /// 放一個看不到的主選單，只有編輯功能（搜尋框、別名、改名視窗都用得到）
+    private func installEditMenu() {
+        let main = NSMenu()
+        let editItem = NSMenuItem()
+        let edit = NSMenu(title: "Edit")
+        let items: [(String, Selector, String, NSEvent.ModifierFlags)] = [
+            ("Undo", Selector(("undo:")), "z", [.command]),
+            ("Redo", Selector(("redo:")), "z", [.command, .shift]),
+            ("Cut", #selector(NSText.cut(_:)), "x", [.command]),
+            ("Copy", #selector(NSText.copy(_:)), "c", [.command]),
+            ("Paste", #selector(NSText.paste(_:)), "v", [.command]),
+            ("Select All", #selector(NSText.selectAll(_:)), "a", [.command]),
+        ]
+        for (title, action, key, mask) in items {
+            let item = NSMenuItem(title: title, action: action, keyEquivalent: key)
+            item.keyEquivalentModifierMask = mask
+            edit.addItem(item)
+        }
+        editItem.submenu = edit
+        main.addItem(editItem)
+        NSApp.mainMenu = main
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
         Migration.run()        // 舊名 FolderJump 的設定搬過來（只做一次）
         Localization.apply()   // 套用設定中選的語言
         FinderToolbar.installHelper()
         Migration.updateOldToolbarHelper()
+        installEditMenu()
 
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
         statusItem.button?.image = MenuBarIcon.make()

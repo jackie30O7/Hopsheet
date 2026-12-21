@@ -114,8 +114,12 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
                 self.editAliases(row: self.table.selectedRow)
                 return nil
             case "c":
-                // 搜尋框裡有選取文字就照常拷貝文字
-                if let editor = self.field.currentEditor(), editor.selectedRange.length > 0 { return event }
+                // 只選了搜尋框裡的一部分文字，就照常拷貝那段文字；
+                // 什麼都沒選、或整段都選著（打開視窗時預設全選），就拷貝選取資料夾的路徑
+                if let editor = self.field.currentEditor() {
+                    let selected = editor.selectedRange.length
+                    if selected > 0 && selected < (self.field.stringValue as NSString).length { return event }
+                }
                 self.copyPath(row: self.table.selectedRow)
                 return nil
             default:
