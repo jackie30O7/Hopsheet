@@ -96,3 +96,7 @@
 "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "手前の開く／保存ダイアログを、メニューを開かずに最前面の Finder ウインドウへ移動します。";
 "Show Removed Recent Folders Again" = "削除した最近使った項目を再表示";
 "Add folders I save to or open from to Recent" = "保存先や開いたファイルのフォルダを「最近使った項目」に追加";
+"Subfolders" = "サブフォルダ";
+"Jump to “%@”" = "“%@”へ移動";
+"No Subfolders" = "サブフォルダなし";
+"%d more…" = "ほか %d 件…";

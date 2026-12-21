@@ -96,3 +96,7 @@
 "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "پنجرهٔ باز کردن/ذخیرهٔ جلو را بدون منو به جلوترین پنجرهٔ Finder می‌برد.";
 "Show Removed Recent Folders Again" = "نمایش دوبارهٔ پوشه‌های اخیرِ حذف‌شده";
 "Add folders I save to or open from to Recent" = "افزودن پوشه‌هایی که در آن‌ها ذخیره می‌کنم یا از آن‌ها باز می‌کنم به اخیر";
+"Subfolders" = "زیرپوشه‌ها";
+"Jump to “%@”" = "رفتن به «%@»";
+"No Subfolders" = "زیرپوشه‌ای نیست";
+"%d more…" = "%d مورد دیگر…";

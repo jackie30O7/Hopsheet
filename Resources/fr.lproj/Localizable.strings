@@ -96,3 +96,7 @@
 "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "Envoie la zone de dialogue Ouvrir/Enregistrer au premier plan vers la fenêtre du Finder au premier plan, sans menu.";
 "Show Removed Recent Folders Again" = "Réafficher les dossiers récents retirés";
 "Add folders I save to or open from to Recent" = "Ajouter aux récents les dossiers où j’enregistre ou d’où j’ouvre";
+"Subfolders" = "Sous-dossiers";
+"Jump to “%@”" = "Aller à « %@ »";
+"No Subfolders" = "Aucun sous-dossier";
+"%d more…" = "%d de plus…";

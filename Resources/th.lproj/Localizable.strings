@@ -96,3 +96,7 @@
 "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "ส่งหน้าต่างเปิด/บันทึกที่อยู่ด้านหน้าไปยังหน้าต่าง Finder ที่อยู่หน้าสุด โดยไม่ต้องเปิดเมนู";
 "Show Removed Recent Folders Again" = "แสดงโฟลเดอร์ล่าสุดที่เอาออกอีกครั้ง";
 "Add folders I save to or open from to Recent" = "เพิ่มโฟลเดอร์ที่ฉันบันทึกหรือเปิดไฟล์ไว้ใน “ล่าสุด”";
+"Subfolders" = "โฟลเดอร์ย่อย";
+"Jump to “%@”" = "ไปที่ “%@”";
+"No Subfolders" = "ไม่มีโฟลเดอร์ย่อย";
+"%d more…" = "อีก %d รายการ…";

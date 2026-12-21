@@ -441,6 +441,14 @@ final class SidebarController: NSObject {
 
     private func contextMenu(for path: String) -> NSMenu {
         let menu = NSMenu()
+        // 子資料夾：一層層展開，點一下就跳過去
+        let browse = NSMenuItem(title: L("Subfolders"), action: nil, keyEquivalent: "")
+        browse.submenu = SubfolderMenu(folder: path, includeSelf: false) { [weak self] picked in
+            Jumper.go(to: picked)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }
+        }
+        menu.addItem(browse)
+        menu.addItem(.separator())
         let isFavorite = Store.favorites.contains(path)
         menu.addItem(ClosureMenuItem(title: isFavorite ? L("Remove from Favorites") : L("Add to Favorites")) {
             Store.toggleFavorite(path)   // 會發出設定變更通知，側邊欄隨後自動重建

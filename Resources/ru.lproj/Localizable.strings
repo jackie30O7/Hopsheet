@@ -96,3 +96,7 @@
 "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "Переводит переднее окно «Открыть/Сохранить» в переднее окно Finder без меню.";
 "Show Removed Recent Folders Again" = "Снова показать удалённые недавние папки";
 "Add folders I save to or open from to Recent" = "Добавлять в недавние папки, куда я сохраняю или откуда открываю";
+"Subfolders" = "Вложенные папки";
+"Jump to “%@”" = "Перейти в «%@»";
+"No Subfolders" = "Нет вложенных папок";
+"%d more…" = "Ещё %d…";

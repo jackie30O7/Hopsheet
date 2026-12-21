@@ -96,3 +96,7 @@
 "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "메뉴를 열지 않고 앞에 있는 열기/저장 대화상자를 맨 앞의 Finder 윈도우로 이동합니다.";
 "Show Removed Recent Folders Again" = "제거한 최근 항목 다시 표시";
 "Add folders I save to or open from to Recent" = "저장하거나 연 파일의 폴더를 ‘최근 항목’에 추가";
+"Subfolders" = "하위 폴더";
+"Jump to “%@”" = "‘%@’(으)로 이동";
+"No Subfolders" = "하위 폴더 없음";
+"%d more…" = "%d개 더…";

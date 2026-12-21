@@ -96,3 +96,7 @@
 "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu.";
 "Show Removed Recent Folders Again" = "Show Removed Recent Folders Again";
 "Add folders I save to or open from to Recent" = "Add folders I save to or open from to Recent";
+"Subfolders" = "Subfolders";
+"Jump to “%@”" = "Jump to “%@”";
+"No Subfolders" = "No Subfolders";
+"%d more…" = "%d more…";

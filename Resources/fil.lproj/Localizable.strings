@@ -96,3 +96,7 @@
 "Sends the Open/Save dialog in front to the frontmost Finder window, without a menu." = "Ipinapadala ang Open/Save dialog sa harap papunta sa pinakaharap na Finder window, nang walang menu.";
 "Show Removed Recent Folders Again" = "Ipakitang Muli ang mga Inalis na Kamakailang Folder";
 "Add folders I save to or open from to Recent" = "Idagdag sa Kamakailan ang mga folder na pinag-save-an o pinagbuksan ko";
+"Subfolders" = "Mga Subfolder";
+"Jump to “%@”" = "Pumunta sa “%@”";
+"No Subfolders" = "Walang Subfolder";
+"%d more…" = "%d pa…";

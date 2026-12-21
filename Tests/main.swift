@@ -76,6 +76,17 @@ MainActor.assumeIsolated {
     check("快取資料夾不記", Folders.folderToLearn(fromDocument: NSHomeDirectory() + "/Library/Caches/a.txt") == nil)
     check("不存在的資料夾不記", Folders.folderToLearn(fromDocument: "/沒有這個資料夾/a.txt") == nil)
 
+    print("子資料夾")
+    let parent = work.appendingPathComponent("上層").path
+    for name in ["b 2", "a", "b 10", ".隱藏", "Some.app/Contents"] {
+        try! fm.createDirectory(atPath: parent + "/" + name, withIntermediateDirectories: true)
+    }
+    fm.createFile(atPath: parent + "/檔案.txt", contents: Data())
+    try! fm.createDirectory(atPath: parent + "/a/更深", withIntermediateDirectories: true)
+    let names = SubfolderMenu.subfolders(of: parent).map { ($0 as NSString).lastPathComponent }
+    check("只列資料夾、像 Finder 一樣排序", names == ["a", "b 2", "b 10"])
+    check("看得出有沒有下一層", SubfolderMenu.hasSubfolders(parent + "/a") && !SubfolderMenu.hasSubfolders(parent + "/b 2"))
+
     print("快捷鍵")
     check("預設是 ⌃⌥F", Store.shortcut == .default && Shortcut.default.label == "⌃⌥F")
     UserDefaults.standard.set(4, forKey: "hotKey")
