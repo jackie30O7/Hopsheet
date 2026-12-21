@@ -372,7 +372,7 @@ final class SettingsWindowController: NSObject {
         document.translatesAutoresizingMaskIntoConstraints = false
         document.addSubview(list)
 
-        let scroll = NSScrollView()
+        let scroll = FolderDropScrollView()
         scroll.translatesAutoresizingMaskIntoConstraints = false
         scroll.hasVerticalScroller = true
         scroll.autohidesScrollers = true
@@ -395,7 +395,20 @@ final class SettingsWindowController: NSObject {
         let importButton = button(L("Import Favorites…")) { [weak self] in self?.importFavorites() }
         let buttons = row([add, export, importButton])
 
-        let pane = NSStackView(views: [scroll, buttons])
+        // 從 Finder 把資料夾拖進清單就加入（拖到選單列圖示容易碰到螢幕上緣、觸發 Mission Control）
+        scroll.onDrop = { [weak self] folders in
+            let new = folders.filter { !Store.favorites.contains($0) }
+            if !new.isEmpty {
+                Store.favorites += new
+                Store.changed()
+            }
+            self?.reloadFavorites()
+        }
+        let dropNote = NSTextField(wrappingLabelWithString: L("Tip: drag folders from Finder into this list to add them."))
+        dropNote.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        dropNote.textColor = .secondaryLabelColor
+
+        let pane = NSStackView(views: [scroll, buttons, dropNote])
         pane.orientation = .vertical
         pane.alignment = .leading
         pane.spacing = 12
