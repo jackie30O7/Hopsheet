@@ -32,8 +32,35 @@ enum Folders {
         return FileManager.default.fileExists(atPath: path, isDirectory: &isDir) && isDir.boolValue
     }
 
-    /// 用 AppleScript 問 Finder 目前每個視窗的路徑（每個視窗取目前顯示的分頁）
+    /// Finder 每個視窗目前顯示的資料夾，由前到後。
+    /// 先用輔助使用 API 讀視窗的「文件」屬性（快、不需要「自動化」權限）；
+    /// 讀不到時才改用 AppleScript。做法參考 right-folder 的 FinderFolders.swift（MIT，見 THIRD_PARTY_NOTICES.md）。
     static func finderWindows() -> ([String], String?) {
+        let viaAX = finderWindowsViaAccessibility()
+        if !viaAX.isEmpty { return (viaAX, nil) }
+        return finderWindowsViaAppleScript()
+    }
+
+    static func finderWindowsViaAccessibility() -> [String] {
+        guard AXIsProcessTrusted(),
+              let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first,
+              let windows = AX.attribute(AX.app(finder.processIdentifier), kAXWindowsAttribute) as? [AXUIElement]
+        else { return [] }
+        var seen = Set<String>()
+        var paths: [String] = []
+        for window in windows {
+            // 桌面也算一個視窗，但不是會想跳過去的資料夾
+            guard AX.role(window) == "AXWindow",
+                  let document = AX.string(window, kAXDocumentAttribute),
+                  let url = URL(string: document), url.isFileURL else { continue }
+            let path = url.path
+            if isFolder(path), seen.insert(path).inserted { paths.append(path) }
+        }
+        return paths
+    }
+
+    /// 用 AppleScript 問 Finder 目前每個視窗的路徑（每個視窗取目前顯示的分頁）
+    static func finderWindowsViaAppleScript() -> ([String], String?) {
         // 第一行回傳視窗數，之後每行是 file:// 網址，或 ERR: 開頭的錯誤
         let source = """
         set out to {}
@@ -114,75 +141,7 @@ enum Folders {
     }
 }
 
-// MARK: - 讓存檔視窗跳到某個資料夾
-
-@MainActor
-enum Jumper {
-    /// 模擬：⇧⌘G →（全選）→ 貼上路徑 → Enter，然後還原剪貼簿
-    static func go(to path: String) {
-        guard AXIsProcessTrusted() else {
-            showPermissionAlert()
-            return
-        }
-        Store.addHistory(path)
-
-        let pb = NSPasteboard.general
-        let saved: [[NSPasteboard.PasteboardType: Data]] = (pb.pasteboardItems ?? []).map { item in
-            var dict = [NSPasteboard.PasteboardType: Data]()
-            for type in item.types {
-                if let data = item.data(forType: type) { dict[type] = data }
-            }
-            return dict
-        }
-        pb.clearContents()
-        pb.setString(path, forType: .string)
-
-        // 跳轉速度：設定中的「快／標準／慢」會調整每一步之間的等待時間
-        let factor = Store.jumpDelayFactor
-        let restore = Store.restoreClipboard
-
-        pressKey(kVK_ANSI_G, [.maskCommand, .maskShift])
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5 * factor) {
-            pressKey(kVK_ANSI_A, [.maskCommand])
-            pressKey(kVK_ANSI_V, [.maskCommand])
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25 * factor) {
-                pressKey(kVK_Return, [])
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                    guard restore else { return }
-                    pb.clearContents()
-                    let items: [NSPasteboardItem] = saved.map { dict in
-                        let item = NSPasteboardItem()
-                        for (type, data) in dict { item.setData(data, forType: type) }
-                        return item
-                    }
-                    if !items.isEmpty { pb.writeObjects(items) }
-                }
-            }
-        }
-    }
-
-    static func pressKey(_ keyCode: Int, _ flags: CGEventFlags) {
-        let src = CGEventSource(stateID: .hidSystemState)
-        for isDown in [true, false] {
-            let event = CGEvent(keyboardEventSource: src, virtualKey: CGKeyCode(keyCode), keyDown: isDown)
-            event?.flags = flags
-            event?.post(tap: .cghidEventTap)
-        }
-    }
-
-    static func showPermissionAlert() {
-        NSApp.activate(ignoringOtherApps: true)
-        let alert = NSAlert()
-        alert.messageText = L("Accessibility permission required")
-        alert.informativeText = L("Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again.")
-        alert.addButton(withTitle: L("Open Settings"))
-        alert.addButton(withTitle: L("Cancel"))
-        if alert.runModal() == .alertFirstButtonReturn,
-           let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
-            NSWorkspace.shared.open(url)
-        }
-    }
-}
+// 跳轉的程式在 Jumper.swift
 
 // MARK: - 偵測存檔／開啟視窗的位置
 
@@ -645,6 +604,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         sidebar = SidebarController()
         NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
                                                name: .folderJumpSettingsChanged, object: nil)
+        // 換了鍵盤配置（例如切到 Dvorak）時，快捷鍵跟著換到對應的按鍵
+        DistributedNotificationCenter.default().addObserver(
+            self, selector: #selector(inputSourceChanged),
+            name: NSNotification.Name(kTISNotifySelectedKeyboardInputSourceChanged as String), object: nil)
 
         // 第一次開啟時，請系統跳出「輔助使用」授權提示
         let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
@@ -664,6 +627,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func settingsChanged() {
         if registeredHotKey != HotKeyPreset.current { registerHotKey() }
+    }
+
+    @objc private func inputSourceChanged() {
+        registerHotKey()
     }
 
     func openSettings() {
@@ -687,7 +654,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         let preset = HotKeyPreset.current
         registeredHotKey = preset
-        guard let keyCode = preset.keyCode else { return }
+        guard let ansiCode = preset.keyCode else { return }
+        // 依目前的鍵盤配置找字母鍵（Dvorak、AZERTY 等也按得到同一個字母）
+        let keyCode = preset.letter.map { Keys.code(for: $0) } ?? ansiCode
         let id = EventHotKeyID(signature: OSType(0x464A4D50), id: 1) // "FJMP"
         RegisterEventHotKey(UInt32(keyCode), UInt32(controlKey | optionKey), id,
                             GetApplicationEventTarget(), 0, &hotKeyRef)
@@ -698,6 +667,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         targetApp = currentFrontApp()
         let menu = NSMenu()
         addFolderItems(to: menu)
+        // 前 9 個資料夾可以直接按 1–9 選
+        let folders = menu.items.filter { $0.representedObject is String }
+        for (index, item) in folders.prefix(9).enumerated() {
+            item.keyEquivalent = String(index + 1)
+            item.keyEquivalentModifierMask = []
+        }
         NSApp.activate(ignoringOtherApps: true)
         let picked = menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
         if !picked { targetApp?.activate(options: []) }  // 取消就把焦點還回去

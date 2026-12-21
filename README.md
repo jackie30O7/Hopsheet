@@ -58,12 +58,12 @@ Then move `FolderJump.app` to Applications and open it.
 
 ## Permissions
 
-FolderJump asks for two permissions. Both are needed:
+FolderJump needs Accessibility. Automation is only a fallback:
 
 | Permission | Where | Why |
 |---|---|---|
 | **Accessibility** | System Settings → Privacy & Security → Accessibility | To type the folder path into the dialog for you |
-| **Automation → Finder** | Asked on first launch (click Allow) | To read which folders are open in Finder |
+| **Automation → Finder** | Asked on first launch (click Allow) | Fallback for reading Finder's folders when Accessibility can't |
 
 **After updating or rebuilding the app**, remove FolderJump from the Accessibility list with the “−” button and add it again, otherwise the old permission no longer applies.
 
@@ -72,10 +72,11 @@ To start FolderJump automatically, turn on **Settings… → General → Launch 
 ## How it works
 
 - Every 0.2 s it checks whether the frontmost window is a file dialog. On current macOS these dialogs run in the system process `openAndSavePanelService`; on older systems it falls back to the Accessibility API.
-- The folder list from Finder comes from a small AppleScript.
-- To jump, it presses ⇧⌘G (Go to Folder) in the dialog, pastes the path and presses Return. Your clipboard is restored afterwards (can be turned off).
+- Finder's folders are read from each Finder window through the Accessibility API; a small AppleScript is the fallback.
+- To jump, it presses ⇧⌘G (Go to Folder), waits for that field to take focus, puts the path in it directly through the Accessibility API, checks it, and only then presses Return. The clipboard isn't touched. Keys follow your keyboard layout (Dvorak, AZERTY…). For apps whose dialog the Accessibility API can't see, it falls back to pasting the path, then restores your clipboard (can be turned off).
+- In the shortcut menu, press 1–9 to pick one of the first nine folders.
 
-Source layout: `Sources/main.swift` (sidebar, dialog detection, jumping, menu), `Sources/Settings.swift` (stored settings, language, shortcut, login item), `Sources/SettingsWindow.swift` (the settings window), `Resources/<lang>.lproj` (translations).
+Source layout: `Sources/main.swift` (sidebar, dialog detection, menu), `Sources/Jumper.swift` (jumping, keyboard), `Sources/Settings.swift` (stored settings, language, shortcut, login item), `Sources/SettingsWindow.swift` (the settings window), `Resources/<lang>.lproj` (translations).
 
 ## Troubleshooting
 
@@ -94,4 +95,4 @@ To add a language, copy `Resources/en.lproj` to a new folder named after the lan
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE). Some code is adapted from MIT-licensed projects; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

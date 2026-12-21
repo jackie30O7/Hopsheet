@@ -1,0 +1,344 @@
+// Jumper.swift — 讓存檔／開啟視窗跳到某個資料夾
+// Jumper.swift — sends an Open/Save dialog to a folder
+//
+// 精準跳轉的做法（用輔助使用 API 直接填入「前往資料夾」欄位、確認後才按 Enter、
+// 依鍵盤配置找按鍵、以 Unicode 文字輸入）改寫自 right-folder：
+//   https://github.com/stanczykwyatt/right-folder
+//   Copyright (c) 2026 stanczykwyatt — MIT License（全文見 THIRD_PARTY_NOTICES.md）
+// 參考的原始檔：Sources/FolderCore/GoTo.swift、Sources/FolderCore/Jumper.swift、
+//               Sources/RightFolder/Navigator.swift、Sources/RightFolder/AX.swift
+// 調整：併成單一檔案、找不到對話框時退回 FolderJump 原本的剪貼簿做法、套用 FolderJump 的跳轉速度設定。
+
+import Cocoa
+import Carbon
+
+// MARK: - 輔助使用 API 小工具
+
+@MainActor
+enum AX {
+    /// 等待其他 App 回應的上限；App 當掉時不會拖住 FolderJump
+    static let timeout: Float = 0.3
+
+    static func app(_ pid: pid_t) -> AXUIElement {
+        let element = AXUIElementCreateApplication(pid)
+        AXUIElementSetMessagingTimeout(element, timeout)
+        return element
+    }
+
+    static func attribute(_ element: AXUIElement, _ name: String) -> CFTypeRef? {
+        AXUIElementSetMessagingTimeout(element, timeout)
+        var value: CFTypeRef?
+        guard AXUIElementCopyAttributeValue(element, name as CFString, &value) == .success else { return nil }
+        return value
+    }
+
+    static func string(_ element: AXUIElement, _ name: String) -> String? {
+        attribute(element, name) as? String
+    }
+
+    static func element(_ element: AXUIElement, _ name: String) -> AXUIElement? {
+        guard let value = attribute(element, name), CFGetTypeID(value) == AXUIElementGetTypeID() else { return nil }
+        return (value as! AXUIElement)
+    }
+
+    static func role(_ element: AXUIElement) -> String? { string(element, kAXRoleAttribute) }
+    static func subrole(_ element: AXUIElement) -> String? { string(element, kAXSubroleAttribute) }
+
+    static func setValue(_ text: String, in element: AXUIElement) -> Bool {
+        AXUIElementSetAttributeValue(element, kAXValueAttribute as CFString, text as CFString) == .success
+    }
+
+    /// 由下往上列出祖先元素（不含自己）
+    static func ancestors(of element: AXUIElement, limit: Int = 24) -> [AXUIElement] {
+        var out: [AXUIElement] = []
+        var current = element
+        for _ in 0..<limit {
+            guard let parent = AX.element(current, kAXParentAttribute) else { break }
+            if role(parent) == "AXApplication" { break }
+            out.append(parent)
+            current = parent
+        }
+        return out
+    }
+}
+
+// MARK: - 鍵盤：依目前的鍵盤配置找按鍵、送出按鍵與文字
+
+@MainActor
+enum Keys {
+    private static let source = CGEventSource(stateID: .privateState)
+
+    /// 美式鍵盤的按鍵代碼：目前的配置打不出這個字母時使用（例如俄文、希伯來文配置）
+    private static let ansi: [Character: Int] = [
+        "a": kVK_ANSI_A, "f": kVK_ANSI_F, "g": kVK_ANSI_G, "j": kVK_ANSI_J, "v": kVK_ANSI_V
+    ]
+
+    /// 找出在目前鍵盤配置上打出某個字母的按鍵。
+    /// command = true 時看「按住 ⌘」打出的字，像「Dvorak – QWERTY ⌘」這種配置兩者不同。
+    static func code(for letter: Character, command: Bool = false) -> Int {
+        let wanted = String(letter).lowercased()
+        let table = layoutTable(command: command)
+        if let found = table.filter({ $0.value.lowercased() == wanted }).keys.min() {
+            return Int(found)
+        }
+        return ansi[Character(wanted)] ?? kVK_ANSI_G
+    }
+
+    /// 每個按鍵在目前配置下打出什麼字
+    private static func layoutTable(command: Bool) -> [UInt16: String] {
+        guard let source = TISCopyCurrentKeyboardLayoutInputSource()?.takeRetainedValue()
+                ?? TISCopyCurrentASCIICapableKeyboardLayoutInputSource()?.takeRetainedValue(),
+              let pointer = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData) else { return [:] }
+        let data = Unmanaged<CFData>.fromOpaque(pointer).takeUnretainedValue() as Data
+        var table: [UInt16: String] = [:]
+        data.withUnsafeBytes { raw in
+            guard let layout = raw.baseAddress?.assumingMemoryBound(to: UCKeyboardLayout.self) else { return }
+            let modifiers = command ? UInt32(cmdKey >> 8) & 0xFF : 0
+            for code in UInt16(0)..<128 {
+                var deadKeys: UInt32 = 0
+                var length = 0
+                var chars = [UniChar](repeating: 0, count: 4)
+                let status = UCKeyTranslate(layout, code, UInt16(kUCKeyActionDisplay), modifiers,
+                                            UInt32(LMGetKbdType()), OptionBits(1 << kUCKeyTranslateNoDeadKeysBit),
+                                            &deadKeys, chars.count, &length, &chars)
+                if status == noErr, length > 0 {
+                    table[code] = String(utf16CodeUnits: chars, count: length)
+                }
+            }
+        }
+        return table
+    }
+
+    /// 按一個鍵。用獨立的事件來源，使用者還按著的 ⌃⌥ 不會混進來。
+    static func press(_ keyCode: Int, _ flags: CGEventFlags, text: String = "") {
+        let units = Array(text.utf16)
+        for isDown in [true, false] {
+            guard let event = CGEvent(keyboardEventSource: source, virtualKey: CGKeyCode(keyCode), keyDown: isDown) else { continue }
+            event.flags = flags
+            if !units.isEmpty {
+                units.withUnsafeBufferPointer {
+                    event.keyboardSetUnicodeString(stringLength: units.count, unicodeString: $0.baseAddress)
+                }
+            }
+            event.post(tap: .cghidEventTap)
+        }
+    }
+
+    /// 以文字（不是按鍵位置）輸入，跟鍵盤配置、輸入法無關。每次最多 16 個 UTF-16 單位，不切斷任何字元。
+    static func type(_ text: String) {
+        for piece in chunks(text) {
+            let units = Array(piece.utf16)
+            for isDown in [true, false] {
+                guard let event = CGEvent(keyboardEventSource: source, virtualKey: 0, keyDown: isDown) else { continue }
+                event.flags = []
+                units.withUnsafeBufferPointer {
+                    event.keyboardSetUnicodeString(stringLength: units.count, unicodeString: $0.baseAddress)
+                }
+                event.post(tap: .cghidEventTap)
+            }
+        }
+    }
+
+    static func chunks(_ text: String, size: Int = 16) -> [String] {
+        var pieces: [String] = []
+        var piece = ""
+        for character in text {
+            if !piece.isEmpty, piece.utf16.count + character.utf16.count > size {
+                pieces.append(piece)
+                piece = ""
+            }
+            piece.append(character)
+        }
+        if !piece.isEmpty { pieces.append(piece) }
+        return pieces
+    }
+}
+
+// MARK: - 跳轉
+
+@MainActor
+enum Jumper {
+    /// 讓最前面 App 的存檔／開啟視窗跳到 path。
+    /// 先用精準做法；這個 App 的對話框輔助使用 API 看不到時（例如部分 Firefox、Java 程式），
+    /// 改用 FolderJump 原本的剪貼簿做法。
+    static func go(to path: String) {
+        guard AXIsProcessTrusted() else {
+            showPermissionAlert()
+            return
+        }
+        guard let app = NSWorkspace.shared.frontmostApplication,
+              app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
+        Store.addHistory(path)
+
+        let pid = app.processIdentifier
+        Task { @MainActor in
+            switch await GoToFolder(pid: pid).run(path: path) {
+            case .done:
+                break
+            case .dialogNotVisible:
+                legacyGo(to: path)
+            case .failed:
+                NSSound.beep()
+            }
+        }
+    }
+
+    // MARK: 精準做法：直接填入「前往資料夾」欄位
+
+    @MainActor
+    struct GoToFolder {
+        enum Result { case done, dialogNotVisible, failed }
+
+        let pid: pid_t
+        let app: AXUIElement
+        let factor = Store.jumpDelayFactor
+
+        init(pid: pid_t) {
+            self.pid = pid
+            self.app = AX.app(pid)
+        }
+
+        func run(path: String) async -> Result {
+            // 先記下目前有焦點的欄位：存檔視窗裡那是「檔名」欄位，之後才分得出新出現的「前往資料夾」欄位
+            guard let before = focused(), let dialog = dialogElement(containing: before) else {
+                return .dialogNotVisible
+            }
+            guard isFront() else { return .failed }
+
+            Keys.press(Keys.code(for: "g", command: true), [.maskCommand, .maskShift], text: "g")
+
+            // 等「前往資料夾」欄位拿到焦點：是新的文字欄位、在同一個對話框裡、不是搜尋欄
+            var field: AXUIElement?
+            let deadline = ProcessInfo.processInfo.systemUptime + 1.5 * factor
+            while ProcessInfo.processInfo.systemUptime < deadline {
+                try? await Task.sleep(for: .milliseconds(50))
+                guard isFront() else { return .failed }
+                if let candidate = focused(), !CFEqual(candidate, before),
+                   isTextField(candidate), contains(dialog, candidate) {
+                    field = candidate
+                    break
+                }
+            }
+            guard let field else { return .failed }
+
+            func stillThere() -> Bool {
+                guard isFront(), let now = focused() else { return false }
+                return CFEqual(now, field)
+            }
+
+            // 結尾加 /，對話框會打開這個資料夾而不是選取它
+            let text = path == "/" ? "/" : path + "/"
+            guard stillThere() else { return .failed }
+            if !(AX.setValue(text, in: field) && holds(AX.string(field, kAXValueAttribute), path)) {
+                // 有些欄位只認打進去的字：先清空，再以文字輸入
+                guard stillThere() else { return .failed }
+                _ = AX.setValue("", in: field)
+                Keys.type(text)
+            }
+
+            try? await Task.sleep(for: .milliseconds(Int(100 * factor)))
+            if let value = AX.string(field, kAXValueAttribute), !holds(value, path) { return .failed }
+
+            // Enter 只會按在「前往資料夾」欄位上；按在存檔視窗別的地方會直接存檔
+            guard stillThere() else { return .failed }
+            Keys.press(kVK_Return, [], text: "\r")
+            return .done
+        }
+
+        private func focused() -> AXUIElement? {
+            AX.element(app, kAXFocusedUIElementAttribute)
+        }
+
+        private func isFront() -> Bool {
+            NSWorkspace.shared.frontmostApplication?.processIdentifier == pid
+        }
+
+        private func isTextField(_ element: AXUIElement) -> Bool {
+            guard let role = AX.role(element), ["AXTextField", "AXComboBox"].contains(role) else { return false }
+            let subrole = AX.subrole(element)
+            return subrole != "AXSearchField" && subrole != "AXSecureTextField"
+        }
+
+        /// 往上找存檔／開啟視窗本身（AppKit 給它的識別碼是 save-panel／open-panel）
+        private func dialogElement(containing element: AXUIElement) -> AXUIElement? {
+            for ancestor in [element] + AX.ancestors(of: element) {
+                let identifier = AX.string(ancestor, kAXIdentifierAttribute)
+                if identifier == "save-panel" || identifier == "open-panel" { return ancestor }
+                let subrole = AX.subrole(ancestor)
+                if subrole == "AXOpenPanel" || subrole == "AXSavePanel" { return ancestor }
+            }
+            return nil
+        }
+
+        private func contains(_ dialog: AXUIElement, _ element: AXUIElement) -> Bool {
+            AX.ancestors(of: element).contains { CFEqual($0, dialog) }
+        }
+
+        /// 欄位有沒有收下這個路徑；容許結尾少了 / 或用 ~ 代替家目錄
+        private func holds(_ value: String?, _ path: String) -> Bool {
+            guard var value = value?.trimmingCharacters(in: .whitespaces), !value.isEmpty else { return false }
+            if value.hasPrefix("~") { value = NSHomeDirectory() + value.dropFirst() }
+            return normalize(value) == normalize(path)
+        }
+
+        private func normalize(_ path: String) -> String {
+            let standardized = (path as NSString).standardizingPath
+            return standardized.isEmpty ? "/" : standardized
+        }
+    }
+
+    // MARK: 備用做法：⇧⌘G → 全選 → 貼上 → Enter（FolderJump 2.3 的做法）
+
+    static func legacyGo(to path: String) {
+        let pb = NSPasteboard.general
+        let saved: [[NSPasteboard.PasteboardType: Data]] = (pb.pasteboardItems ?? []).map { item in
+            var dict = [NSPasteboard.PasteboardType: Data]()
+            for type in item.types {
+                if let data = item.data(forType: type) { dict[type] = data }
+            }
+            return dict
+        }
+        pb.clearContents()
+        // 標成暫存內容（nspasteboard.org 的慣例），剪貼簿管理工具就不會把路徑存進紀錄
+        let item = NSPasteboardItem()
+        item.setString(path, forType: .string)
+        item.setString("", forType: NSPasteboard.PasteboardType("org.nspasteboard.TransientType"))
+        item.setString("", forType: NSPasteboard.PasteboardType("org.nspasteboard.AutoGeneratedType"))
+        pb.writeObjects([item])
+
+        let factor = Store.jumpDelayFactor
+        let restore = Store.restoreClipboard
+
+        Keys.press(Keys.code(for: "g", command: true), [.maskCommand, .maskShift])
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5 * factor) {
+            Keys.press(Keys.code(for: "a", command: true), [.maskCommand])
+            Keys.press(Keys.code(for: "v", command: true), [.maskCommand])
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25 * factor) {
+                Keys.press(kVK_Return, [])
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                    guard restore else { return }
+                    pb.clearContents()
+                    let items: [NSPasteboardItem] = saved.map { dict in
+                        let item = NSPasteboardItem()
+                        for (type, data) in dict { item.setData(data, forType: type) }
+                        return item
+                    }
+                    if !items.isEmpty { pb.writeObjects(items) }
+                }
+            }
+        }
+    }
+
+    static func showPermissionAlert() {
+        NSApp.activate(ignoringOtherApps: true)
+        let alert = NSAlert()
+        alert.messageText = L("Accessibility permission required")
+        alert.informativeText = L("Open System Settings → Privacy & Security → Accessibility, turn on FolderJump, then try again.")
+        alert.addButton(withTitle: L("Open Settings"))
+        alert.addButton(withTitle: L("Cancel"))
+        if alert.runModal() == .alertFirstButtonReturn,
+           let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
+            NSWorkspace.shared.open(url)
+        }
+    }
+}

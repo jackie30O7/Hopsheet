@@ -58,12 +58,12 @@ bash build.sh
 
 ## 權限
 
-FolderJump 需要兩個權限，缺一不可：
+FolderJump 一定需要「輔助使用」；「自動化」只是備用：
 
 | 權限 | 位置 | 用途 |
 |---|---|---|
 | **輔助使用** | 系統設定 → 隱私權與安全性 → 輔助使用 | 幫你在對話框裡輸入資料夾路徑 |
-| **自動化 → Finder** | 第一次開啟時會詢問，按「允許」 | 讀取 Finder 開著哪些資料夾 |
+| **自動化 → Finder** | 第一次開啟時會詢問，按「允許」 | 輔助使用讀不到時，改用它讀取 Finder 開著哪些資料夾 |
 
 **更新或重新編譯 App 之後**，要到「輔助使用」用「−」把 FolderJump 刪掉再重新加入，不然舊的權限會失效。
 
@@ -72,10 +72,11 @@ FolderJump 需要兩個權限，缺一不可：
 ## 運作原理
 
 - 每 0.2 秒檢查最前面的視窗是不是檔案對話框。新版 macOS 的對話框跑在系統程序 `openAndSavePanelService` 裡；舊版系統則改用輔助使用 API 判斷。
-- Finder 的資料夾清單是用一小段 AppleScript 讀取的。
-- 跳轉時，它會在對話框按 ⇧⌘G（前往資料夾）、貼上路徑、按 Enter，之後自動還原剪貼簿（可在設定中關閉）。
+- Finder 的資料夾清單用輔助使用 API 從每個 Finder 視窗讀取，讀不到時才改用一小段 AppleScript。
+- 跳轉時，它會按 ⇧⌘G（前往資料夾），等那個欄位拿到焦點，用輔助使用 API 直接填入路徑、確認無誤後才按 Enter，完全不動剪貼簿。按鍵會跟著你的鍵盤配置（Dvorak、AZERTY 等）。少數輔助使用 API 看不到對話框的 App，會改用貼上路徑的方式，之後自動還原剪貼簿（可在設定中關閉）。
+- 快捷鍵跳出的選單裡，可以直接按 1–9 選前九個資料夾。
 
-程式結構：`Sources/main.swift`（側邊欄、偵測對話框、跳轉、選單）、`Sources/Settings.swift`（設定值、語言、快捷鍵、登入項目）、`Sources/SettingsWindow.swift`（設定視窗）、`Resources/<語言>.lproj`（翻譯）。
+程式結構：`Sources/main.swift`（側邊欄、偵測對話框、選單）、`Sources/Jumper.swift`（跳轉、鍵盤）、`Sources/Settings.swift`（設定值、語言、快捷鍵、登入項目）、`Sources/SettingsWindow.swift`（設定視窗）、`Resources/<語言>.lproj`（翻譯）。
 
 ## 疑難排解
 
@@ -94,4 +95,4 @@ FolderJump 需要兩個權限，缺一不可：
 
 ## 授權
 
-[MIT](LICENSE)
+[MIT](LICENSE)。部分程式碼改寫自 MIT 授權的專案，詳見 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。

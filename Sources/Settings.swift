@@ -203,6 +203,16 @@ enum HotKeyPreset: Int, CaseIterable {
         }
     }
 
+    /// 快捷鍵的字母（依鍵盤配置找實際按鍵用）；空白鍵沒有
+    var letter: Character? {
+        switch self {
+        case .controlOptionF: return "f"
+        case .controlOptionJ: return "j"
+        case .controlOptionG: return "g"
+        case .off, .controlOptionSpace: return nil
+        }
+    }
+
     var keyCode: Int? {
         switch self {
         case .off: return nil
