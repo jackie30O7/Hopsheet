@@ -5,12 +5,12 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 ## Thanh bên
 - Mỗi khi hộp thoại Mở, Lưu hoặc Tải về xuất hiện, một thanh bên sẽ hiện ra cạnh nó và đi theo khi hộp thoại di chuyển.
 - **Cửa sổ Finder**: mọi thư mục đang mở trong Finder lúc này.
-- **Gần đây**: các thư mục bạn đã nhảy đến hoặc đã lưu vào, cùng các thư mục gần đây của Finder.
+- **Gần đây**: các thư mục bạn đã nhảy đến, đã lưu vào hoặc đã mở tệp từ đó, cùng các thư mục gần đây của Finder (tùy chọn).
 - **Mục ưa thích**: các thư mục bạn tự ghim.
 - Bấm vào một thư mục để đưa hộp thoại đến đó.
 - Di con trỏ lên dấu **›** cạnh thư mục để duyệt các thư mục con theo từng cấp, rồi bấm vào một thư mục để nhảy đến đó.
-- Bấm chuột phải vào thư mục để thêm vào hoặc xóa khỏi Mục ưa thích, đổi tên mục ưa thích, xóa khỏi Gần đây, đặt làm thư mục bắt đầu của ứng dụng này, hoặc ẩn thanh bên trong ứng dụng này.
-- Kéo thư mục từ Finder vào thanh bên để thêm vào Mục ưa thích.
+- Bấm chuột phải vào thư mục để duyệt thư mục con, thêm vào hoặc xóa khỏi Mục ưa thích, đổi tên mục ưa thích, xóa khỏi Gần đây, cho hộp thoại của ứng dụng này luôn bắt đầu ở đó, hiển thị trong Finder, hoặc sao chép đường dẫn.
+- Để thêm thư mục vào Mục ưa thích bằng cách kéo, hãy thả chúng lên biểu tượng trên thanh menu hoặc vào danh sách trong Cài đặt → Mục ưa thích.
 
 ## Menu phím tắt
 - Nhấn phím tắt (mặc định ⌃⌥F) để hiện cùng danh sách thư mục ngay tại con trỏ, trong bất kỳ ứng dụng nào.
@@ -23,37 +23,39 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - Gõ một phần tên thư mục. Hopsheet sẽ tìm trong cửa sổ Finder, Gần đây, Mục ưa thích và Spotlight.
 - Có thể gõ nhiều từ theo bất kỳ thứ tự nào (`proj 2026`). Dùng `/` để chỉ thư mục cha (`doc/rep`). Chữ viết tắt cũng khớp (`dcm` tìm ra Documents).
 - Kết quả được sắp xếp: mục ưa thích (♥) → thư mục có bí danh → dùng nhiều nhất → còn lại.
-- ↑ ↓ chọn kết quả. Return nhảy đến đó. ⌥Return mở trong Finder. ⌘1–⌘9 chọn thẳng một kết quả.
-- Tab hoặc → xem bên trong thư mục đang chọn; gõ tiếp để lọc thư mục con. ← hoặc Delete (khi ô trống) lùi lại một cấp.
+- ↑ ↓ chọn kết quả. Return (hoặc bấm đúp) nhảy đến đó. ⌥Return mở trong Finder. ⌘1–⌘9 chọn thẳng một kết quả.
+- Tab hoặc → xem bên trong thư mục đang chọn; gõ tiếp để lọc thư mục con. Hàng đầu tiên, Thư mục này, nhảy đến thư mục bạn đang ở. ←, Delete (khi ô trống) hoặc ⇧Tab lùi lại một cấp.
 - ⌘C sao chép đường dẫn của thư mục đang chọn. ⌘E sửa bí danh của nó.
-- Bấm chuột phải vào kết quả để sửa hoặc xóa bí danh, thêm vào hoặc xóa khỏi Mục ưa thích, sao chép đường dẫn hoặc hiển thị trong Finder.
+- Bấm chuột phải vào kết quả để sửa hoặc xóa bí danh, thêm vào hoặc xóa khỏi Mục ưa thích, sao chép đường dẫn hoặc mở trong Finder.
 - Bấm ra ngoài cửa sổ hoặc nhấn Esc để đóng. Kéo các cạnh để đổi kích thước; kích thước và vị trí sẽ được ghi nhớ.
 
 ## Bí danh
-- Đặt cho bất kỳ thư mục nào một hoặc nhiều tên ngắn (ví dụ `wk` cho thư mục công việc). Gõ bí danh trong Tìm thư mục và thư mục đó sẽ hiện đầu tiên.
+- Đặt cho bất kỳ thư mục nào một hoặc nhiều tên ngắn (ví dụ `wk` cho thư mục công việc). Gõ bí danh trong Tìm thư mục và thư mục đó sẽ hiện gần đầu danh sách (chỉ có mục ưa thích đứng trước).
 - Sửa bí danh bằng ⌘E trong Tìm thư mục, hoặc trong Cài đặt → Bí danh. Ngăn cách nhiều bí danh bằng dấu phẩy.
 
 ## Nhảy đến cửa sổ Finder
 - Đặt phím tắt thứ hai trong Cài đặt → Chung. Phím này đưa hộp thoại phía trước thẳng đến cửa sổ Finder phía trước nhất, không cần menu.
-- Tùy chọn: bật "Bấm vào cửa sổ Finder để đưa hộp thoại đến đó" rồi chỉ cần bấm vào bất kỳ cửa sổ Finder nào khi hộp thoại đang mở.
+- Tùy chọn: bật "Bấm vào cửa sổ Finder để đưa hộp thoại đến đó" (Cài đặt → Nâng cao) rồi chỉ cần bấm vào bất kỳ cửa sổ Finder nào khi hộp thoại đang mở.
 
 ## Nút trên thanh công cụ Finder
 - Thêm nút từ trợ lý thiết lập hoặc trong Cài đặt → Chung. Finder sẽ khởi động lại một lần để hiện nút.
 - Bấm nút trong bất kỳ cửa sổ Finder nào để thêm thư mục hiện tại vào Mục ưa thích, sao chép đường dẫn, hoặc đi đến thư mục gần đây hay ưa thích (ở đây cũng dùng được 1–9).
 
 ## Biểu tượng trên thanh menu
-- Liệt kê các thư mục của bạn, và mở Tìm thư mục, Cài đặt, Quyền, Chẩn đoán, Hướng dẫn sử dụng, Báo lỗi, Kiểm tra bản cập nhật, Giới thiệu, Lịch sử phiên bản và Thoát.
+- Liệt kê các thư mục của bạn, và mở Tìm thư mục, Cài đặt (⌘,), Chẩn đoán, Quyền, Hướng dẫn sử dụng, Báo lỗi, Kiểm tra bản cập nhật, Giới thiệu, Lịch sử phiên bản và Thoát.
+- Bật hoặc tắt thanh bên, hoặc chỉ ẩn nó trong ứng dụng đang ở phía trước (Ẩn thanh bên trong “…”).
 - Thả thư mục lên biểu tượng để thêm vào Mục ưa thích.
+- Mở Hopsheet lần nữa khi nó đang chạy (ví dụ từ thư mục Ứng dụng) sẽ mở Cài đặt.
 
 ## Cài đặt
-- **Chung**: phím tắt (bấm vào, rồi nhấn tổ hợp phím mới; Esc để hủy, Delete để tắt), ngôn ngữ, mở khi đăng nhập, nút trên thanh công cụ Finder, kiểm tra bản cập nhật.
-- **Thanh bên**: hiện hoặc ẩn thanh bên, vị trí (trái hoặc phải), độ rộng, các phần được hiện, số thư mục gần đây được hiện, các ứng dụng ẩn thanh bên, thư mục bắt đầu cho từng ứng dụng.
+- **Chung**: phím tắt (bấm vào, rồi nhấn tổ hợp phím mới; Esc để hủy, Delete để tắt, Đặt lại để trở về mặc định), ngôn ngữ (Mở lại ngay để áp dụng ở mọi nơi), mở khi đăng nhập, nút trên thanh công cụ Finder, kiểm tra bản cập nhật.
+- **Thanh bên**: hiện hoặc ẩn thanh bên, vị trí (tự động, phải hoặc trái), độ rộng, các phần được hiện, số thư mục gần đây được hiện, có bao gồm thư mục gần đây của Finder hay không, các ứng dụng ẩn thanh bên.
 - **Mục ưa thích**: thêm, đổi tên, sắp xếp lại và xóa mục ưa thích; kéo thư mục từ Finder vào; xuất và nhập (kèm bí danh) để chuyển sang máy Mac khác.
 - **Bí danh**: thêm, sửa và xóa bí danh thư mục.
-- **Nâng cao**: tốc độ nhảy (chọn Chậm nếu đôi khi hộp thoại không nhảy), bấm vào cửa sổ Finder để nhảy, ghi nhớ thư mục bạn lưu vào, khôi phục bộ nhớ tạm sau khi nhảy, xóa lịch sử gần đây, hiện lại các thư mục gần đây đã xóa, đặt lại mọi cài đặt, gỡ cài đặt Hopsheet.
+- **Nâng cao**: tốc độ nhảy (chọn Chậm nếu đôi khi hộp thoại không nhảy), bấm vào cửa sổ Finder để nhảy, thêm thư mục bạn lưu vào hoặc mở tệp từ đó vào Gần đây, khôi phục bộ nhớ tạm sau khi nhảy, thư mục bắt đầu cho từng ứng dụng, xóa lịch sử gần đây, hiện lại các thư mục gần đây đã xóa, đặt lại mọi cài đặt (mục ưa thích được giữ lại), gỡ cài đặt Hopsheet.
 
 ## Thư mục bắt đầu
-- Cho hộp thoại của một ứng dụng luôn mở ở thư mục bạn chọn, chẳng hạn thư mục tải về của Safari. Bấm chuột phải vào một thư mục trên thanh bên khi hộp thoại của ứng dụng đó đang mở. Quản lý trong Cài đặt → Thanh bên.
+- Cho hộp thoại của một ứng dụng luôn mở ở thư mục bạn chọn, chẳng hạn thư mục tải về của Safari. Bấm chuột phải vào một thư mục trên thanh bên khi hộp thoại của ứng dụng đó đang mở và chọn Luôn bắt đầu ở đây trong “Ứng dụng”. Quản lý trong Cài đặt → Nâng cao.
 
 ## Quyền
 - **Trợ năng** (bắt buộc): để nhận ra hộp thoại Mở/Lưu và gõ đường dẫn thư mục vào đó.
@@ -62,10 +64,11 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - Biểu tượng trên thanh menu → Quyền… mở lại trợ lý thiết lập bất cứ lúc nào.
 
 ## Cập nhật
-- Kiểm tra bản cập nhật… tìm phiên bản mới trên GitHub. Hopsheet cũng có thể tự kiểm tra mỗi ngày một lần (Cài đặt → Chung). Bản cập nhật được tải về, kiểm tra chữ ký, thay thế ứng dụng rồi mở lại.
+- Kiểm tra bản cập nhật… tìm phiên bản mới trên GitHub. Hopsheet cũng có thể tự kiểm tra, tối đa mỗi ngày một lần (Cài đặt → Chung). Bản cập nhật được tải về, kiểm tra chữ ký, thay thế ứng dụng rồi mở lại.
 - Lịch sử phiên bản liệt kê các thay đổi của mọi phiên bản.
 
 ## Sự cố
-- Mở một hộp thoại Lưu, rồi chọn biểu tượng trên thanh menu → Chẩn đoán… → Sao chép, và dán vào báo cáo lỗi (biểu tượng trên thanh menu → Báo lỗi…).
+- Mở một hộp thoại Lưu, rồi chọn biểu tượng trên thanh menu → Chẩn đoán… → Sao chép và báo lỗi…, và dán vào báo cáo lỗi.
 - Hoạt động với mọi phương thức nhập hay bố cục bàn phím, kể cả Chú âm, tiếng Nhật, tiếng Nga và tiếng Ả Rập.
-- Gỡ cài đặt: Cài đặt → Nâng cao → Gỡ cài đặt Hopsheet… sẽ xóa nút trên thanh công cụ, mục đăng nhập và các tệp hỗ trợ, rồi chuyển Hopsheet vào Thùng rác.
+- Nếu cửa sổ Finder không hiện ra, menu sẽ có Mở cài đặt Tự động hóa…
+- Gỡ cài đặt: Cài đặt → Nâng cao → Gỡ cài đặt Hopsheet… sẽ xóa nút trên thanh công cụ, mục đăng nhập, các tệp hỗ trợ và các mục quyền của Hopsheet (và nếu bạn đánh dấu ô, cả cài đặt và mục ưa thích của bạn), rồi chuyển Hopsheet vào Thùng rác.

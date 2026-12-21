@@ -180,7 +180,6 @@
 "Downloading Hopsheet %@…" = "กำลังดาวน์โหลด Hopsheet %@…";
 "Installing…" = "กำลังติดตั้ง…";
 "Hopsheet is now version %@" = "Hopsheet อัปเดตเป็นเวอร์ชัน %@ แล้ว";
-"See what changed in this version on GitHub." = "ดูสิ่งที่เปลี่ยนแปลงในเวอร์ชันนี้บน GitHub";
 "What's New" = "มีอะไรใหม่";
 "OK" = "ตกลง";
 "Search Folders" = "ค้นหาโฟลเดอร์";
@@ -188,7 +187,6 @@
 "Type part of a folder name" = "พิมพ์ส่วนหนึ่งของชื่อโฟลเดอร์";
 "Searching…" = "กำลังค้นหา…";
 "No folders found" = "ไม่พบโฟลเดอร์";
-"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: ไปที่โฟลเดอร์ · ⌥Return: เปิดใน Finder · Esc: ปิด";
 "Aliases" = "ชื่อแทน";
 "Aliases for “%@”" = "ชื่อแทนของ “%@”";
 "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "พิมพ์ชื่อแทนในค้นหาโฟลเดอร์เพื่อหาโฟลเดอร์นี้ คั่นหลายชื่อด้วยจุลภาค เว้นว่างไว้เพื่อลบ";
@@ -201,7 +199,6 @@
 "No aliases yet." = "ยังไม่มีชื่อแทน";
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "ตั้งชื่อแทนสั้นๆ ให้โฟลเดอร์ แล้วพิมพ์ในค้นหาโฟลเดอร์ (กด F ในเมนูปุ่มลัด) โฟลเดอร์นั้นจะขึ้นเป็นอันดับแรก";
 "Open in Finder" = "เปิดใน Finder";
-"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: ไปที่โฟลเดอร์ · ⌥Return: เปิดใน Finder · ⌘E: ชื่อแทน · Esc: ปิด";
 "Clear Aliases" = "ล้างชื่อแทน";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "เคล็ดลับ: เว้นวรรคเพื่อพิมพ์หลายคำ หรือพิมพ์ doc/rep เพื่อค้นหาภายในโฟลเดอร์";
 "Search Folders:" = "ค้นหาโฟลเดอร์:";

@@ -5,12 +5,12 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 ## Bar samping
 - Setiap kali dialog Buka, Simpan, atau Unduh muncul, bar samping tampil di sebelahnya dan ikut bergerak saat dialog dipindahkan.
 - **Jendela Finder**: semua folder yang sedang terbuka di Finder.
-- **Terbaru**: folder yang pernah Anda tuju atau tempat Anda menyimpan, ditambah folder terbaru dari Finder.
+- **Terbaru**: folder yang pernah Anda tuju, tempat Anda menyimpan, atau tempat Anda membuka file, ditambah folder terbaru dari Finder (opsional).
 - **Favorit**: folder yang Anda sematkan sendiri.
 - Klik folder untuk membawa dialog ke sana.
 - Arahkan penunjuk ke **›** di samping folder untuk menelusuri subfoldernya tingkat demi tingkat, lalu klik salah satunya untuk langsung ke sana.
-- Klik kanan folder untuk menambahkannya ke atau menghapusnya dari Favorit, mengganti nama favorit, menghapusnya dari Terbaru, menjadikannya folder awal aplikasi ini, atau menyembunyikan bar samping di aplikasi ini.
-- Seret folder dari Finder ke bar samping untuk menambahkannya ke Favorit.
+- Klik kanan folder untuk menelusuri subfoldernya, menambahkannya ke atau menghapusnya dari Favorit, mengganti nama favorit, menghapusnya dari Terbaru, membuat dialog aplikasi ini selalu dimulai di sana, menampilkannya di Finder, atau menyalin jalurnya.
+- Untuk menambahkan folder ke Favorit dengan menyeret, jatuhkan ke ikon bar menu atau ke daftar di Pengaturan → Favorit.
 
 ## Menu pintasan
 - Tekan pintasan (bawaan ⌃⌥F) untuk menampilkan daftar folder yang sama di dekat penunjuk, di aplikasi apa pun.
@@ -23,37 +23,39 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - Ketik sebagian nama folder. Hopsheet mencari di jendela Finder, Terbaru, Favorit, dan Spotlight.
 - Beberapa kata bisa diketik dalam urutan apa pun (`proj 2026`). Gunakan `/` untuk menyebut folder induk (`doc/rep`). Singkatan juga cocok (`dcm` menemukan Documents).
 - Hasil diurutkan: favorit (♥) → folder beralias → paling sering dipakai → sisanya.
-- ↑ ↓ memilih hasil. Return langsung ke sana. ⌥Return membukanya di Finder. ⌘1–⌘9 memilih hasil secara langsung.
-- Tab atau → melihat isi folder yang dipilih; lanjutkan mengetik untuk menyaring subfoldernya. ← atau Delete (saat kotak kosong) kembali satu tingkat.
+- ↑ ↓ memilih hasil. Return (atau klik dua kali) langsung ke sana. ⌥Return membukanya di Finder. ⌘1–⌘9 memilih hasil secara langsung.
+- Tab atau → melihat isi folder yang dipilih; lanjutkan mengetik untuk menyaring subfoldernya. Baris pertama, Folder ini, membawa Anda ke folder tempat Anda berada. ←, Delete (saat kotak kosong), atau ⇧Tab kembali satu tingkat.
 - ⌘C menyalin jalur folder yang dipilih. ⌘E mengedit aliasnya.
-- Klik kanan hasil untuk mengedit atau menghapus aliasnya, menambahkannya ke atau menghapusnya dari Favorit, menyalin jalurnya, atau menampilkannya di Finder.
+- Klik kanan hasil untuk mengedit atau menghapus aliasnya, menambahkannya ke atau menghapusnya dari Favorit, menyalin jalurnya, atau membukanya di Finder.
 - Klik di luar jendela atau tekan Esc untuk menutupnya. Seret tepinya untuk mengubah ukuran; ukuran dan posisinya akan diingat.
 
 ## Alias
-- Beri folder mana pun satu atau beberapa nama pendek (misalnya `wk` untuk folder kerja Anda). Ketik alias di Cari Folder dan folder itu akan muncul paling atas.
+- Beri folder mana pun satu atau beberapa nama pendek (misalnya `wk` untuk folder kerja Anda). Ketik alias di Cari Folder dan folder itu akan muncul di dekat bagian atas (hanya favorit yang ada di atasnya).
 - Edit alias dengan ⌘E di Cari Folder, atau di Pengaturan → Alias. Pisahkan beberapa alias dengan koma.
 
 ## Lompat ke jendela Finder
 - Atur pintasan kedua di Pengaturan → Umum. Pintasan ini langsung membawa dialog yang di depan ke jendela Finder paling depan, tanpa menu.
-- Opsional: nyalakan "Klik jendela Finder untuk membawa dialog ke sana", lalu cukup klik jendela Finder mana pun saat dialog terbuka.
+- Opsional: nyalakan "Klik jendela Finder untuk membawa dialog ke sana" (Pengaturan → Lanjutan), lalu cukup klik jendela Finder mana pun saat dialog terbuka.
 
 ## Tombol bar alat Finder
 - Tambahkan dari asisten penyiapan atau Pengaturan → Umum. Finder akan dimulai ulang sekali untuk menampilkannya.
 - Klik tombol ini di jendela Finder mana pun untuk menambahkan folder saat ini ke Favorit, menyalin jalurnya, atau membuka folder terbaru atau favorit (1–9 juga berfungsi di sini).
 
 ## Ikon bar menu
-- Menampilkan folder Anda, serta membuka Cari Folder, Pengaturan, Izin, Diagnostik, Panduan Pengguna, Laporkan Bug, Periksa Pembaruan, Tentang, Riwayat Versi, dan Keluar.
+- Menampilkan folder Anda, serta membuka Cari Folder, Pengaturan (⌘,), Diagnostik, Izin, Panduan Pengguna, Laporkan Bug, Periksa Pembaruan, Tentang, Riwayat Versi, dan Keluar.
+- Menyalakan atau mematikan bar samping, atau menyembunyikannya hanya di aplikasi yang sedang di depan (Sembunyikan Bar Samping di “…”).
 - Jatuhkan folder ke ikon untuk menambahkannya ke Favorit.
+- Membuka Hopsheet lagi saat sedang berjalan (misalnya dari folder Aplikasi) akan membuka Pengaturan.
 
 ## Pengaturan
-- **Umum**: pintasan papan ketik (klik, lalu tekan kombinasi baru; Esc membatalkan, Delete mematikannya), bahasa, buka saat masuk, tombol bar alat Finder, pemeriksaan pembaruan.
-- **Bar Samping**: tampilkan atau sembunyikan bar samping, posisi (kiri atau kanan), lebar, bagian yang ditampilkan, jumlah folder terbaru yang ditampilkan, aplikasi tempat bar samping disembunyikan, folder awal per aplikasi.
+- **Umum**: pintasan papan ketik (klik, lalu tekan kombinasi baru; Esc membatalkan, Delete mematikannya, Atur Ulang mengembalikan default), bahasa (Buka Ulang Sekarang menerapkannya di semua tempat), buka saat masuk, tombol bar alat Finder, pemeriksaan pembaruan.
+- **Bar Samping**: tampilkan atau sembunyikan bar samping, posisi (otomatis, kanan, atau kiri), lebar, bagian yang ditampilkan, jumlah folder terbaru yang ditampilkan, sertakan folder terbaru Finder atau tidak, aplikasi tempat bar samping disembunyikan.
 - **Favorit**: tambah, ganti nama, ubah urutan, dan hapus favorit; seret folder dari Finder; ekspor dan impor (termasuk alias) untuk memindahkannya ke Mac lain.
 - **Alias**: tambah, edit, dan hapus alias folder.
-- **Lanjutan**: kecepatan lompat (pilih Lambat jika dialog kadang tidak berpindah), klik jendela Finder untuk lompat, ingat folder tempat Anda menyimpan, pulihkan papan klip setelah lompat, hapus riwayat terbaru, tampilkan lagi folder terbaru yang dihapus, atur ulang semua pengaturan, hapus instalan Hopsheet.
+- **Lanjutan**: kecepatan lompat (pilih Lambat jika dialog kadang tidak berpindah), klik jendela Finder untuk lompat, tambahkan folder tempat Anda menyimpan atau membuka file ke Terbaru, pulihkan papan klip setelah lompat, folder awal per aplikasi, hapus riwayat terbaru, tampilkan lagi folder terbaru yang dihapus, atur ulang semua pengaturan (favorit tetap disimpan), hapus instalan Hopsheet.
 
 ## Folder awal
-- Buat dialog suatu aplikasi selalu terbuka di folder pilihan Anda, misalnya folder unduhan Safari. Klik kanan folder di bar samping saat dialog aplikasi itu terbuka. Kelola di Pengaturan → Bar Samping.
+- Buat dialog suatu aplikasi selalu terbuka di folder pilihan Anda, misalnya folder unduhan Safari. Klik kanan folder di bar samping saat dialog aplikasi itu terbuka, lalu pilih Selalu Mulai di Sini di “Aplikasi”. Kelola di Pengaturan → Lanjutan.
 
 ## Izin
 - **Aksesibilitas** (wajib): untuk melihat dialog Buka/Simpan dan mengetikkan jalur folder ke dalamnya.
@@ -62,10 +64,11 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - Ikon bar menu → Izin… membuka lagi asisten penyiapan kapan saja.
 
 ## Pembaruan
-- Periksa Pembaruan… mencari versi baru di GitHub. Hopsheet juga bisa memeriksa sekali sehari (Pengaturan → Umum). Pembaruan diunduh, tanda tangannya diperiksa, aplikasi diganti, lalu dibuka ulang.
+- Periksa Pembaruan… mencari versi baru di GitHub. Hopsheet juga bisa memeriksa sendiri, paling banyak sekali sehari (Pengaturan → Umum). Pembaruan diunduh, tanda tangannya diperiksa, aplikasi diganti, lalu dibuka ulang.
 - Riwayat Versi menampilkan perubahan di setiap versi.
 
 ## Masalah
-- Buka dialog Simpan, lalu ikon bar menu → Diagnostik… → Salin, dan tempelkan ke laporan bug (ikon bar menu → Laporkan Bug…).
+- Buka dialog Simpan, lalu ikon bar menu → Diagnostik… → Salin dan Laporkan Bug…, dan tempelkan ke laporan bug.
 - Berfungsi dengan metode input atau tata letak papan ketik apa pun, termasuk Zhuyin, Jepang, Rusia, dan Arab.
-- Hapus instalan: Pengaturan → Lanjutan → Hapus Instalan Hopsheet… menghapus tombol bar alat, item masuk, dan file pembantu, lalu memindahkan Hopsheet ke Tong Sampah.
+- Jika jendela Finder tidak muncul, menu akan menawarkan Buka Pengaturan Otomatisasi…
+- Hapus instalan: Pengaturan → Lanjutan → Hapus Instalan Hopsheet… menghapus tombol bar alat, item masuk, file pembantu, dan entri izin Hopsheet (serta pengaturan dan favorit Anda jika kotaknya dicentang), lalu memindahkan Hopsheet ke Tong Sampah.

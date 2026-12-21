@@ -91,10 +91,17 @@ enum Keys {
     }
 
     /// 同上，但找不到就回傳 nil
-    static func findCode(for character: Character, command: Bool = false) -> Int? {
+    /// 不算數字鍵盤（numpad）：法文 AZERTY、捷克文等配置上排數字鍵不按 Shift 打不出數字，
+    /// 只有數字鍵盤打得出「1」，但筆電沒有數字鍵盤
+    static func findCode(for character: Character, command: Bool = false, table given: [UInt16: String]? = nil) -> Int? {
         let wanted = String(character).lowercased()
-        let table = layoutTable(command: command)
-        return table.filter({ $0.value.lowercased() == wanted }).keys.min().map(Int.init)
+        let table = given ?? layoutTable(command: command)
+        return table.filter({ $0.value.lowercased() == wanted && !isKeypad(Int($0.key)) }).keys.min().map(Int.init)
+    }
+
+    /// 數字鍵盤上的按鍵（0–9、小數點、運算符號、Enter、Clear）
+    static func isKeypad(_ code: Int) -> Bool {
+        [65, 67, 69, 71, 75, 76, 78, 81, 82, 83, 84, 85, 86, 87, 88, 89, 91, 92].contains(code)
     }
 
     /// 每個按鍵在目前配置下打出什麼字

@@ -24,14 +24,14 @@
 "Favorites are kept." = "Mananatili ang mga paborito.";
 "Finder Windows" = "Mga Window ng Finder";
 "Finder windows: %@, error: %@" = "Mga window ng Finder: %@, error: %@";
-"Hopsheet Diagnostics" = "Hopsheet Diagnostics";
+"Hopsheet Diagnostics" = "Diagnostics ng Hopsheet";
 "Hopsheet Settings" = "Mga Setting ng Hopsheet";
 "Hopsheet version: %@" = "Bersyon ng Hopsheet: %@";
 "Frontmost windows (front to back):" = "Mga window sa pinakaharap (mula harap pabalik):";
 "General" = "Pangkalahatan";
 "Include Finder's recent folders" = "Isama ang mga kamakailang folder ng Finder";
 "Jump speed:" = "Bilis ng pag-jump:";
-"Keyboard shortcut:" = "Keyboard shortcut:";
+"Keyboard shortcut:" = "Shortcut sa keyboard:";
 "Language:" = "Wika:";
 "Launch at login" = "Ilunsad sa pag-login";
 "Left" = "Kaliwa";
@@ -121,7 +121,7 @@
 "Permissions…" = "Mga Pahintulot…";
 "Added to Favorites" = "Naidagdag sa Mga Paborito";
 "Tip: drag folders from Finder into this list to add them." = "Tip: i-drag ang mga folder mula sa Finder papunta sa listahang ito para idagdag.";
-"Finder toolbar:" = "Finder toolbar:";
+"Finder toolbar:" = "Toolbar ng Finder:";
 "The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Nasa Finder toolbar na ang button. I-click ito para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder.";
 "Adds a Hopsheet button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Nagdadagdag ng Hopsheet button sa toolbar ng Finder. I-click ito para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder.";
 "Add to Finder Toolbar" = "Idagdag sa Finder Toolbar";
@@ -132,7 +132,7 @@
 "Hold ⌘ and drag “Hopsheet” from that Finder window into the Finder toolbar." = "Pindutin nang matagal ang ⌘ at i-drag ang “Hopsheet” mula sa Finder window na iyon papunta sa Finder toolbar.";
 "Lets Hopsheet see Open/Save dialogs and fill in the folder path. Hopsheet can't work without it." = "Hinahayaan ang Hopsheet na makita ang mga Open/Save dialog at ilagay ang path ng folder. Hindi gagana ang Hopsheet kung wala ito.";
 "Lets Hopsheet read which folders your Finder windows show. Needed for the Finder windows in the sidebar, clicking a Finder window to jump, and the Finder toolbar button." = "Hinahayaan ang Hopsheet na mabasa kung aling mga folder ang ipinapakita ng iyong mga Finder window. Kailangan para sa mga Finder window sa sidebar, pag-click sa Finder window para tumalon, at sa Finder toolbar button.";
-"Finder Toolbar Button" = "Finder Toolbar Button";
+"Finder Toolbar Button" = "Button sa Toolbar ng Finder";
 "Adds a Hopsheet button to Finder's toolbar: add the current folder to Favorites, copy its path, or go to a recent or favorite folder. Finder restarts once to show it; your Finder windows reopen. Wait until any Finder copy has finished." = "Nagdadagdag ng Hopsheet button sa toolbar ng Finder: idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path, o pumunta sa kamakailan o paboritong folder. Magre-restart nang isang beses ang Finder para ipakita ito; magbubukas ulit ang mga Finder window. Hintaying matapos ang anumang pagkopya sa Finder.";
 "Added" = "Naidagdag";
 "Not added" = "Hindi pa naidagdag";
@@ -180,7 +180,6 @@
 "Downloading Hopsheet %@…" = "Dina-download ang Hopsheet %@…";
 "Installing…" = "Ini-install…";
 "Hopsheet is now version %@" = "Nasa bersyon %@ na ang Hopsheet";
-"See what changed in this version on GitHub." = "Tingnan sa GitHub kung ano ang nagbago sa bersyong ito.";
 "What's New" = "Ano ang Bago";
 "OK" = "OK";
 "Search Folders" = "Maghanap ng Folder";
@@ -188,7 +187,6 @@
 "Type part of a folder name" = "I-type ang bahagi ng pangalan ng folder";
 "Searching…" = "Naghahanap…";
 "No folders found" = "Walang nakitang folder";
-"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: pumunta · ⌥Return: buksan sa Finder · Esc: isara";
 "Aliases" = "Mga Alias";
 "Aliases for “%@”" = "Mga alias para sa “%@”";
 "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Mag-type ng alias para makita ang folder na ito sa Maghanap ng Folder. Paghiwalayin ng kuwit ang marami. Iwanang blangko para alisin.";
@@ -201,7 +199,6 @@
 "No aliases yet." = "Wala pang alias.";
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Bigyan ng maikling alias ang mga folder, at i-type ito sa Maghanap ng Folder (pindutin ang F sa shortcut menu) para mauna ang mga ito.";
 "Open in Finder" = "Buksan sa Finder";
-"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: pumunta · ⌥Return: buksan sa Finder · ⌘E: mga alias · Esc: isara";
 "Clear Aliases" = "I-clear ang mga Alias";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Tip: paghiwalayin ng espasyo ang mga salita, o i-type ang doc/rep para maghanap sa loob ng folder.";
 "Search Folders:" = "Maghanap ng Folder:";

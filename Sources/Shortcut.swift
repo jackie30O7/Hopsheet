@@ -16,6 +16,8 @@ struct Shortcut: Equatable {
 
     /// 實際要註冊的按鍵：依目前的鍵盤配置找同一個字，找不到才用錄製時的位置
     @MainActor var currentKeyCode: Int {
+        // 錄在數字鍵盤上的就留在數字鍵盤，不要搬到上排數字
+        if Keys.isKeypad(keyCode) { return keyCode }
         if let first = effectiveCharacter?.first, let code = Keys.findCode(for: first) { return code }
         return keyCode
     }

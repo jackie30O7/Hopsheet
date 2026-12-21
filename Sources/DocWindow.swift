@@ -110,6 +110,14 @@ enum DocWindow {
         return out
     }
 
+    /// 連結網址：相對路徑（例如 docs/manual/README.md）指向 GitHub 上的檔案
+    nonisolated static func link(_ target: String) -> URL? {
+        if let url = URL(string: target), url.scheme != nil { return url }
+        guard !target.isEmpty, !target.hasPrefix("#") else { return nil }
+        let path = target.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? target
+        return URL(string: "https://github.com/\(Updater.repository)/blob/main/\(path)")
+    }
+
     /// 一行文字加上換行；處理粗體、程式碼和連結
     private static func inline(_ text: String, font: NSFont, style: NSParagraphStyle) -> NSAttributedString {
         let result = NSMutableAttributedString()
@@ -136,7 +144,7 @@ enum DocWindow {
                 let label = rest[rest.index(after: rest.startIndex)..<close]
                 let target = rest[rest.index(close, offsetBy: 2)..<paren]
                 var a = attributes
-                if let url = URL(string: String(target)), url.scheme != nil { a[.link] = url }
+                if let url = link(String(target)) { a[.link] = url }
                 result.append(NSAttributedString(string: String(label), attributes: a))
                 rest = rest[rest.index(after: paren)...]
                 continue

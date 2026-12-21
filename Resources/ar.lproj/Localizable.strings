@@ -180,7 +180,6 @@
 "Downloading Hopsheet %@…" = "جارٍ تنزيل Hopsheet %@…";
 "Installing…" = "جارٍ التثبيت…";
 "Hopsheet is now version %@" = "أصبح Hopsheet الآن بالإصدار %@";
-"See what changed in this version on GitHub." = "اطّلع على GitHub على ما تغيّر في هذا الإصدار.";
 "What's New" = "ما الجديد";
 "OK" = "حسنًا";
 "Search Folders" = "البحث عن مجلدات";
@@ -188,7 +187,6 @@
 "Type part of a folder name" = "اكتب جزءًا من اسم المجلد";
 "Searching…" = "جارٍ البحث…";
 "No folders found" = "لم يُعثر على مجلدات";
-"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: انتقال · ⌥Return: فتح في Finder · Esc: إغلاق";
 "Aliases" = "الأسماء المستعارة";
 "Aliases for “%@”" = "الأسماء المستعارة لـ “%@”";
 "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "اكتب اسمًا مستعارًا في البحث عن مجلدات للعثور على هذا المجلد. افصل بين عدة أسماء بفواصل. اتركه فارغًا للحذف.";
@@ -201,7 +199,6 @@
 "No aliases yet." = "لا توجد أسماء مستعارة بعد.";
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "أعطِ المجلدات أسماء مستعارة قصيرة، وعند كتابتها في البحث عن مجلدات (اضغط F في قائمة الاختصار) يظهر المجلد أولًا.";
 "Open in Finder" = "فتح في Finder";
-"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: انتقال · ⌥Return: فتح في Finder · ⌘E: الأسماء المستعارة · Esc: إغلاق";
 "Clear Aliases" = "مسح الأسماء المستعارة";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "تلميح: افصل الكلمات بمسافات، أو اكتب doc/rep للبحث داخل مجلد.";
 "Search Folders:" = "البحث عن مجلدات:";

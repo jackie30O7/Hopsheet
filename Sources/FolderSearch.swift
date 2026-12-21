@@ -107,7 +107,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         update(spotlight: [])
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self, event.window === self.panel, self.panel.attachedSheet == nil,
-                  event.modifierFlags.intersection(.deviceIndependentFlagsMask) == .command,
+                  // 只看 ⌘⌥⌃⇧：Caps Lock 開著時也要能用
+                  event.modifierFlags.intersection([.command, .option, .control, .shift]) == .command,
                   // 用按鍵在英文字母配置上的字判斷：注音、倉頡等輸入法開著時，charactersIgnoringModifiers 會是「ㄏ」這類字
                   let key = Keys.character(for: Int(event.keyCode), command: true) ?? event.charactersIgnoringModifiers?.lowercased()
             else { return event }

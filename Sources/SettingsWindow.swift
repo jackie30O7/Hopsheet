@@ -5,6 +5,7 @@ import Cocoa
 
 /// 讓按鈕、選單等控制項可以直接用閉包處理事件
 final class ControlAction: NSObject {
+    nonisolated(unsafe) static var key: UInt8 = 0
     private let handler: (NSControl) -> Void
 
     init(_ handler: @escaping (NSControl) -> Void) {
@@ -74,7 +75,6 @@ final class SettingsWindowController: NSObject {
     private var window: NSWindow?
     private var tabView: NSTabView?
     private var selectedTab = 0
-    private var actions: [ControlAction] = []
     private var favoritesList: NSStackView?
     private var hiddenAppsList: NSStackView?
     private var startFoldersList: NSStackView?
@@ -106,7 +106,6 @@ final class SettingsWindowController: NSObject {
     // MARK: - 建立視窗
 
     private func build(origin: NSPoint?) {
-        actions.removeAll()
         let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: windowWidth, height: windowHeight),
                               styleMask: [.titled, .closable],
                               backing: .buffered, defer: false)
@@ -753,6 +752,7 @@ final class SettingsWindowController: NSObject {
 
         let clear = button(L("Clear Recent History")) {
             Store.history = []
+            Store.useCounts = [:]   // 搜尋資料夾的「常用」排序也一起清掉
             Store.changed()
         }
         let unhide = button(L("Show Removed Recent Folders Again")) {
@@ -816,7 +816,8 @@ final class SettingsWindowController: NSObject {
 
     private func bind(_ control: NSControl, _ handler: @escaping (NSControl) -> Void) {
         let action = ControlAction(handler)
-        actions.append(action)
+        // 讓動作跟著按鈕一起存在：清單重建、舊按鈕消失時它也會被釋放，不會越積越多
+        objc_setAssociatedObject(control, &ControlAction.key, action, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)
         control.target = action
         control.action = #selector(ControlAction.run(_:))
     }

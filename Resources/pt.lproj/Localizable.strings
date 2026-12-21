@@ -180,7 +180,6 @@
 "Downloading Hopsheet %@…" = "A descarregar o Hopsheet %@…";
 "Installing…" = "A instalar…";
 "Hopsheet is now version %@" = "O Hopsheet está agora na versão %@";
-"See what changed in this version on GitHub." = "Veja no GitHub o que mudou nesta versão.";
 "What's New" = "Novidades";
 "OK" = "OK";
 "Search Folders" = "Procurar pastas";
@@ -188,7 +187,6 @@
 "Type part of a folder name" = "Escreva parte do nome de uma pasta";
 "Searching…" = "A procurar…";
 "No folders found" = "Nenhuma pasta encontrada";
-"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: ir · ⌥Return: abrir no Finder · Esc: fechar";
 "Aliases" = "Alcunhas";
 "Aliases for “%@”" = "Alcunhas de “%@”";
 "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Escreva uma alcunha em Procurar pastas para encontrar esta pasta. Separe várias com vírgulas. Deixe vazio para remover.";
@@ -201,7 +199,6 @@
 "No aliases yet." = "Ainda não há alcunhas.";
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Dê alcunhas curtas às pastas: ao escrevê-las em Procurar pastas (F no menu do atalho), a pasta aparece em primeiro lugar.";
 "Open in Finder" = "Abrir no Finder";
-"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: ir · ⌥Return: abrir no Finder · ⌘E: alcunhas · Esc: fechar";
 "Clear Aliases" = "Limpar alcunhas";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Dica: separe as palavras com espaços ou escreva doc/rep para procurar dentro de uma pasta.";
 "Search Folders:" = "Procurar pastas:";

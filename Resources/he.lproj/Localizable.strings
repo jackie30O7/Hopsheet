@@ -180,7 +180,6 @@
 "Downloading Hopsheet %@…" = "מוריד את Hopsheet %@…";
 "Installing…" = "מתקין…";
 "Hopsheet is now version %@" = "Hopsheet עודכן לגרסה %@";
-"See what changed in this version on GitHub." = "אפשר לראות ב־GitHub מה השתנה בגרסה הזו.";
 "What's New" = "מה חדש";
 "OK" = "אישור";
 "Search Folders" = "חיפוש תיקיות";
@@ -188,7 +187,6 @@
 "Type part of a folder name" = "יש להקליד חלק משם התיקייה";
 "Searching…" = "מחפש…";
 "No folders found" = "לא נמצאו תיקיות";
-"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: מעבר · ⌥Return: פתיחה ב־Finder · Esc: סגירה";
 "Aliases" = "כינויים";
 "Aliases for “%@”" = "כינויים עבור “%@”";
 "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "הקלדת כינוי בחיפוש תיקיות תמצא את התיקייה הזו. אפשר להפריד כמה כינויים בפסיקים. השארת השדה ריק תמחק אותם.";
@@ -201,7 +199,6 @@
 "No aliases yet." = "אין עדיין כינויים.";
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "אפשר לתת לתיקיות כינויים קצרים. הקלדת כינוי בחיפוש תיקיות (F בתפריט קיצור המקשים) תציג את התיקייה ראשונה.";
 "Open in Finder" = "פתיחה ב־Finder";
-"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: מעבר · ⌥Return: פתיחה ב־Finder · ⌘E: כינויים · Esc: סגירה";
 "Clear Aliases" = "ניקוי כינויים";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "טיפ: אפשר להפריד מילים ברווחים, או להקליד doc/rep כדי לחפש בתוך תיקייה.";
 "Search Folders:" = "חיפוש תיקיות:";

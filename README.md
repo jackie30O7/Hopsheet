@@ -12,11 +12,11 @@
 
 ## Features
 
-- **Search Folders** — type part of a folder name to find it in Finder windows, Recent, Favorites or anywhere Spotlight knows about, then press Return to jump there (press F in the shortcut menu). Give folders **aliases** (⌘E in the search window, or Settings → Aliases) and typing an alias finds that folder first.
+- **Search Folders** — type part of a folder name to find it in Finder windows, Recent, Favorites or anywhere Spotlight knows about, then press Return to jump there (press F in the shortcut menu). Give folders **aliases** (⌘E in the search window, or Settings → Aliases) and typing an alias lists that folder near the top (right after favorites).
 - **Sidebar that follows the dialog** — appears beside any Open/Save/Download dialog and moves with it.
   - **Finder Windows** — every folder open in Finder
-  - **Recent** — folders you jumped to or saved into, plus Finder's recent folders
-  - **Favorites** — folders you pin yourself (drag them in, rename them, reorder them)
+  - **Recent** — folders you jumped to, saved to or opened from, plus Finder's recent folders
+  - **Favorites** — folders you pin yourself (drop folders on the menu bar icon or the Favorites list in Settings; rename and reorder them)
 - **Browse subfolders** by pointing at the **›** next to a folder.
 - **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the pointer; 1–9 pick a folder, ⌥ opens it in Finder instead.
 - **Start folder per app** — e.g. always start Safari's downloads in one folder.
@@ -24,7 +24,7 @@
 - **Finder toolbar button** — add the current folder to Favorites, copy its path, or jump to a recent or favorite folder.
 - **Works with Firefox and Thunderbird** dialogs too.
 - **Setup window** on first launch that walks through each permission.
-- **Updates from GitHub Releases** — Check for Updates… in the menu, or a daily automatic check.
+- **Updates from GitHub Releases** — Check for Updates… in the menu, or an automatic check at most once a day.
 - **20 languages**, with right-to-left layout for Arabic, Hebrew and Persian.
 - **User Guide and Version History** in the menu bar menu: every feature explained in your language ([read it online](docs/manual/README.md)), and what changed in each version.
 - Plain Swift, no dependencies.
@@ -69,7 +69,7 @@ If you build Hopsheet yourself, macOS treats every new build as a new app unless
 ## Privacy
 
 - Hopsheet keeps its settings, favorites and history on your Mac.
-- The only network request is the update check: it asks `api.github.com` for the latest Hopsheet release (once a day if automatic checking is on, or when you click **Check Now**). Nothing about you or your files is sent. Turn it off in **Settings… → General → Updates**.
+- The only network requests are for updates: Hopsheet asks `api.github.com` for the latest Hopsheet release (at most once a day if automatic checking is on, or when you click **Check Now**), and only if you click **Install and Relaunch** does it download the new version from `github.com`. Nothing about you or your files is sent. Turn automatic checks off in **Settings… → General → Updates**.
 - Logs never contain folder paths.
 
 ## Reporting bugs

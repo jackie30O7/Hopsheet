@@ -149,7 +149,7 @@ check("隱藏資料夾不列出", FolderSearchController.isNoise("/Users/a/.cach
 check("App 裡面不列出", FolderSearchController.isNoise("/Applications/Safari.app/Contents"))
 check("資源庫不列出", FolderSearchController.isNoise(NSHomeDirectory() + "/Library/Caches"))
 check("一般資料夾會列出", !FolderSearchController.isNoise(NSHomeDirectory() + "/Documents/Work"))
-check("雲端硬碟資料夾會列出", !FolderSearchController.isNoise(NSHomeDirectory() + "/Library/CloudStorage/ProtonDrive/Work"))
+check("雲端硬碟資料夾會列出", !FolderSearchController.isNoise(NSHomeDirectory() + "/Library/CloudStorage/Example-Drive/Work"))
 check("iCloud 雲碟資料夾會列出", !FolderSearchController.isNoise(NSHomeDirectory() + "/Library/Mobile Documents/com~apple~CloudDocs/Work"))
 check("Go 套件快取不列出", FolderSearchController.isNoise(NSHomeDirectory() + "/go/pkg/mod/github.com/x"))
 check("node_modules 不列出", FolderSearchController.isNoise(NSHomeDirectory() + "/Code/app/node_modules/react"))
@@ -249,13 +249,27 @@ do {
     let langs = (try? FileManager.default.contentsOfDirectory(atPath: "Resources")) ?? []
     let count = { (lang: String) -> Int in
         ((try? String(contentsOfFile: "Resources/\(lang)/Help.md", encoding: .utf8)) ?? "")
-            .components(separatedBy: "\n").filter { $0.hasPrefix("## ") }.count
+            .components(separatedBy: "\n").filter { $0.hasPrefix("## ") || $0.hasPrefix("- ") }.count
     }
     let expected = count("en.lproj")
     let wrong = langs.filter { $0.hasSuffix(".lproj") && count($0) != expected }
-    check("使用說明：20 種語言都有且段落數相同（不符：\(wrong.joined(separator: ", "))）", expected > 10 && wrong.isEmpty && langs.count == 20)
+    check("使用說明：20 種語言都有且段落、項目數相同（不符：\(wrong.joined(separator: ", "))）", expected > 10 && wrong.isEmpty && langs.count == 20)
     let rendered = MainActor.assumeIsolated { DocWindow.render("# T\n## S\n- **b** `c` [l](https://x.y)").string }
     check("使用說明：標記會被拿掉", rendered == "T\nS\n•\tb c l\n")
+}
+
+check("說明連結：相對路徑指向 GitHub", DocWindow.link("docs/manual/README.md")?.absoluteString == "https://github.com/jackie30O7/Hopsheet/blob/main/docs/manual/README.md")
+check("說明連結：完整網址不變、#錨點不當連結", DocWindow.link("https://a.b/c")?.absoluteString == "https://a.b/c" && DocWindow.link("#x") == nil)
+
+// 法文 AZERTY：上排數字鍵不按 Shift 打出 &é"…，只有數字鍵盤打得出 1。不能把「1」對到數字鍵盤
+MainActor.assumeIsolated {
+    let azerty: [UInt16: String] = [18: "&", 19: "é", 83: "1", 84: "2", 3: "f"]
+    check("AZERTY：上排打不出 1 時不選數字鍵盤", Keys.findCode(for: "1", table: azerty) == nil)
+    check("AZERTY：一般字母照樣找得到", Keys.findCode(for: "f", table: azerty) == 3)
+    check("美式：上排 1 優先於數字鍵盤", Keys.findCode(for: "1", table: [18: "1", 83: "1"]) == 18)
+    check("數字鍵盤按鍵判斷", Keys.isKeypad(83) && Keys.isKeypad(92) && !Keys.isKeypad(18) && !Keys.isKeypad(25))
+    let numpad = Shortcut(keyCode: 83, modifiers: controlKey | optionKey, character: "1")
+    check("錄在數字鍵盤上的快捷鍵留在數字鍵盤", numpad.currentKeyCode == 83)
 }
 
 // 資料夾別名

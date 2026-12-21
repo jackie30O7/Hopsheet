@@ -180,7 +180,6 @@
 "Downloading Hopsheet %@…" = "Hopsheet %@ indiriliyor…";
 "Installing…" = "Yükleniyor…";
 "Hopsheet is now version %@" = "Hopsheet artık %@ sürümünde";
-"See what changed in this version on GitHub." = "Bu sürümde nelerin değiştiğini GitHub’da görün.";
 "What's New" = "Yenilikler";
 "OK" = "Tamam";
 "Search Folders" = "Klasör Ara";
@@ -188,7 +187,6 @@
 "Type part of a folder name" = "Klasör adının bir kısmını yazın";
 "Searching…" = "Aranıyor…";
 "No folders found" = "Klasör bulunamadı";
-"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: git · ⌥Return: Finder’da aç · Esc: kapat";
 "Aliases" = "Takma Adlar";
 "Aliases for “%@”" = "“%@” için takma adlar";
 "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Bu klasörü bulmak için Klasör Ara’da bir takma ad yazın. Birden fazlasını virgülle ayırın. Silmek için boş bırakın.";
@@ -201,7 +199,6 @@
 "No aliases yet." = "Henüz takma ad yok.";
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Klasörlere kısa takma adlar verin; Klasör Ara’da (kısayol menüsünde F) yazdığınızda klasör en üstte görünür.";
 "Open in Finder" = "Finder’da Aç";
-"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: git · ⌥Return: Finder’da aç · ⌘E: takma adlar · Esc: kapat";
 "Clear Aliases" = "Takma Adları Temizle";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "İpucu: kelimeleri boşlukla ayırın veya bir klasörün içinde aramak için doc/rep yazın.";
 "Search Folders:" = "Klasör Ara:";

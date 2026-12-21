@@ -70,6 +70,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         editItem.submenu = edit
         main.addItem(editItem)
+        // ⌘W 關閉設定、使用說明、版本更新紀錄等視窗
+        let windowItem = NSMenuItem()
+        let window = NSMenu(title: "Window")
+        window.addItem(NSMenuItem(title: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w"))
+        windowItem.submenu = window
+        main.addItem(windowItem)
         NSApp.mainMenu = main
     }
 
@@ -111,8 +117,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             if firstLaunch || !Permissions.allGranted { self?.openPermissions() }
             // 更新後第一次打開時，告訴使用者這一版改了什麼（第一次安裝時只記下版本）
             WhatsNew.showIfUpdated()
-            // 每天最多一次，在背景檢查 GitHub 上有沒有新版
+            // 每天最多一次，在背景檢查 GitHub 上有沒有新版：啟動後 10 秒，之後每 3 小時看一次是否已滿一天
             DispatchQueue.main.asyncAfter(deadline: .now() + 10) { Updater.checkInBackgroundIfDue() }
+            let timer = Timer(timeInterval: 3 * 3600, repeats: true) { _ in
+                MainActor.assumeIsolated { Updater.checkInBackgroundIfDue() }
+            }
+            timer.tolerance = 600
+            RunLoop.main.add(timer, forMode: .common)
         }
     }
 

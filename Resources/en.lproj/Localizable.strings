@@ -180,7 +180,6 @@
 "Downloading Hopsheet %@…" = "Downloading Hopsheet %@…";
 "Installing…" = "Installing…";
 "Hopsheet is now version %@" = "Hopsheet is now version %@";
-"See what changed in this version on GitHub." = "See what changed in this version on GitHub.";
 "What's New" = "What's New";
 "OK" = "OK";
 "Search Folders" = "Search Folders";
@@ -188,7 +187,6 @@
 "Type part of a folder name" = "Type part of a folder name";
 "Searching…" = "Searching…";
 "No folders found" = "No folders found";
-"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: jump · ⌥Return: open in Finder · Esc: close";
 "Aliases" = "Aliases";
 "Aliases for “%@”" = "Aliases for “%@”";
 "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove.";
@@ -201,7 +199,6 @@
 "No aliases yet." = "No aliases yet.";
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first.";
 "Open in Finder" = "Open in Finder";
-"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close";
 "Clear Aliases" = "Clear Aliases";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Tip: separate words with spaces, or type doc/rep to look inside a folder.";
 "Search Folders:" = "Search Folders:";

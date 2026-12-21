@@ -11,7 +11,7 @@ Use the [bug report form](https://github.com/jackie30O7/Hopsheet/issues/new?temp
 Use the [feature request form](https://github.com/jackie30O7/Hopsheet/issues/new?template=feature_request.yml). Say what you are trying to do, not only the button you want.
 
 ## Translations
-Each language lives in `Resources/<code>.lproj/`. Fix a line by changing the text on the right of `=`. To add a language, copy `Resources/en.lproj` to a new folder named after the language code and translate both `.strings` files; `build.sh` picks it up automatically.
+Each language lives in `Resources/<code>.lproj/`. Fix a line by changing the text on the right of `=`. To add a language, copy `Resources/en.lproj` to a new folder named after the language code, translate both `.strings` files and `Help.md` (the User Guide), and add the language to `Localization.languages` in `Sources/Settings.swift` so it appears in the language menu. `build.sh` includes the folder in the app and in `docs/manual/` automatically.
 
 ## Code
 1. `bash build.sh` builds `Hopsheet.app`; `bash Tests/run.sh` runs the tests. Both check their prerequisites first and offer to install anything missing.
@@ -34,7 +34,7 @@ Please be kind; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 請使用[建議表單](https://github.com/jackie30O7/Hopsheet/issues/new?template=feature_request.yml)。請描述你想做到的事，而不只是想要的按鈕。
 
 ## 翻譯
-每種語言放在 `Resources/<語言代碼>.lproj/`。要修正某一行，改 `=` 右邊的文字即可。要新增語言，把 `Resources/en.lproj` 複製成以語言代碼命名的新資料夾，翻譯裡面兩個 `.strings` 檔，`build.sh` 會自動納入。
+每種語言放在 `Resources/<語言代碼>.lproj/`。要修正某一行，改 `=` 右邊的文字即可。要新增語言，把 `Resources/en.lproj` 複製成以語言代碼命名的新資料夾，翻譯裡面兩個 `.strings` 檔和 `Help.md`（使用說明），再把這個語言加到 `Sources/Settings.swift` 的 `Localization.languages`，語言選單裡才會出現。`build.sh` 會自動把這個資料夾放進 App 和 `docs/manual/`。
 
 ## 程式碼
 1. `bash build.sh` 會編譯出 `Hopsheet.app`，`bash Tests/run.sh` 會執行測試。兩者都會先檢查需要的工具，缺少的話會引導安裝。

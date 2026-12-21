@@ -7,7 +7,8 @@ cd "$(dirname "$0")/.."
 OUT=docs/manual
 mkdir -p "$OUT"
 rm -f "$OUT"/*.md
-ORDER="en zh-Hant zh-Hans ja ko th fil vi id de fr it es pt ru hi ar he fa tr"
+# en first, zh-Hant second, then every other language folder that has a Help.md
+ORDER="en zh-Hant $(ls -d Resources/*.lproj | sed 's#Resources/##; s#\.lproj##' | grep -v -x -e en -e zh-Hant | tr '\n' ' ')"
 {
     echo "# Hopsheet User Guide · 使用說明"
     echo

@@ -128,6 +128,12 @@ enum Store {
             if let name = names.removeValue(forKey: old) { names[new] = name }
         }
         favoriteNames = names
+        // 別名也跟著搬，否則資料夾改名或搬走後別名就失效
+        var aliases = folderAliases
+        for (old, new) in zip(list, updated) where old != new {
+            if let moved = aliases.removeValue(forKey: old) { aliases[new] = parseAliases(((aliases[new] ?? []) + moved).joined(separator: ",")) }
+        }
+        if aliases != folderAliases { folderAliases = aliases }
         // 網路磁碟上的我的最愛不建 bookmark；這次執行中試過一次就不再試，免得每次都重寫清單
         let missingMarks = list.contains { marks[$0] == nil && !bookmarkTried.contains($0) }
         if updated != list || missingMarks {
@@ -288,7 +294,7 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "searchShortcut", "learnSavedFolders", "appStartFolders"] {
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "searchShortcut", "learnSavedFolders", "appStartFolders", "useCounts"] {
             defaults.removeObject(forKey: key)
         }
     }
@@ -373,7 +379,7 @@ enum FavoritesFile {
         var list = Store.favorites
         var names: [(String, String)] = []
         var added = 0
-        var missing = 0
+        var missingPaths = Set<String>()   // 同一個資料夾在我的最愛和別名裡都找不到時只算一次
         for entry in payload.favorites {
             var path = entry.path
             if path == payload.home || path.hasPrefix(payload.home + "/") {
@@ -382,7 +388,7 @@ enum FavoritesFile {
             guard !list.contains(path) else { continue }
             var isDir: ObjCBool = false
             guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else {
-                missing += 1
+                missingPaths.insert(path)
                 continue
             }
             list.append(path)
@@ -398,12 +404,12 @@ enum FavoritesFile {
             if path == payload.home || path.hasPrefix(payload.home + "/") {
                 path = NSHomeDirectory() + path.dropFirst(payload.home.count)
             }
-            guard FileManager.default.fileExists(atPath: path) else { missing += 1; continue }
+            guard FileManager.default.fileExists(atPath: path) else { missingPaths.insert(path); continue }
             aliases[path] = Store.parseAliases(((aliases[path] ?? []) + list).joined(separator: ","))
         }
         Store.folderAliases = aliases
         Store.changed()
-        return (added, missing)
+        return (added, missingPaths.count)
     }
 }
 

@@ -180,7 +180,6 @@
 "Downloading Hopsheet %@…" = "Hopsheet %@ をダウンロード中…";
 "Installing…" = "インストール中…";
 "Hopsheet is now version %@" = "Hopsheet がバージョン %@ になりました";
-"See what changed in this version on GitHub." = "このバージョンの変更点を GitHub で確認できます。";
 "What's New" = "新機能";
 "OK" = "OK";
 "Search Folders" = "フォルダを検索";
@@ -188,7 +187,6 @@
 "Type part of a folder name" = "フォルダ名の一部を入力";
 "Searching…" = "検索中…";
 "No folders found" = "フォルダが見つかりません";
-"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return：移動 · ⌥Return：Finder で開く · Esc：閉じる";
 "Aliases" = "エイリアス";
 "Aliases for “%@”" = "“%@”のエイリアス";
 "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "「フォルダを検索」でエイリアスを入力するとこのフォルダが見つかります。複数ある場合はカンマで区切ります。空欄にすると削除されます。";
@@ -201,7 +199,6 @@
 "No aliases yet." = "エイリアスはまだありません。";
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "フォルダに短いエイリアスを付けると、「フォルダを検索」（ショートカットメニューで F）で入力したときに最初に表示されます。";
 "Open in Finder" = "Finder で開く";
-"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return：移動 · ⌥Return：Finder で開く · ⌘E：エイリアス · Esc：閉じる";
 "Clear Aliases" = "エイリアスを消去";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "ヒント：スペースで区切って複数の語を入力したり、doc/rep のように入力してフォルダの中を探したりできます。";
 "Search Folders:" = "フォルダを検索：";

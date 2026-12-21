@@ -5,12 +5,12 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 ## Ang sidebar
 - Tuwing may lumalabas na Open, Save o Download na dialog, may lalabas na sidebar sa tabi nito at sumusunod ito kapag ginalaw ang dialog.
 - **Mga Window ng Finder**: lahat ng folder na kasalukuyang bukas sa Finder.
-- **Kamakailan**: mga folder na pinuntahan mo o pinag-save-an mo, pati ang mga kamakailang folder ng Finder.
+- **Kamakailan**: mga folder na pinuntahan mo, pinag-save-an mo o pinagbuksan mo, pati ang mga kamakailang folder ng Finder (opsyonal).
 - **Mga Paborito**: mga folder na ikaw mismo ang nag-pin.
 - I-click ang isang folder para ipunta roon ang dialog.
 - Itapat ang pointer sa **›** sa tabi ng folder para silipin ang mga subfolder nito, isa-isang antas, at i-click ang isa para pumunta roon.
-- I-right-click ang folder para idagdag o alisin ito sa Mga Paborito, palitan ang pangalan ng paborito, alisin ito sa Kamakailan, gawin itong panimulang folder ng app na ito, o itago ang sidebar sa app na ito.
-- I-drag ang mga folder mula sa Finder papunta sa sidebar para idagdag sa Mga Paborito.
+- I-right-click ang folder para i-browse ang mga subfolder nito, idagdag o alisin ito sa Mga Paborito, palitan ang pangalan ng paborito, alisin ito sa Kamakailan, laging doon simulan ang mga dialog ng app na ito, ipakita ito sa Finder, o kopyahin ang path nito.
+- Para magdagdag ng folder sa Mga Paborito sa pag-drag, i-drop ito sa icon sa menu bar o sa listahan sa Mga Setting → Mga Paborito.
 
 ## Ang shortcut menu
 - Pindutin ang shortcut (⌃⌥F bilang default) para ipakita ang parehong listahan ng folder sa tabi ng pointer, sa kahit anong app.
@@ -23,37 +23,39 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - I-type ang bahagi ng pangalan ng folder. Hahanap ang Hopsheet sa mga window ng Finder, Kamakailan, Mga Paborito at Spotlight.
 - Puwede ang maraming salita kahit anong pagkakasunod (`proj 2026`). Gamitin ang `/` para tukuyin ang parent folder (`doc/rep`). Tumutugma rin ang mga pinaikling salita (`dcm` ay nakakahanap ng Documents).
 - Ganito ang ayos ng mga resulta: mga paborito (♥) → mga folder na may alias → pinakamadalas gamitin → lahat ng iba pa.
-- ↑ ↓ para pumili ng resulta. Return para pumunta roon. ⌥Return para buksan ito sa Finder. ⌘1–⌘9 para direktang pumili ng resulta.
-- Tab o → para silipin ang loob ng napiling folder; ituloy ang pag-type para salain ang mga subfolder nito. ← o Delete (kapag walang laman ang kahon) para bumalik ng isang antas.
+- ↑ ↓ para pumili ng resulta. Return (o double-click) para pumunta roon. ⌥Return para buksan ito sa Finder. ⌘1–⌘9 para direktang pumili ng resulta.
+- Tab o → para silipin ang loob ng napiling folder; ituloy ang pag-type para salain ang mga subfolder nito. Ang unang row, Ang folder na ito, ay pumupunta sa folder na kinaroroonan mo. ←, Delete (kapag walang laman ang kahon) o ⇧Tab para bumalik ng isang antas.
 - ⌘C para kopyahin ang path ng napiling folder. ⌘E para i-edit ang mga alias nito.
-- I-right-click ang resulta para i-edit o burahin ang mga alias nito, idagdag o alisin ito sa Mga Paborito, kopyahin ang path nito o ipakita ito sa Finder.
+- I-right-click ang resulta para i-edit o burahin ang mga alias nito, idagdag o alisin ito sa Mga Paborito, kopyahin ang path nito o buksan ito sa Finder.
 - Mag-click sa labas ng window o pindutin ang Esc para isara ito. I-drag ang mga gilid para baguhin ang laki; matatandaan ang laki at puwesto nito.
 
 ## Mga Alias
-- Bigyan ang kahit anong folder ng isa o higit pang maikling pangalan (halimbawa `wk` para sa folder mo sa trabaho). I-type ang alias sa Maghanap ng Folder at mauuna ang folder na iyon.
+- Bigyan ang kahit anong folder ng isa o higit pang maikling pangalan (halimbawa `wk` para sa folder mo sa trabaho). I-type ang alias sa Maghanap ng Folder at lalabas ang folder na iyon malapit sa itaas (mga paborito lang ang nauuna rito).
 - I-edit ang mga alias gamit ang ⌘E sa Maghanap ng Folder, o sa Mga Setting → Mga Alias. Paghiwalayin ng kuwit ang maraming alias.
 
 ## Tumalon sa window ng Finder
 - Magtakda ng pangalawang shortcut sa Mga Setting → Pangkalahatan. Diretso nitong ipupunta ang dialog na nasa harap sa pinakaunahang window ng Finder, nang walang menu.
-- Opsyonal: i-on ang "I-click ang isang window ng Finder para ipunta roon ang dialog" at i-click lang ang kahit anong window ng Finder habang may bukas na dialog.
+- Opsyonal: i-on ang "I-click ang isang window ng Finder para ipunta roon ang dialog" (Mga Setting → Advanced) at i-click lang ang kahit anong window ng Finder habang may bukas na dialog.
 
 ## Button sa toolbar ng Finder
 - Idagdag ito mula sa setup assistant o sa Mga Setting → Pangkalahatan. Magre-restart nang isang beses ang Finder para lumabas ito.
 - I-click ito sa kahit anong window ng Finder para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder (gumagana rin dito ang 1–9).
 
 ## Icon sa menu bar
-- Nakalista rito ang mga folder mo, at dito binubuksan ang Maghanap ng Folder, Mga Setting, Mga Pahintulot, Diagnostics, Gabay sa Paggamit, Mag-ulat ng Bug, Tingnan ang mga Update, Tungkol sa, Kasaysayan ng Bersyon at Ihinto.
+- Nakalista rito ang mga folder mo, at dito binubuksan ang Maghanap ng Folder, Mga Setting (⌘,), Diagnostics, Mga Pahintulot, Gabay sa Paggamit, Mag-ulat ng Bug, Tingnan ang mga Update, Tungkol sa, Kasaysayan ng Bersyon at Ihinto.
+- Binubuksan o pinapatay ang sidebar, o itinatago ito sa app na nasa harap lang (Itago ang Sidebar sa “…”).
 - I-drop ang mga folder sa icon para idagdag sa Mga Paborito.
+- Kapag binuksan mo ulit ang Hopsheet habang tumatakbo ito (halimbawa mula sa folder na Applications), bubukas ang Mga Setting.
 
 ## Mga Setting
-- **Pangkalahatan**: mga keyboard shortcut (i-click, saka pindutin ang bagong kombinasyon; kinakansela ng Esc, pinapatay ng Delete), wika, ilunsad sa pag-login, button sa toolbar ng Finder, pagtingin ng update.
-- **Sidebar**: ipakita o itago ang sidebar, puwesto (kaliwa o kanan), lapad, aling mga seksyon ang ipapakita, ilang kamakailang folder ang ipapakita, mga app kung saan nakatago ang sidebar, panimulang folder bawat app.
+- **Pangkalahatan**: mga keyboard shortcut (i-click, saka pindutin ang bagong kombinasyon; kinakansela ng Esc, pinapatay ng Delete, ibinabalik ng I-reset ang default), wika (inilalapat ito ng I-relaunch Ngayon sa lahat ng lugar), ilunsad sa pag-login, button sa toolbar ng Finder, pagtingin ng update.
+- **Sidebar**: ipakita o itago ang sidebar, puwesto (awtomatiko, kanan o kaliwa), lapad, aling mga seksyon ang ipapakita, ilang kamakailang folder ang ipapakita, kung isasama ang mga kamakailang folder ng Finder, mga app kung saan nakatago ang sidebar.
 - **Mga Paborito**: magdagdag, magpalit ng pangalan, mag-ayos at mag-alis ng mga paborito; mag-drag ng folder mula sa Finder; i-export at i-import ang mga ito (kasama ang mga alias) para ilipat sa ibang Mac.
 - **Mga Alias**: magdagdag, mag-edit at mag-alis ng mga alias ng folder.
-- **Advanced**: bilis ng pagtalon (piliin ang Mabagal kung minsan ay hindi tumatalon ang dialog), i-click ang window ng Finder para tumalon, tandaan ang mga folder na pinag-save-an mo, ibalik ang clipboard pagkatapos tumalon, burahin ang kasaysayan ng Kamakailan, ipakita ulit ang mga inalis na kamakailang folder, i-reset ang lahat ng setting, i-uninstall ang Hopsheet.
+- **Advanced**: bilis ng pagtalon (piliin ang Mabagal kung minsan ay hindi tumatalon ang dialog), i-click ang window ng Finder para tumalon, idagdag sa Kamakailan ang mga folder na pinag-save-an o pinagbuksan mo, ibalik ang clipboard pagkatapos tumalon, panimulang folder bawat app, burahin ang kasaysayan ng Kamakailan, ipakita ulit ang mga inalis na kamakailang folder, i-reset ang lahat ng setting (mananatili ang mga paborito), i-uninstall ang Hopsheet.
 
 ## Mga panimulang folder
-- Gawing laging bumubukas ang dialog ng isang app sa folder na pinili mo, gaya ng downloads ng Safari. I-right-click ang folder sa sidebar habang bukas ang dialog ng app na iyon. Pamahalaan ang mga ito sa Mga Setting → Sidebar.
+- Gawing laging bumubukas ang dialog ng isang app sa folder na pinili mo, gaya ng downloads ng Safari. I-right-click ang folder sa sidebar habang bukas ang dialog ng app na iyon at piliin ang Laging Magsimula Dito sa “App”. Pamahalaan ang mga ito sa Mga Setting → Advanced.
 
 ## Mga Pahintulot
 - **Accessibility** (kailangan): para makita ang mga Open/Save na dialog at i-type ang path ng folder sa mga ito.
@@ -62,10 +64,11 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - Icon sa menu bar → Mga Pahintulot… para buksan ulit ang setup assistant kahit kailan.
 
 ## Mga Update
-- Hinahanap ng Tingnan ang mga Update… ang bagong bersyon sa GitHub. Puwede ring tumingin ang Hopsheet isang beses kada araw (Mga Setting → Pangkalahatan). Dina-download ang update, sinusuri ang signature, pinapalitan ang app at muling inilulunsad.
+- Hinahanap ng Tingnan ang mga Update… ang bagong bersyon sa GitHub. Puwede ring kusang tumingin ang Hopsheet, hanggang isang beses kada araw (Mga Setting → Pangkalahatan). Dina-download ang update, sinusuri ang signature, pinapalitan ang app at muling inilulunsad.
 - Nakalista sa Kasaysayan ng Bersyon ang mga pagbabago sa bawat bersyon.
 
 ## Mga Problema
-- Magbukas ng Save na dialog, saka icon sa menu bar → Diagnostics… → Kopyahin, at i-paste ito sa ulat ng bug (icon sa menu bar → Mag-ulat ng Bug…).
+- Magbukas ng Save na dialog, saka icon sa menu bar → Diagnostics… → Kopyahin at Mag-ulat ng Bug…, at i-paste ito sa ulat ng bug.
 - Gumagana sa kahit anong input method o keyboard layout, kasama ang Zhuyin, Japanese, Russian at Arabic.
-- Pag-uninstall: Mga Setting → Advanced → I-uninstall ang Hopsheet… ay nag-aalis ng button sa toolbar, login item at mga helper file, saka inililipat ang Hopsheet sa Trash.
+- Kung hindi lumalabas ang mga window ng Finder, may Buksan ang Automation Settings… sa menu.
+- Pag-uninstall: Mga Setting → Advanced → I-uninstall ang Hopsheet… ay nag-aalis ng button sa toolbar, login item, mga helper file at mga entry ng pahintulot ng Hopsheet (at, kung lagyan mo ng check ang kahon, ang mga setting at paborito mo), saka inililipat ang Hopsheet sa Trash.

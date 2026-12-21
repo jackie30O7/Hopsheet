@@ -4,6 +4,17 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.11.1
+
+- Fixed: with French, Belgian, Czech, Slovak or Lithuanian keyboard layouts, the number keys 1–9 in the shortcut menu and the Finder toolbar menu did nothing (only the numeric keypad worked), and a shortcut with a number could move to the numeric keypad.
+- Fixed: in Search Folders, ⌘C, ⌘E and ⌘1–⌘9 did nothing while Caps Lock was on.
+- Fixed: if an update could not be put in place, the old copy is now put back instead of staying in the Trash. Checking for updates during a download no longer starts a second download.
+- Fixed: aliases now follow a favorite folder that was moved or renamed.
+- Fixed: "Clear Recent History" and "Reset All Settings" now also clear how often folders were used (which Search Folders uses for sorting). Importing favorites no longer counts the same missing folder twice.
+- Automatic update checks now also happen while Hopsheet keeps running for days (still at most once a day).
+- ⌘W closes Settings, the User Guide and Version History. Links in Version History open on GitHub.
+- User Guide corrections: dragging folders adds them to Favorites on the menu bar icon or in Settings → Favorites (not on the sidebar); start folders are in Settings → Advanced; the sidebar's right-click menu and other details now match the app. README and the privacy note now mention that installing an update downloads it from github.com.
+
 ## 4.11.0
 
 - New: **User Guide…** in the menu bar menu lists every feature, in your language (all 20 languages). The same guide is online in [docs/manual](docs/manual/README.md).
@@ -106,6 +117,17 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.11.1
+
+- 修正：使用法文、比利時文、捷克文、斯洛伐克文或立陶宛文鍵盤配置時，在快捷鍵選單和 Finder 工具列選單按上排數字鍵 1–9 沒有反應（只有數字鍵盤有用），含數字的快捷鍵也可能被搬到數字鍵盤上。
+- 修正：開著 Caps Lock 時，在搜尋資料夾按 ⌘C、⌘E、⌘1–⌘9 沒有反應。
+- 修正：更新時如果新版放不進去，現在會把舊版放回原位，不會留在垃圾桶裡。下載更新時再檢查更新，不會再開始第二次下載。
+- 修正：我的最愛的資料夾搬走或改名後，別名也會跟著過去。
+- 修正：「清除最近使用紀錄」和「重設所有設定」現在也會清掉資料夾的使用次數（搜尋資料夾用來排序）。匯入我的最愛時，同一個找不到的資料夾不會再算兩次。
+- Hopsheet 連續開著好幾天時，也會自動檢查更新（一樣每天最多一次）。
+- ⌘W 可以關閉設定、使用說明和版本更新紀錄視窗。版本更新紀錄裡的連結會在 GitHub 打開。
+- 使用說明修正：用拖的加入我的最愛要拖到選單列圖示或「設定 → 我的最愛」（不是側邊欄）；起始資料夾在「設定 → 進階」；側邊欄的右鍵選單等細節現在都和 App 一致。README 和隱私說明補上：安裝更新時會從 github.com 下載。
 
 ## 4.11.0
 

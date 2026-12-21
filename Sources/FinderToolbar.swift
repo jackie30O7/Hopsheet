@@ -38,7 +38,7 @@ enum FinderToolbar {
                 try fm.copyItem(at: source.appendingPathComponent("Contents"), to: contents)
             }
         } catch {
-            Log.app.error("Could not install the Finder toolbar helper: \(error.localizedDescription, privacy: .public)")
+            Log.app.error("Could not install the Finder toolbar helper: \((error as NSError).domain, privacy: .public) \((error as NSError).code, privacy: .public)")
         }
     }
 

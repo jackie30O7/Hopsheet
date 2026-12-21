@@ -180,7 +180,6 @@
 "Downloading Hopsheet %@…" = "Hopsheet %@ wird geladen …";
 "Installing…" = "Wird installiert …";
 "Hopsheet is now version %@" = "Hopsheet ist jetzt Version %@";
-"See what changed in this version on GitHub." = "Sieh dir auf GitHub an, was sich in dieser Version geändert hat.";
 "What's New" = "Neuigkeiten";
 "OK" = "OK";
 "Search Folders" = "Ordner suchen";
@@ -188,7 +187,6 @@
 "Type part of a folder name" = "Teil eines Ordnernamens eingeben";
 "Searching…" = "Suche läuft …";
 "No folders found" = "Keine Ordner gefunden";
-"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: springen · ⌥Return: im Finder öffnen · Esc: schließen";
 "Aliases" = "Aliasse";
 "Aliases for “%@”" = "Aliasse für „%@“";
 "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Gib einen Alias in „Ordner suchen“ ein, um diesen Ordner zu finden. Mehrere durch Kommas trennen. Leer lassen zum Entfernen.";
@@ -201,7 +199,6 @@
 "No aliases yet." = "Noch keine Aliasse.";
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Gib Ordnern kurze Aliasse. Tippst du einen Alias in „Ordner suchen“ (F im Kurzbefehlsmenü), erscheint der Ordner ganz oben.";
 "Open in Finder" = "Im Finder öffnen";
-"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: springen · ⌥Return: im Finder öffnen · ⌘E: Aliasse · Esc: schließen";
 "Clear Aliases" = "Aliasse löschen";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Tipp: Mehrere Wörter mit Leerzeichen trennen oder doc/rep eingeben, um in einem Ordner zu suchen.";
 "Search Folders:" = "Ordner suchen:";

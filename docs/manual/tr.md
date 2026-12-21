@@ -5,12 +5,12 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 ## Kenar çubuğu
 - Bir Aç, Kaydet veya İndir iletişim kutusu açıldığında yanında bir kenar çubuğu belirir ve kutu taşındığında onu takip eder.
 - **Finder Pencereleri**: şu anda Finder’da açık olan tüm klasörler.
-- **Son Kullanılanlar**: atladığınız veya içine kaydettiğiniz klasörler ile Finder’ın son kullanılan klasörleri.
+- **Son Kullanılanlar**: atladığınız, içine kaydettiğiniz veya içinden dosya açtığınız klasörler ile Finder’ın son kullanılan klasörleri (isteğe bağlı).
 - **Favoriler**: kendi sabitlediğiniz klasörler.
 - İletişim kutusunu oraya götürmek için bir klasöre tıklayın.
 - Alt klasörlerine seviye seviye göz atmak için işaretçiyi klasörün yanındaki **›** üzerine getirin, oraya atlamak için birine tıklayın.
-- Bir klasöre sağ tıklayarak onu Favoriler’e ekleyebilir veya çıkarabilir, bir favoriyi yeniden adlandırabilir, Son Kullanılanlar’dan kaldırabilir, bu uygulamanın başlangıç klasörü yapabilir ya da bu uygulamada kenar çubuğunu gizleyebilirsiniz.
-- Klasörleri Finder’dan kenar çubuğuna sürükleyerek Favoriler’e ekleyin.
+- Bir klasöre sağ tıklayarak alt klasörlerine göz atabilir, onu Favoriler’e ekleyebilir veya çıkarabilir, bir favoriyi yeniden adlandırabilir, Son Kullanılanlar’dan kaldırabilir, bu uygulamanın iletişim kutularını her zaman orada başlatabilir, Finder’da gösterebilir ya da yolunu kopyalayabilirsiniz.
+- Klasörleri sürükleyerek Favoriler’e eklemek için menü çubuğu simgesinin üzerine ya da Ayarlar → Favoriler’deki listenin üzerine bırakın.
 
 ## Kısayol menüsü
 - Kısayola (varsayılan ⌃⌥F) basarak aynı klasör listesini herhangi bir uygulamada işaretçinin yanında gösterin.
@@ -23,37 +23,39 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - Klasör adının bir kısmını yazın. Hopsheet; Finder pencerelerinde, Son Kullanılanlar’da, Favoriler’de ve Spotlight’ta arar.
 - Birden fazla kelime herhangi bir sırayla çalışır (`proj 2026`). Üst klasörü belirtmek için `/` kullanın (`doc/rep`). Kısaltmalar da eşleşir (`dcm` Documents’ı bulur).
 - Sonuçlar şöyle sıralanır: favoriler (♥) → takma adı olan klasörler → en çok kullanılanlar → geri kalanlar.
-- ↑ ↓ bir sonuç seçer. Return oraya atlar. ⌥Return onu Finder’da açar. ⌘1–⌘9 doğrudan bir sonuç seçer.
-- Tab veya → seçili klasörün içine bakar; alt klasörlerini süzmek için yazmaya devam edin. ← veya Delete (kutu boşken) bir seviye geri gider.
+- ↑ ↓ bir sonuç seçer. Return (veya çift tıklama) oraya atlar. ⌥Return onu Finder’da açar. ⌘1–⌘9 doğrudan bir sonuç seçer.
+- Tab veya → seçili klasörün içine bakar; alt klasörlerini süzmek için yazmaya devam edin. İlk satır, Bu klasör, bulunduğunuz klasöre atlar. ←, Delete (kutu boşken) veya ⇧Tab bir seviye geri gider.
 - ⌘C seçili klasörün yolunu kopyalar. ⌘E takma adlarını düzenler.
-- Bir sonuca sağ tıklayarak takma adlarını düzenleyebilir veya silebilir, onu Favoriler’e ekleyebilir veya çıkarabilir, yolunu kopyalayabilir ya da Finder’da gösterebilirsiniz.
+- Bir sonuca sağ tıklayarak takma adlarını düzenleyebilir veya silebilir, onu Favoriler’e ekleyebilir veya çıkarabilir, yolunu kopyalayabilir ya da Finder’da açabilirsiniz.
 - Kapatmak için pencerenin dışına tıklayın veya Esc’ye basın. Boyutlandırmak için kenarlarını sürükleyin; boyut ve konum hatırlanır.
 
 ## Takma Adlar
-- Herhangi bir klasöre bir veya daha fazla kısa ad verin (örneğin iş klasörünüz için `wk`). Klasör Ara’ya bir takma ad yazdığınızda o klasör en üstte çıkar.
+- Herhangi bir klasöre bir veya daha fazla kısa ad verin (örneğin iş klasörünüz için `wk`). Klasör Ara’ya bir takma ad yazdığınızda o klasör listenin üst kısmında çıkar (yalnızca favoriler ondan önce gelir).
 - Takma adları Klasör Ara’da ⌘E ile veya Ayarlar → Takma Adlar’da düzenleyin. Birden fazla takma adı virgülle ayırın.
 
 ## Finder penceresine atla
 - Ayarlar → Genel’de ikinci bir kısayol atayın. Öndeki iletişim kutusunu menü açmadan doğrudan en öndeki Finder penceresine götürür.
-- İsteğe bağlı: “İletişim kutusunu oraya götürmek için bir Finder penceresine tıklayın” seçeneğini açın ve bir iletişim kutusu açıkken herhangi bir Finder penceresine tıklamanız yeterli olsun.
+- İsteğe bağlı: “İletişim kutusunu oraya götürmek için bir Finder penceresine tıklayın” seçeneğini açın (Ayarlar → Gelişmiş) ve bir iletişim kutusu açıkken herhangi bir Finder penceresine tıklamanız yeterli olsun.
 
 ## Finder araç çubuğu düğmesi
 - Kurulum yardımcısından veya Ayarlar → Genel’den ekleyin. Düğmenin görünmesi için Finder bir kez yeniden başlar.
 - Herhangi bir Finder penceresinde düğmeye tıklayarak geçerli klasörü Favoriler’e ekleyebilir, yolunu kopyalayabilir ya da son kullanılan veya favori bir klasöre gidebilirsiniz (1–9 burada da çalışır).
 
 ## Menü çubuğu simgesi
-- Klasörlerinizi listeler; Klasör Ara, Ayarlar, İzinler, Tanılama, Kullanım Kılavuzu, Hata Bildir, Güncellemeleri Denetle, Hakkında, Sürüm Geçmişi ve Çık öğelerini açar.
+- Klasörlerinizi listeler; Klasör Ara, Ayarlar (⌘,), Tanılama, İzinler, Kullanım Kılavuzu, Hata Bildir, Güncellemeleri Denetle, Hakkında, Sürüm Geçmişi ve Çık öğelerini açar.
+- Kenar çubuğunu açar veya kapatır ya da yalnızca öndeki uygulamada gizler (“…” içinde kenar çubuğunu gizle).
 - Klasörleri simgenin üzerine bırakarak Favoriler’e ekleyin.
+- Hopsheet çalışırken onu yeniden açarsanız (örneğin Uygulamalar klasöründen) Ayarlar açılır.
 
 ## Ayarlar
-- **Genel**: klavye kısayolları (tıklayın, sonra yeni tuş birleşimine basın; Esc iptal eder, Delete kapatır), dil, girişte açma, Finder araç çubuğu düğmesi, güncelleme denetimi.
-- **Kenar Çubuğu**: kenar çubuğunu gösterme veya gizleme, konum (sol veya sağ), genişlik, hangi bölümlerin gösterileceği, kaç son kullanılan klasörün gösterileceği, kenar çubuğunun gizlendiği uygulamalar, uygulamaya göre başlangıç klasörleri.
+- **Genel**: klavye kısayolları (tıklayın, sonra yeni tuş birleşimine basın; Esc iptal eder, Delete kapatır, Sıfırla varsayılana döndürür), dil (Şimdi Yeniden Başlat onu her yerde uygular), girişte açma, Finder araç çubuğu düğmesi, güncelleme denetimi.
+- **Kenar Çubuğu**: kenar çubuğunu gösterme veya gizleme, konum (otomatik, sağ veya sol), genişlik, hangi bölümlerin gösterileceği, kaç son kullanılan klasörün gösterileceği, Finder’ın son klasörlerinin dahil edilip edilmeyeceği, kenar çubuğunun gizlendiği uygulamalar.
 - **Favoriler**: favori ekleme, yeniden adlandırma, yeniden sıralama ve kaldırma; Finder’dan klasör sürükleme; başka bir Mac’e taşımak için dışa ve içe aktarma (takma adlar dahil).
 - **Takma Adlar**: klasör takma adlarını ekleme, düzenleme ve kaldırma.
-- **Gelişmiş**: atlama hızı (iletişim kutuları bazen atlamıyorsa Yavaş’ı seçin), Finder penceresine tıklayarak atlama, içine kaydettiğiniz klasörleri hatırlama, atladıktan sonra panoyu geri yükleme, son kullanılanlar geçmişini temizleme, kaldırılan son kullanılan klasörleri yeniden gösterme, tüm ayarları sıfırlama, Hopsheet’i kaldırma.
+- **Gelişmiş**: atlama hızı (iletişim kutuları bazen atlamıyorsa Yavaş’ı seçin), Finder penceresine tıklayarak atlama, içine kaydettiğiniz veya içinden açtığınız klasörleri Son Kullanılanlar’a ekleme, atladıktan sonra panoyu geri yükleme, uygulamaya göre başlangıç klasörleri, son kullanılanlar geçmişini temizleme, kaldırılan son kullanılan klasörleri yeniden gösterme, tüm ayarları sıfırlama (favoriler korunur), Hopsheet’i kaldırma.
 
 ## Başlangıç klasörleri
-- Bir uygulamanın iletişim kutusunun her zaman seçtiğiniz bir klasörde, örneğin Safari’nin indirmeler klasöründe açılmasını sağlayın. O uygulamanın iletişim kutusu açıkken kenar çubuğundaki bir klasöre sağ tıklayın. Bunları Ayarlar → Kenar Çubuğu’nda yönetin.
+- Bir uygulamanın iletişim kutusunun her zaman seçtiğiniz bir klasörde, örneğin Safari’nin indirmeler klasöründe açılmasını sağlayın. O uygulamanın iletişim kutusu açıkken kenar çubuğundaki bir klasöre sağ tıklayın ve “Uygulama” içinde Her Zaman Buradan Başla’yı seçin. Bunları Ayarlar → Gelişmiş’te yönetin.
 
 ## İzinler
 - **Erişilebilirlik** (gerekli): Aç/Kaydet iletişim kutularını görmek ve içlerine klasör yolunu yazmak için.
@@ -62,10 +64,11 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - Menü çubuğu simgesi → İzinler… kurulum yardımcısını istediğiniz zaman yeniden açar.
 
 ## Güncellemeler
-- Güncellemeleri Denetle… GitHub’da yeni bir sürüm arar. Hopsheet günde bir kez de denetleyebilir (Ayarlar → Genel). Güncellemeler indirilir, imzası denetlenir, uygulama değiştirilir ve yeniden başlatılır.
+- Güncellemeleri Denetle… GitHub’da yeni bir sürüm arar. Hopsheet kendiliğinden de denetleyebilir, en fazla günde bir kez (Ayarlar → Genel). Güncellemeler indirilir, imzası denetlenir, uygulama değiştirilir ve yeniden başlatılır.
 - Sürüm Geçmişi her sürümdeki değişiklikleri listeler.
 
 ## Sorunlar
-- Bir Kaydet iletişim kutusu açın, ardından menü çubuğu simgesi → Tanılama… → Kopyala’yı seçin ve bir hata raporuna yapıştırın (menü çubuğu simgesi → Hata Bildir…).
+- Bir Kaydet iletişim kutusu açın, ardından menü çubuğu simgesi → Tanılama… → Kopyala ve Hata Bildir…’i seçin ve hata raporuna yapıştırın.
 - Zhuyin, Japonca, Rusça ve Arapça dahil her giriş yöntemi ve klavye düzeniyle çalışır.
-- Kaldırma: Ayarlar → Gelişmiş → Hopsheet’i Kaldır… araç çubuğu düğmesini, giriş öğesini ve yardımcı dosyaları kaldırır, ardından Hopsheet’i Çöp Sepeti’ne taşır.
+- Finder pencereleri görünmüyorsa menüde “Otomasyon” Ayarlarını Aç… seçeneği çıkar.
+- Kaldırma: Ayarlar → Gelişmiş → Hopsheet’i Kaldır… araç çubuğu düğmesini, giriş öğesini, yardımcı dosyaları ve Hopsheet’in izin kayıtlarını (kutuyu işaretlerseniz ayarlarınızı ve favorilerinizi de) kaldırır, ardından Hopsheet’i Çöp Sepeti’ne taşır.

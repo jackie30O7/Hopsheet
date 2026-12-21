@@ -5,12 +5,12 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 ## The sidebar
 - Whenever an Open, Save or Download dialog appears, a sidebar shows up next to it and follows it when it moves.
 - **Finder Windows**: every folder open in Finder right now.
-- **Recent**: folders you jumped to or saved into, plus Finder's recent folders.
+- **Recent**: folders you jumped to, saved to or opened from, plus Finder's recent folders (optional).
 - **Favorites**: folders you pinned yourself.
 - Click a folder to send the dialog there.
 - Move the pointer over the **›** next to a folder to browse its subfolders, level by level, and click one to jump there.
-- Right-click a folder to add it to or remove it from Favorites, rename a favorite, remove it from Recent, set it as this app's start folder, or hide the sidebar in this app.
-- Drag folders from Finder onto the sidebar to add them to Favorites.
+- Right-click a folder to browse its subfolders, add it to or remove it from Favorites, rename a favorite, remove it from Recent, always start this app's dialogs there, show it in Finder, or copy its path.
+- To add folders to Favorites by dragging, drop them on the menu bar icon or on the list in Settings → Favorites.
 
 ## The shortcut menu
 - Press the shortcut (⌃⌥F by default) to show the same folder list at the pointer, in any app.
@@ -23,37 +23,39 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - Type part of a folder's name. Hopsheet looks in Finder windows, Recent, Favorites and Spotlight.
 - Several words work in any order (`proj 2026`). Use `/` to name a parent folder (`doc/rep`). Abbreviations also match (`dcm` finds Documents).
 - Results are sorted: favorites (♥) → folders with aliases → most used → everything else.
-- ↑ ↓ choose a result. Return jumps there. ⌥Return opens it in Finder. ⌘1–⌘9 pick a result directly.
-- Tab or → looks inside the selected folder; keep typing to filter its subfolders. ← or Delete (in an empty box) goes back one level.
+- ↑ ↓ choose a result. Return (or a double-click) jumps there. ⌥Return opens it in Finder. ⌘1–⌘9 pick a result directly.
+- Tab or → looks inside the selected folder; keep typing to filter its subfolders. The first row, This folder, jumps to the folder you are in. ←, Delete (in an empty box) or ⇧Tab goes back one level.
 - ⌘C copies the selected folder's path. ⌘E edits its aliases.
-- Right-click a result to edit or clear its aliases, add it to or remove it from Favorites, copy its path or show it in Finder.
+- Right-click a result to edit or clear its aliases, add it to or remove it from Favorites, copy its path or open it in Finder.
 - Click outside the window or press Esc to close it. Drag its edges to resize; the size and position are remembered.
 
 ## Aliases
-- Give any folder one or more short names (for example `wk` for your work folder). Type an alias in Search Folders and that folder comes first.
+- Give any folder one or more short names (for example `wk` for your work folder). Type an alias in Search Folders and that folder is listed near the top (only favorites come before it).
 - Edit aliases with ⌘E in Search Folders, or in Settings → Aliases. Separate several aliases with commas.
 
 ## Jump to Finder window
 - Set a second shortcut in Settings → General. It sends the dialog in front straight to the frontmost Finder window, with no menu.
-- Optional: turn on "Click a Finder window to send the dialog there" and simply click any Finder window while a dialog is open.
+- Optional: turn on "Click a Finder window to send the dialog there" (Settings → Advanced) and simply click any Finder window while a dialog is open.
 
 ## Finder toolbar button
 - Add it from the setup assistant or Settings → General. Finder restarts once to show it.
 - Click it in any Finder window to add the current folder to Favorites, copy its path, or go to a recent or favorite folder (1–9 work here too).
 
 ## Menu bar icon
-- Lists your folders, and opens Search Folders, Settings, Permissions, Diagnostics, User Guide, Report a Bug, Check for Updates, About, Version History and Quit.
+- Lists your folders, and opens Search Folders, Settings (⌘,), Diagnostics, Permissions, User Guide, Report a Bug, Check for Updates, About, Version History and Quit.
+- Turns the sidebar on or off, or hides it only in the app in front (Hide Sidebar in …).
 - Drop folders on the icon to add them to Favorites.
+- Opening Hopsheet again (for example from the Applications folder) while it is running opens Settings.
 
 ## Settings
-- **General**: keyboard shortcuts (click, then press the new combination; Esc cancels, Delete turns it off), language, launch at login, Finder toolbar button, update checks.
-- **Sidebar**: show or hide the sidebar, position (left or right), width, which sections to show, how many recent folders to show, apps where the sidebar is hidden, start folders per app.
+- **General**: keyboard shortcuts (click, then press the new combination; Esc cancels, Delete turns it off, Reset restores the default), language (Relaunch Now applies it everywhere), launch at login, Finder toolbar button, update checks.
+- **Sidebar**: show or hide the sidebar, position (automatic, right or left), width, which sections to show, how many recent folders to show, whether to include Finder's recent folders, apps where the sidebar is hidden.
 - **Favorites**: add, rename, reorder and remove favorites; drag folders in from Finder; export and import them (aliases included) to move them to another Mac.
 - **Aliases**: add, edit and remove folder aliases.
-- **Advanced**: jump speed (choose Slow if dialogs sometimes don't jump), click a Finder window to jump, remember folders you save into, restore the clipboard after jumping, clear recent history, show removed recent folders again, reset all settings, uninstall Hopsheet.
+- **Advanced**: jump speed (choose Slow if dialogs sometimes don't jump), click a Finder window to jump, add folders you save to or open from to Recent, restore the clipboard after jumping, start folders per app, clear recent history, show removed recent folders again, reset all settings (favorites are kept), uninstall Hopsheet.
 
 ## Start folders
-- Make an app's dialog always open in a folder you choose, such as Safari's downloads. Right-click a folder in the sidebar while that app's dialog is open. Manage them in Settings → Sidebar.
+- Make an app's dialog always open in a folder you choose, such as Safari's downloads. Right-click a folder in the sidebar while that app's dialog is open and choose Always Start Here. Manage them in Settings → Advanced.
 
 ## Permissions
 - **Accessibility** (required): to see Open/Save dialogs and type the folder path into them.
@@ -62,10 +64,11 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - Menu bar icon → Permissions… opens the setup assistant again at any time.
 
 ## Updates
-- Check for Updates… looks for a new version on GitHub. Hopsheet can also check once a day (Settings → General). Updates download, check the signature, replace the app and relaunch.
+- Check for Updates… looks for a new version on GitHub. Hopsheet can also check by itself, at most once a day (Settings → General). Updates download, check the signature, replace the app and relaunch.
 - Version History lists the changes in every version.
 
 ## Problems
-- Open a Save dialog, then menu bar icon → Diagnostics… → Copy, and paste it into a bug report (menu bar icon → Report a Bug…).
+- Open a Save dialog, then menu bar icon → Diagnostics… → Copy and Report a Bug…, and paste it into the bug report.
 - Works with any input method or keyboard layout, including Zhuyin, Japanese, Russian and Arabic.
-- Uninstall: Settings → Advanced → Uninstall Hopsheet… removes the toolbar button, login item and helper files, then moves Hopsheet to the Trash.
+- If Finder windows don't show up, the menu offers Open Automation Settings…
+- Uninstall: Settings → Advanced → Uninstall Hopsheet… removes the toolbar button, login item, helper files and Hopsheet's permission entries (and, if you tick the box, your settings and favorites), then moves Hopsheet to the Trash.

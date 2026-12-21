@@ -40,7 +40,11 @@ enum Updater {
     }
 
     static func check(userInitiated: Bool) {
-        guard !checking else { return }
+        // 正在下載或安裝時不再檢查：避免同時下載、替換兩次
+        guard !checking, progressWindow == nil else {
+            if progressWindow != nil { progressWindow?.show() }
+            return
+        }
         checking = true
         var request = URLRequest(url: URL(string: "https://api.github.com/repos/\(repository)/releases/latest")!)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
@@ -127,7 +131,7 @@ enum Updater {
     private static var progressWindow: UpdateProgressWindow?
 
     private static func install(_ release: Release) {
-        guard let zip = release.zip else { return }
+        guard let zip = release.zip, progressWindow == nil else { return }
         Log.app.notice("Downloading update \(release.version, privacy: .public)")
         let task = URLSession.shared.downloadTask(with: zip) { file, response, error in
             // 下載的暫存檔在這個 closure 結束後就會被刪掉，先搬走
@@ -185,13 +189,23 @@ enum Updater {
                 Log.app.error("Update rejected: signature does not match this app")
                 return installFailed(release, L("The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead."))
             }
-            // 舊的丟到垃圾桶，新的放到同一個位置，再重新啟動
+            // 先把舊的移到旁邊、新的放到原位；新的放不進去就把舊的搬回來，最後才把舊的丟到垃圾桶
             let current = Bundle.main.bundleURL
-            let staged = current.deletingLastPathComponent().appendingPathComponent(".Hopsheet-update.app")
+            let folder = current.deletingLastPathComponent()
+            let staged = folder.appendingPathComponent(".Hopsheet-update.app")
+            let backup = folder.appendingPathComponent(".Hopsheet-previous.app")
             try? fm.removeItem(at: staged)
+            try? fm.removeItem(at: backup)
             try fm.moveItem(at: newApp, to: staged)
-            try fm.trashItem(at: current, resultingItemURL: nil)
-            try fm.moveItem(at: staged, to: current)
+            try fm.moveItem(at: current, to: backup)
+            do {
+                try fm.moveItem(at: staged, to: current)
+            } catch {
+                try? fm.moveItem(at: backup, to: current)
+                try? fm.removeItem(at: staged)
+                throw error
+            }
+            if (try? fm.trashItem(at: backup, resultingItemURL: nil)) == nil { try? fm.removeItem(at: backup) }
             try? fm.removeItem(at: work)
             Log.app.notice("Installed update \(release.version, privacy: .public); relaunching")
             Relauncher.relaunch()

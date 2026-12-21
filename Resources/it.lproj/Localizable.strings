@@ -180,7 +180,6 @@
 "Downloading Hopsheet %@…" = "Download di Hopsheet %@…";
 "Installing…" = "Installazione…";
 "Hopsheet is now version %@" = "Hopsheet ora è alla versione %@";
-"See what changed in this version on GitHub." = "Scopri su GitHub cosa è cambiato in questa versione.";
 "What's New" = "Novità";
 "OK" = "OK";
 "Search Folders" = "Cerca cartelle";
@@ -188,7 +187,6 @@
 "Type part of a folder name" = "Digita parte del nome di una cartella";
 "Searching…" = "Ricerca…";
 "No folders found" = "Nessuna cartella trovata";
-"Return: jump · ⌥Return: open in Finder · Esc: close" = "Invio: vai · ⌥Invio: apri nel Finder · Esc: chiudi";
 "Aliases" = "Alias";
 "Aliases for “%@”" = "Alias di “%@”";
 "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Digita un alias in Cerca cartelle per trovare questa cartella. Separa più alias con virgole. Lascia vuoto per rimuovere.";
@@ -201,7 +199,6 @@
 "No aliases yet." = "Ancora nessun alias.";
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Assegna alias brevi alle cartelle: digitandoli in Cerca cartelle (F nel menu della scorciatoia) la cartella appare per prima.";
 "Open in Finder" = "Apri nel Finder";
-"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Invio: vai · ⌥Invio: apri nel Finder · ⌘E: alias · Esc: chiudi";
 "Clear Aliases" = "Cancella alias";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Suggerimento: separa le parole con spazi o digita doc/rep per cercare dentro una cartella.";
 "Search Folders:" = "Cerca cartelle:";

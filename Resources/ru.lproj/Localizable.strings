@@ -180,7 +180,6 @@
 "Downloading Hopsheet %@…" = "Загрузка Hopsheet %@…";
 "Installing…" = "Установка…";
 "Hopsheet is now version %@" = "Hopsheet обновлён до версии %@";
-"See what changed in this version on GitHub." = "Посмотрите на GitHub, что изменилось в этой версии.";
 "What's New" = "Что нового";
 "OK" = "ОК";
 "Search Folders" = "Поиск папок";
@@ -188,7 +187,6 @@
 "Type part of a folder name" = "Введите часть имени папки";
 "Searching…" = "Поиск…";
 "No folders found" = "Папки не найдены";
-"Return: jump · ⌥Return: open in Finder · Esc: close" = "Return: перейти · ⌥Return: открыть в Finder · Esc: закрыть";
 "Aliases" = "Псевдонимы";
 "Aliases for “%@”" = "Псевдонимы для «%@»";
 "Type an alias to find this folder in Search Folders. Separate several with commas. Leave empty to remove." = "Введите псевдоним в «Поиске папок», чтобы найти эту папку. Несколько псевдонимов разделяйте запятыми. Оставьте пустым, чтобы удалить.";
@@ -201,7 +199,6 @@
 "No aliases yet." = "Псевдонимов пока нет.";
 "Give folders short aliases, then type an alias in Search Folders (press F in the shortcut menu) to find them first." = "Дайте папкам короткие псевдонимы: если ввести псевдоним в «Поиске папок» (F в меню сочетания клавиш), папка будет первой.";
 "Open in Finder" = "Открыть в Finder";
-"Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: перейти · ⌥Return: открыть в Finder · ⌘E: псевдонимы · Esc: закрыть";
 "Clear Aliases" = "Удалить псевдонимы";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Совет: разделяйте слова пробелами или введите doc/rep, чтобы искать внутри папки.";
 "Search Folders:" = "Поиск папок:";
