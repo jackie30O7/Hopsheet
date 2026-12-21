@@ -103,3 +103,6 @@
 "Always Start Here in “%@”" = "البدء دائمًا من هنا في “%@”";
 "Start folders:" = "مجلدات البدء:";
 "To add one, right-click a folder in the sidebar while that app's dialog is open." = "للإضافة، انقر بزر الماوس الأيمن على مجلد في الشريط الجانبي أثناء فتح مربع حوار ذلك التطبيق.";
+"Settings:" = "الإعدادات:";
+"Recent log:" = "السجل الأخير:";
+"If something doesn't work, press Copy and paste this where you report the problem." = "إذا لم يعمل شيء ما، فاضغط نسخ والصق هذا حيث تُبلغ عن المشكلة.";

@@ -96,7 +96,7 @@ Tests: `bash Tests/run.sh` checks favorites (names, renames, export/import), sho
 
 ## Troubleshooting
 
-Open a Save dialog, then click the menu-bar icon → **Diagnostics…** → **Copy**. Include that text when you open an issue.
+Open a Save dialog, then click the menu-bar icon → **Diagnostics…** → **Copy**. Include that text when you open an issue. It lists the front windows, permissions, your main settings and FolderJump's log from the last 30 minutes (what each jump did and why one failed). The log never contains folder paths.
 
 ## Limitations
 

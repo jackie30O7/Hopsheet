@@ -103,3 +103,6 @@
 "Always Start Here in “%@”" = "Всегда начинать отсюда в «%@»";
 "Start folders:" = "Начальные папки:";
 "To add one, right-click a folder in the sidebar while that app's dialog is open." = "Чтобы добавить, нажмите правой кнопкой на папку в боковой панели, когда открыто окно этого приложения.";
+"Settings:" = "Настройки:";
+"Recent log:" = "Последние записи журнала:";
+"If something doesn't work, press Copy and paste this where you report the problem." = "Если что-то не работает, нажмите «Скопировать» и вставьте это туда, где вы сообщаете о проблеме.";

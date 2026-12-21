@@ -305,11 +305,36 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // MARK: 診斷
 
     private func showDiagnostics() {
-        let text = DialogFinder.diagnostics()   // 先抓資料，再跳出視窗
+        let summary = DialogFinder.diagnostics()   // 先抓資料，再跳出視窗
+        var settings = [L("Settings:")]
+        settings.append("• shortcut " + (Store.shortcut?.label ?? "off")
+                        + ", Finder shortcut " + (Store.finderShortcut?.label ?? "off")
+                        + (HotKeyStatus.failed.isEmpty ? "" : " ⚠️ registration failed"))
+        settings.append("• sidebar \(Store.showSidebar ? "on" : "off"), hidden in \(Store.sidebarHiddenApps.count) apps"
+                        + ", start folders \(Store.appStartFolders.count)")
+        settings.append("• click Finder \(Store.clickFinderToJump ? "on" : "off")"
+                        + ", learn saved folders \(Store.learnSavedFolders ? "on" : "off")"
+                        + ", favorites \(Store.favorites.count), speed \(Store.jumpDelayFactor)")
+        let logs = Log.recentEntries()
+        let text = ([summary] + [settings.joined(separator: "\n")]
+                    + [L("Recent log:") + "\n" + (logs.isEmpty ? L("(None)") : logs.joined(separator: "\n"))])
+            .joined(separator: "\n\n")
+
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
         alert.messageText = L("FolderJump Diagnostics")
-        alert.informativeText = text
+        alert.informativeText = L("If something doesn't work, press Copy and paste this where you report the problem.")
+        // 內容很長，放在可以捲動、可以選取的文字框裡
+        let scroll = NSScrollView(frame: NSRect(x: 0, y: 0, width: 520, height: 300))
+        scroll.hasVerticalScroller = true
+        scroll.borderType = .bezelBorder
+        let textView = NSTextView(frame: scroll.bounds)
+        textView.isEditable = false
+        textView.font = .monospacedSystemFont(ofSize: 11, weight: .regular)
+        textView.string = text
+        textView.autoresizingMask = [.width]
+        scroll.documentView = textView
+        alert.accessoryView = scroll
         alert.addButton(withTitle: L("Copy"))
         alert.addButton(withTitle: L("Close"))
         if alert.runModal() == .alertFirstButtonReturn {

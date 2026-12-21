@@ -103,3 +103,6 @@
 "Always Start Here in “%@”" = "在“%@”中始终从这里开始";
 "Start folders:" = "起始文件夹：";
 "To add one, right-click a folder in the sidebar while that app's dialog is open." = "要添加的话，在该 App 的存储／打开窗口打开时，在侧边栏的文件夹上点按右键。";
+"Settings:" = "设置：";
+"Recent log:" = "最近的记录：";
+"If something doesn't work, press Copy and paste this where you report the problem." = "如果有功能不正常，点按“拷贝”，再把内容粘贴到你报告问题的地方。";

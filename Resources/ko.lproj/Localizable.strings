@@ -103,3 +103,6 @@
 "Always Start Here in “%@”" = "‘%@’에서 항상 여기에서 시작";
 "Start folders:" = "시작 폴더:";
 "To add one, right-click a folder in the sidebar while that app's dialog is open." = "추가하려면 해당 앱의 대화상자가 열려 있을 때 사이드바의 폴더를 오른쪽 클릭하십시오.";
+"Settings:" = "설정:";
+"Recent log:" = "최근 기록:";
+"If something doesn't work, press Copy and paste this where you report the problem." = "작동하지 않는 기능이 있으면 ‘복사’를 누르고 문제를 알리는 곳에 붙여 넣으십시오.";
