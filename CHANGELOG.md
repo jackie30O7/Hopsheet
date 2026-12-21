@@ -2,10 +2,13 @@
 
 All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://semver.org/). Hopsheet was called FolderJump before 4.0.0.
 
+*[繁體中文版在下方](#更新紀錄)*
+
 ## 4.4.0 — 2026-12-21
 - Check for updates from GitHub Releases (menu bar → Check for Updates…, or a daily automatic check). New builds install only if signed the same way as the running copy.
-- About Hopsheet: credits the author, links the GitHub page and every URL in the third-party notices.
-- Report a Bug… in the menu bar menu.
+- About Hopsheet credits the author and links the GitHub page and every URL in the third-party notices.
+- Report a Bug… in the menu bar menu; Diagnostics can copy and open the bug report form in one click.
+- The language follows the system by default.
 
 ## 4.3.0
 - Hopsheet's own menu-bar icon.
@@ -38,3 +41,47 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 - Event-driven dialog detection; favorites follow moved folders; no keystrokes when no dialog is open (2.5).
 - Jump through the Accessibility API instead of the clipboard; any keyboard layout; 1–9 in the menu (2.4).
 - First version under version control (2.3).
+
+---
+
+# 更新紀錄
+
+Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.4.0 — 2026-12-21
+- 從 GitHub Releases 檢查更新（選單列 → 檢查更新…，或每天自動檢查）。只有和目前這份簽名相同的新版才會自動安裝。
+- 「關於 Hopsheet」列出製作者，GitHub 頁面和第三方授權聲明裡的網址都可以點。
+- 選單列新增「回報問題…」；診斷資訊可以一鍵複製並打開回報表單。
+- 語言預設跟隨系統。
+
+## 4.3.0
+- Hopsheet 專屬的選單列圖示。
+- 「關於 Hopsheet」視窗與第三方授權聲明。
+- 設定 → 進階 → 解除安裝 Hopsheet…。
+
+## 4.2.0
+- 第一次打開時的設定精靈，依序列出每個權限並各有按鈕。Finder 工具列按鈕也在其中，只有你按下去才會加入。
+
+## 4.0.0
+- FolderJump 改名為 Hopsheet，並換上新圖示。設定會自動搬過來，權限需要重新開啟。
+
+## 3.x
+- Finder 工具列按鈕（3.9、3.10）。
+- 把資料夾拖進「設定 → 我的最愛」就能加入（3.8）。
+- 權限視窗（3.7）。
+- 診斷資訊附上最近記錄；⌘ 加字母的全域快捷鍵會提醒（3.6）。
+- 每個 App 的起始資料夾（3.5）。
+- 從側邊欄瀏覽子資料夾（3.4）。
+- 從存檔和開檔記住資料夾（3.3）。
+- 跳到最前面 Finder 視窗的快捷鍵（3.2）。
+- 拷貝路徑、從最近使用中移除、按住 ⌥ 改在 Finder 打開（3.1）。
+- 可自行錄製的快捷鍵與自動測試（3.0）。
+
+## 2.x
+- 我的最愛可以改名、匯出和匯入（2.9）。
+- 在背景讀取 Finder；我的最愛可以調整順序（2.8）。
+- 點一下 Finder 視窗就讓對話框跳過去（2.7）。
+- 支援 Firefox 和 Thunderbird 對話框；可在特定 App 隱藏側邊欄（2.6）。
+- 以事件偵測對話框；我的最愛會跟著資料夾搬移；沒有對話框時不送出按鍵（2.5）。
+- 透過輔助使用 API 跳轉，不經過剪貼簿；支援各種鍵盤配置；選單可按 1–9（2.4）。
+- 第一個納入版本控制的版本（2.3）。

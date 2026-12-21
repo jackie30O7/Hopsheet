@@ -2,6 +2,8 @@
 
 Thanks for helping! Hopsheet is written by Claude Code and maintained by [Jackie30O7](https://github.com/jackie30O7) (see [AI_DISCLOSURE.md](AI_DISCLOSURE.md)).
 
+*[繁體中文版在下方](#參與貢獻)*
+
 ## Reporting bugs
 Use the [bug report form](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml) and paste the text from the menu-bar icon → **Diagnostics…** → **Copy** (open a Save dialog first). It contains no folder paths.
 
@@ -18,3 +20,26 @@ Each language lives in `Resources/<code>.lproj/`. Fix a line by changing the tex
 4. By contributing you agree your work is released under the [MIT License](LICENSE).
 
 Please be kind; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+---
+
+# 參與貢獻
+
+感謝你的幫忙！Hopsheet 由 Claude Code 撰寫，由 [Jackie30O7](https://github.com/jackie30O7) 維護（見 [AI_DISCLOSURE.md](AI_DISCLOSURE.md)）。
+
+## 回報問題
+請使用[回報表單](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml)，並貼上選單列圖示 → **診斷資訊…** → **複製** 的內容（先打開一個存檔視窗）。裡面不含資料夾路徑。
+
+## 建議新功能
+請使用[建議表單](https://github.com/jackie30O7/Hopsheet/issues/new?template=feature_request.yml)。請描述你想做到的事，而不只是想要的按鈕。
+
+## 翻譯
+每種語言放在 `Resources/<語言代碼>.lproj/`。要修正某一行，改 `=` 右邊的文字即可。要新增語言，把 `Resources/en.lproj` 複製成以語言代碼命名的新資料夾，翻譯裡面兩個 `.strings` 檔，`build.sh` 會自動納入。
+
+## 程式碼
+1. `bash build.sh` 會編譯出 `Hopsheet.app`，`bash Tests/run.sh` 會執行測試，只需要 Xcode Command Line Tools。
+2. 每次修改盡量小而集中，並簡短說明你測了什麼。
+3. 不要加入相依套件。不要複製 GPL 授權或沒有授權的專案程式碼；寬鬆授權（MIT、BSD、Apache）的程式碼要在 `THIRD_PARTY_NOTICES.md` 註明出處。
+4. 提交貢獻即表示你同意以 [MIT 授權](LICENSE)釋出。
+
+請友善待人，見 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
