@@ -319,21 +319,23 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         icon.imageScaling = .scaleProportionallyUpOrDown
         let name = NSTextField(labelWithString: "")
         name.font = .systemFont(ofSize: 13, weight: .medium)
-        let title = NSMutableAttributedString()
-        if Store.favorites.contains(r.path) {
-            title.append(NSAttributedString(string: "♥ ", attributes: [.foregroundColor: NSColor.systemPink, .font: NSFont.systemFont(ofSize: 13, weight: .bold)]))
-        }
-        title.append(NSAttributedString(string: Store.displayName(for: r.path), attributes: [.foregroundColor: NSColor.labelColor, .font: NSFont.systemFont(ofSize: 13, weight: .medium)]))
-        name.attributedStringValue = title
+        name.stringValue = Store.displayName(for: r.path)
         name.lineBreakMode = .byTruncatingTail
         let path = NSTextField(labelWithString: (r.path as NSString).abbreviatingWithTildeInPath)
         path.font = .systemFont(ofSize: 11)
         path.textColor = .secondaryLabelColor
         path.lineBreakMode = .byTruncatingMiddle
         let aliases = Store.aliases(for: r.path)
-        let source = NSTextField(labelWithString: aliases.isEmpty ? r.source : "🏷 " + aliases.joined(separator: ", ") + "  ·  " + r.source)
-        source.font = .systemFont(ofSize: 10)
-        source.textColor = .tertiaryLabelColor
+        // 右邊：♥（我的最愛）→ 🏷 別名 → 來源
+        let source = NSTextField(labelWithString: "")
+        let small = NSFont.systemFont(ofSize: 10)
+        let info = NSMutableAttributedString()
+        if Store.favorites.contains(r.path) {
+            info.append(NSAttributedString(string: "♥ ", attributes: [.foregroundColor: NSColor.systemPink, .font: NSFont.systemFont(ofSize: 12, weight: .bold)]))
+        }
+        let rest = (aliases.isEmpty ? "" : "🏷 " + aliases.joined(separator: ", ") + "  ·  ") + r.source
+        info.append(NSAttributedString(string: rest, attributes: [.foregroundColor: NSColor.tertiaryLabelColor, .font: small]))
+        source.attributedStringValue = info
         source.alignment = .right
         source.setContentCompressionResistancePriority(.required, for: .horizontal)
         for v in [icon, name, path, source] { v.translatesAutoresizingMaskIntoConstraints = false; cell.addSubview(v) }
