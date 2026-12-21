@@ -240,8 +240,8 @@ enum Store {
         set { defaults.set(Array(newValue.suffix(200)), forKey: "hiddenRecent") }
     }
 
+    /// 只是藏起來，使用紀錄留著，「讓移除的最近使用資料夾重新出現」才恢復得回來
     static func removeFromRecent(_ path: String) {
-        history = history.filter { $0 != path }
         if !hiddenRecent.contains(path) { hiddenRecent.append(path) }
         changed()
     }

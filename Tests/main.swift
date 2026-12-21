@@ -62,6 +62,9 @@ MainActor.assumeIsolated {
     Store.history = [b, renamed]
     Store.removeFromRecent(b)
     check("移除後不在最近使用", !Folders.recent().contains(b) && Folders.recent().contains(renamed))
+    Store.hiddenRecent = []
+    check("按「重新出現」後會回來", Folders.recent().contains(b))
+    Store.removeFromRecent(b)
     Store.addHistory(b)
     check("再跳過去就會回來", Folders.recent().first == b && !Store.hiddenRecent.contains(b))
 
