@@ -174,3 +174,6 @@
 "The downloaded file isn't a Hopsheet app." = "다운로드한 파일이 Hopsheet 앱이 아닙니다.";
 "The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead." = "다운로드한 앱의 서명이 이 사본과 달라 설치하지 않았습니다. GitHub에서 직접 다운로드할 수 있습니다.";
 "Couldn't install the update" = "업데이트를 설치할 수 없습니다";
+"Report a Bug…" = "문제 보고…";
+"Built and maintained by Claude Code" = "Claude Code가 만들고 유지 관리합니다";
+"Copy and Report a Bug…" = "복사하고 문제 보고…";

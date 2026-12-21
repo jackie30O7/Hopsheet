@@ -174,3 +174,6 @@
 "The downloaded file isn't a Hopsheet app." = "ダウンロードしたファイルは Hopsheet App ではありません。";
 "The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead." = "ダウンロードした App はこのコピーと署名が異なるため、インストールしませんでした。GitHub から手動でダウンロードできます。";
 "Couldn't install the update" = "アップデートをインストールできませんでした";
+"Report a Bug…" = "問題を報告…";
+"Built and maintained by Claude Code" = "Claude Code が作成・保守しています";
+"Copy and Report a Bug…" = "コピーして問題を報告…";

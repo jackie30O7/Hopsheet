@@ -174,3 +174,6 @@
 "The downloaded file isn't a Hopsheet app." = "Загруженный файл — не приложение Hopsheet.";
 "The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead." = "Загруженное приложение подписано иначе, чем эта копия, поэтому оно не установлено. Можно скачать его с GitHub вручную.";
 "Couldn't install the update" = "Не удалось установить обновление";
+"Report a Bug…" = "Сообщить об ошибке…";
+"Built and maintained by Claude Code" = "Создано и поддерживается Claude Code";
+"Copy and Report a Bug…" = "Скопировать и сообщить об ошибке…";

@@ -174,3 +174,6 @@
 "The downloaded file isn't a Hopsheet app." = "Hindi Hopsheet app ang na-download na file.";
 "The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead." = "Iba ang pirma ng na-download na app sa kopyang ito, kaya hindi ito na-install. Puwede mo itong i-download mula sa GitHub.";
 "Couldn't install the update" = "Hindi ma-install ang update";
+"Report a Bug…" = "Mag-ulat ng Bug…";
+"Built and maintained by Claude Code" = "Ginawa at pinapanatili ng Claude Code";
+"Copy and Report a Bug…" = "Kopyahin at Mag-ulat ng Bug…";

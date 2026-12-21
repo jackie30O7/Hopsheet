@@ -1,6 +1,6 @@
 # Third-party notices / 第三方授權聲明
 
-Hopsheet includes code adapted from the following project.
+Hopsheet includes code adapted from the following projects.
 Hopsheet 部分程式碼改寫自以下專案。
 
 ## right-folder
@@ -8,7 +8,7 @@ Hopsheet 部分程式碼改寫自以下專案。
 - Source: https://github.com/stanczykwyatt/right-folder
 - Used in: `Sources/Jumper.swift` (Go to Folder field via Accessibility, keyboard-layout lookup,
   Unicode typing, Return guard), `Sources/Watcher.swift` (front-app Accessibility notifications),
-  `Folders.finderWindowsViaAccessibility()` in `Sources/main.swift`, and `FavoriteBookmarks` in `Sources/Settings.swift`.
+  `Folders.finderWindowsViaAccessibility()` in `Sources/Folders.swift`, and `FavoriteBookmarks` in `Sources/Settings.swift`.
 
 ```
 MIT License
@@ -37,7 +37,7 @@ SOFTWARE.
 ## yazi-pick
 
 - Source: https://github.com/WANAB3/yazi-pick
-- Used in: `DialogFinder.geckoDialogFrame()` in `Sources/main.swift` (detecting dialogs that the
+- Used in: `DialogFinder.geckoDialogFrame()` in `Sources/DialogFinder.swift` (detecting dialogs that the
   Accessibility API can't see by comparing window-server and Accessibility window counts).
 
 ```

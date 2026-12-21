@@ -174,3 +174,6 @@
 "The downloaded file isn't a Hopsheet app." = "ไฟล์ที่ดาวน์โหลดไม่ใช่แอป Hopsheet";
 "The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead." = "แอปที่ดาวน์โหลดมีลายเซ็นต่างจากชุดนี้ จึงไม่ได้ติดตั้ง คุณสามารถดาวน์โหลดจาก GitHub เองได้";
 "Couldn't install the update" = "ไม่สามารถติดตั้งอัปเดตได้";
+"Report a Bug…" = "รายงานปัญหา…";
+"Built and maintained by Claude Code" = "สร้างและดูแลโดย Claude Code";
+"Copy and Report a Bug…" = "คัดลอกและรายงานปัญหา…";

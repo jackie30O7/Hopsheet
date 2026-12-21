@@ -174,3 +174,6 @@
 "The downloaded file isn't a Hopsheet app." = "下载的文件不是 Hopsheet App。";
 "The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead." = "下载的 App 与当前这份的签名不同，所以没有安装。你可以改从 GitHub 手动下载。";
 "Couldn't install the update" = "无法安装更新";
+"Report a Bug…" = "报告问题…";
+"Built and maintained by Claude Code" = "由 Claude Code 构建并维护";
+"Copy and Report a Bug…" = "拷贝并报告问题…";

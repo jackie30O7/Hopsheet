@@ -111,6 +111,7 @@ echo "Done: $APP (version $VERSION)"
 
 if [ "$1" = "--release" ]; then
     rm -f Hopsheet.zip
-    ditto -c -k --keepParent "$APP" Hopsheet.zip
+    # --norsrc --noextattr: no AppleDouble "._" files or extended attributes in the zip
+    ditto -c -k --norsrc --noextattr --noqtn --keepParent "$APP" Hopsheet.zip
     echo "Release package: Hopsheet.zip"
 fi

@@ -1,0 +1,19 @@
+name: Feature request / 建議新功能
+description: Suggest an idea / 提出想法
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do? / 你想做到什麼？
+      description: Describe the situation, not only the button you want. / 請描述情境，而不只是想要的按鈕。
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / 你的想法
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today instead? / 目前怎麼處理？

@@ -287,6 +287,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             hint.isEnabled = false
             menu.addItem(hint)
         }
+        menu.addItem(ClosureMenuItem(title: L("Report a Bug…")) { NSWorkspace.shared.open(About.bugReport) })
         menu.addItem(ClosureMenuItem(title: L("Check for Updates…")) { Updater.check(userInitiated: true) })
         menu.addItem(ClosureMenuItem(title: L("About Hopsheet")) { [weak self] in self?.showAbout() })
         menu.addItem(NSMenuItem(title: L("Quit Hopsheet"),
@@ -297,6 +298,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     enum About {
         static let author = "Jackie30O7"
         static let repository = URL(string: "https://github.com/\(Updater.repository)")!
+        static let bugReport = URL(string: "https://github.com/\(Updater.repository)/issues/new?template=bug_report.yml")!
+        static let claudeCode = URL(string: "https://claude.com/claude-code")!
     }
 
     /// 「關於 Hopsheet」：版本、製作者、GitHub 連結，以及第三方程式碼的授權聲明
@@ -310,6 +313,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         ]
         let credits = NSMutableAttributedString()
         credits.append(NSAttributedString(string: String(format: L("Made by %@"), About.author) + "\n", attributes: body))
+        var claude = body
+        claude[.link] = About.claudeCode
+        credits.append(NSAttributedString(string: L("Built and maintained by Claude Code") + "\n", attributes: claude))
         var link = body
         link[.link] = About.repository
         credits.append(NSAttributedString(string: L("GitHub page"), attributes: link))
@@ -439,11 +445,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         scroll.documentView = textView
         alert.accessoryView = scroll
         alert.addButton(withTitle: L("Copy"))
+        alert.addButton(withTitle: L("Copy and Report a Bug…"))
         alert.addButton(withTitle: L("Close"))
-        if alert.runModal() == .alertFirstButtonReturn {
+        let response = alert.runModal()
+        if response == .alertFirstButtonReturn || response == .alertSecondButtonReturn {
             NSPasteboard.general.clearContents()
             NSPasteboard.general.setString(text, forType: .string)
         }
+        if response == .alertSecondButtonReturn { NSWorkspace.shared.open(About.bugReport) }
     }
 }
 

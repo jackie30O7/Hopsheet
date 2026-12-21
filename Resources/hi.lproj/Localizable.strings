@@ -174,3 +174,6 @@
 "The downloaded file isn't a Hopsheet app." = "डाउनलोड की गई फ़ाइल Hopsheet ऐप नहीं है।";
 "The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead." = "डाउनलोड किए गए ऐप का हस्ताक्षर इस प्रति से अलग है, इसलिए इसे इंस्टॉल नहीं किया गया। आप इसे GitHub से डाउनलोड कर सकते हैं।";
 "Couldn't install the update" = "अपडेट इंस्टॉल नहीं हो सका";
+"Report a Bug…" = "बग रिपोर्ट करें…";
+"Built and maintained by Claude Code" = "Claude Code द्वारा बनाया और संभाला गया";
+"Copy and Report a Bug…" = "कॉपी करें और बग रिपोर्ट करें…";

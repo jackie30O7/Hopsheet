@@ -174,3 +174,6 @@
 "The downloaded file isn't a Hopsheet app." = "The downloaded file isn't a Hopsheet app.";
 "The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead." = "The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead.";
 "Couldn't install the update" = "Couldn't install the update";
+"Report a Bug…" = "Report a Bug…";
+"Built and maintained by Claude Code" = "Built and maintained by Claude Code";
+"Copy and Report a Bug…" = "Copy and Report a Bug…";

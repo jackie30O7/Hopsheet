@@ -174,3 +174,6 @@
 "The downloaded file isn't a Hopsheet app." = "İndirilen dosya bir Hopsheet uygulaması değil.";
 "The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead." = "İndirilen uygulama bu kopyadan farklı imzalandığı için yüklenmedi. GitHub’dan elle indirebilirsiniz.";
 "Couldn't install the update" = "Güncelleme yüklenemedi";
+"Report a Bug…" = "Hata Bildir…";
+"Built and maintained by Claude Code" = "Claude Code tarafından oluşturuldu ve sürdürülüyor";
+"Copy and Report a Bug…" = "Kopyala ve Hata Bildir…";

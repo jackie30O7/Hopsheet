@@ -1,0 +1,45 @@
+name: Bug report / 回報問題
+description: Something doesn't work as expected / 有地方不正常
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! / 感謝回報！
+        Before you start: open a Save dialog, then click the Hopsheet menu-bar icon → **Diagnostics…** → **Copy**.
+        開始前：先打開一個存檔視窗，再點 Hopsheet 選單列圖示 → **診斷資訊…** → **複製**。
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / 發生了什麼事？
+      description: What did you expect, and what happened instead? / 你預期會怎樣，實際上發生了什麼？
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 重現步驟
+      placeholder: |
+        1. Open TextEdit and press ⌘S
+        2. Click "Downloads" in the sidebar
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Which app's dialog? / 在哪個 App 的對話框？
+      placeholder: TextEdit, Safari, Firefox…
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostics / 診斷資訊
+      description: Paste the text from Diagnostics… → Copy. It contains no folder paths. / 貼上「診斷資訊… → 複製」的內容，裡面不含資料夾路徑。
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else? / 其他補充
+      description: Screenshots help. Please hide personal information. / 有截圖更好，請遮掉個人資料。

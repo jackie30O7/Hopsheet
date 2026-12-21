@@ -174,3 +174,6 @@
 "The downloaded file isn't a Hopsheet app." = "Tệp đã tải không phải ứng dụng Hopsheet.";
 "The downloaded app isn't signed the same way as this copy, so it wasn't installed. You can download it from GitHub instead." = "Ứng dụng đã tải có chữ ký khác với bản này nên không được cài. Bạn có thể tải thủ công từ GitHub.";
 "Couldn't install the update" = "Không thể cài bản cập nhật";
+"Report a Bug…" = "Báo lỗi…";
+"Built and maintained by Claude Code" = "Được xây dựng và duy trì bởi Claude Code";
+"Copy and Report a Bug…" = "Sao chép và báo lỗi…";
