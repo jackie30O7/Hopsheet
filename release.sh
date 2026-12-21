@@ -15,5 +15,5 @@ ZH="${2:-}"
 NOTES="$EN"
 [ -n "$ZH" ] && NOTES="$EN"$'\n\n---\n\n'"$ZH"
 bash build.sh --release
-gh release create "v$VERSION" Hopsheet.zip --title "Hopsheet $VERSION" --notes "$NOTES"
+gh release create "v$VERSION" Hopsheet.dmg Hopsheet.zip --title "Hopsheet $VERSION" --notes "$NOTES"
 echo "Released v$VERSION"

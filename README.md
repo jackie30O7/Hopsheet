@@ -35,7 +35,7 @@ macOS 14 Sonoma or later, Apple Silicon or Intel.
 
 ### Download
 
-1. Download `Hopsheet.zip` from [Releases](https://github.com/jackie30O7/Hopsheet/releases/latest), unzip it and move `Hopsheet.app` to Applications.
+1. Download `Hopsheet.dmg` from [Releases](https://github.com/jackie30O7/Hopsheet/releases/latest), open it and drag `Hopsheet` onto the Applications shortcut. (`Hopsheet.zip` holds the same app; Hopsheet's own updater uses it.)
 2. Hopsheet is not notarized by Apple (it is signed with a self-signed certificate), so macOS blocks it the first time. Open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
 3. The setup window opens in the middle of the screen. Work through it from top to bottom.
 

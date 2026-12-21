@@ -35,7 +35,7 @@ macOS 14 Sonoma 以上，Apple 晶片或 Intel 都可以。
 
 ### 下載
 
-1. 從 [Releases](https://github.com/jackie30O7/Hopsheet/releases/latest) 下載 `Hopsheet.zip`，解壓縮後把 `Hopsheet.app` 移到「應用程式」資料夾。
+1. 從 [Releases](https://github.com/jackie30O7/Hopsheet/releases/latest) 下載 `Hopsheet.dmg`，打開後把 `Hopsheet` 拖到「應用程式」捷徑上。（`Hopsheet.zip` 是同一個 App，給 Hopsheet 內建的自動更新使用。）
 2. Hopsheet 沒有經過 Apple 公證（用的是自簽憑證），所以 macOS 第一次會擋下來。先打開一次，再到 **系統設定 → 隱私權與安全性** 按「**仍要打開**」。
 3. 螢幕中央會出現設定精靈，由上到下依序完成就好。
 

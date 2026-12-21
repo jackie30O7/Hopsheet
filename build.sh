@@ -2,7 +2,7 @@
 # Build Hopsheet.app as a universal app (Apple Silicon + Intel).
 #
 #   bash build.sh             → builds Hopsheet.app
-#   bash build.sh --release   → also creates Hopsheet.zip for GitHub Releases
+#   bash build.sh --release   → also creates Hopsheet.zip (for the in-app updater) and Hopsheet.dmg (for people)
 #
 # Requires the Xcode Command Line Tools (xcode-select --install).
 set -e
@@ -118,4 +118,15 @@ if [ "$1" = "--release" ]; then
     # --norsrc --noextattr: no AppleDouble "._" files or extended attributes in the zip
     ditto -c -k --norsrc --noextattr --noqtn --keepParent "$APP" Hopsheet.zip
     echo "Release package: Hopsheet.zip"
+
+    # Disk image: the app plus a shortcut to Applications, so installing is one drag
+    # 磁碟映像檔：App 加上「應用程式」的捷徑，拖一下就裝好
+    rm -f Hopsheet.dmg
+    STAGE=$(mktemp -d)
+    ditto --norsrc --noextattr --noqtn "$APP" "$STAGE/Hopsheet.app"
+    ln -s /Applications "$STAGE/Applications"
+    hdiutil create -quiet -volname "Hopsheet $VERSION" -srcfolder "$STAGE" -fs HFS+ -format UDZO -ov Hopsheet.dmg
+    rm -rf "$STAGE"
+    codesign --force --sign "$SIGN_IDENTITY" Hopsheet.dmg 2>/dev/null || true
+    echo "Release package: Hopsheet.dmg"
 fi
