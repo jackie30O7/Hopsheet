@@ -100,3 +100,6 @@
 "Jump to “%@”" = "الانتقال إلى “%@”";
 "No Subfolders" = "لا توجد مجلدات فرعية";
 "%d more…" = "%d أخرى…";
+"Always Start Here in “%@”" = "البدء دائمًا من هنا في “%@”";
+"Start folders:" = "مجلدات البدء:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "للإضافة، انقر بزر الماوس الأيمن على مجلد في الشريط الجانبي أثناء فتح مربع حوار ذلك التطبيق.";

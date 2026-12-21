@@ -100,3 +100,6 @@
 "Jump to “%@”" = "Lompat ke “%@”";
 "No Subfolders" = "Tidak Ada Subfolder";
 "%d more…" = "%d lagi…";
+"Always Start Here in “%@”" = "Selalu Mulai di Sini di “%@”";
+"Start folders:" = "Folder awal:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "Untuk menambahkan, klik kanan folder di bar samping saat dialog app tersebut terbuka.";

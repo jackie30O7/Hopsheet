@@ -100,3 +100,6 @@
 "Jump to “%@”" = "Перейти в «%@»";
 "No Subfolders" = "Нет вложенных папок";
 "%d more…" = "Ещё %d…";
+"Always Start Here in “%@”" = "Всегда начинать отсюда в «%@»";
+"Start folders:" = "Начальные папки:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "Чтобы добавить, нажмите правой кнопкой на папку в боковой панели, когда открыто окно этого приложения.";

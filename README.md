@@ -80,6 +80,7 @@ To start FolderJump automatically, turn on **Settings… → General → Launch 
 - In the shortcut menu, press 1–9 to pick one of the first nine folders. Hold ⌥ to open a folder in Finder instead (⌥1–⌥9 work too).
 - **Recent** also learns folders you pick by hand: after a save or open, if the app's front window now shows a different file (TextEdit, Pages, Preview and other document apps do), that file's folder is added. Temporary and cache folders are skipped. Turn it off in **Settings… → Advanced**.
 - Point at the **›** on the right of a sidebar folder (or right-click → **Subfolders**) to browse into it level by level and jump to any subfolder. Folders without subfolders jump on click; others open one more level, with **Jump to “…”** at the top.
+- **Start folder per app:** right-click a sidebar folder → **Always Start Here in “App”**. From then on, every Open/Save dialog of that app jumps there as soon as it appears (once per dialog, so you can still browse elsewhere). Manage them in **Settings… → Advanced → Start folders**.
 - Right-click a folder in the sidebar to copy its path, or remove it from Recent. A removed folder comes back once you jump to it again, or all at once with **Settings… → Advanced → Show Removed Recent Folders Again**.
 - If you pick a folder when no Open/Save dialog is in front, it opens in Finder instead, so no keys are sent to your document.
 - Favorites follow their folder when it's renamed or moved (local disks only). Reorder them with the ▲▼ buttons in **Settings… → Favorites**.

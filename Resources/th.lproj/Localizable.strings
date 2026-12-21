@@ -100,3 +100,6 @@
 "Jump to “%@”" = "ไปที่ “%@”";
 "No Subfolders" = "ไม่มีโฟลเดอร์ย่อย";
 "%d more…" = "อีก %d รายการ…";
+"Always Start Here in “%@”" = "เริ่มที่นี่เสมอใน “%@”";
+"Start folders:" = "โฟลเดอร์เริ่มต้น:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "หากต้องการเพิ่ม ให้คลิกขวาที่โฟลเดอร์ในแถบด้านข้างขณะที่หน้าต่างของแอปนั้นเปิดอยู่";

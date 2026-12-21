@@ -100,3 +100,6 @@
 "Jump to “%@”" = "“%@” पर जाएँ";
 "No Subfolders" = "कोई सबफ़ोल्डर नहीं";
 "%d more…" = "%d और…";
+"Always Start Here in “%@”" = "“%@” में हमेशा यहीं से शुरू करें";
+"Start folders:" = "शुरुआती फ़ोल्डर:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "जोड़ने के लिए, उस ऐप का डायलॉग खुला होने पर साइडबार में किसी फ़ोल्डर पर राइट-क्लिक करें।";

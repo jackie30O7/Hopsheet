@@ -100,3 +100,6 @@
 "Jump to “%@”" = "Vai a “%@”";
 "No Subfolders" = "Nessuna sottocartella";
 "%d more…" = "Altre %d…";
+"Always Start Here in “%@”" = "Inizia sempre da qui in “%@”";
+"Start folders:" = "Cartelle iniziali:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "Per aggiungerne una, fai clic con il tasto destro su una cartella nella barra laterale mentre il pannello dell’app è aperto.";

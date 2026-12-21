@@ -199,6 +199,8 @@ final class SidebarController: NSObject {
     private var lastDialog: (pid: pid_t, time: Date)?
     /// 目前開著的對話框屬於哪個 App，以及開啟前那個 App 前面的文件
     private var watchedDialog: (pid: pid_t, before: String?)?
+    /// 已經替哪個 App 目前這個對話框跳過起始資料夾（同一個對話框只跳一次）
+    private var startFolderApplied: pid_t?
 
     private var width: CGFloat { CGFloat(Store.sidebarWidth) }
     private let gap: CGFloat = 8
@@ -306,7 +308,8 @@ final class SidebarController: NSObject {
         let front = NSWorkspace.shared.frontmostApplication
         let hiddenHere = front?.bundleIdentifier.map { Store.sidebarHiddenApps.contains($0) } ?? false
         let wantSidebar = Store.showSidebar && anySection && !hiddenHere
-        let found = (wantSidebar || Store.clickFinderToJump || Store.learnSavedFolders)
+        let found = (wantSidebar || Store.clickFinderToJump || Store.learnSavedFolders
+                     || !Store.appStartFolders.isEmpty)
             ? DialogFinder.currentDialogFrame() : nil
         if found != nil, let front, front.bundleIdentifier != "com.apple.finder",
            front.processIdentifier != ProcessInfo.processInfo.processIdentifier {
@@ -316,6 +319,7 @@ final class SidebarController: NSObject {
             lastDialog = nil
         }
         trackSaves(dialogOpen: found != nil, front: front)
+        applyStartFolder(dialogOpen: found != nil, front: front)
         guard wantSidebar, let dialog = found else {
             if panel.isVisible {
                 panel.orderOut(nil)
@@ -492,6 +496,29 @@ final class SidebarController: NSObject {
         return label
     }
 
+    // MARK: 每個 App 的起始資料夾
+
+    private func applyStartFolder(dialogOpen: Bool, front: NSRunningApplication?) {
+        guard let front, front.processIdentifier != ProcessInfo.processInfo.processIdentifier,
+              front.bundleIdentifier != "com.apple.finder" else { return }
+        let pid = front.processIdentifier
+        guard dialogOpen else {
+            if startFolderApplied == pid { startFolderApplied = nil }   // 對話框關了，下次再跳
+            return
+        }
+        guard startFolderApplied != pid else { return }
+        startFolderApplied = pid
+        guard let bundleID = front.bundleIdentifier, let folder = Store.appStartFolders[bundleID],
+              Folders.isFolder(folder) else { return }
+        // 等對話框準備好再跳；這段時間如果換了 App 或對話框關了就不跳
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+            guard NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
+                  DialogFinder.currentDialogFrame() != nil else { return }
+            Log.jump.notice("Jumping to the app's start folder")
+            Jumper.go(to: folder)
+        }
+    }
+
     /// 側邊欄收起來時，游標還停著的那一列不要一直亮著
     private func resetRowHover() {
         var views: [NSView] = panel.contentView.map { [$0] } ?? []
@@ -545,6 +572,17 @@ final class SidebarController: NSObject {
                 // 等選單關閉後再跳出視窗
                 DispatchQueue.main.async { FavoriteRenamer.prompt(for: path) }
             })
+        }
+        // 這個 App 的存檔／開啟視窗以後都從這裡開始
+        if let app = NSWorkspace.shared.frontmostApplication, let bundleID = app.bundleIdentifier,
+           app.processIdentifier != ProcessInfo.processInfo.processIdentifier {
+            let name = app.localizedName ?? Store.appName(for: bundleID)
+            let isStart = Store.appStartFolders[bundleID] == path
+            let start = ClosureMenuItem(title: String(format: L("Always Start Here in “%@”"), name)) {
+                Store.setStartFolder(isStart ? nil : path, for: bundleID)
+            }
+            start.state = isStart ? .on : .off
+            menu.addItem(start)
         }
         if recentCache.contains(path) {
             menu.addItem(ClosureMenuItem(title: L("Remove from Recent")) {

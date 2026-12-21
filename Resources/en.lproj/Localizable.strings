@@ -100,3 +100,6 @@
 "Jump to “%@”" = "Jump to “%@”";
 "No Subfolders" = "No Subfolders";
 "%d more…" = "%d more…";
+"Always Start Here in “%@”" = "Always Start Here in “%@”";
+"Start folders:" = "Start folders:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "To add one, right-click a folder in the sidebar while that app's dialog is open.";

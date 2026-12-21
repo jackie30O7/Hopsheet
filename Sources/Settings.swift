@@ -123,6 +123,26 @@ enum Store {
         changed()
     }
 
+    /// 每個 App 的固定起始資料夾（bundle ID → 路徑）：這個 App 的存檔／開啟視窗一出現就跳過去
+    static var appStartFolders: [String: String] {
+        get { defaults.dictionary(forKey: "appStartFolders") as? [String: String] ?? [:] }
+        set { defaults.set(newValue, forKey: "appStartFolders") }
+    }
+
+    /// path 是 nil 就取消
+    static func setStartFolder(_ path: String?, for bundleID: String) {
+        var map = appStartFolders
+        map[bundleID] = path
+        appStartFolders = map
+        changed()
+    }
+
+    static func appName(for bundleID: String) -> String {
+        guard let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) else { return bundleID }
+        let name = FileManager.default.displayName(atPath: url.path)
+        return name.hasSuffix(".app") ? String(name.dropLast(4)) : name
+    }
+
     static var history: [String] {
         get { defaults.stringArray(forKey: "history") ?? [] }
         set { defaults.set(newValue, forKey: "history") }
@@ -231,7 +251,7 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "learnSavedFolders"] {
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "learnSavedFolders", "appStartFolders"] {
             defaults.removeObject(forKey: key)
         }
     }

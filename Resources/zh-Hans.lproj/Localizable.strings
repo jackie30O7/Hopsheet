@@ -100,3 +100,6 @@
 "Jump to “%@”" = "跳到“%@”";
 "No Subfolders" = "没有子文件夹";
 "%d more…" = "还有 %d 个…";
+"Always Start Here in “%@”" = "在“%@”中始终从这里开始";
+"Start folders:" = "起始文件夹：";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "要添加的话，在该 App 的存储／打开窗口打开时，在侧边栏的文件夹上点按右键。";

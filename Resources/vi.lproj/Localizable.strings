@@ -100,3 +100,6 @@
 "Jump to “%@”" = "Chuyển đến “%@”";
 "No Subfolders" = "Không có thư mục con";
 "%d more…" = "Thêm %d mục…";
+"Always Start Here in “%@”" = "Luôn bắt đầu ở đây trong “%@”";
+"Start folders:" = "Thư mục bắt đầu:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "Để thêm, bấm chuột phải vào một thư mục trong thanh bên khi hộp thoại của ứng dụng đó đang mở.";

@@ -100,3 +100,6 @@
 "Jump to “%@”" = "رفتن به «%@»";
 "No Subfolders" = "زیرپوشه‌ای نیست";
 "%d more…" = "%d مورد دیگر…";
+"Always Start Here in “%@”" = "همیشه از اینجا شروع شود در «%@»";
+"Start folders:" = "پوشه‌های شروع:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "برای افزودن، وقتی پنجرهٔ آن برنامه باز است روی یک پوشه در نوار کناری کلیک راست کنید.";

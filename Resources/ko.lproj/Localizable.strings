@@ -100,3 +100,6 @@
 "Jump to “%@”" = "‘%@’(으)로 이동";
 "No Subfolders" = "하위 폴더 없음";
 "%d more…" = "%d개 더…";
+"Always Start Here in “%@”" = "‘%@’에서 항상 여기에서 시작";
+"Start folders:" = "시작 폴더:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "추가하려면 해당 앱의 대화상자가 열려 있을 때 사이드바의 폴더를 오른쪽 클릭하십시오.";

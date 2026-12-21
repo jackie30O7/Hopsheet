@@ -100,3 +100,6 @@
 "Jump to “%@”" = "Ir para “%@”";
 "No Subfolders" = "Sem subpastas";
 "%d more…" = "Mais %d…";
+"Always Start Here in “%@”" = "Começar sempre aqui em “%@”";
+"Start folders:" = "Pastas iniciais:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "Para adicionar uma, clique com o botão direito numa pasta da barra lateral enquanto a caixa de diálogo dessa app estiver aberta.";

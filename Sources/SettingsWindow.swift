@@ -49,9 +49,10 @@ final class SettingsWindowController: NSObject {
     private var actions: [ControlAction] = []
     private var favoritesList: NSStackView?
     private var hiddenAppsList: NSStackView?
+    private var startFoldersList: NSStackView?
 
     private let windowWidth: CGFloat = 540
-    private let windowHeight: CGFloat = 480
+    private let windowHeight: CGFloat = 540
 
     override init() {
         super.init()
@@ -69,6 +70,7 @@ final class SettingsWindowController: NSObject {
     @objc private func settingsChanged() {
         reloadFavorites()
         reloadHiddenApps()
+        reloadStartFolders()
     }
 
     // MARK: - 建立視窗
@@ -98,6 +100,7 @@ final class SettingsWindowController: NSObject {
         self.tabView = tabs
         reloadFavorites()
         reloadHiddenApps()
+        reloadStartFolders()
     }
 
     /// 換語言後重建整個視窗，保留目前的分頁與位置
@@ -302,6 +305,26 @@ final class SettingsWindowController: NSObject {
     }
 
     /// 在哪些 App 隱藏了側邊欄（從選單列選單設定），每個都可以移除
+    private func reloadStartFolders() {
+        guard let list = startFoldersList else { return }
+        for view in list.arrangedSubviews { view.removeFromSuperview() }
+        let map = Store.appStartFolders
+        if map.isEmpty {
+            list.addArrangedSubview(note(L("(None)")))
+            return
+        }
+        for (bundleID, path) in map.sorted(by: { Store.appName(for: $0.key) < Store.appName(for: $1.key) }) {
+            let text = label(Store.appName(for: bundleID) + " → " + (path as NSString).abbreviatingWithTildeInPath)
+            text.lineBreakMode = .byTruncatingMiddle
+            text.toolTip = path
+            text.widthAnchor.constraint(lessThanOrEqualToConstant: 300).isActive = true
+            let remove = button(L("Remove")) {
+                DispatchQueue.main.async { Store.setStartFolder(nil, for: bundleID) }
+            }
+            list.addArrangedSubview(row([text, remove]))
+        }
+    }
+
     private func reloadHiddenApps() {
         guard let list = hiddenAppsList else { return }
         for view in list.arrangedSubviews { view.removeFromSuperview() }
@@ -526,6 +549,15 @@ final class SettingsWindowController: NSObject {
 
         let reset = button(L("Reset All Settings…")) { [weak self] in self?.confirmReset() }
 
+        let startFolders = NSStackView()
+        startFolders.orientation = .vertical
+        startFolders.alignment = .leading
+        startFolders.spacing = 4
+        startFoldersList = startFolders
+        let startNote = NSTextField(wrappingLabelWithString: L("To add one, right-click a folder in the sidebar while that app's dialog is open."))
+        startNote.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        startNote.textColor = .secondaryLabelColor
+
         return grid([
             [label(L("Jump speed:")), speed],
             [empty(), speedNote],
@@ -536,7 +568,10 @@ final class SettingsWindowController: NSObject {
             [empty(), spacer()],
             [empty(), clear],
             [empty(), unhide],
-            [empty(), reset]
+            [empty(), reset],
+            [empty(), spacer()],
+            [label(L("Start folders:")), startFolders],
+            [empty(), startNote]
         ])
     }
 

@@ -87,6 +87,14 @@ MainActor.assumeIsolated {
     check("只列資料夾、像 Finder 一樣排序", names == ["a", "b 2", "b 10"])
     check("看得出有沒有下一層", SubfolderMenu.hasSubfolders(parent + "/a") && !SubfolderMenu.hasSubfolders(parent + "/b 2"))
 
+    print("每個 App 的起始資料夾")
+    check("預設沒有", Store.appStartFolders.isEmpty)
+    Store.setStartFolder(b, for: "com.example.app")
+    check("設定後存得起來", Store.appStartFolders["com.example.app"] == b)
+    Store.setStartFolder(nil, for: "com.example.app")
+    check("可以取消", Store.appStartFolders.isEmpty)
+    check("找不到的 App 用 bundle ID 當名稱", Store.appName(for: "com.example.none") == "com.example.none")
+
     print("快捷鍵")
     check("預設是 ⌃⌥F", Store.shortcut == .default && Shortcut.default.label == "⌃⌥F")
     UserDefaults.standard.set(4, forKey: "hotKey")

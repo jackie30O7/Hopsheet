@@ -100,3 +100,6 @@
 "Jump to “%@”" = "“%@”へ移動";
 "No Subfolders" = "サブフォルダなし";
 "%d more…" = "ほか %d 件…";
+"Always Start Here in “%@”" = "“%@”では常にここから開始";
+"Start folders:" = "開始フォルダ：";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "追加するには、そのアプリのダイアログが開いているときにサイドバーのフォルダを右クリックします。";

@@ -100,3 +100,6 @@
 "Jump to “%@”" = "Zu „%@“ springen";
 "No Subfolders" = "Keine Unterordner";
 "%d more…" = "%d weitere …";
+"Always Start Here in “%@”" = "In „%@“ immer hier beginnen";
+"Start folders:" = "Startordner:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "Zum Hinzufügen bei geöffnetem Dialog der App mit der rechten Maustaste auf einen Ordner in der Seitenleiste klicken.";

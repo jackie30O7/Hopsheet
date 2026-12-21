@@ -100,3 +100,6 @@
 "Jump to “%@”" = "מעבר אל ״%@״";
 "No Subfolders" = "אין תיקיות משנה";
 "%d more…" = "עוד %d…";
+"Always Start Here in “%@”" = "תמיד להתחיל כאן ב־״%@״";
+"Start folders:" = "תיקיות התחלה:";
+"To add one, right-click a folder in the sidebar while that app's dialog is open." = "כדי להוסיף, לחצו לחיצה ימנית על תיקייה בסרגל הצד כשחלון היישום פתוח.";
