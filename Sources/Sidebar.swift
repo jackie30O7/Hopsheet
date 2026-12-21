@@ -28,7 +28,22 @@ final class RowView: NSView {
     let path: String
     var onClick: ((String) -> Void)?
     var menuProvider: ((String) -> NSMenu)?
-    private var hovering = false { didSet { needsDisplay = true } }
+    /// 游標移到右邊的 › 時跳出的子資料夾選單
+    var subfolderMenuProvider: ((String) -> NSMenu)?
+    private var hovering = false {
+        didSet {
+            needsDisplay = true
+            if hovering, hasSubfolders == nil { hasSubfolders = SubfolderMenu.hasSubfolders(path) }
+            chevron.isHidden = !(hovering && hasSubfolders == true)
+            if !hovering { cancelSubfolderTimer() }
+        }
+    }
+    /// 第一次移過去才檢查，避免每次重建側邊欄都去讀資料夾
+    private var hasSubfolders: Bool?
+    private let chevron = NSImageView()
+    private var subfolderTimer: Timer?
+    /// 右邊這麼寬的範圍算是「移到 › 上」
+    private static let chevronZone: CGFloat = 26
 
     init(path: String) {
         self.path = path
@@ -44,7 +59,11 @@ final class RowView: NSView {
         name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         toolTip = (path as NSString).abbreviatingWithTildeInPath
 
-        for view in [icon, name] as [NSView] {
+        chevron.image = NSImage(systemSymbolName: "chevron.right", accessibilityDescription: L("Subfolders"))
+        chevron.contentTintColor = .secondaryLabelColor
+        chevron.isHidden = true
+
+        for view in [icon, name, chevron] as [NSView] {
             view.translatesAutoresizingMaskIntoConstraints = false
             addSubview(view)
         }
@@ -55,8 +74,11 @@ final class RowView: NSView {
             icon.widthAnchor.constraint(equalToConstant: 16),
             icon.heightAnchor.constraint(equalToConstant: 16),
             name.leadingAnchor.constraint(equalTo: icon.trailingAnchor, constant: 6),
-            name.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -6),
-            name.centerYAnchor.constraint(equalTo: centerYAnchor)
+            name.trailingAnchor.constraint(lessThanOrEqualTo: chevron.leadingAnchor, constant: -4),
+            name.centerYAnchor.constraint(equalTo: centerYAnchor),
+            chevron.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -6),
+            chevron.centerYAnchor.constraint(equalTo: centerYAnchor),
+            chevron.widthAnchor.constraint(equalToConstant: 10)
         ])
     }
 
@@ -72,12 +94,43 @@ final class RowView: NSView {
         super.updateTrackingAreas()
         for area in trackingAreas { removeTrackingArea(area) }
         addTrackingArea(NSTrackingArea(rect: .zero,
-                                       options: [.mouseEnteredAndExited, .activeAlways, .inVisibleRect],
+                                       options: [.mouseEnteredAndExited, .mouseMoved, .activeAlways, .inVisibleRect],
                                        owner: self, userInfo: nil))
     }
 
     override func mouseEntered(with event: NSEvent) { hovering = true }
     override func mouseExited(with event: NSEvent) { hovering = false }
+
+    override func mouseMoved(with event: NSEvent) {
+        let point = convert(event.locationInWindow, from: nil)
+        let onChevron = hasSubfolders == true && point.x >= bounds.maxX - Self.chevronZone
+        if onChevron {
+            guard subfolderTimer == nil else { return }
+            // 稍等一下再展開，游標只是路過時不會跳出來
+            subfolderTimer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: false) { [weak self] _ in
+                MainActor.assumeIsolated { self?.showSubfolders() }
+            }
+        } else {
+            cancelSubfolderTimer()
+        }
+    }
+
+    private func cancelSubfolderTimer() {
+        subfolderTimer?.invalidate()
+        subfolderTimer = nil
+    }
+
+    private func showSubfolders() {
+        subfolderTimer = nil
+        guard let menu = subfolderMenuProvider?(path) else { return }
+        // 從這一列的右上角往外展開，和一般選單的子選單一樣
+        menu.popUp(positioning: nil, at: NSPoint(x: bounds.maxX, y: isFlipped ? bounds.minY : bounds.maxY), in: self)
+        // 選單關掉後，依游標現在的位置更新外觀
+        if let window {
+            let point = convert(window.mouseLocationOutsideOfEventStream, from: nil)
+            hovering = bounds.contains(point)
+        }
+    }
     override func mouseDown(with event: NSEvent) {}
 
     override func mouseUp(with event: NSEvent) {
@@ -394,6 +447,12 @@ final class SidebarController: NSObject {
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }
                 }
                 row.menuProvider = { [weak self] path in self?.contextMenu(for: path) ?? NSMenu() }
+                row.subfolderMenuProvider = { [weak self] path in
+                    SubfolderMenu(folder: path, includeSelf: false) { picked in
+                        Jumper.go(to: picked)
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }
+                    }
+                }
                 stack.addArrangedSubview(row)
                 row.widthAnchor.constraint(equalTo: stack.widthAnchor, constant: -16).isActive = true
             }
