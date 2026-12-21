@@ -89,3 +89,6 @@
 "Press a shortcut…" = "הקישו קיצור…";
 "This shortcut can't be used. Try another one." = "אי אפשר להשתמש בקיצור הזה. נסו קיצור אחר.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "יש לכלול ⌃‏, ⌥ או ⌘ (מקשי F עובדים לבד).";
+"Remove from Recent" = "הסרה מאחרונים";
+"Copy Path" = "העתקת נתיב";
+"Open “%@” in Finder" = "פתיחת ״%@״ ב־Finder";

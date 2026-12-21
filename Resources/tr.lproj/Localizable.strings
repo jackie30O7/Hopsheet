@@ -89,3 +89,6 @@
 "Press a shortcut…" = "Bir kısayol basın…";
 "This shortcut can't be used. Try another one." = "Bu kısayol kullanılamıyor. Başka bir tane deneyin.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "⌃, ⌥ veya ⌘ ekleyin (F tuşları tek başına çalışır).";
+"Remove from Recent" = "Son Kullanılanlardan Kaldır";
+"Copy Path" = "Yolu Kopyala";
+"Open “%@” in Finder" = "“%@” öğesini Finder’da Aç";

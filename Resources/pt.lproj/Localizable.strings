@@ -89,3 +89,6 @@
 "Press a shortcut…" = "Prima um atalho…";
 "This shortcut can't be used. Try another one." = "Não é possível usar este atalho. Experimente outro.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "Inclua ⌃, ⌥ ou ⌘ (as teclas F funcionam sozinhas).";
+"Remove from Recent" = "Remover dos recentes";
+"Copy Path" = "Copiar caminho";
+"Open “%@” in Finder" = "Abrir “%@” no Finder";

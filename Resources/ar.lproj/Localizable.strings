@@ -89,3 +89,6 @@
 "Press a shortcut…" = "اضغط اختصارًا…";
 "This shortcut can't be used. Try another one." = "لا يمكن استخدام هذا الاختصار. جرّب اختصارًا آخر.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "أضف ⌃ أو ⌥ أو ⌘ (مفاتيح F تعمل وحدها).";
+"Remove from Recent" = "إزالة من الأخيرة";
+"Copy Path" = "نسخ المسار";
+"Open “%@” in Finder" = "فتح “%@” في Finder";

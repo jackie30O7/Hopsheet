@@ -89,3 +89,6 @@
 "Press a shortcut…" = "단축키를 누르십시오…";
 "This shortcut can't be used. Try another one." = "이 단축키는 사용할 수 없습니다. 다른 단축키를 사용해 보십시오.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "⌃, ⌥ 또는 ⌘를 포함하십시오(F 키는 단독으로 사용 가능).";
+"Remove from Recent" = "최근 항목에서 제거";
+"Copy Path" = "경로 복사";
+"Open “%@” in Finder" = "Finder에서 ‘%@’ 열기";

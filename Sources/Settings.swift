@@ -215,7 +215,7 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump"] {
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent"] {
             defaults.removeObject(forKey: key)
         }
     }
@@ -224,6 +224,20 @@ enum Store {
         var list = history.filter { $0 != path }
         list.insert(path, at: 0)
         history = Array(list.prefix(30))
+        // 又跳到這個資料夾了，就讓它重新出現在「最近使用」
+        if hiddenRecent.contains(path) { hiddenRecent.removeAll { $0 == path } }
+    }
+
+    /// 使用者從「最近使用」移除的資料夾（也用來藏起 Finder 的最近使用項目）
+    static var hiddenRecent: [String] {
+        get { defaults.stringArray(forKey: "hiddenRecent") ?? [] }
+        set { defaults.set(Array(newValue.suffix(200)), forKey: "hiddenRecent") }
+    }
+
+    static func removeFromRecent(_ path: String) {
+        history = history.filter { $0 != path }
+        if !hiddenRecent.contains(path) { hiddenRecent.append(path) }
+        changed()
     }
 
     static func toggleFavorite(_ path: String) {

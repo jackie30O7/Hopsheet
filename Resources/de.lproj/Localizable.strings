@@ -89,3 +89,6 @@
 "Press a shortcut…" = "Kurzbefehl drücken …";
 "This shortcut can't be used. Try another one." = "Dieser Kurzbefehl kann nicht verwendet werden. Bitte einen anderen wählen.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "⌃, ⌥ oder ⌘ verwenden (F-Tasten gehen auch allein).";
+"Remove from Recent" = "Aus „Zuletzt benutzt“ entfernen";
+"Copy Path" = "Pfad kopieren";
+"Open “%@” in Finder" = "„%@“ im Finder öffnen";

@@ -89,3 +89,6 @@
 "Press a shortcut…" = "Nhấn phím tắt…";
 "This shortcut can't be used. Try another one." = "Không dùng được phím tắt này. Hãy thử phím khác.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "Cần có ⌃, ⌥ hoặc ⌘ (phím F có thể dùng riêng).";
+"Remove from Recent" = "Xóa khỏi Gần đây";
+"Copy Path" = "Sao chép đường dẫn";
+"Open “%@” in Finder" = "Mở “%@” trong Finder";

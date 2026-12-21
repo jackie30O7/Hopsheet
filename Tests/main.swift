@@ -58,6 +58,13 @@ MainActor.assumeIsolated {
     try? "not json".write(to: file, atomically: true, encoding: .utf8)
     check("壞掉的檔案會丟出錯誤", (try? FavoritesFile.importFavorites(from: file)) == nil)
 
+    print("最近使用：移除")
+    Store.history = [b, renamed]
+    Store.removeFromRecent(b)
+    check("移除後不在最近使用", !Folders.recent().contains(b) && Folders.recent().contains(renamed))
+    Store.addHistory(b)
+    check("再跳過去就會回來", Folders.recent().first == b && !Store.hiddenRecent.contains(b))
+
     print("快捷鍵")
     check("預設是 ⌃⌥F", Store.shortcut == .default && Shortcut.default.label == "⌃⌥F")
     UserDefaults.standard.set(4, forKey: "hotKey")

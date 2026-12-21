@@ -206,7 +206,7 @@ enum Folders {
     static func recent() -> [String] {
         let limit = Store.recentLimit
         let sources = Store.history + (Store.includeFinderRecent ? finderRecent() : [])
-        var seen = Set<String>()
+        var seen = Set(Store.hiddenRecent)
         var out: [String] = []
         for path in sources {
             guard isFolder(path), seen.insert(path).inserted else { continue }

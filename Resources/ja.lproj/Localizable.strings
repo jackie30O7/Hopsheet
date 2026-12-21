@@ -89,3 +89,6 @@
 "Press a shortcut…" = "ショートカットを押してください…";
 "This shortcut can't be used. Try another one." = "このショートカットは使えません。別のものを試してください。";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "⌃、⌥、⌘ のいずれかを含めてください（F キーは単独で使えます）。";
+"Remove from Recent" = "最近使った項目から削除";
+"Copy Path" = "パスをコピー";
+"Open “%@” in Finder" = "“%@”を Finder で開く";

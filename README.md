@@ -76,7 +76,8 @@ To start FolderJump automatically, turn on **Settings… → General → Launch 
 - It listens for window events from the frontmost app through the Accessibility API, so the sidebar appears as soon as a dialog opens; a light check runs every 0.5 s as a safety net, and every 0.2 s while the sidebar is showing so it follows the dialog. It checks whether the frontmost window is a file dialog. On current macOS these dialogs run in the system process `openAndSavePanelService`; on older systems it falls back to the Accessibility API.
 - Finder's folders are read with a small AppleScript. FolderJump tries the Accessibility API first, but current Finder windows don't report their folder there. The script runs on a background queue, so a slow Finder doesn't freeze the sidebar.
 - To jump, it presses ⇧⌘G (Go to Folder), waits for that field to take focus, puts the path in it directly through the Accessibility API, checks it, and only then presses Return. The clipboard isn't touched. Keys follow your keyboard layout (Dvorak, AZERTY…). For apps whose dialog the Accessibility API can't see, it falls back to pasting the path, then restores your clipboard (can be turned off).
-- In the shortcut menu, press 1–9 to pick one of the first nine folders.
+- In the shortcut menu, press 1–9 to pick one of the first nine folders. Hold ⌥ to open a folder in Finder instead (⌥1–⌥9 work too).
+- Right-click a folder in the sidebar to copy its path, or remove it from Recent. A removed folder comes back once you jump to it again.
 - If you pick a folder when no Open/Save dialog is in front, it opens in Finder instead, so no keys are sent to your document.
 - Favorites follow their folder when it's renamed or moved (local disks only). Reorder them with the ▲▼ buttons in **Settings… → Favorites**.
 - Give a favorite a shorter name with the ✏️ button in Settings or **Rename…** in the sidebar's right-click menu. Only the name shown in FolderJump changes, not the folder.

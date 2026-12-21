@@ -89,3 +89,6 @@
 "Press a shortcut…" = "Pindutin ang shortcut…";
 "This shortcut can't be used. Try another one." = "Hindi magagamit ang shortcut na ito. Subukan ang iba.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "Isama ang ⌃, ⌥ o ⌘ (puwedeng mag-isa ang mga F key).";
+"Remove from Recent" = "Alisin sa Kamakailan";
+"Copy Path" = "Kopyahin ang Path";
+"Open “%@” in Finder" = "Buksan ang “%@” sa Finder";

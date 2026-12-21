@@ -89,3 +89,6 @@
 "Press a shortcut…" = "یک میان‌بر فشار دهید…";
 "This shortcut can't be used. Try another one." = "این میان‌بر قابل استفاده نیست. میان‌بر دیگری امتحان کنید.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "⌃، ⌥ یا ⌘ را اضافه کنید (کلیدهای F به‌تنهایی کار می‌کنند).";
+"Remove from Recent" = "حذف از اخیر";
+"Copy Path" = "کپی مسیر";
+"Open “%@” in Finder" = "باز کردن «%@» در Finder";

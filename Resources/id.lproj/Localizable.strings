@@ -89,3 +89,6 @@
 "Press a shortcut…" = "Tekan pintasan…";
 "This shortcut can't be used. Try another one." = "Pintasan ini tidak dapat digunakan. Coba yang lain.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "Sertakan ⌃, ⌥, atau ⌘ (tombol F bisa sendiri).";
+"Remove from Recent" = "Hapus dari Terbaru";
+"Copy Path" = "Salin Jalur";
+"Open “%@” in Finder" = "Buka “%@” di Finder";

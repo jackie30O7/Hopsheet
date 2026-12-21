@@ -89,3 +89,6 @@
 "Press a shortcut…" = "शॉर्टकट दबाएँ…";
 "This shortcut can't be used. Try another one." = "यह शॉर्टकट इस्तेमाल नहीं किया जा सकता। कोई दूसरा आज़माएँ।";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "⌃, ⌥ या ⌘ शामिल करें (F कुंजियाँ अकेले चलती हैं)।";
+"Remove from Recent" = "हाल ही के से हटाएँ";
+"Copy Path" = "पथ कॉपी करें";
+"Open “%@” in Finder" = "“%@” को Finder में खोलें";

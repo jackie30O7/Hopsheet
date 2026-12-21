@@ -89,3 +89,6 @@
 "Press a shortcut…" = "Appuyez sur un raccourci…";
 "This shortcut can't be used. Try another one." = "Ce raccourci ne peut pas être utilisé. Essayez-en un autre.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "Incluez ⌃, ⌥ ou ⌘ (les touches F fonctionnent seules).";
+"Remove from Recent" = "Retirer des récents";
+"Copy Path" = "Copier le chemin";
+"Open “%@” in Finder" = "Ouvrir « %@ » dans le Finder";

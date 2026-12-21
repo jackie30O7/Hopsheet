@@ -89,3 +89,6 @@
 "Press a shortcut…" = "Нажмите сочетание клавиш…";
 "This shortcut can't be used. Try another one." = "Это сочетание клавиш нельзя использовать. Попробуйте другое.";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "Добавьте ⌃, ⌥ или ⌘ (клавиши F можно использовать отдельно).";
+"Remove from Recent" = "Удалить из недавних";
+"Copy Path" = "Скопировать путь";
+"Open “%@” in Finder" = "Открыть «%@» в Finder";

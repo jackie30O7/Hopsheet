@@ -127,10 +127,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let menu = NSMenu()
         addFolderItems(to: menu)
         // 前 9 個資料夾可以直接按 1–9 選
-        let folders = menu.items.filter { $0.representedObject is String }
+        let folders = menu.items.filter { $0.representedObject is String && !$0.isAlternate }
         for (index, item) in folders.prefix(9).enumerated() {
             item.keyEquivalent = String(index + 1)
             item.keyEquivalentModifierMask = []
+            // 緊接在後的「在 Finder 中打開」用 ⌥ + 同一個數字
+            let next = menu.index(of: item) + 1
+            if next < menu.numberOfItems, menu.items[next].isAlternate {
+                menu.items[next].keyEquivalent = String(index + 1)
+                menu.items[next].keyEquivalentModifierMask = .option
+            }
         }
         // 跳出選單要先讓 FolderJump 變成作用中，這會把開著的設定視窗一起帶到前面。
         // 所以先把它們暫時收起來，選單關掉後再放回原本那個 App 的視窗後面
@@ -246,7 +252,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             icon.size = NSSize(width: 16, height: 16)
             item.image = icon
             menu.addItem(item)
+            // 按住 ⌥ 時換成「在 Finder 中打開」
+            let alternate = NSMenuItem(title: String(format: L("Open “%@” in Finder"), name),
+                                       action: #selector(openInFinder(_:)), keyEquivalent: "")
+            alternate.target = self
+            alternate.representedObject = path
+            alternate.image = icon
+            alternate.isAlternate = true
+            alternate.keyEquivalentModifierMask = .option
+            menu.addItem(alternate)
         }
+    }
+
+    @objc private func openInFinder(_ sender: NSMenuItem) {
+        guard let path = sender.representedObject as? String else { return }
+        NSWorkspace.shared.open(URL(fileURLWithPath: path))
     }
 
     @objc private func pick(_ sender: NSMenuItem) {

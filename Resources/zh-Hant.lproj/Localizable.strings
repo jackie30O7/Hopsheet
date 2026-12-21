@@ -89,3 +89,6 @@
 "Press a shortcut…" = "請按下快捷鍵…";
 "This shortcut can't be used. Try another one." = "這個快捷鍵無法使用，請換一個。";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "要包含 ⌃、⌥ 或 ⌘（F 鍵可以單獨使用）。";
+"Remove from Recent" = "從最近使用中移除";
+"Copy Path" = "拷貝路徑";
+"Open “%@” in Finder" = "在 Finder 中打開「%@」";

@@ -89,3 +89,6 @@
 "Press a shortcut…" = "กดปุ่มลัด…";
 "This shortcut can't be used. Try another one." = "ใช้ปุ่มลัดนี้ไม่ได้ ลองปุ่มอื่น";
 "Include ⌃, ⌥ or ⌘ (F keys work alone)." = "ต้องมี ⌃, ⌥ หรือ ⌘ (ปุ่ม F ใช้เดี่ยวได้)";
+"Remove from Recent" = "เอาออกจากล่าสุด";
+"Copy Path" = "คัดลอกพาธ";
+"Open “%@” in Finder" = "เปิด “%@” ใน Finder";

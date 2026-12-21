@@ -422,8 +422,18 @@ final class SidebarController: NSObject {
                 DispatchQueue.main.async { FavoriteRenamer.prompt(for: path) }
             })
         }
+        if recentCache.contains(path) {
+            menu.addItem(ClosureMenuItem(title: L("Remove from Recent")) {
+                Store.removeFromRecent(path)
+            })
+        }
+        menu.addItem(.separator())
         menu.addItem(ClosureMenuItem(title: L("Show in Finder")) {
             NSWorkspace.shared.open(URL(fileURLWithPath: path))
+        })
+        menu.addItem(ClosureMenuItem(title: L("Copy Path")) {
+            NSPasteboard.general.clearContents()
+            NSPasteboard.general.setString(path, forType: .string)
         })
         return menu
     }
