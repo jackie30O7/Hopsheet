@@ -152,3 +152,5 @@
 "Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet sẽ gỡ nút trên thanh công cụ Finder (Finder sẽ khởi động lại), ngừng mở khi đăng nhập, xóa các tệp trợ giúp và tự chuyển vào Thùng rác.";
 "Also delete my settings and Favorites" = "Xóa luôn cài đặt và Mục ưa thích của tôi";
 "Uninstall" = "Gỡ cài đặt";
+"Made by %@" = "Tác giả: %@";
+"GitHub page" = "Trang GitHub";

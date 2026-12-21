@@ -152,3 +152,5 @@
 "Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet가 Finder 도구 막대 버튼을 제거하고(Finder가 재시동됨), 로그인 시 열기를 끄고, 도우미 파일을 삭제한 다음 자신을 휴지통으로 옮깁니다.";
 "Also delete my settings and Favorites" = "설정과 즐겨찾기도 삭제";
 "Uninstall" = "제거";
+"Made by %@" = "만든 사람: %@";
+"GitHub page" = "GitHub 페이지";

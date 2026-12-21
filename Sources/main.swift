@@ -290,16 +290,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                 action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
     }
 
-    /// 「關於 Hopsheet」：版本、版權，以及第三方程式碼的授權聲明
+    /// 製作者與 GitHub 頁面
+    enum About {
+        static let author = "Jackie30O7"
+        static let repository = URL(string: "https://github.com/jackie30O7/Hopsheet")!
+    }
+
+    /// 「關於 Hopsheet」：版本、製作者、GitHub 連結，以及第三方程式碼的授權聲明
     private func showAbout() {
-        var options: [NSApplication.AboutPanelOptionKey: Any] = [:]
+        let center = NSMutableParagraphStyle()
+        center.alignment = .center
+        let body: [NSAttributedString.Key: Any] = [
+            .font: NSFont.systemFont(ofSize: NSFont.systemFontSize),
+            .foregroundColor: NSColor.labelColor,
+            .paragraphStyle: center,
+        ]
+        let credits = NSMutableAttributedString()
+        credits.append(NSAttributedString(string: String(format: L("Made by %@"), About.author) + "\n", attributes: body))
+        var link = body
+        link[.link] = About.repository
+        credits.append(NSAttributedString(string: L("GitHub page"), attributes: link))
+        credits.append(NSAttributedString(string: "\n\n", attributes: body))
         if let url = Bundle.main.url(forResource: "THIRD_PARTY_NOTICES", withExtension: "md"),
            let text = try? String(contentsOf: url, encoding: .utf8) {
-            options[.credits] = NSAttributedString(string: text, attributes: [
+            credits.append(NSAttributedString(string: text, attributes: [
                 .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
                 .foregroundColor: NSColor.secondaryLabelColor,
-            ])
+            ]))
         }
+        let options: [NSApplication.AboutPanelOptionKey: Any] = [.credits: credits]
         NSApp.activate(ignoringOtherApps: true)
         NSApp.orderFrontStandardAboutPanel(options: options)
     }

@@ -152,3 +152,5 @@
 "Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet entfernt seine Taste aus der Finder-Symbolleiste (der Finder startet neu), öffnet sich nicht mehr bei der Anmeldung, löscht seine Hilfsdateien und legt sich selbst in den Papierkorb.";
 "Also delete my settings and Favorites" = "Auch meine Einstellungen und Favoriten löschen";
 "Uninstall" = "Deinstallieren";
+"Made by %@" = "Erstellt von %@";
+"GitHub page" = "GitHub-Seite";

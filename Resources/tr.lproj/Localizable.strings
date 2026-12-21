@@ -152,3 +152,5 @@
 "Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet, Finder araç çubuğundaki düğmesini kaldıracak (Finder yeniden başlar), girişte açılmayı durduracak, yardımcı dosyalarını silecek ve kendini Çöp Sepeti’ne taşıyacak.";
 "Also delete my settings and Favorites" = "Ayarlarımı ve Favorilerimi de sil";
 "Uninstall" = "Kaldır";
+"Made by %@" = "Yapan: %@";
+"GitHub page" = "GitHub sayfası";

@@ -152,3 +152,5 @@
 "Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet 會移除 Finder 工具列上的按鈕（Finder 會重新啟動）、停止登入時啟動、刪除輔助檔案，並把自己丟到垃圾桶。";
 "Also delete my settings and Favorites" = "同時刪除我的設定和我的最愛";
 "Uninstall" = "解除安裝";
+"Made by %@" = "製作者：%@";
+"GitHub page" = "GitHub 頁面";

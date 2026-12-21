@@ -9,7 +9,7 @@ set -e
 cd "$(dirname "$0")"
 
 APP="Hopsheet.app"
-VERSION="4.3.0"
+VERSION="4.3.1"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 
@@ -46,6 +46,7 @@ cat > "$HELPER/Contents/Info.plist" <<PLIST
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>
     <key>CFBundleVersion</key><string>$VERSION</string>
+    <key>NSHumanReadableCopyright</key><string>© 2026 Jackie30O7 · MIT License</string>
     <key>LSMinimumSystemVersion</key><string>$MIN_MACOS</string>
     <key>LSUIElement</key><true/>
 </dict>

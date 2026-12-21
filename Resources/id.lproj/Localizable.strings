@@ -152,3 +152,5 @@
 "Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "Hopsheet akan menghapus tombolnya dari bar alat Finder (Finder dimulai ulang), berhenti dibuka saat masuk, menghapus file pembantunya, lalu memindahkan dirinya ke Tong Sampah.";
 "Also delete my settings and Favorites" = "Hapus juga pengaturan dan Favorit saya";
 "Uninstall" = "Hapus Instalan";
+"Made by %@" = "Dibuat oleh %@";
+"GitHub page" = "Halaman GitHub";

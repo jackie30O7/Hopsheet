@@ -152,3 +152,5 @@
 "Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "O Hopsheet vai remover o botão da barra de ferramentas do Finder (o Finder reinicia), deixar de abrir ao iniciar sessão, apagar os ficheiros auxiliares e mover-se para o Lixo.";
 "Also delete my settings and Favorites" = "Apagar também as minhas definições e Favoritos";
 "Uninstall" = "Desinstalar";
+"Made by %@" = "Criado por %@";
+"GitHub page" = "Página no GitHub";

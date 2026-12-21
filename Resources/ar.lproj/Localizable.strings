@@ -152,3 +152,5 @@
 "Hopsheet will remove its Finder toolbar button (Finder restarts), stop opening at login, delete its helper files and move itself to the Trash." = "سيزيل Hopsheet زره من شريط أدوات Finder (يُعاد تشغيل Finder)، ويتوقف عن الفتح عند تسجيل الدخول، ويحذف ملفاته المساعدة، ثم ينقل نفسه إلى سلة المهملات.";
 "Also delete my settings and Favorites" = "احذف أيضًا إعداداتي والمفضلة";
 "Uninstall" = "إلغاء التثبيت";
+"Made by %@" = "من إعداد %@";
+"GitHub page" = "صفحة GitHub";
