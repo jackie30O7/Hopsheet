@@ -204,3 +204,5 @@
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: перейти · ⌥Return: открыть в Finder · ⌘E: псевдонимы · Esc: закрыть";
 "Clear Aliases" = "Удалить псевдонимы";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Совет: разделяйте слова пробелами или введите doc/rep, чтобы искать внутри папки.";
+"Search Folders:" = "Поиск папок:";
+"Opens Search Folders directly, without the menu. Press it again to close." = "Открывает «Поиск папок» сразу, без меню. Нажмите ещё раз, чтобы закрыть.";

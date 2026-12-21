@@ -204,3 +204,5 @@
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return：跳過去 · ⌥Return：在 Finder 中打開 · ⌘E：別名 · Esc：關閉";
 "Clear Aliases" = "清除別名";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "小技巧：可以用空格輸入多個關鍵字，或輸入 doc/rep 在某個資料夾裡找。";
+"Search Folders:" = "搜尋資料夾：";
+"Opens Search Folders directly, without the menu. Press it again to close." = "直接打開「搜尋資料夾」，不必先叫出選單。再按一次就關閉。";

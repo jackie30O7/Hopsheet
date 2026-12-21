@@ -204,3 +204,5 @@
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: מעבר · ⌥Return: פתיחה ב־Finder · ⌘E: כינויים · Esc: סגירה";
 "Clear Aliases" = "ניקוי כינויים";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "טיפ: אפשר להפריד מילים ברווחים, או להקליד doc/rep כדי לחפש בתוך תיקייה.";
+"Search Folders:" = "חיפוש תיקיות:";
+"Opens Search Folders directly, without the menu. Press it again to close." = "פותח את חיפוש תיקיות ישירות, בלי התפריט. לחיצה נוספת סוגרת.";

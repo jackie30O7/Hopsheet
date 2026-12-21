@@ -204,3 +204,5 @@
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Retorno: ir · ⌥Retorno: abrir en el Finder · ⌘E: alias · Esc: cerrar";
 "Clear Aliases" = "Borrar alias";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Consejo: separa las palabras con espacios o escribe doc/rep para buscar dentro de una carpeta.";
+"Search Folders:" = "Buscar carpetas:";
+"Opens Search Folders directly, without the menu. Press it again to close." = "Abre Buscar carpetas directamente, sin el menú. Vuelve a pulsarlo para cerrar.";

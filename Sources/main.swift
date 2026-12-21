@@ -24,7 +24,11 @@ enum HotKey {
         let delegate = Unmanaged<AppDelegate>.fromOpaque(userData).takeUnretainedValue()
         let id = hotKeyID.id
         DispatchQueue.main.async {
-            if id == HotKeyStatus.finderID { delegate.jumpToFrontFinderWindow() } else { delegate.showPopupMenu() }
+            switch id {
+            case HotKeyStatus.finderID: delegate.jumpToFrontFinderWindow()
+            case HotKeyStatus.searchID: delegate.showSearchFromShortcut()
+            default: delegate.showPopupMenu()
+            }
         }
         return noErr
     }
@@ -174,6 +178,18 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         guard !hotKeySuspended else { return }
         register(Store.shortcut, id: HotKeyStatus.menuID)
         register(Store.finderShortcut, id: HotKeyStatus.finderID)
+        register(Store.searchShortcut, id: HotKeyStatus.searchID)
+    }
+
+    /// 第三組快捷鍵：直接打開「搜尋資料夾」，不必先叫出選單再按 F。再按一次就關掉
+    func showSearchFromShortcut() {
+        if let search {
+            search.close()
+            return
+        }
+        targetApp = currentFrontApp()
+        dialogBeforeMenu = DialogFinder.currentDialogFrame() != nil
+        openSearch()
     }
 
     private func register(_ shortcut: Shortcut?, id: UInt32) {
@@ -460,6 +476,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         var settings = [L("Settings:")]
         settings.append("• shortcut " + (Store.shortcut?.label ?? "off")
                         + ", Finder shortcut " + (Store.finderShortcut?.label ?? "off")
+                        + ", search shortcut " + (Store.searchShortcut?.label ?? "off")
                         + (HotKeyStatus.failed.isEmpty ? "" : " ⚠️ registration failed"))
         settings.append("• sidebar \(Store.showSidebar ? "on" : "off"), hidden in \(Store.sidebarHiddenApps.count) apps"
                         + ", start folders \(Store.appStartFolders.count)")

@@ -204,3 +204,5 @@
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: lompat · ⌥Return: buka di Finder · ⌘E: alias · Esc: tutup";
 "Clear Aliases" = "Hapus Alias";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Tips: pisahkan kata dengan spasi, atau ketik doc/rep untuk mencari di dalam folder.";
+"Search Folders:" = "Cari Folder:";
+"Opens Search Folders directly, without the menu. Press it again to close." = "Membuka Cari Folder langsung, tanpa menu. Tekan lagi untuk menutup.";

@@ -207,6 +207,12 @@ enum Store {
         set { defaults.set(newValue?.dictionary, forKey: "finderShortcut") }
     }
 
+    /// 直接打開「搜尋資料夾」的快捷鍵；預設關閉，免得搶走其他 App 的按鍵
+    static var searchShortcut: Shortcut? {
+        get { defaults.dictionary(forKey: "searchShortcut").flatMap { Shortcut(dictionary: $0) } }
+        set { defaults.set(newValue?.dictionary, forKey: "searchShortcut") }
+    }
+
     // 側邊欄
     static var showSidebar: Bool {
         get { bool("showSidebar", true) }
@@ -281,7 +287,7 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "learnSavedFolders", "appStartFolders"] {
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "searchShortcut", "learnSavedFolders", "appStartFolders"] {
             defaults.removeObject(forKey: key)
         }
     }

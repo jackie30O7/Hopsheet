@@ -4,6 +4,14 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.8.0
+
+- New: a global shortcut that opens Search Folders directly (Settings → General → Search Folders). Off by default; press it again to close the window.
+
+## 4.8.0
+
+- 新增「搜尋資料夾」專用的全域快捷鍵（設定 → 一般 → 搜尋資料夾），按下去直接打開搜尋視窗，再按一次就關閉。預設不設定。
+
 ## 4.7.2
 
 - Search Folders closes when you click outside it, like Spotlight. The window you clicked stays in front.

@@ -310,6 +310,9 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
 
     func windowWillClose(_ notification: Notification) { finish(nil, false) }
 
+    /// 關掉視窗（等同按 Esc）
+    func close() { finish(nil, false) }
+
     /// 跟 Spotlight 一樣：點了視窗外面就關掉。編輯別名的 sheet 開著時不算
     func windowDidResignKey(_ notification: Notification) {
         DispatchQueue.main.async { [weak self] in

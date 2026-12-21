@@ -204,3 +204,5 @@
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: انتقال · ⌥Return: فتح في Finder · ⌘E: الأسماء المستعارة · Esc: إغلاق";
 "Clear Aliases" = "مسح الأسماء المستعارة";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "تلميح: افصل الكلمات بمسافات، أو اكتب doc/rep للبحث داخل مجلد.";
+"Search Folders:" = "البحث عن مجلدات:";
+"Opens Search Folders directly, without the menu. Press it again to close." = "يفتح البحث عن مجلدات مباشرةً دون القائمة. اضغط مرة أخرى للإغلاق.";

@@ -204,3 +204,5 @@
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: pumunta · ⌥Return: buksan sa Finder · ⌘E: mga alias · Esc: isara";
 "Clear Aliases" = "I-clear ang mga Alias";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "Tip: paghiwalayin ng espasyo ang mga salita, o i-type ang doc/rep para maghanap sa loob ng folder.";
+"Search Folders:" = "Maghanap ng Folder:";
+"Opens Search Folders directly, without the menu. Press it again to close." = "Direktang binubuksan ang Maghanap ng Folder, nang walang menu. Pindutin ulit para isara.";

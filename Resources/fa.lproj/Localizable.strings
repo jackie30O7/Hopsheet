@@ -204,3 +204,5 @@
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: رفتن · ⌥Return: باز کردن در Finder · ⌘E: نام‌های مستعار · Esc: بستن";
 "Clear Aliases" = "پاک کردن نام‌های مستعار";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "نکته: کلمه‌ها را با فاصله جدا کنید، یا برای جستجو داخل یک پوشه doc/rep را تایپ کنید.";
+"Search Folders:" = "جستجوی پوشه‌ها:";
+"Opens Search Folders directly, without the menu. Press it again to close." = "جستجوی پوشه‌ها را مستقیم و بدون منو باز می‌کند. برای بستن دوباره فشار دهید.";

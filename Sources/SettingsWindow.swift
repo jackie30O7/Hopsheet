@@ -81,7 +81,7 @@ final class SettingsWindowController: NSObject {
     private var aliasesList: NSStackView?
 
     private let windowWidth: CGFloat = 540
-    private let windowHeight: CGFloat = 650
+    private let windowHeight: CGFloat = 720
 
     override init() {
         super.init()
@@ -204,7 +204,9 @@ final class SettingsWindowController: NSObject {
         let finderHelp = L("Sends the Open/Save dialog in front to the frontmost Finder window, without a menu.")
         let shortcutNote = NSTextField(wrappingLabelWithString: shortcutHelp)
         let finderNote = NSTextField(wrappingLabelWithString: finderHelp)
-        for note in [shortcutNote, finderNote] {
+        let searchHelp = L("Opens Search Folders directly, without the menu. Press it again to close.")
+        let searchNote = NSTextField(wrappingLabelWithString: searchHelp)
+        for note in [shortcutNote, finderNote, searchNote] {
             note.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
             note.textColor = .secondaryLabelColor
         }
@@ -240,7 +242,18 @@ final class SettingsWindowController: NSObject {
         finderRecorder.onRejected = {
             show(finderNote, L("Include ⌃, ⌥ or ⌘ (F keys work alone)."), true)
         }
+        // 第三組：直接打開搜尋資料夾
+        let searchRecorder = ShortcutRecorder(Store.searchShortcut)
+        searchRecorder.onChange = { shortcut in
+            Store.searchShortcut = shortcut
+            Store.changed()
+            describe(shortcut, HotKeyStatus.searchID, searchNote, searchHelp)
+        }
+        searchRecorder.onRejected = {
+            show(searchNote, L("Include ⌃, ⌥ or ⌘ (F keys work alone)."), true)
+        }
         // 打開設定時，已經設好的組合也檢查一次
+        describe(Store.searchShortcut, HotKeyStatus.searchID, searchNote, searchHelp)
         describe(Store.shortcut, HotKeyStatus.menuID, shortcutNote, shortcutHelp)
         describe(Store.finderShortcut, HotKeyStatus.finderID, finderNote, finderHelp)
         let reset = button(L("Reset")) {
@@ -306,6 +319,9 @@ final class SettingsWindowController: NSObject {
             [empty(), spacer()],
             [label(L("Jump to Finder window:")), finderRecorder],
             [empty(), finderNote],
+            [empty(), spacer()],
+            [label(L("Search Folders:")), searchRecorder],
+            [empty(), searchNote],
             [empty(), spacer()],
             [label(L("Finder toolbar:")), toolbarButton],
             [empty(), toolbarNote],

@@ -204,3 +204,5 @@
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return：移動 · ⌥Return：Finder で開く · ⌘E：エイリアス · Esc：閉じる";
 "Clear Aliases" = "エイリアスを消去";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "ヒント：スペースで区切って複数の語を入力したり、doc/rep のように入力してフォルダの中を探したりできます。";
+"Search Folders:" = "フォルダを検索：";
+"Opens Search Folders directly, without the menu. Press it again to close." = "メニューを開かずに「フォルダを検索」を直接開きます。もう一度押すと閉じます。";

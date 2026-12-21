@@ -204,3 +204,5 @@
 "Return: jump · ⌥Return: open in Finder · ⌘E: aliases · Esc: close" = "Return: git · ⌥Return: Finder’da aç · ⌘E: takma adlar · Esc: kapat";
 "Clear Aliases" = "Takma Adları Temizle";
 "Tip: separate words with spaces, or type doc/rep to look inside a folder." = "İpucu: kelimeleri boşlukla ayırın veya bir klasörün içinde aramak için doc/rep yazın.";
+"Search Folders:" = "Klasör Ara:";
+"Opens Search Folders directly, without the menu. Press it again to close." = "Klasör Ara’yı menü olmadan doğrudan açar. Kapatmak için tekrar basın.";
