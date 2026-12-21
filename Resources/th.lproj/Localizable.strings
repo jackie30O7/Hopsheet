@@ -70,3 +70,4 @@
 "granted" = "อนุญาตแล้ว";
 "no dialog detected" = "ไม่พบหน้าต่างโต้ตอบ";
 "not granted" = "ยังไม่อนุญาต";
+"Hide Sidebar in “%@”" = "ซ่อนแถบด้านข้างใน “%@”";

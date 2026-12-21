@@ -66,6 +66,23 @@ enum Store {
         return updated != list
     }
 
+    /// 不顯示側邊欄的 App（bundle ID）
+    static var sidebarHiddenApps: [String] {
+        get { defaults.stringArray(forKey: "sidebarHiddenApps") ?? [] }
+        set { defaults.set(newValue, forKey: "sidebarHiddenApps") }
+    }
+
+    static func toggleSidebarHidden(_ bundleID: String) {
+        var list = sidebarHiddenApps
+        if list.contains(bundleID) {
+            list.removeAll { $0 == bundleID }
+        } else {
+            list.append(bundleID)
+        }
+        sidebarHiddenApps = list
+        changed()
+    }
+
     static var history: [String] {
         get { defaults.stringArray(forKey: "history") ?? [] }
         set { defaults.set(newValue, forKey: "history") }
@@ -145,7 +162,7 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard"] {
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps"] {
             defaults.removeObject(forKey: key)
         }
     }

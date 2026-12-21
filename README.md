@@ -79,6 +79,8 @@ To start FolderJump automatically, turn on **Settings… → General → Launch 
 - In the shortcut menu, press 1–9 to pick one of the first nine folders.
 - If you pick a folder when no Open/Save dialog is in front, it opens in Finder instead, so no keys are sent to your document.
 - Favorites follow their folder when it's renamed or moved (local disks only).
+- Firefox and Thunderbird dialogs, which the Accessibility API can't see, are recognized because the window server shows a window that Accessibility doesn't list; jumps there use the paste method.
+- To hide the sidebar in one app, open the menu-bar menu while that app is in front and choose **Hide Sidebar in “App”**. Choose it again to show it there again.
 
 Source layout: `Sources/main.swift` (sidebar, dialog detection, menu), `Sources/Jumper.swift` (jumping, keyboard), `Sources/Watcher.swift` (window events), `Sources/Settings.swift` (stored settings, language, shortcut, login item), `Sources/SettingsWindow.swift` (the settings window), `Resources/<lang>.lproj` (translations).
 

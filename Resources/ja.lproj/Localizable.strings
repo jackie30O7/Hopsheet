@@ -70,3 +70,4 @@
 "granted" = "あり";
 "no dialog detected" = "ダイアログは検出されませんでした";
 "not granted" = "なし";
+"Hide Sidebar in “%@”" = "「%@」ではサイドバーを隠す";

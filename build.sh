@@ -9,7 +9,7 @@ set -e
 cd "$(dirname "$0")"
 
 APP="FolderJump.app"
-VERSION="2.5.0"
+VERSION="2.6.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 

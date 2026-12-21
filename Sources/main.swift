@@ -198,7 +198,49 @@ enum DialogFinder {
             return toCocoa(front.rect)
         }
         // 舊版 macOS：對話框在 App 自己的程序裡，用輔助使用 API 檢查
-        return accessibilityDialogFrame(pid: front.pid)
+        if let frame = accessibilityDialogFrame(pid: front.pid) { return frame }
+        // Firefox、Thunderbird 等 Gecko 程式：對話框輔助使用 API 看不到
+        return geckoDialogFrame(front)
+    }
+
+    // MARK: Gecko（Firefox 系列）的對話框
+    // 判斷方式參考 yazi-pick（https://github.com/WANAB3/yazi-pick，MIT，見 THIRD_PARTY_NOTICES.md）：
+    // 視窗伺服器看得到的視窗比輔助使用 API 列出的多，多出來的那個就是看不到的對話框。
+    // FolderJump 另外限制只對 Gecko 程式、而且最前面的視窗必須是輔助使用 API 列不出來的那一個，避免誤判。
+
+    private static var geckoCache: [pid_t: Bool] = [:]
+
+    static func isGecko(pid: pid_t) -> Bool {
+        if let cached = geckoCache[pid] { return cached }
+        var result = false
+        if let bundle = NSRunningApplication(processIdentifier: pid)?.bundleURL {
+            result = FileManager.default.fileExists(atPath: bundle.appendingPathComponent("Contents/MacOS/XUL").path)
+        }
+        if geckoCache.count > 100 { geckoCache.removeAll() }
+        geckoCache[pid] = result
+        return result
+    }
+
+    private static func geckoDialogFrame(_ front: WindowInfo) -> NSRect? {
+        guard front.rect.width >= 300, front.rect.height >= 150,
+              isGecko(pid: front.pid), AXIsProcessTrusted() else { return nil }
+        let app = AXUIElementCreateApplication(front.pid)
+        AXUIElementSetMessagingTimeout(app, 0.1)
+        guard let windows: [AXUIElement] = attribute(app, kAXWindowsAttribute) else { return nil }
+        // 最前面的視窗如果就是輔助使用 API 列得出來的視窗之一，那是一般視窗，不是對話框
+        let primaryHeight = NSScreen.screens.first?.frame.height ?? 0
+        for window in windows {
+            guard let frame = frame(of: window) else { continue }
+            let topLeft = CGRect(x: frame.minX, y: primaryHeight - frame.maxY, width: frame.width, height: frame.height)
+            if abs(topLeft.minX - front.rect.minX) < 3, abs(topLeft.minY - front.rect.minY) < 3,
+               abs(topLeft.width - front.rect.width) < 3, abs(topLeft.height - front.rect.height) < 3 {
+                return nil
+            }
+        }
+        let serverCount = frontWindows(max: 50).filter {
+            $0.pid == front.pid && $0.rect.width >= 300 && $0.rect.height >= 150
+        }.count
+        return serverCount > windows.count ? toCocoa(front.rect) : nil
     }
 
     private static func accessibilityDialogFrame(pid: pid_t) -> NSRect? {
@@ -254,6 +296,13 @@ enum DialogFinder {
             let exe = (processPath(window.pid) as NSString).lastPathComponent
             let mark = isPanelService(pid: window.pid, owner: window.owner) ? " ✅" + L("dialog service") : ""
             lines.append("• \(window.owner) [\(exe)] \(Int(window.rect.width))×\(Int(window.rect.height))\(mark)")
+        }
+        if let front = frontWindows(max: 1).first, isGecko(pid: front.pid) {
+            let app = AXUIElementCreateApplication(front.pid)
+            AXUIElementSetMessagingTimeout(app, 0.1)
+            let axCount = (attribute(app, kAXWindowsAttribute) as [AXUIElement]?)?.count ?? -1
+            let serverCount = frontWindows(max: 50).filter { $0.pid == front.pid }.count
+            lines.append("Gecko: AX \(axCount), window server \(serverCount)")
         }
         lines.append(L("Detection: ") + (currentDialogFrame() == nil ? L("no dialog detected") : L("dialog detected")))
         lines.append(L("Accessibility permission: ") + (AXIsProcessTrusted() ? L("granted") : L("not granted")))
@@ -491,7 +540,9 @@ final class SidebarController: NSObject {
     // 檢查最前面是不是存檔視窗、它在哪裡（定時呼叫，也在收到視窗事件時呼叫）
     private func tick() {
         let anySection = Store.showFinderSection || Store.showRecentSection || Store.showFavoritesSection
-        guard Store.showSidebar, anySection, let dialog = DialogFinder.currentDialogFrame() else {
+        let frontID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+        let hiddenHere = frontID.map { Store.sidebarHiddenApps.contains($0) } ?? false
+        guard Store.showSidebar, anySection, !hiddenHere, let dialog = DialogFinder.currentDialogFrame() else {
             if panel.isVisible { panel.orderOut(nil) }
             setPollInterval(Self.idleInterval)
             return
@@ -717,6 +768,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         toggle.state = Store.showSidebar ? .on : .off
         menu.addItem(toggle)
+        // 在目前這個 App 隱藏側邊欄（快捷鍵和選單列清單照常可用）
+        if let app = targetApp, let bundleID = app.bundleIdentifier {
+            let name = app.localizedName ?? bundleID
+            let hide = ClosureMenuItem(title: String(format: L("Hide Sidebar in “%@”"), name)) {
+                Store.toggleSidebarHidden(bundleID)
+            }
+            hide.state = Store.sidebarHiddenApps.contains(bundleID) ? .on : .off
+            menu.addItem(hide)
+        }
         let settings = ClosureMenuItem(title: L("Settings…")) { [weak self] in self?.openSettings() }
         settings.keyEquivalent = ","
         menu.addItem(settings)

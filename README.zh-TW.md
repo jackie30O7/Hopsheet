@@ -79,6 +79,8 @@ FolderJump 一定需要「輔助使用」；「自動化」只是備用：
 - 快捷鍵跳出的選單裡，可以直接按 1–9 選前九個資料夾。
 - 前面沒有存檔／開啟視窗時選了資料夾，會改成在 Finder 打開它，不會把按鍵送進你正在編輯的文件。
 - 我的最愛的資料夾改名或搬走時會自動跟著更新（限本機磁碟）。
+- Firefox、Thunderbird 的對話框輔助使用 API 看不到，FolderJump 會比對視窗伺服器和輔助使用 API 列出的視窗來認出它，跳轉時改用貼上路徑的方式。
+- 想在某個 App 隱藏側邊欄：在那個 App 位於最前面時打開選單列選單，選 **在「App」中隱藏側邊欄**；再選一次就會恢復顯示。
 
 程式結構：`Sources/main.swift`（側邊欄、偵測對話框、選單）、`Sources/Jumper.swift`（跳轉、鍵盤）、`Sources/Watcher.swift`（視窗事件）、`Sources/Settings.swift`（設定值、語言、快捷鍵、登入項目）、`Sources/SettingsWindow.swift`（設定視窗）、`Resources/<語言>.lproj`（翻譯）。
 
