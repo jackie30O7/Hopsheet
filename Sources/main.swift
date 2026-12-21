@@ -83,6 +83,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // folderjump://finder-toolbar：Finder 工具列按鈕被點了
     func application(_ application: NSApplication, open urls: [URL]) {
         for url in urls where url.scheme == "folderjump" && url.host == FinderToolbar.urlHost {
+            // 開網址時系統可能也送來「再次打開」，那個不要打開設定視窗
+            lastToolbarClick = Date()
+            pendingReopen?.cancel()
             showFinderToolbarMenu()
         }
     }
@@ -91,14 +94,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func showFinderToolbarMenu() {
         let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first
         targetApp = finder
-        present(FinderToolbar.menu(target: self), returnTo: finder)
+        present(FinderToolbar.menu(target: self), returnTo: finder, parkAll: true)
     }
 
     // 再次打開 App（例如在「應用程式」裡雙擊）時，顯示設定視窗
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows flag: Bool) -> Bool {
-        openSettings()
+        // 稍等一下：如果這是 Finder 工具列按鈕造成的，網址會緊接著到，就不打開設定
+        pendingReopen?.cancel()
+        let work = DispatchWorkItem { [weak self] in
+            guard let self else { return }
+            if let click = self.lastToolbarClick, Date().timeIntervalSince(click) < 1.5 { return }
+            self.openSettings()
+        }
+        pendingReopen = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3, execute: work)
         return false
     }
+    private var pendingReopen: DispatchWorkItem?
+    private var lastToolbarClick: Date?
 
     @objc private func settingsChanged() {
         registerHotKey()
@@ -208,9 +221,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// 在滑鼠位置跳出選單。跳出選單要先讓 FolderJump 變成作用中，這會把開著的設定視窗一起帶到前面，
     /// 所以先把它們暫時收起來，選單關掉後再放回原本那個 App 的視窗後面
-    private func present(_ menu: NSMenu, returnTo app: NSRunningApplication?) {
+    private func present(_ menu: NSMenu, returnTo app: NSRunningApplication?, parkAll: Bool = false) {
         let wasActive = NSApp.isActive
-        let parked = wasActive ? [] : NSApp.windows.filter { $0.isVisible && !($0 is NSPanel) }
+        let parked = (wasActive && !parkAll) ? [] : NSApp.windows.filter { $0.isVisible && !($0 is NSPanel) }
         parked.forEach { $0.orderOut(nil) }
         NSApp.activate(ignoringOtherApps: true)
         let picked = menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)

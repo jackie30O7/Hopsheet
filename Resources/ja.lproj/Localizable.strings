@@ -126,5 +126,11 @@
 "Added to Favorites" = "お気に入りに追加しました";
 "Tip: drag folders from Finder into this list to add them." = "ヒント：Finder からフォルダをこのリストにドラッグすると追加できます。";
 "Finder toolbar:" = "Finder ツールバー：";
-"Show Toolbar Button in Finder…" = "ツールバーボタンを Finder で表示…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "⌘ キーを押しながら、その Finder ウインドウの「FolderJump」を Finder のツールバーへドラッグします。クリックすると、現在のフォルダをお気に入りに追加したり、パスをコピーしたり、最近使ったフォルダやお気に入りへ移動したりできます。";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "ボタンは Finder のツールバーにあります。クリックすると、現在のフォルダをお気に入りに追加したり、パスをコピーしたり、最近使ったフォルダやお気に入りへ移動したりできます。";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Finder のツールバーに FolderJump ボタンを追加します。クリックすると、現在のフォルダをお気に入りに追加したり、パスをコピーしたり、最近使ったフォルダやお気に入りへ移動したりできます。";
+"Add to Finder Toolbar" = "Finder のツールバーに追加";
+"Restart Finder to add the button?" = "ボタンを追加するために Finder を再起動しますか？";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder は起動時にだけツールバーの設定を読み込むため、いったん終了してから再び開きます。Finder ウインドウは再び開きます。";
+"Restart Finder" = "Finder を再起動";
+"Show in Finder…" = "Finder で表示…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "⌘ キーを押しながら、その Finder ウインドウの「FolderJump」を Finder のツールバーへドラッグします。";

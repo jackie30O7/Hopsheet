@@ -120,3 +120,64 @@ enum FinderToolbar {
         }
     }
 }
+
+// MARK: - 一鍵加到 Finder 工具列
+
+extension FinderToolbar {
+    private static let finderDomain = "com.apple.finder" as CFString
+    private static let toolbarKey = "NSToolbar Configuration Browser" as CFString
+    /// Finder 工具列上「自訂項目（App、檔案）」的識別碼，後面有一個空格
+    private static let customItemID = "com.apple.finder.loc "
+
+    /// Finder 工具列裡是不是已經有工具列小 App
+    static var isInFinderToolbar: Bool {
+        guard let config = CFPreferencesCopyAppValue(toolbarKey, finderDomain) as? [String: Any],
+              let plists = config["TB Item Plists"] as? [String: Any] else { return false }
+        let target = installedHelper.standardizedFileURL.path
+        return plists.values.contains { value in
+            guard let item = value as? [String: Any], let string = item["_CFURLString"] as? String,
+                  let url = URL(string: string) else { return false }
+            // 檔案 ID 形式（file:///.file/id=…）也要能比對
+            let path = ((url as NSURL).filePathURL ?? url).standardizedFileURL.path
+            return path.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+                == target.trimmingCharacters(in: CharacterSet(charactersIn: "/"))
+        }
+    }
+
+    /// 把工具列小 App 加到 Finder 工具列（放在「上一頁／下一頁」後面），再重新啟動 Finder 讓它生效
+    static func addToFinderToolbar() -> Bool {
+        installHelper()
+        guard FileManager.default.fileExists(atPath: installedHelper.path) else { return false }
+        guard !isInFinderToolbar else { return true }
+        var config = CFPreferencesCopyAppValue(toolbarKey, finderDomain) as? [String: Any] ?? [:]
+        var ids = config["TB Item Identifiers"] as? [String]
+            ?? config["TB Default Item Identifiers"] as? [String]
+            ?? ["com.apple.finder.BACK", "com.apple.finder.SWCH", "NSToolbarSpaceItem",
+                "com.apple.finder.ARNG", "com.apple.finder.ACTN", "NSToolbarSpaceItem", "com.apple.finder.SRCH"]
+        let oldPlists = config["TB Item Plists"] as? [String: Any] ?? [:]
+        let insertAt = (ids.firstIndex(of: "com.apple.finder.BACK").map { $0 + 1 }) ?? 0
+        ids.insert(customItemID, at: insertAt)
+        // 「TB Item Plists」的鍵是項目在清單裡的位置：插入點之後的都要往後挪一格
+        var plists: [String: Any] = [:]
+        for (key, value) in oldPlists {
+            guard let index = Int(key) else { continue }
+            plists[String(index >= insertAt ? index + 1 : index)] = value
+        }
+        plists[String(insertAt)] = [
+            "_CFURLString": installedHelper.absoluteString,
+            "_CFURLStringType": 15,
+        ] as [String: Any]
+        config["TB Item Identifiers"] = ids
+        config["TB Item Plists"] = plists
+        config["TB Is Shown"] = 1
+        CFPreferencesSetAppValue(toolbarKey, config as CFDictionary, finderDomain)
+        guard CFPreferencesAppSynchronize(finderDomain) else { return false }
+        Log.app.notice("Added the toolbar button to Finder's toolbar; restarting Finder")
+        // Finder 只在啟動時讀工具列設定
+        let killall = Process()
+        killall.executableURL = URL(fileURLWithPath: "/usr/bin/killall")
+        killall.arguments = ["Finder"]
+        try? killall.run()
+        return true
+    }
+}

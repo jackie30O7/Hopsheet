@@ -5,7 +5,12 @@
 
 import Cocoa
 
+// 不要把 FolderJump 叫到前面（不然它會當成「再次打開」而顯示設定視窗）；選單由 FolderJump 自己跳出
 if let url = URL(string: "folderjump://finder-toolbar") {
-    NSWorkspace.shared.open(url)
+    let config = NSWorkspace.OpenConfiguration()
+    config.activates = false
+    let done = DispatchSemaphore(value: 0)
+    NSWorkspace.shared.open(url, configuration: config) { _, _ in done.signal() }
+    _ = done.wait(timeout: .now() + 3)
 }
 exit(0)

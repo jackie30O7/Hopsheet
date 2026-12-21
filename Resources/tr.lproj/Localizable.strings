@@ -126,5 +126,11 @@
 "Added to Favorites" = "Favorilere eklendi";
 "Tip: drag folders from Finder into this list to add them." = "İpucu: Eklemek için klasörleri Finder’dan bu listeye sürükleyin.";
 "Finder toolbar:" = "Finder araç çubuğu:";
-"Show Toolbar Button in Finder…" = "Araç Çubuğu Düğmesini Finder’da Göster…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "⌘ tuşunu basılı tutup o Finder penceresindeki “FolderJump”ı Finder araç çubuğuna sürükleyin. Tıklayarak geçerli klasörü Favorilere ekleyebilir, yolunu kopyalayabilir veya son kullanılan ya da favori bir klasöre gidebilirsiniz.";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Düğme Finder araç çubuğunda. Tıklayarak geçerli klasörü Favorilere ekleyebilir, yolunu kopyalayabilir veya son kullanılan ya da favori bir klasöre gidebilirsiniz.";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Finder araç çubuğuna bir FolderJump düğmesi ekler. Tıklayarak geçerli klasörü Favorilere ekleyebilir, yolunu kopyalayabilir veya son kullanılan ya da favori bir klasöre gidebilirsiniz.";
+"Add to Finder Toolbar" = "Finder Araç Çubuğuna Ekle";
+"Restart Finder to add the button?" = "Düğmeyi eklemek için Finder yeniden başlatılsın mı?";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder araç çubuğunu yalnızca açılırken okur; bu yüzden kapanıp yeniden açılacak. Finder pencereleriniz yeniden açılacak.";
+"Restart Finder" = "Finder’ı Yeniden Başlat";
+"Show in Finder…" = "Finder’da Göster…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "⌘ tuşunu basılı tutup o Finder penceresindeki “FolderJump”ı Finder araç çubuğuna sürükleyin.";

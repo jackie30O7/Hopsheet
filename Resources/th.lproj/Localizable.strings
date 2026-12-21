@@ -126,5 +126,11 @@
 "Added to Favorites" = "เพิ่มในรายการโปรดแล้ว";
 "Tip: drag folders from Finder into this list to add them." = "เคล็ดลับ: ลากโฟลเดอร์จาก Finder มาวางในรายการนี้เพื่อเพิ่ม";
 "Finder toolbar:" = "แถบเครื่องมือ Finder:";
-"Show Toolbar Button in Finder…" = "แสดงปุ่มแถบเครื่องมือใน Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "กด ⌘ ค้างไว้แล้วลาก “FolderJump” จากหน้าต่าง Finder นั้นไปที่แถบเครื่องมือ Finder คลิกเพื่อเพิ่มโฟลเดอร์ปัจจุบันในรายการโปรด คัดลอกพาธ หรือไปยังโฟลเดอร์ล่าสุดหรือโฟลเดอร์โปรด";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "ปุ่มอยู่ในแถบเครื่องมือ Finder แล้ว คลิกเพื่อเพิ่มโฟลเดอร์ปัจจุบันในรายการโปรด คัดลอกพาธ หรือไปยังโฟลเดอร์ล่าสุดหรือโฟลเดอร์โปรด";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "เพิ่มปุ่ม FolderJump ในแถบเครื่องมือ Finder คลิกเพื่อเพิ่มโฟลเดอร์ปัจจุบันในรายการโปรด คัดลอกพาธ หรือไปยังโฟลเดอร์ล่าสุดหรือโฟลเดอร์โปรด";
+"Add to Finder Toolbar" = "เพิ่มในแถบเครื่องมือ Finder";
+"Restart Finder to add the button?" = "เริ่ม Finder ใหม่เพื่อเพิ่มปุ่มหรือไม่";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder จะอ่านการตั้งค่าแถบเครื่องมือเฉพาะตอนเริ่มทำงาน จึงจะปิดแล้วเปิดใหม่ หน้าต่าง Finder ของคุณจะกลับมาเปิดอีกครั้ง";
+"Restart Finder" = "เริ่ม Finder ใหม่";
+"Show in Finder…" = "แสดงใน Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "กด ⌘ ค้างไว้แล้วลาก “FolderJump” จากหน้าต่าง Finder นั้นไปที่แถบเครื่องมือ Finder";

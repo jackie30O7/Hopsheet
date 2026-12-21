@@ -126,5 +126,11 @@
 "Added to Favorites" = "已添加到个人收藏";
 "Tip: drag folders from Finder into this list to add them." = "小技巧：把访达中的文件夹拖进此列表，即可添加到个人收藏。";
 "Finder toolbar:" = "访达工具栏：";
-"Show Toolbar Button in Finder…" = "在访达中显示工具栏按钮…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "按住 ⌘，把那个访达窗口里的“FolderJump”拖进访达工具栏。点按它即可把当前文件夹添加到个人收藏、拷贝路径，或前往最近使用、个人收藏的文件夹。";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "按钮已在访达工具栏上。点按它即可把当前文件夹添加到个人收藏、拷贝路径，或前往最近使用、个人收藏的文件夹。";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "在访达工具栏添加 FolderJump 按钮。点按它即可把当前文件夹添加到个人收藏、拷贝路径，或前往最近使用、个人收藏的文件夹。";
+"Add to Finder Toolbar" = "添加到访达工具栏";
+"Restart Finder to add the button?" = "要重新启动访达来添加按钮吗？";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "访达只在启动时读取工具栏设置，因此会先退出再重新打开。你的访达窗口会重新出现。";
+"Restart Finder" = "重新启动访达";
+"Show in Finder…" = "在访达中显示…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "按住 ⌘，把那个访达窗口里的“FolderJump”拖进访达工具栏。";

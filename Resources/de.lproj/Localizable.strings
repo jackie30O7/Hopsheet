@@ -126,5 +126,11 @@
 "Added to Favorites" = "Zu Favoriten hinzugefügt";
 "Tip: drag folders from Finder into this list to add them." = "Tipp: Ordner aus dem Finder in diese Liste ziehen, um sie hinzuzufügen.";
 "Finder toolbar:" = "Finder-Symbolleiste:";
-"Show Toolbar Button in Finder…" = "Symbolleistentaste im Finder zeigen …";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Halte ⌘ gedrückt und ziehe „FolderJump“ aus diesem Finder-Fenster in die Finder-Symbolleiste. Ein Klick darauf fügt den aktuellen Ordner zu den Favoriten hinzu, kopiert seinen Pfad oder öffnet einen zuletzt benutzten oder favorisierten Ordner.";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Die Taste ist in der Finder-Symbolleiste. Ein Klick darauf fügt den aktuellen Ordner zu den Favoriten hinzu, kopiert seinen Pfad oder öffnet einen zuletzt benutzten oder favorisierten Ordner.";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Fügt der Finder-Symbolleiste eine FolderJump-Taste hinzu. Ein Klick darauf fügt den aktuellen Ordner zu den Favoriten hinzu, kopiert seinen Pfad oder öffnet einen zuletzt benutzten oder favorisierten Ordner.";
+"Add to Finder Toolbar" = "Zur Finder-Symbolleiste hinzufügen";
+"Restart Finder to add the button?" = "Finder neu starten, um die Taste hinzuzufügen?";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Der Finder liest seine Symbolleiste nur beim Start, daher wird er beendet und wieder geöffnet. Deine Finder-Fenster werden wieder geöffnet.";
+"Restart Finder" = "Finder neu starten";
+"Show in Finder…" = "Im Finder zeigen …";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "Halte ⌘ gedrückt und ziehe „FolderJump“ aus diesem Finder-Fenster in die Finder-Symbolleiste.";

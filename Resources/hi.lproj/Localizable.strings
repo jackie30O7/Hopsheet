@@ -126,5 +126,11 @@
 "Added to Favorites" = "पसंदीदा में जोड़ा गया";
 "Tip: drag folders from Finder into this list to add them." = "सुझाव: जोड़ने के लिए Finder से फ़ोल्डर इस सूची में खींचें।";
 "Finder toolbar:" = "Finder टूलबार:";
-"Show Toolbar Button in Finder…" = "Finder में टूलबार बटन दिखाएँ…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "⌘ दबाए रखें और उस Finder विंडो से “FolderJump” को Finder टूलबार में खींचें। इसे क्लिक करके मौजूदा फ़ोल्डर को पसंदीदा में जोड़ें, उसका पथ कॉपी करें, या किसी हाल के या पसंदीदा फ़ोल्डर पर जाएँ।";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "बटन Finder टूलबार में है। इसे क्लिक करके मौजूदा फ़ोल्डर को पसंदीदा में जोड़ें, उसका पथ कॉपी करें, या किसी हाल के या पसंदीदा फ़ोल्डर पर जाएँ।";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Finder टूलबार में FolderJump बटन जोड़ता है। इसे क्लिक करके मौजूदा फ़ोल्डर को पसंदीदा में जोड़ें, उसका पथ कॉपी करें, या किसी हाल के या पसंदीदा फ़ोल्डर पर जाएँ।";
+"Add to Finder Toolbar" = "Finder टूलबार में जोड़ें";
+"Restart Finder to add the button?" = "बटन जोड़ने के लिए Finder फिर से शुरू करें?";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder अपना टूलबार सिर्फ़ शुरू होते समय पढ़ता है, इसलिए यह बंद होकर फिर खुलेगा। आपकी Finder विंडो फिर से खुलेंगी।";
+"Restart Finder" = "Finder फिर से शुरू करें";
+"Show in Finder…" = "Finder में दिखाएँ…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "⌘ दबाए रखें और उस Finder विंडो से “FolderJump” को Finder टूलबार में खींचें।";

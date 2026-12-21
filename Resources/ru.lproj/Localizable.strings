@@ -126,5 +126,11 @@
 "Added to Favorites" = "Добавлено в избранное";
 "Tip: drag folders from Finder into this list to add them." = "Совет: перетащите папки из Finder в этот список, чтобы добавить их.";
 "Finder toolbar:" = "Панель инструментов Finder:";
-"Show Toolbar Button in Finder…" = "Показать кнопку панели инструментов в Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Удерживая ⌘, перетащите «FolderJump» из этого окна Finder на панель инструментов Finder. Нажмите на кнопку, чтобы добавить текущую папку в избранное, скопировать её путь или перейти к недавней или избранной папке.";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Кнопка уже на панели инструментов Finder. Нажмите на неё, чтобы добавить текущую папку в избранное, скопировать её путь или перейти к недавней или избранной папке.";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Добавляет кнопку FolderJump на панель инструментов Finder. Нажмите на неё, чтобы добавить текущую папку в избранное, скопировать её путь или перейти к недавней или избранной папке.";
+"Add to Finder Toolbar" = "Добавить на панель Finder";
+"Restart Finder to add the button?" = "Перезапустить Finder, чтобы добавить кнопку?";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder читает настройки панели инструментов только при запуске, поэтому он закроется и откроется снова. Окна Finder откроются заново.";
+"Restart Finder" = "Перезапустить Finder";
+"Show in Finder…" = "Показать в Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "Удерживая ⌘, перетащите «FolderJump» из этого окна Finder на панель инструментов Finder.";

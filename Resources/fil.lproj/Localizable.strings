@@ -126,5 +126,11 @@
 "Added to Favorites" = "Naidagdag sa Mga Paborito";
 "Tip: drag folders from Finder into this list to add them." = "Tip: i-drag ang mga folder mula sa Finder papunta sa listahang ito para idagdag.";
 "Finder toolbar:" = "Finder toolbar:";
-"Show Toolbar Button in Finder…" = "Ipakita ang Toolbar Button sa Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Pindutin nang matagal ang ⌘ at i-drag ang “FolderJump” mula sa Finder window na iyon papunta sa Finder toolbar. I-click ito para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder.";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Nasa Finder toolbar na ang button. I-click ito para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder.";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Nagdadagdag ng FolderJump button sa toolbar ng Finder. I-click ito para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder.";
+"Add to Finder Toolbar" = "Idagdag sa Finder Toolbar";
+"Restart Finder to add the button?" = "I-restart ang Finder para idagdag ang button?";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Binabasa lang ng Finder ang toolbar nito kapag nagsisimula, kaya magsasara ito at magbubukas ulit. Magbubukas ulit ang iyong mga Finder window.";
+"Restart Finder" = "I-restart ang Finder";
+"Show in Finder…" = "Ipakita sa Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "Pindutin nang matagal ang ⌘ at i-drag ang “FolderJump” mula sa Finder window na iyon papunta sa Finder toolbar.";

@@ -126,5 +126,11 @@
 "Added to Favorites" = "Đã thêm vào Mục ưa thích";
 "Tip: drag folders from Finder into this list to add them." = "Mẹo: kéo thư mục từ Finder vào danh sách này để thêm.";
 "Finder toolbar:" = "Thanh công cụ Finder:";
-"Show Toolbar Button in Finder…" = "Hiện nút thanh công cụ trong Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Giữ ⌘ và kéo “FolderJump” từ cửa sổ Finder đó vào thanh công cụ Finder. Bấm vào nó để thêm thư mục hiện tại vào Mục ưa thích, sao chép đường dẫn, hoặc đi tới thư mục gần đây hay ưa thích.";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Nút đã có trên thanh công cụ Finder. Bấm vào nó để thêm thư mục hiện tại vào Mục ưa thích, sao chép đường dẫn, hoặc đi tới thư mục gần đây hay ưa thích.";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Thêm nút FolderJump vào thanh công cụ Finder. Bấm vào nó để thêm thư mục hiện tại vào Mục ưa thích, sao chép đường dẫn, hoặc đi tới thư mục gần đây hay ưa thích.";
+"Add to Finder Toolbar" = "Thêm vào thanh công cụ Finder";
+"Restart Finder to add the button?" = "Khởi động lại Finder để thêm nút?";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder chỉ đọc thanh công cụ khi khởi động, nên nó sẽ thoát rồi mở lại. Các cửa sổ Finder của bạn sẽ mở lại.";
+"Restart Finder" = "Khởi động lại Finder";
+"Show in Finder…" = "Hiển thị trong Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "Giữ ⌘ và kéo “FolderJump” từ cửa sổ Finder đó vào thanh công cụ Finder.";

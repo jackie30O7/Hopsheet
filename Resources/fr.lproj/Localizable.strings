@@ -126,5 +126,11 @@
 "Added to Favorites" = "Ajouté aux favoris";
 "Tip: drag folders from Finder into this list to add them." = "Astuce : faites glisser des dossiers du Finder dans cette liste pour les ajouter.";
 "Finder toolbar:" = "Barre d’outils du Finder :";
-"Show Toolbar Button in Finder…" = "Afficher le bouton de barre d’outils dans le Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Maintenez ⌘ et faites glisser « FolderJump » de cette fenêtre du Finder dans la barre d’outils du Finder. Cliquez dessus pour ajouter le dossier actuel aux favoris, copier son chemin ou aller à un dossier récent ou favori.";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Le bouton est dans la barre d’outils du Finder. Cliquez dessus pour ajouter le dossier actuel aux favoris, copier son chemin ou aller à un dossier récent ou favori.";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Ajoute un bouton FolderJump à la barre d’outils du Finder. Cliquez dessus pour ajouter le dossier actuel aux favoris, copier son chemin ou aller à un dossier récent ou favori.";
+"Add to Finder Toolbar" = "Ajouter à la barre d’outils du Finder";
+"Restart Finder to add the button?" = "Redémarrer le Finder pour ajouter le bouton ?";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Le Finder ne lit sa barre d’outils qu’au démarrage : il va donc quitter puis se rouvrir. Vos fenêtres du Finder se rouvriront.";
+"Restart Finder" = "Redémarrer le Finder";
+"Show in Finder…" = "Afficher dans le Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "Maintenez ⌘ et faites glisser « FolderJump » de cette fenêtre du Finder dans la barre d’outils du Finder.";

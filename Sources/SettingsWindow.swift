@@ -219,12 +219,34 @@ final class SettingsWindowController: NSObject {
         }
         let shortcut = row([recorder, reset])
 
-        // Finder 工具列按鈕：打開放小 App 的資料夾，讓使用者按住 ⌘ 拖進工具列
-        let toolbarButton = button(L("Show Toolbar Button in Finder…")) {
+        // Finder 工具列按鈕：一鍵加入（會重新啟動 Finder），或打開放小 App 的資料夾自己按住 ⌘ 拖
+        let toolbarNote = note("")
+        let describeToolbar = {
+            toolbarNote.stringValue = FinderToolbar.isInFinderToolbar
+                ? L("The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder.")
+                : L("Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder.")
+        }
+        describeToolbar()
+        let addToolbar = button(L("Add to Finder Toolbar")) { [weak self] in
+            guard !FinderToolbar.isInFinderToolbar else { describeToolbar(); return }
+            let alert = NSAlert()
+            alert.messageText = L("Restart Finder to add the button?")
+            alert.informativeText = L("Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen.")
+            alert.addButton(withTitle: L("Restart Finder"))
+            alert.addButton(withTitle: L("Cancel"))
+            guard let window = self?.window else { return }
+            alert.beginSheetModal(for: window) { response in
+                guard response == .alertFirstButtonReturn else { return }
+                if !FinderToolbar.addToFinderToolbar() { NSSound.beep() }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 1) { describeToolbar() }
+            }
+        }
+        let manualToolbar = button(L("Show in Finder…")) {
             FinderToolbar.installHelper()
             NSWorkspace.shared.activateFileViewerSelecting([FinderToolbar.installedHelper])
         }
-        let toolbarNote = note(L("Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder."))
+        manualToolbar.toolTip = L("Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar.")
+        let toolbarButton = row([addToolbar, manualToolbar])
 
         return grid([
             [label(L("Language:")), language],

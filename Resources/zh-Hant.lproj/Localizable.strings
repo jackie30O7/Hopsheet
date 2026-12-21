@@ -126,5 +126,11 @@
 "Added to Favorites" = "已加入我的最愛";
 "Tip: drag folders from Finder into this list to add them." = "小技巧：把 Finder 裡的資料夾拖進這個清單，就會加入我的最愛。";
 "Finder toolbar:" = "Finder 工具列：";
-"Show Toolbar Button in Finder…" = "在 Finder 中顯示工具列按鈕…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "按住 ⌘，把那個 Finder 視窗裡的「FolderJump」拖進 Finder 工具列。點它就能把目前的資料夾加入我的最愛、拷貝路徑，或跳到最近使用、我的最愛的資料夾。";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "按鈕已經在 Finder 工具列上。點它就能把目前的資料夾加入我的最愛、拷貝路徑，或跳到最近使用、我的最愛的資料夾。";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "在 Finder 工具列加上 FolderJump 按鈕。點它就能把目前的資料夾加入我的最愛、拷貝路徑，或跳到最近使用、我的最愛的資料夾。";
+"Add to Finder Toolbar" = "加到 Finder 工具列";
+"Restart Finder to add the button?" = "要重新啟動 Finder 來加上按鈕嗎？";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder 只在啟動時讀取工具列設定，所以會先結束再重新打開。你的 Finder 視窗會重新出現。";
+"Restart Finder" = "重新啟動 Finder";
+"Show in Finder…" = "在 Finder 中顯示…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "按住 ⌘，把那個 Finder 視窗裡的「FolderJump」拖進 Finder 工具列。";

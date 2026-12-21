@@ -126,5 +126,11 @@
 "Added to Favorites" = "Adicionado aos Favoritos";
 "Tip: drag folders from Finder into this list to add them." = "Dica: arraste pastas do Finder para esta lista para as adicionar.";
 "Finder toolbar:" = "Barra de ferramentas do Finder:";
-"Show Toolbar Button in Finder…" = "Mostrar o botão da barra de ferramentas no Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Mantenha ⌘ premido e arraste “FolderJump” dessa janela do Finder para a barra de ferramentas do Finder. Clique nele para adicionar a pasta atual aos Favoritos, copiar o caminho ou ir para uma pasta recente ou favorita.";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "O botão está na barra de ferramentas do Finder. Clique nele para adicionar a pasta atual aos Favoritos, copiar o caminho ou ir para uma pasta recente ou favorita.";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Adiciona um botão do FolderJump à barra de ferramentas do Finder. Clique nele para adicionar a pasta atual aos Favoritos, copiar o caminho ou ir para uma pasta recente ou favorita.";
+"Add to Finder Toolbar" = "Adicionar à barra de ferramentas do Finder";
+"Restart Finder to add the button?" = "Reiniciar o Finder para adicionar o botão?";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "O Finder só lê a barra de ferramentas ao iniciar, por isso vai fechar e abrir novamente. As janelas do Finder voltam a abrir.";
+"Restart Finder" = "Reiniciar o Finder";
+"Show in Finder…" = "Mostrar no Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "Mantenha ⌘ premido e arraste “FolderJump” dessa janela do Finder para a barra de ferramentas do Finder.";

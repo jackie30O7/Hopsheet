@@ -126,5 +126,11 @@
 "Added to Favorites" = "به موارد دلخواه افزوده شد";
 "Tip: drag folders from Finder into this list to add them." = "نکته: پوشه‌ها را از Finder به این فهرست بکشید تا افزوده شوند.";
 "Finder toolbar:" = "نوار ابزار Finder:";
-"Show Toolbar Button in Finder…" = "نمایش دکمهٔ نوار ابزار در Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "کلید ⌘ را نگه دارید و «FolderJump» را از آن پنجرهٔ Finder به نوار ابزار Finder بکشید. با کلیک روی آن می‌توانید پوشهٔ فعلی را به موارد دلخواه بیفزایید، مسیرش را کپی کنید یا به پوشه‌ای اخیر یا دلخواه بروید.";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "دکمه در نوار ابزار Finder است. با کلیک روی آن می‌توانید پوشهٔ فعلی را به موارد دلخواه بیفزایید، مسیرش را کپی کنید یا به پوشه‌ای اخیر یا دلخواه بروید.";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "یک دکمهٔ FolderJump به نوار ابزار Finder می‌افزاید. با کلیک روی آن می‌توانید پوشهٔ فعلی را به موارد دلخواه بیفزایید، مسیرش را کپی کنید یا به پوشه‌ای اخیر یا دلخواه بروید.";
+"Add to Finder Toolbar" = "افزودن به نوار ابزار Finder";
+"Restart Finder to add the button?" = "Finder برای افزودن دکمه دوباره راه‌اندازی شود؟";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder نوار ابزارش را فقط هنگام شروع می‌خواند، پس بسته و دوباره باز می‌شود. پنجره‌های Finder دوباره باز می‌شوند.";
+"Restart Finder" = "راه‌اندازی دوبارهٔ Finder";
+"Show in Finder…" = "نمایش در Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "کلید ⌘ را نگه دارید و «FolderJump» را از آن پنجرهٔ Finder به نوار ابزار Finder بکشید.";

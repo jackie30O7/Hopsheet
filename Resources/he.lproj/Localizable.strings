@@ -126,5 +126,11 @@
 "Added to Favorites" = "נוסף למועדפים";
 "Tip: drag folders from Finder into this list to add them." = "טיפ: אפשר לגרור תיקיות מה־Finder לרשימה הזו כדי להוסיף אותן.";
 "Finder toolbar:" = "סרגל הכלים של Finder:";
-"Show Toolbar Button in Finder…" = "הצגת כפתור סרגל הכלים ב־Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "יש להחזיק את ⌘ ולגרור את ״FolderJump״ מחלון ה־Finder הזה אל סרגל הכלים של Finder. לחיצה עליו מוסיפה את התיקייה הנוכחית למועדפים, מעתיקה את הנתיב שלה או עוברת לתיקייה אחרונה או מועדפת.";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "הכפתור נמצא בסרגל הכלים של Finder. לחיצה עליו מוסיפה את התיקייה הנוכחית למועדפים, מעתיקה את הנתיב שלה או עוברת לתיקייה אחרונה או מועדפת.";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "הוספת כפתור FolderJump לסרגל הכלים של Finder. לחיצה עליו מוסיפה את התיקייה הנוכחית למועדפים, מעתיקה את הנתיב שלה או עוברת לתיקייה אחרונה או מועדפת.";
+"Add to Finder Toolbar" = "הוספה לסרגל הכלים של Finder";
+"Restart Finder to add the button?" = "להפעיל מחדש את Finder כדי להוסיף את הכפתור?";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "Finder קורא את סרגל הכלים רק בהפעלה, ולכן הוא ייסגר וייפתח מחדש. חלונות ה־Finder ייפתחו שוב.";
+"Restart Finder" = "הפעלה מחדש של Finder";
+"Show in Finder…" = "הצגה ב־Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "יש להחזיק את ⌘ ולגרור את ״FolderJump״ מחלון ה־Finder הזה אל סרגל הכלים של Finder.";

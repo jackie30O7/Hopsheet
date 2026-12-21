@@ -126,5 +126,11 @@
 "Added to Favorites" = "Añadido a Favoritos";
 "Tip: drag folders from Finder into this list to add them." = "Consejo: arrastra carpetas desde el Finder a esta lista para añadirlas.";
 "Finder toolbar:" = "Barra de herramientas del Finder:";
-"Show Toolbar Button in Finder…" = "Mostrar el botón de la barra de herramientas en el Finder…";
-"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Mantén pulsada ⌘ y arrastra “FolderJump” desde esa ventana del Finder a la barra de herramientas del Finder. Haz clic en él para añadir la carpeta actual a Favoritos, copiar su ruta o ir a una carpeta reciente o favorita.";
+"The button is in the Finder toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "El botón está en la barra de herramientas del Finder. Haz clic en él para añadir la carpeta actual a Favoritos, copiar su ruta o ir a una carpeta reciente o favorita.";
+"Adds a FolderJump button to Finder's toolbar. Click it to add the current folder to Favorites, copy its path, or go to a recent or favorite folder." = "Añade un botón de FolderJump a la barra de herramientas del Finder. Haz clic en él para añadir la carpeta actual a Favoritos, copiar su ruta o ir a una carpeta reciente o favorita.";
+"Add to Finder Toolbar" = "Añadir a la barra de herramientas del Finder";
+"Restart Finder to add the button?" = "¿Reiniciar el Finder para añadir el botón?";
+"Finder reads its toolbar only when it starts, so it will quit and open again. Your Finder windows will reopen." = "El Finder solo lee su barra de herramientas al iniciarse, así que se cerrará y volverá a abrirse. Tus ventanas del Finder se volverán a abrir.";
+"Restart Finder" = "Reiniciar el Finder";
+"Show in Finder…" = "Mostrar en el Finder…";
+"Hold ⌘ and drag “FolderJump” from that Finder window into the Finder toolbar." = "Mantén pulsada ⌘ y arrastra “FolderJump” desde esa ventana del Finder a la barra de herramientas del Finder.";
