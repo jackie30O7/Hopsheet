@@ -98,9 +98,19 @@ enum Keys {
     }
 
     /// 每個按鍵在目前配置下打出什麼字
+    /// 某個按鍵在目前（英文字母）鍵盤配置上打出的字，小寫。打不出可見字元時回傳 nil
+    static func character(for keyCode: Int) -> String? {
+        guard let text = layoutTable(command: false)[UInt16(keyCode)]?.lowercased(), text.count == 1,
+              text.unicodeScalars.allSatisfy({ !CharacterSet.controlCharacters.contains($0)
+                  && !CharacterSet.whitespaces.contains($0) }) else { return nil }
+        return text
+    }
+
+    /// 用「能打英文字母」的鍵盤配置：注音、倉頡、日文這類輸入法開著時，
+    /// 拿到的是底下的 ABC／Dvorak 等配置，而不是注音符號
     private static func layoutTable(command: Bool) -> [UInt16: String] {
-        guard let source = TISCopyCurrentKeyboardLayoutInputSource()?.takeRetainedValue()
-                ?? TISCopyCurrentASCIICapableKeyboardLayoutInputSource()?.takeRetainedValue(),
+        guard let source = TISCopyCurrentASCIICapableKeyboardLayoutInputSource()?.takeRetainedValue()
+                ?? TISCopyCurrentKeyboardLayoutInputSource()?.takeRetainedValue(),
               let pointer = TISGetInputSourceProperty(source, kTISPropertyUnicodeKeyLayoutData) else { return [:] }
         let data = Unmanaged<CFData>.fromOpaque(pointer).takeUnretainedValue() as Data
         var table: [UInt16: String] = [:]

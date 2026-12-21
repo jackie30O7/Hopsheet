@@ -132,9 +132,31 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             item.keyEquivalent = String(index + 1)
             item.keyEquivalentModifierMask = []
         }
+        // 跳出選單要先讓 FolderJump 變成作用中，這會把開著的設定視窗一起帶到前面。
+        // 所以先把它們暫時收起來，選單關掉後再放回原本那個 App 的視窗後面
+        let wasActive = NSApp.isActive
+        let parked = wasActive ? [] : NSApp.windows.filter { $0.isVisible && !($0 is NSPanel) }
+        parked.forEach { $0.orderOut(nil) }
         NSApp.activate(ignoringOtherApps: true)
         let picked = menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
         if !picked { targetApp?.activate(options: []) }  // 取消就把焦點還回去
+        if !parked.isEmpty { putBack(parked, behind: targetApp) }
+    }
+
+    private func putBack(_ windows: [NSWindow], behind app: NSRunningApplication?) {
+        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
+            as? [[String: Any]] ?? []
+        let front = list.first {
+            ($0[kCGWindowOwnerPID as String] as? pid_t) == app?.processIdentifier
+                && ($0[kCGWindowLayer as String] as? Int) == 0
+        }?[kCGWindowNumber as String] as? Int
+        for window in windows.reversed() {
+            if let front {
+                window.order(.below, relativeTo: front)
+            } else {
+                window.orderBack(nil)
+            }
+        }
     }
 
     // 點選單列圖示：每次打開都重新整理

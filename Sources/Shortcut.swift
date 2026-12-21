@@ -16,17 +16,24 @@ struct Shortcut: Equatable {
 
     /// 實際要註冊的按鍵：依目前的鍵盤配置找同一個字，找不到才用錄製時的位置
     @MainActor var currentKeyCode: Int {
-        if let character, let first = character.first, let code = Keys.findCode(for: first) { return code }
+        if let first = effectiveCharacter?.first, let code = Keys.findCode(for: first) { return code }
         return keyCode
     }
 
-    var label: String {
+    /// 存下來的字在目前的鍵盤配置找得到就用它；找不到（例如 3.0.0 在注音輸入法下錄成「ㄔ」）
+    /// 就改用這個按鍵在英文配置上的字
+    @MainActor private var effectiveCharacter: String? {
+        if let character, let first = character.first, Keys.findCode(for: first) != nil { return character }
+        return character == nil ? nil : Keys.character(for: keyCode)
+    }
+
+    @MainActor var label: String {
         var text = ""
         if modifiers & controlKey != 0 { text += "⌃" }
         if modifiers & optionKey != 0 { text += "⌥" }
         if modifiers & shiftKey != 0 { text += "⇧" }
         if modifiers & cmdKey != 0 { text += "⌘" }
-        return text + Self.keyName(keyCode, character)
+        return text + Self.keyName(keyCode, effectiveCharacter)
     }
 
     private static let names: [Int: String] = [
@@ -51,7 +58,7 @@ struct Shortcut: Equatable {
     }
 
     /// 從錄製時的按鍵事件建立。沒有 ⌃⌥⌘ 的組合（F 鍵除外）會干擾一般打字，不接受
-    init?(event: NSEvent) {
+    @MainActor init?(event: NSEvent) {
         let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
         var mods = 0
         if flags.contains(.control) { mods |= controlKey }
@@ -60,10 +67,9 @@ struct Shortcut: Equatable {
         if flags.contains(.command) { mods |= cmdKey }
         let code = Int(event.keyCode)
         guard mods & (controlKey | optionKey | cmdKey) != 0 || Self.functionKeys.contains(code) else { return nil }
-        let typed = event.charactersIgnoringModifiers?.lowercased() ?? ""
-        let printable = Self.names[code] == nil && typed.count == 1
-            && typed.unicodeScalars.allSatisfy { !CharacterSet.controlCharacters.contains($0) }
-        self.init(keyCode: code, modifiers: mods, character: printable ? typed : nil)
+        // 不用事件本身的字：注音等輸入法開著時會是注音符號。改查這個鍵在英文配置上的字
+        let typed = Self.names[code] == nil ? Keys.character(for: code) : nil
+        self.init(keyCode: code, modifiers: mods, character: typed)
     }
 
     init(keyCode: Int, modifiers: Int, character: String?) {

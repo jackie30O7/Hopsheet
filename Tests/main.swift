@@ -72,6 +72,9 @@ MainActor.assumeIsolated {
     Store.shortcut = nil
     check("可以關閉", Store.shortcut == nil)
     check("F5 的名稱", Shortcut(keyCode: kVK_F5, modifiers: 0, character: nil).label == "F5")
+    let zhuyin = Shortcut(keyCode: kVK_ANSI_T, modifiers: optionKey | cmdKey, character: "ㄔ")
+    check("3.0.0 錄成注音符號的會顯示成英文字母", zhuyin.label == "⌥⌘T" && zhuyin.currentKeyCode == kVK_ANSI_T)
+    check("查得到按鍵在英文配置上的字", Keys.character(for: kVK_ANSI_T) == "t")
 
     print("文字切段（跳轉時輸入路徑用）")
     let path = "/Users/me/文件/👨‍👩‍👧 家庭照片/2026"
