@@ -5,10 +5,12 @@
 //   swift Tools/make_icon.swift <output.iconset> [preview.png]
 import AppKit
 
-let purpleTop = NSColor(red: 0.56, green: 0.46, blue: 1.00, alpha: 1)
-let purpleBottom = NSColor(red: 0.29, green: 0.19, blue: 0.76, alpha: 1)
-let folderYellow = NSColor(red: 1.00, green: 0.79, blue: 0.29, alpha: 1)
-let folderBack = NSColor(red: 0.96, green: 0.66, blue: 0.18, alpha: 1)
+// 黑白配色：深灰到黑的底，白色面板，灰階資料夾
+let baseTop = NSColor(white: 0.24, alpha: 1)
+let baseBottom = NSColor(white: 0.06, alpha: 1)
+let accent = NSColor(white: 0.08, alpha: 1)          // 面板上的按鈕
+let folderFront = NSColor(white: 0.93, alpha: 1)
+let folderBack = NSColor(white: 0.70, alpha: 1)
 
 func withShadow(_ blur: CGFloat, _ alpha: CGFloat, _ dy: CGFloat = -10, _ body: () -> Void) {
     NSGraphicsContext.saveGraphicsState()
@@ -41,24 +43,24 @@ func drawFolder(in r: NSRect) {
     back.fill()
     let front = NSBezierPath(roundedRect: NSRect(x: r.minX, y: r.minY, width: r.width, height: r.height - tabH * 1.6),
                              xRadius: radius, yRadius: radius)
-    folderYellow.setFill()
+    folderFront.setFill()
     front.fill()
 }
 
 /// 1024×1024 座標系裡的完整圖示
 func drawIcon() {
     let base = NSBezierPath(roundedRect: NSRect(x: 100, y: 100, width: 824, height: 824), xRadius: 185, yRadius: 185)
-    withShadow(28, 0.28) { purpleBottom.setFill(); base.fill() }
-    NSGradient(starting: purpleTop, ending: purpleBottom)!.draw(in: base, angle: -90)
+    withShadow(28, 0.28) { baseBottom.setFill(); base.fill() }
+    NSGradient(starting: baseTop, ending: baseBottom)!.draw(in: base, angle: -90)
 
-    // 存檔面板：從上方垂下的白色面板，三條灰線代表欄位，右下角一個藍紫色按鈕
+    // 存檔面板：從上方垂下的白色面板，三條灰線代表欄位，右下角一個黑色按鈕
     let sheet = NSBezierPath(roundedRect: NSRect(x: 214, y: 456, width: 596, height: 368), xRadius: 44, yRadius: 44)
     withShadow(22, 0.30) { NSColor.white.setFill(); sheet.fill() }
     NSColor(white: 0.86, alpha: 1).setFill()
     for (i, w) in [330.0, 250.0, 290.0].enumerated() {
         NSBezierPath(roundedRect: NSRect(x: 276, y: 720 - CGFloat(i) * 72, width: w, height: 38), xRadius: 19, yRadius: 19).fill()
     }
-    purpleBottom.setFill()
+    accent.setFill()
     NSBezierPath(roundedRect: NSRect(x: 600, y: 500, width: 160, height: 60), xRadius: 30, yRadius: 30).fill()
 
     // 資料夾
