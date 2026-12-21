@@ -286,10 +286,22 @@ enum Store {
         }
     }
 
+    /// 每個資料夾跳過幾次（搜尋資料夾用來把常用的排前面）
+    static var useCounts: [String: Int] {
+        get { defaults.dictionary(forKey: "useCounts") as? [String: Int] ?? [:] }
+        set { defaults.set(newValue, forKey: "useCounts") }
+    }
+
     static func addHistory(_ path: String) {
         var list = history.filter { $0 != path }
         list.insert(path, at: 0)
         history = Array(list.prefix(30))
+        var counts = useCounts
+        counts[path, default: 0] += 1
+        if counts.count > 300 {   // 只留最常用的 300 個
+            counts = Dictionary(uniqueKeysWithValues: counts.sorted { $0.value > $1.value }.prefix(300).map { ($0.key, $0.value) })
+        }
+        useCounts = counts
         // 又跳到這個資料夾了，就讓它重新出現在「最近使用」
         if hiddenRecent.contains(path) { hiddenRecent.removeAll { $0 == path } }
     }

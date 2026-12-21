@@ -154,6 +154,17 @@ check("iCloud 雲碟資料夾會列出", !FolderSearchController.isNoise(NSHomeD
 check("Go 套件快取不列出", FolderSearchController.isNoise(NSHomeDirectory() + "/go/pkg/mod/github.com/x"))
 check("node_modules 不列出", FolderSearchController.isNoise(NSHomeDirectory() + "/Code/app/node_modules/react"))
 
+// 搜尋結果分組：我的最愛 → 有別名 → 常用 → 其他
+check("我的最愛排第一組", FolderSearchController.group(isFavorite: true, hasAlias: true, used: true) == 0)
+check("有別名排第二組", FolderSearchController.group(isFavorite: false, hasAlias: true, used: true) == 1)
+check("常用排第三組", FolderSearchController.group(isFavorite: false, hasAlias: false, used: true) == 2)
+check("其他排最後", FolderSearchController.group(isFavorite: false, hasAlias: false, used: false) == 3)
+do {
+    let before = Store.useCounts["/tmp/hopsheet-count-test"] ?? 0
+    Store.addHistory("/tmp/hopsheet-count-test"); Store.addHistory("/tmp/hopsheet-count-test")
+    check("跳轉次數會累計", Store.useCounts["/tmp/hopsheet-count-test"] == before + 2)
+}
+
 // 資料夾別名
 check("別名用逗號、頓號分開", Store.parseAliases("wk, 工作、 proj ; ") == ["wk", "工作", "proj"])
 check("別名去掉重複（不分大小寫）", Store.parseAliases("WK, wk, Wk") == ["WK"])

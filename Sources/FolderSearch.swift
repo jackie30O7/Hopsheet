@@ -121,6 +121,11 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         score(path, name: name, aliases: aliases, query: query) != nil
     }
 
+    /// 分組：0 我的最愛、1 有別名、2 常用（跳過或最近使用）、3 其他（例如 Finder 視窗）
+    nonisolated static func group(isFavorite: Bool, hasAlias: Bool, used: Bool) -> Int {
+        isFavorite ? 0 : hasAlias ? 1 : used ? 2 : 3
+    }
+
     /// 越小排越前面：0 別名完全相同、1 別名開頭相同、2 名稱開頭相同、3 別名或名稱包含、4 路徑包含；nil 不相符
     nonisolated static func score(_ path: String, name: String, aliases: [String], query: String) -> Int? {
         let q = query.trimmingCharacters(in: .whitespaces)
@@ -183,11 +188,19 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     private func update(spotlight: [String]) {
         lastSpotlight = spotlight
         let q = text
-        let scored = local.enumerated().compactMap { index, r -> (Int, Int, Result)? in
-            guard let s = Self.score(r.path, name: Store.displayName(for: r.path), aliases: Store.aliases(for: r.path), query: q) else { return nil }
-            return (s, index, r)
+        // 排序：我的最愛 → 有別名 → 常用 → 其他；同一組裡比對越準越前面，再來是用得越多越前面
+        let favorites = Store.favorites
+        let counts = Store.useCounts
+        let recentSource = L("Recent")
+        let scored = local.enumerated().compactMap { index, r -> (Int, Int, Int, Int, Result)? in
+            let aliases = Store.aliases(for: r.path)
+            guard let s = Self.score(r.path, name: Store.displayName(for: r.path), aliases: aliases, query: q) else { return nil }
+            let uses = counts[r.path] ?? 0
+            let favoriteIndex = favorites.firstIndex(of: r.path)
+            let g = Self.group(isFavorite: favoriteIndex != nil, hasAlias: !aliases.isEmpty, used: uses > 0 || r.source == recentSource)
+            return (g, s, -uses, favoriteIndex ?? index, r)
         }
-        var list = scored.sorted { ($0.0, $0.1) < ($1.0, $1.1) }.map(\.2)
+        var list = scored.sorted { ($0.0, $0.1, $0.2, $0.3) < ($1.0, $1.1, $1.2, $1.3) }.map(\.4)
         let known = Set(list.map(\.path))
         list += spotlight.filter { !known.contains($0) }.map { Result(path: $0, source: "Spotlight") }
         results = list
@@ -304,8 +317,14 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         let cell = NSTableCellView()
         let icon = NSImageView(image: NSWorkspace.shared.icon(forFile: r.path))
         icon.imageScaling = .scaleProportionallyUpOrDown
-        let name = NSTextField(labelWithString: Store.displayName(for: r.path))
+        let name = NSTextField(labelWithString: "")
         name.font = .systemFont(ofSize: 13, weight: .medium)
+        let title = NSMutableAttributedString()
+        if Store.favorites.contains(r.path) {
+            title.append(NSAttributedString(string: "♥ ", attributes: [.foregroundColor: NSColor.systemPink, .font: NSFont.systemFont(ofSize: 13, weight: .bold)]))
+        }
+        title.append(NSAttributedString(string: Store.displayName(for: r.path), attributes: [.foregroundColor: NSColor.labelColor, .font: NSFont.systemFont(ofSize: 13, weight: .medium)]))
+        name.attributedStringValue = title
         name.lineBreakMode = .byTruncatingTail
         let path = NSTextField(labelWithString: (r.path as NSString).abbreviatingWithTildeInPath)
         path.font = .systemFont(ofSize: 11)
