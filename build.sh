@@ -53,7 +53,17 @@ ${LOCALIZATIONS}    </array>
 </plist>
 EOF
 
-codesign --force --deep -s - "$APP"
+# Signing: if a code-signing certificate named "$SIGN_IDENTITY" is in your keychain, use it.
+# The app then keeps the same identity on every build, so macOS keeps its Accessibility permission.
+# Otherwise fall back to ad-hoc signing (the permission must be granted again after each build).
+SIGN_IDENTITY="${FOLDERJUMP_SIGN_IDENTITY:-Local Code Signing}"
+if security find-certificate -c "$SIGN_IDENTITY" >/dev/null 2>&1; then
+    echo "Signing with \"$SIGN_IDENTITY\"…"
+    codesign --force --deep -s "$SIGN_IDENTITY" "$APP"
+else
+    echo "No \"$SIGN_IDENTITY\" certificate found; signing ad-hoc."
+    codesign --force --deep -s - "$APP"
+fi
 rm -rf "$BUILD_DIR"
 echo "Done: $APP (version $VERSION)"
 

@@ -67,6 +67,8 @@ FolderJump needs Accessibility. Automation is only a fallback:
 
 **After updating or rebuilding the app**, remove FolderJump from the Accessibility list with the “−” button and add it again, otherwise the old permission no longer applies.
 
+**Building it yourself and tired of that?** Put a code-signing certificate named `Local Code Signing` in your login keychain (any self-signed one works; it doesn't need to be trusted). `build.sh` signs with it when it's there, so every build keeps the same identity and the permission stays. Use another name with `FOLDERJUMP_SIGN_IDENTITY="My Cert" bash build.sh`.
+
 To start FolderJump automatically, turn on **Settings… → General → Launch at login**.
 
 ## How it works
