@@ -114,13 +114,24 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
         !Folders.isOnNetworkVolume(path)   // 不問伺服器，斷線時也不會卡住
     }
 
+    /// 直接讀目錄清單裡的類型，不逐一查詢每個檔案：資料夾裡有上千張照片時，選單才不會卡住
     static func hasSubfolders(_ folder: String) -> Bool {
-        guard let enumerator = FileManager.default.enumerator(
-            at: URL(fileURLWithPath: folder), includingPropertiesForKeys: [.isDirectoryKey, .isPackageKey],
-            options: [.skipsHiddenFiles, .skipsSubdirectoryDescendants, .skipsPackageDescendants]) else { return false }
-        for case let item as URL in enumerator {
-            let values = try? item.resourceValues(forKeys: [.isDirectoryKey, .isPackageKey])
-            if values?.isDirectory == true, values?.isPackage != true { return true }
+        // 符號連結（例如 /tmp）打不開，改看 subfolders(of:) 列不列得出來
+        let fd = Darwin.open(folder, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
+        guard fd >= 0 else { return !subfolders(of: folder).isEmpty }
+        guard let dir = fdopendir(fd) else { close(fd); return false }
+        defer { closedir(dir) }
+        while let entry = readdir(dir) {
+            let type = Int32(entry.pointee.d_type)
+            // DT_UNKNOWN：少數檔案系統不提供類型，才需要另外查
+            guard type == DT_DIR || type == DT_UNKNOWN else { continue }
+            let name = withUnsafePointer(to: &entry.pointee.d_name) {
+                $0.withMemoryRebound(to: CChar.self, capacity: Int(entry.pointee.d_namlen) + 1) { String(cString: $0) }
+            }
+            guard !name.hasPrefix(".") else { continue }
+            let url = URL(fileURLWithPath: folder).appendingPathComponent(name)
+            let values = try? url.resourceValues(forKeys: [.isDirectoryKey, .isPackageKey, .isHiddenKey])
+            if values?.isDirectory == true, values?.isPackage != true, values?.isHidden != true { return true }
         }
         return false
     }

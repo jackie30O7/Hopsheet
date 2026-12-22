@@ -10,7 +10,7 @@
 
 ## Pull requests
 
-1. Build with `bash build.sh` and run `bash Tests/run.sh`. Both check their prerequisites first and offer to install anything missing.
+1. Build with `bash build.sh` and run `bash Tests/run.sh`. Both check their prerequisites first and offer to install anything missing. [Tests/UNTESTED.md](Tests/UNTESTED.md) lists what still needs testing by hand.
 2. Keep each pull request to one change, and describe how it was tested.
 3. Do not add third-party dependencies.
 4. Do not copy code from GPL-licensed or unlicensed projects. Code under a permissive license must be credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
@@ -53,7 +53,7 @@ Maintainers publish with `bash release.sh "English notes" "Traditional Chinese n
 
 ## Pull request
 
-1. 以 `bash build.sh` 編譯，並執行 `bash Tests/run.sh`。兩者都會先檢查必要工具，缺少時會引導安裝。
+1. 以 `bash build.sh` 編譯，並執行 `bash Tests/run.sh`。兩者都會先檢查必要工具，缺少時會引導安裝。還需要手動測試的項目列在 [Tests/UNTESTED.md](Tests/UNTESTED.md)。
 2. 每個 pull request 只包含一項修改，並說明測試方式。
 3. 不加入第三方相依套件。
 4. 不複製 GPL 授權或未授權專案的程式碼。採用寬鬆授權的程式碼時，須在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 註明出處。

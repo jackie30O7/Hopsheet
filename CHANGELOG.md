@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.8
+
+- Fixed: after a jump to a folder name macOS doesn't accept, every later jump in that dialog failed too.
+- Faster: pointing at a folder whose subfolders hold thousands of files no longer pauses Hopsheet.
+
 ## 4.19.7
 
 - Fixed: uninstalling left two cache folders behind.
@@ -252,6 +257,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.8
+
+- 修正：跳到 macOS 不接受的資料夾名稱後，同一個存檔視窗之後的跳轉也都會失敗。
+- 加快：游標移到子資料夾裡有上千個檔案的資料夾時，Hopsheet 不再停頓。
 
 ## 4.19.7
 

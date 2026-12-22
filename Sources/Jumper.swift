@@ -316,12 +316,16 @@ enum Jumper {
             }
             guard isFront() else { return .failed }
 
-            Keys.press(Keys.code(for: "g", command: true), [.maskCommand, .maskShift], text: "g")
+            // 「前往資料夾」已經開著（使用者自己開的，或上一次的路徑 macOS 不接受而停在那裡）：直接用那個欄位
+            let alreadyOpen = isGoToField(before)
+            if !alreadyOpen {
+                Keys.press(Keys.code(for: "g", command: true), [.maskCommand, .maskShift], text: "g")
+            }
 
             // 等「前往資料夾」欄位拿到焦點：是新的文字欄位、在同一個對話框裡、不是搜尋欄
-            var field: AXUIElement?
+            var field: AXUIElement? = alreadyOpen ? before : nil
             let deadline = ProcessInfo.processInfo.systemUptime + 1.5 * factor
-            while ProcessInfo.processInfo.systemUptime < deadline {
+            while field == nil, ProcessInfo.processInfo.systemUptime < deadline {
                 try? await Task.sleep(for: .milliseconds(50))
                 guard isFront() else { return .failed }
                 if let candidate = focused(), !CFEqual(candidate, before),
@@ -335,6 +339,12 @@ enum Jumper {
             func stillThere() -> Bool {
                 guard isFront(), let now = focused() else { return false }
                 return CFEqual(now, field)
+            }
+
+            // 路徑填不進去時，把「前往資料夾」關掉；留著的話，之後每次跳轉都找不到新的欄位
+            func giveUp() -> Result {
+                if stillThere() { Keys.press(kVK_Escape, []) }
+                return .failed
             }
 
             // 結尾加 /，對話框會打開這個資料夾而不是選取它
@@ -353,6 +363,10 @@ enum Jumper {
                 }
                 if !inserted {
                     // 還是不行才模擬打字
+                    // 名稱裡有換行的話不能用打的：換行會被當成 Enter，剩下的字就打進檔名欄位
+                    guard !path.unicodeScalars.contains(where: CharacterSet.controlCharacters.union(.newlines).contains) else {
+                        return giveUp()
+                    }
                     Log.jump.notice("Field ignored direct entry; typing the path")
                     guard stillThere() else { return .failed }
                     _ = AX.setValue("", in: field)
@@ -362,7 +376,7 @@ enum Jumper {
             }
 
             try? await Task.sleep(for: .milliseconds(Int(100 * factor)))
-            if let value = AX.string(field, kAXValueAttribute), !holds(value, path) { return .failed }
+            if let value = AX.string(field, kAXValueAttribute), !holds(value, path) { return giveUp() }
 
             // Enter 只會按在「前往資料夾」欄位上；按在存檔視窗別的地方會直接存檔
             guard stillThere() else { return .failed }
@@ -382,6 +396,12 @@ enum Jumper {
             guard let role = AX.role(element), ["AXTextField", "AXComboBox"].contains(role) else { return false }
             let subrole = AX.subrole(element)
             return subrole != "AXSearchField" && subrole != "AXSecureTextField"
+        }
+
+        /// AppKit「前往資料夾」小視窗裡的路徑欄位
+        private func isGoToField(_ element: AXUIElement) -> Bool {
+            AX.string(element, kAXIdentifierAttribute) == "PathTextField"
+                && AX.ancestors(of: element).contains { AX.string($0, kAXIdentifierAttribute) == "GoToWindow" }
         }
 
         /// 往上找存檔／開啟視窗本身（AppKit 給它的識別碼是 save-panel／open-panel）

@@ -620,5 +620,18 @@ MainActor.assumeIsolated {
     Store.useCounts = [:]; Store.history = before
 }
 
+MainActor.assumeIsolated {
+    let fm = FileManager.default, base = NSTemporaryDirectory() + "hopsheet-sub-\(UUID().uuidString)"
+    for dir in ["files", "hidden/.x", "package/A.app", "real/inner"] {
+        try! fm.createDirectory(atPath: base + "/" + dir, withIntermediateDirectories: true)
+    }
+    fm.createFile(atPath: base + "/files/a.txt", contents: nil)
+    try! fm.createSymbolicLink(atPath: base + "/link", withDestinationPath: base + "/real")
+    check("有沒有子資料夾的判斷，和列出來的內容一致", ["files", "hidden", "package", "real", "link", "missing"].allSatisfy {
+        SubfolderMenu.hasSubfolders(base + "/" + $0) == !SubfolderMenu.subfolders(of: base + "/" + $0).isEmpty
+    } && SubfolderMenu.hasSubfolders(base + "/real") && !SubfolderMenu.hasSubfolders(base + "/files"))
+    try? fm.removeItem(atPath: base)
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)
