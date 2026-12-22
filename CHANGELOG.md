@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.15
+
+- Fixed: with dialogs open in two apps, switching between them no longer jumps back to the start folder and loses the folder you had chosen.
+- Fixed: turning the Accessibility permission off and on again restores instant dialog detection without restarting Hopsheet.
+
 ## 4.19.14
 
 - Fixed: the update window shows the release notes in one language only, without cutting them off mid-sentence.
@@ -282,6 +287,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.15
+
+- 修正：兩個 App 都開著存檔視窗時，來回切換不會再跳回起始資料夾、蓋掉已經選好的位置。
+- 修正：關掉再重新開啟「輔助使用」權限後，不必重新啟動 Hopsheet 就能恢復即時偵測。
 
 ## 4.19.14
 

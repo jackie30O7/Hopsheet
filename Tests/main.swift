@@ -685,5 +685,18 @@ do {
     check("更新說明：太長時在整行截斷", Updater.readableNotes("- 12345\n- 67890\n- abcde", chinese: false, limit: 18) == "• 12345\n• 67890\n…")
 }
 
+do {
+    var t = StartFolderTracker()
+    check("起始資料夾：新的對話框跳一次", t.isNewDialog(pid: 1, open: true, now: 0) && !t.isNewDialog(pid: 1, open: true, now: 1))
+    check("起始資料夾：切到另一個有對話框的 App 再切回來，不重跳",
+          t.isNewDialog(pid: 2, open: true, now: 2) && !t.isNewDialog(pid: 1, open: true, now: 9))
+    _ = t.isNewDialog(pid: 1, open: false, now: 10)
+    _ = t.isNewDialog(pid: 1, open: false, now: 11)
+    check("起始資料夾：對話框只是暫時被蓋住，不重跳", !t.isNewDialog(pid: 1, open: true, now: 11.2))
+    _ = t.isNewDialog(pid: 1, open: false, now: 20)
+    _ = t.isNewDialog(pid: 1, open: false, now: 21.6)
+    check("起始資料夾：關掉後的下一個對話框再跳", t.isNewDialog(pid: 1, open: true, now: 22))
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

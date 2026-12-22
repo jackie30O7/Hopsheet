@@ -288,11 +288,11 @@ enum Jumper {
         guard let app = NSWorkspace.shared.frontmostApplication,
               app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
         // 連點兩下時不要同時跑兩次：第二次的 Return 可能直接按到「儲存」
-        guard !isJumping, Date() >= busyUntil else {
+        guard !isJumping, ProcessInfo.processInfo.systemUptime >= busyUntil else {
             Log.jump.notice("Ignored a second jump while one is running")
             return
         }
-        busyUntil = Date().addingTimeInterval(1.0)
+        busyUntil = ProcessInfo.processInfo.systemUptime + 1
         isJumping = true   // 整個跳轉（包括放回剪貼簿）結束前都不接受下一次
         Store.addHistory(path)
 
@@ -461,7 +461,7 @@ enum Jumper {
 
     // MARK: 備用做法：⇧⌘G → 全選 → 貼上 → Enter（Hopsheet 2.3 的做法）
 
-    private static var busyUntil = Date.distantPast
+    private static var busyUntil: TimeInterval = 0   // 用開機後的時間，調整時鐘也不受影響
     private static var isJumping = false
 
     /// 同一個 App 還在最前面，而且有存檔／開啟視窗

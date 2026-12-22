@@ -41,6 +41,8 @@ final class FrontAppWatcher {
 
     /// 定時檢查時順便呼叫：剛拿到輔助使用權限、或前面的 App 換了卻沒收到通知時補掛上
     func ensureWatching() {
+        // 權限被關掉後，原本的監看就失效了；先拆掉，重新開啟權限時才會再掛上
+        guard AXIsProcessTrusted() else { unwatch(); return }
         let front = NSWorkspace.shared.frontmostApplication?.processIdentifier
         if observer == nil || front != watchedPID { watchFrontApp() }
     }

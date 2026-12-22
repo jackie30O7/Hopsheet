@@ -239,6 +239,31 @@ final class SidebarPanel: NSPanel {
     override var canBecomeMain: Bool { false }
 }
 
+/// 記住哪些 App 目前的對話框已經跳過起始資料夾。每個 App 分開記：
+/// 兩個 App 都開著對話框時，切過去再切回來不可以再跳一次，會蓋掉使用者已經選好的位置
+struct StartFolderTracker {
+    /// App → 對話框從什麼時候開始看不到（nil = 還看得到）
+    private var seen: [pid_t: TimeInterval?] = [:]
+
+    /// 這個 App 在最前面時呼叫。回傳 true 代表這是新開的對話框
+    mutating func isNewDialog(pid: pid_t, open: Bool, now: TimeInterval) -> Bool {
+        if open {
+            let isNew = seen[pid] == nil
+            if isNew, seen.count > 100 { seen.removeAll() }
+            seen.updateValue(nil, forKey: pid)
+            return isNew
+        }
+        guard let missingSince = seen[pid] else { return false }
+        // 跳轉時「前往資料夾」小視窗會暫時蓋住對話框，要連續看不到一段時間才算真的關了，不然會一跳再跳
+        if let missingSince {
+            if now - missingSince > 1.5 { seen.removeValue(forKey: pid) }
+        } else {
+            seen.updateValue(now, forKey: pid)
+        }
+        return false
+    }
+}
+
 // MARK: - 側邊欄控制：偵測對話框、貼齊、更新內容
 
 @MainActor
@@ -270,11 +295,8 @@ final class SidebarController: NSObject {
     private var lastDialog: (pid: pid_t, time: Date)?
     /// 目前開著的對話框屬於哪個 App，以及開啟前那個 App 前面的文件
     private var watchedDialog: (pid: pid_t, before: String?)?
-    /// 已經替哪個 App 目前這個對話框跳過起始資料夾（同一個對話框只跳一次）
-    private var startFolderApplied: pid_t?
-    /// 對話框從什麼時候開始看不到。跳轉時「前往資料夾」小視窗會暫時蓋住對話框，
-    /// 要連續看不到一段時間才算真的關了，不然會一跳再跳
-    private var startFolderMissingSince: Date?
+    /// 同一個對話框只跳一次起始資料夾
+    private var startFolders = StartFolderTracker()
 
     private var width: CGFloat { CGFloat(Store.sidebarWidth) }
     private let gap: CGFloat = 8
@@ -404,7 +426,7 @@ final class SidebarController: NSObject {
             lastDialog = nil
         }
         trackSaves(dialogOpen: found != nil, front: front)
-        applyStartFolder(dialogOpen: found != nil, front: front)
+        applyStartFolder(dialogOpen: dialogOpen, front: front)
         // 點了桌面或 Hopsheet 的視窗時，跳轉送不到對話框，所以先收起來；點回對話框就會再出現
         guard wantSidebar, dialogOpen, let dialog = found?.frame else {
             if panel.isVisible {
@@ -602,21 +624,7 @@ final class SidebarController: NSObject {
         guard let front, front.processIdentifier != ProcessInfo.processInfo.processIdentifier,
               front.bundleIdentifier != "com.apple.finder" else { return }
         let pid = front.processIdentifier
-        guard dialogOpen else {
-            guard startFolderApplied == pid else { return }
-            if let since = startFolderMissingSince {
-                if Date().timeIntervalSince(since) > 1.5 {
-                    startFolderApplied = nil   // 對話框真的關了，下一個對話框再跳
-                    startFolderMissingSince = nil
-                }
-            } else {
-                startFolderMissingSince = Date()
-            }
-            return
-        }
-        startFolderMissingSince = nil
-        guard startFolderApplied != pid else { return }
-        startFolderApplied = pid
+        guard startFolders.isNewDialog(pid: pid, open: dialogOpen, now: ProcessInfo.processInfo.systemUptime) else { return }
         guard let bundleID = front.bundleIdentifier, let folder = Store.appStartFolders[bundleID] else { return }
         PathCheck.ifFolder(folder) {
             // 等對話框準備好再跳；這段時間如果換了 App 或對話框關了就不跳
