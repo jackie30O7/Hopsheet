@@ -173,7 +173,9 @@ enum FolderShortcuts {
         guard let section = Section(rawValue: (digit - 1) / perSection) else { return nil }
         let list: [String]
         switch section {
-        case .favorites: list = Store.favorites
+        case .favorites:
+            Store.repairFavorites()   // 資料夾改名或搬走時跟著過去，和打開選單時一樣
+            list = Store.favorites
         case .recent: list = Folders.recent()
         case .finder: list = Folders.finderWindows(allowStale: false).0   // Finder 很忙時不用舊的結果，免得跳錯
         }

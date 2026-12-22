@@ -4,6 +4,15 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.18.1
+
+- Fixed: ⌥Enter in Search Folders did nothing; it now opens the folder in Finder.
+- Fixed: with Finder in front, choosing a folder replaced the folder in your current tab. It now opens in a new tab (or window).
+- Fixed: the sidebar's Recent list could be out of date, so ⌘4–⌘6 went to a different folder than shown.
+- Fixed: ⌘ number keys stayed taken when you clicked the desktop or a Hopsheet window while another app's dialog was open.
+- Fixed: opening a folder that no longer exists left an empty Finder tab behind.
+- Fixed: ⌃⌥ and a number did nothing while a Hopsheet window was in front, and favorites that had been moved were not followed.
+
 ## 4.18.0
 
 - Changed: folder shortcuts are now ⌘1–⌘9 (favorites 1–3, recent 4–6, Finder windows 7–9). They work while an Open or Save dialog is in front, or while the menu bar menu is open, so other apps keep their own ⌘ number keys. ⌃⌥ and the same number still works anywhere.
@@ -190,6 +199,15 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.18.1
+
+- 修正：在搜尋資料夾按 ⌥Enter 沒有作用，現在會在 Finder 打開。
+- 修正：Finder 在前面時選資料夾，會把目前標籤頁的資料夾換掉。現在會開成新的標籤頁（或視窗）。
+- 修正：側邊欄的最近使用可能沒有更新，⌘4–⌘6 跳到的資料夾和畫面上的不一樣。
+- 修正：別的 App 開著存檔視窗時，點桌面或 Hopsheet 的視窗後，⌘ 數字鍵仍然被佔用。
+- 修正：打開已經不存在的資料夾時，會在 Finder 留下一個空的標籤頁。
+- 修正：Hopsheet 的視窗在前面時，⌃⌥ 加數字沒有作用；搬走的我的最愛也沒有跟著過去。
 
 ## 4.18.0
 

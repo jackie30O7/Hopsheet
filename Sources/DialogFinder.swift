@@ -52,6 +52,15 @@ enum DialogFinder {
         return out
     }
 
+    /// app（最前面的 App）是不是正開著存檔／開啟視窗。
+    /// 點桌面讓 Finder 變成最前面、或 Hopsheet 自己的視窗在前面時，別的 App 的對話框仍可能是最上層的視窗，
+    /// 但按鍵送不到它那裡，所以不算
+    static func hasDialog(_ app: NSRunningApplication?) -> Bool {
+        guard let app, app.bundleIdentifier != "com.apple.finder",
+              app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return false }
+        return currentDialogFrame() != nil
+    }
+
     /// 最前面的視窗是存檔／開啟視窗時，回傳它的位置（Cocoa 座標）
     static func currentDialogFrame() -> NSRect? {
         guard let front = frontWindows(max: 1).first else { return nil }

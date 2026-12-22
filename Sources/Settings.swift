@@ -6,6 +6,8 @@ import Carbon
 import ServiceManagement
 
 extension Notification.Name {
+    /// 跳過或存檔到某個資料夾，「最近使用」的順序變了
+    static let hopsheetRecentChanged = Notification.Name("HopsheetRecentChanged")
     /// 任何設定改變時發出；側邊欄、快捷鍵、設定視窗會各自更新
     static let hopsheetSettingsChanged = Notification.Name("HopsheetSettingsChanged")
 }
@@ -369,6 +371,7 @@ enum Store {
         useCounts = counts
         // 又跳到這個資料夾了，就讓它重新出現在「最近使用」
         if hiddenRecent.contains(path) { hiddenRecent.removeAll { $0 == path } }
+        NotificationCenter.default.post(name: .hopsheetRecentChanged, object: nil)
     }
 
     /// 使用者從「最近使用」移除的資料夾（也用來藏起 Finder 的最近使用項目）

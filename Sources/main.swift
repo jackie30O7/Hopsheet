@@ -255,7 +255,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// 固定快捷鍵：直接跳到那個資料夾；前面沒有存檔視窗時在 Finder 打開（和點選單一樣）
     func goToFolder(digit: Int, inDialog: Bool) {
         // 存檔視窗剛關掉、按鍵還沒還給 App 的那一瞬間：什麼都不做，不要突然跳出 Finder
-        if inDialog && DialogFinder.currentDialogFrame() == nil {
+        let front = NSWorkspace.shared.frontmostApplication
+        if inDialog && !DialogFinder.hasDialog(front) {
             Log.jump.notice("Folder shortcut \(digit): the dialog is already gone")
             return
         }
@@ -273,6 +274,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 try? await Task.sleep(for: .milliseconds(20))
                 if Task.isCancelled { return }
             }
+            // Hopsheet 自己的視窗在前面（設定、搜尋）：沒有對話框可以跳，在 Finder 打開
+            if front?.processIdentifier == ProcessInfo.processInfo.processIdentifier {
+                if let search = self.search {
+                    if search.isEditing { NSSound.beep(); return }   // 正在編輯別名，不要關掉
+                    search.close()
+                }
+                FinderTabs.open(path)
+                return
+            }
+            // 等放開按鍵的時候換了 App、或對話框關了，就不要跳
+            let now = NSWorkspace.shared.frontmostApplication
+            guard now?.processIdentifier == front?.processIdentifier, !inDialog || DialogFinder.hasDialog(now) else {
+                Log.jump.notice("Folder shortcut \(digit): the front app or dialog changed")
+                return
+            }
             Jumper.go(to: path)
         }
     }
@@ -284,7 +300,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             return
         }
         targetApp = currentFrontApp()
-        dialogBeforeMenu = DialogFinder.currentDialogFrame() != nil
+        dialogBeforeMenu = DialogFinder.hasDialog(targetApp)
         openSearch()
     }
 
@@ -309,7 +325,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// 第二組快捷鍵：存檔／開啟視窗直接跳到最前面的 Finder 視窗，不必打開選單
     func jumpToFrontFinderWindow() {
-        guard DialogFinder.currentDialogFrame() != nil else {
+        guard DialogFinder.hasDialog(NSWorkspace.shared.frontmostApplication) else {
             Log.jump.notice("Finder shortcut: no Open/Save dialog in front")
             NSSound.beep()
             return
@@ -325,7 +341,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // 按快捷鍵：在滑鼠位置跳出資料夾清單
     func showPopupMenu() {
         targetApp = currentFrontApp()
-        dialogBeforeMenu = DialogFinder.currentDialogFrame() != nil
+        dialogBeforeMenu = DialogFinder.hasDialog(targetApp)
         let menu = NSMenu()
         addFolderItems(to: menu)
         // 前 9 個資料夾可以直接按 1–9 選
@@ -411,7 +427,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // 點選單列圖示：每次打開都重新整理
     func menuNeedsUpdate(_ menu: NSMenu) {
         targetApp = currentFrontApp()
-        dialogBeforeMenu = DialogFinder.currentDialogFrame() != nil
+        dialogBeforeMenu = DialogFinder.hasDialog(targetApp)
         menu.removeAllItems()
         // 三組可以自己設定的快捷鍵：後面顯示組合，沒設定的顯示「無」
         let searchItem = ClosureMenuItem(title: L("Search Folders…")) { [weak self] in self?.openSearch() }

@@ -12,11 +12,17 @@ enum FinderTabs {
 
     static func open(_ path: String) {
         guard Store.openInTabs, AXIsProcessTrusted() else { openNormally(path); return }
-        // 連續打開好幾個時一個一個來，不然分不出哪個標籤頁是誰的
-        let previous = last
-        last = Task { @MainActor in
-            await previous?.value
-            if await !openInNewTab(path) { openNormally(path) }
+        // 先確認資料夾還在，不然會留下一個空的標籤頁
+        PathCheck.ifFolder(path) {
+            // 連續打開好幾個時一個一個來，不然分不出哪個標籤頁是誰的
+            let previous = last
+            last = Task { @MainActor in
+                await previous?.value
+                if await !openInNewTab(path) { openNormally(path) }
+            }
+        } otherwise: {
+            Log.app.notice("Folder to open in Finder is missing or not responding")
+            NSSound.beep()
         }
     }
 
@@ -28,7 +34,14 @@ enum FinderTabs {
         guard let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first else {
             return false
         }
-        // 每個標籤頁對 AppleScript 來說都是一個視窗
+        // 前面的視窗要是一般的 Finder 視窗（不是「簡介」、也沒有縮到 Dock）
+        let app = AX.app(finder.processIdentifier)
+        guard let main = AX.element(app, kAXMainWindowAttribute), AX.subrole(main) == "AXStandardWindow",
+              AX.attribute(main, kAXMinimizedAttribute) as? Bool != true,
+              let newTab = newTabMenuItem(app) else { return false }
+
+        // 緊接在按下之前才列出視窗（每個標籤頁對 AppleScript 來說都是一個視窗），
+        // 免得把使用者這段時間自己打開的視窗當成新的標籤頁
         let listed = await run("""
             set o to ""
             repeat with i from 1 to count of Finder windows
@@ -44,21 +57,28 @@ enum FinderTabs {
         let windows = parse(listed.text ?? "")
         // 沒有視窗就開新的；已經開著的資料夾，macOS 會直接切過去
         guard !windows.isEmpty, !windows.contains(where: { $0.path == normalized(path) }) else { return false }
+        guard await press(newTab) else { return false }
 
-        // 前面的視窗要是一般的 Finder 視窗（不是「簡介」、也沒有縮到 Dock）
-        let app = AX.app(finder.processIdentifier)
-        guard let main = AX.element(app, kAXMainWindowAttribute), AX.subrole(main) == "AXStandardWindow",
-              AX.attribute(main, kAXMinimizedAttribute) as? Bool != true,
-              let newTab = newTabMenuItem(app),
-              AXUIElementPerformAction(newTab, kAXPressAction as CFString) == .success else { return false }
-
-        // 等新的標籤頁出現（編號不在原本的清單裡）才切換資料夾，絕不改到原本的標籤頁
+        // 等新的標籤頁出現（編號不在原本的清單裡）才切換資料夾，之後都用編號指定，絕不改到原本的標籤頁。
+        // 同時多出好幾個就分不出是哪一個，不要動
         let known = windows.map { String($0.id) }.joined(separator: ", ")
         let result = await run("""
             set known to {\(known)}
-            repeat 30 times
-                if (count of Finder windows) > 0 and known does not contain (id of Finder window 1) then
-                    set target of Finder window 1 to ((POSIX file "\(escaped(path))") as alias)
+            repeat 60 times
+                set added to {}
+                repeat with i from 1 to count of Finder windows
+                    set n to id of Finder window i
+                    if known does not contain n then set end of added to n
+                end repeat
+                if (count of added) > 1 then return "ambiguous"
+                if (count of added) = 1 then
+                    set n to item 1 of added
+                    try
+                        set target of Finder window id n to ((POSIX file "\(escaped(path))") as alias)
+                    on error
+                        close Finder window id n
+                        return "no target"
+                    end try
                     activate
                     return "ok"
                 end if
@@ -67,9 +87,22 @@ enum FinderTabs {
             return "none"
             """)
         if result.text != "ok" {
-            Log.app.notice("New Finder tab failed (\(result.errorNumber)); opening normally")
+            Log.app.notice("New Finder tab failed (\(result.text ?? "error", privacy: .public) \(result.errorNumber)); opening normally")
         }
         return result.text == "ok"
+    }
+
+    /// 按下選單項目。Finder 很忙時可能很久才回應，所以在背景等，不卡住畫面。
+    /// 等到逾時不代表沒按到，所以也算成功，由後面「有沒有多出標籤頁」來判斷
+    private static func press(_ item: AXUIElement) async -> Bool {
+        nonisolated(unsafe) let item = item
+        return await withCheckedContinuation { done in
+            DispatchQueue.global(qos: .userInitiated).async {
+                AXUIElementSetMessagingTimeout(item, 2)
+                let status = AXUIElementPerformAction(item, kAXPressAction as CFString)
+                done.resume(returning: status == .success || status == .cannotComplete)
+            }
+        }
     }
 
     /// 選單列裡快捷鍵是 ⌘T 的那一項（各種語言都一樣）

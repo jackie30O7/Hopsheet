@@ -422,6 +422,12 @@ MainActor.assumeIsolated {
         text(FolderShortcuts.shortcut(digit: $0, inDialog: true)) == "⌘\($0)"
         && text(FolderShortcuts.shortcut(digit: $0, inDialog: false)) == "⌃⌥\($0)"
     })
+    var answers: [String] = []
+    PathCheck.ifFolder("/tmp", then: { answers.append("yes") }, otherwise: { answers.append("no") })
+    PathCheck.ifFolder("/tmp/hopsheet-missing", then: { answers.append("yes") }, otherwise: { answers.append("no") })
+    check("資料夾不在時會通知", answers == ["yes", "no"])
+    check("Finder 和 Hopsheet 自己不算有對話框", !DialogFinder.hasDialog(nil) && !DialogFinder.hasDialog(.current)
+          && !DialogFinder.hasDialog(NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first))
     let savedSearch = Store.searchShortcut
     Store.searchShortcut = FolderShortcuts.shortcut(digit: 2, inDialog: true)
     check("自己設定的快捷鍵優先", !FolderShortcuts.isFree(digit: 2, inDialog: true)

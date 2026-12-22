@@ -263,6 +263,16 @@ final class SidebarController: NSObject {
                                                           object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
                                                name: .hopsheetSettingsChanged, object: nil)
+        NotificationCenter.default.addObserver(self, selector: #selector(recentChanged),
+                                               name: .hopsheetRecentChanged, object: nil)
+    }
+
+    // 順序變了就馬上更新，畫面上的順序才會和 ⌘4–⌘6 一致
+    @objc private func recentChanged() {
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.panel.isVisible else { return }
+            self.refresh(full: true)
+        }
     }
 
     // 設定改變（語言、寬度、區塊…）：下次顯示或現在就重新排版
@@ -358,7 +368,9 @@ final class SidebarController: NSObject {
         let found = (wantSidebar || Store.clickFinderToJump || Store.learnSavedFolders
                      || Store.folderShortcuts || !Store.appStartFolders.isEmpty)
             ? DialogFinder.currentDialogFrame() : nil
-        dialogOpen = found != nil
+        // 和 DialogFinder.hasDialog 同樣的條件，不用再偵測一次
+        dialogOpen = found != nil && front?.bundleIdentifier != "com.apple.finder"
+            && front?.processIdentifier != ProcessInfo.processInfo.processIdentifier
         if found != nil, let front, front.bundleIdentifier != "com.apple.finder",
            front.processIdentifier != ProcessInfo.processInfo.processIdentifier {
             lastDialog = (front.processIdentifier, Date())

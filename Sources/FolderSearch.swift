@@ -455,6 +455,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         case #selector(NSResponder.moveUp(_:)): move(-1); return true
         case #selector(NSResponder.insertNewline(_:)):
             choose(openInFinder: NSEvent.modifierFlags.contains(.option)); return true
+        case #selector(NSResponder.insertNewlineIgnoringFieldEditor(_:)):   // ⌥Enter 送來的是這個，不是 insertNewline
+            choose(openInFinder: true); return true
         case #selector(NSResponder.cancelOperation(_:)): finish(nil, false); return true
         case #selector(NSResponder.insertTab(_:)): drillIn(); return true
         case #selector(NSResponder.insertBacktab(_:)): goBack(); return true
