@@ -676,5 +676,14 @@ MainActor.assumeIsolated {
     check("過一秒再問", AX.shouldAsk(1))
 }
 
+do {
+    let body = "Fixes:\r\n- One, see [a file](https://example.com/x).\r\n\r\n---\r\n\r\n修正：\r\n- 第一項"
+    check("更新說明：中文介面只顯示中文", Updater.readableNotes(body, chinese: true) == "修正：\n• 第一項")
+    check("更新說明：其他語言只顯示英文，連結只留文字", Updater.readableNotes(body, chinese: false) == "Fixes:\n• One, see a file.")
+    check("更新說明：只有一種語言時照樣顯示", Updater.readableNotes("Only English", chinese: true) == "Only English")
+    check("更新說明：沒有內容", Updater.readableNotes("", chinese: true).isEmpty)
+    check("更新說明：太長時在整行截斷", Updater.readableNotes("- 12345\n- 67890\n- abcde", chinese: false, limit: 18) == "• 12345\n• 67890\n…")
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

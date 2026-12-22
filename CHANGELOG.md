@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.14
+
+- Fixed: the update window shows the release notes in one language only, without cutting them off mid-sentence.
+
 ## 4.19.13
 
 - Fixed: when the app in front stopped responding, Hopsheet's menu and shortcuts could freeze for seconds at a time.
@@ -278,6 +282,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.14
+
+- 修正：更新視窗的說明只顯示一種語言（中文介面顯示中文），不會再切在句子中間。
 
 ## 4.19.13
 

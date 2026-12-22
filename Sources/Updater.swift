@@ -106,13 +106,28 @@ enum Updater {
         offer(release)
     }
 
+    /// Release 的說明是英文在前、中文在後，中間用 --- 隔開（見 release.sh）。
+    /// 只取使用者看得懂的那一段，並去掉詢問視窗不會處理的 Markdown 語法
+    nonisolated static func readableNotes(_ body: String, chinese: Bool, limit: Int = 800) -> String {
+        let sections = body.replacingOccurrences(of: "\r\n", with: "\n").components(separatedBy: "\n---\n")
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        guard var text = chinese ? sections.last : sections.first else { return "" }
+        text = text.replacingOccurrences(of: #"\[([^\]]+)\]\([^)]+\)"#, with: "$1", options: .regularExpression)
+            .replacingOccurrences(of: "(?m)^[-*] ", with: "• ", options: .regularExpression)
+            .replacingOccurrences(of: "**", with: "")
+        guard text.count > limit else { return text }
+        // 太長就在整行的地方截斷，不要切在句子中間
+        let head = text.prefix(limit)
+        return (head.lastIndex(of: "\n").map { String(head[..<$0]) } ?? String(head)) + "\n…"
+    }
+
     private static func offer(_ release: Release) {
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
         alert.messageText = String(format: L("Hopsheet %@ is available"), release.version)
         var info = String(format: L("You have %@."), currentVersion)
-        let notes = release.notes.trimmingCharacters(in: .whitespacesAndNewlines)
-        if !notes.isEmpty { info += "\n\n" + String(notes.prefix(800)) }
+        let notes = readableNotes(release.notes, chinese: DocWindow.languageCode.hasPrefix("zh"))
+        if !notes.isEmpty { info += "\n\n" + notes }
         alert.informativeText = info
         if release.zip != nil { alert.addButton(withTitle: L("Install and Relaunch")) }
         alert.addButton(withTitle: L("View on GitHub"))

@@ -33,7 +33,7 @@ body:
     id: diagnostics
     attributes:
       label: Diagnostics / 診斷資訊
-      description: Paste the text from Diagnostics… → Copy. It contains no folder paths. / 貼上「診斷資訊… → 複製」的內容，裡面不含資料夾路徑。
+      description: Paste the text from Diagnostics… → Copy. It lists the apps of the five frontmost windows, but no folder paths. / 貼上「診斷資訊… → 複製」的內容。裡面有最前面 5 個視窗的 App 名稱，不含資料夾路徑。
       render: text
     validations:
       required: true
