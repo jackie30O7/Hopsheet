@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.13.1
+
+- Fixed: exporting and importing all settings now includes the size and position of the Search Folders, User Guide and Version History windows.
+
 ## 4.13.0
 
 - New: export and import all settings (Settings → Advanced), to set up another Mac the same way. The file holds shortcuts, sidebar options, start folders, favorites and aliases. Recent folders are never included.
@@ -135,6 +139,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.13.1
+
+- 修正：匯出和匯入全部設定時，現在會包含搜尋資料夾、使用說明和版本更新紀錄視窗的大小和位置。
 
 ## 4.13.0
 

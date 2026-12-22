@@ -43,6 +43,8 @@ enum DocWindow {
     private static func show(id: String, title: String, markdown: String) {
         if let window = windows[id] {
             window.title = title
+            // 關著的時候可能匯入過設定：用存下來的大小（平常存的就是現在的大小，不會變）
+            if !window.isVisible, !window.isMiniaturized { window.setFrameUsingName(window.frameAutosaveName) }
             (window.contentView as? NSScrollView).flatMap { $0.documentView as? NSTextView }?
                 .textStorage?.setAttributedString(render(markdown))
             NSApp.activate(ignoringOtherApps: true)

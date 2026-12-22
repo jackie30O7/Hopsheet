@@ -291,6 +291,30 @@ enum Store {
         set { defaults.set(newValue, forKey: "restoreClipboard") }
     }
 
+    /// 可以調整大小的視窗上次的位置和大小。鍵是 autosave 名稱，值是 macOS 自己存的格式：
+    /// 「x y 寬 高 螢幕x 螢幕y 螢幕寬 螢幕高」。換到不同大小的螢幕時，macOS 會自己調整
+    static let windowFrameNames = ["HopsheetSearchWindow", "HopsheetHelpWindow", "HopsheetChangelogWindow"]
+
+    static var windowFrames: [String: String] {
+        get {
+            var frames: [String: String] = [:]
+            for name in windowFrameNames { frames[name] = defaults.string(forKey: "NSWindow Frame " + name) }
+            return frames
+        }
+        set {
+            for name in windowFrameNames {
+                guard let frame = newValue[name], isValidWindowFrame(frame) else { continue }
+                defaults.set(frame, forKey: "NSWindow Frame " + name)
+            }
+        }
+    }
+
+    static func isValidWindowFrame(_ text: String) -> Bool {
+        let parts = text.split(separator: " ")
+        let numbers = parts.compactMap { Double($0) }.filter { $0.isFinite && abs($0) < 100_000 }
+        return parts.count == 8 && numbers.count == 8 && numbers[2] >= 200 && numbers[3] >= 200
+    }
+
     /// 重設所有設定（保留我的最愛與最近紀錄）
     static func resetSettings() {
         for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
@@ -389,6 +413,8 @@ enum FavoritesFile {
         var restoreClipboard: Bool?
         var sidebarHiddenApps: [String]?
         var appStartFolders: [String: String]?
+        /// 搜尋資料夾、使用說明、版本更新紀錄視窗的位置和大小（macOS 存的格式，4.13.1 起）
+        var windowFrames: [String: String]?
 
         static func current() -> Settings {
             Settings(language: Store.language, shortcut: Store.shortcut, finderShortcut: Store.finderShortcut,
@@ -399,7 +425,7 @@ enum FavoritesFile {
                      includeFinderRecent: Store.includeFinderRecent, jumpSpeed: Store.jumpSpeed,
                      clickFinderToJump: Store.clickFinderToJump, learnSavedFolders: Store.learnSavedFolders,
                      restoreClipboard: Store.restoreClipboard, sidebarHiddenApps: Store.sidebarHiddenApps,
-                     appStartFolders: Store.appStartFolders)
+                     appStartFolders: Store.appStartFolders, windowFrames: Store.windowFrames)
         }
 
         /// 套用到這台 Mac。檔案可能被改過，超出範圍的值不採用。回傳找不到的起始資料夾
@@ -424,6 +450,7 @@ enum FavoritesFile {
             if let learnSavedFolders { Store.learnSavedFolders = learnSavedFolders }
             if let restoreClipboard { Store.restoreClipboard = restoreClipboard }
             if let sidebarHiddenApps { Store.sidebarHiddenApps = sidebarHiddenApps }
+            if let windowFrames { Store.windowFrames = windowFrames }
             var missing = Set<String>()
             var folders = Store.appStartFolders
             for (app, oldPath) in appStartFolders ?? [:] {

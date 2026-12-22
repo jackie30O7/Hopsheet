@@ -362,6 +362,25 @@ MainActor.assumeIsolated {
           && Store.jumpSpeed == 2 && !Store.showRecentSection && Store.language == "ja" && Store.sidebarHiddenApps == ["com.example.app"])
     check("停用的快捷鍵匯入後也是停用", Store.finderShortcut == nil)
     check("起始資料夾：換家目錄、和原有的合併、找不到的有算到", Store.appStartFolders == ["com.example.app": dir, "com.example.mine": dir] && result.missing >= 1)
+    // 搜尋視窗的大小：實際建立視窗、匯出、改大小、匯入，再看新視窗
+    let name = "HopsheetSearchWindow"
+    func makeWindow() -> NSWindow {
+        let window = NSWindow(contentRect: NSRect(x: 100, y: 100, width: 560, height: 380), styleMask: [.titled, .resizable], backing: .buffered, defer: true)
+        window.isReleasedWhenClosed = false
+        window.setFrameUsingName(name)
+        return window
+    }
+    let before = makeWindow()
+    before.setFrame(NSRect(x: 120, y: 120, width: 700, height: 500), display: false)
+    before.saveFrame(usingName: name)
+    try! FavoritesFile.export(to: file, includeSettings: true)
+    before.setFrame(NSRect(x: 50, y: 60, width: 450, height: 300), display: false)
+    before.saveFrame(usingName: name)
+    check("改過大小", makeWindow().frame.size == NSSize(width: 450, height: 300))
+    _ = try! FavoritesFile.importFavorites(from: file, includeSettings: true)
+    check("匯入後搜尋視窗變回原本的大小和位置", makeWindow().frame == NSRect(x: 120, y: 120, width: 700, height: 500))
+    check("壞掉的視窗大小不採用", !Store.isValidWindowFrame("0 0 5 5 0 0 1470 923") && !Store.isValidWindowFrame("a b c") && !Store.isValidWindowFrame("0 0 nan 500 0 0 1470 923"))
+    UserDefaults.standard.removeObject(forKey: "NSWindow Frame " + name)
     // 被改過或壞掉的值
     json = json.replacingOccurrences(of: "\"sidebarWidth\" : 300", with: "\"sidebarWidth\" : 99999")
         .replacingOccurrences(of: "\"jumpSpeed\" : 2", with: "\"jumpSpeed\" : 77")
