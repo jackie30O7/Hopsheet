@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "Zwischenablage nach dem Sprung wiederherstellen";
 "Right" = "Rechts";
 "Settings…" = "Einstellungen …";
-"Shortcut: %@" = "Kurzbefehl: %@";
 "Show Sidebar Next to Save Dialogs" = "Seitenleiste neben Sichern-Dialogen anzeigen";
 "Show in Finder" = "Im Finder zeigen";
 "Show sections:" = "Bereiche anzeigen:";
@@ -219,3 +218,6 @@
 "Import" = "Importieren";
 "Import finished" = "Import abgeschlossen";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Neue Favoriten: %1$d. Auf diesem Mac nicht gefundene Ordner: %2$d.";
+"None" = "Keiner";
+"Show Folder Menu" = "Ordnermenü anzeigen";
+"Jump to Finder Window" = "Zum Finder-Fenster springen";

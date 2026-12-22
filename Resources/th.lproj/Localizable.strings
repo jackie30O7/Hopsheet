@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "คืนค่าคลิปบอร์ดหลังจากข้าม";
 "Right" = "ขวา";
 "Settings…" = "การตั้งค่า…";
-"Shortcut: %@" = "ปุ่มลัด: %@";
 "Show Sidebar Next to Save Dialogs" = "แสดงแถบด้านข้างข้างหน้าต่างบันทึก";
 "Show in Finder" = "แสดงใน Finder";
 "Show sections:" = "ส่วนที่จะแสดง:";
@@ -219,3 +218,6 @@
 "Import" = "นำเข้า";
 "Import finished" = "นำเข้าเสร็จแล้ว";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "รายการโปรดใหม่: %1$d โฟลเดอร์ที่ไม่พบบน Mac เครื่องนี้: %2$d";
+"None" = "ไม่มี";
+"Show Folder Menu" = "แสดงเมนูโฟลเดอร์";
+"Jump to Finder Window" = "ข้ามไปหน้าต่าง Finder";

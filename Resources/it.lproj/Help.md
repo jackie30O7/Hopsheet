@@ -43,7 +43,7 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 - Fai clic su di esso in qualsiasi finestra del Finder per aggiungere la cartella attuale ai Preferiti, copiarne il percorso o andare a una cartella recente o preferita (anche qui funzionano 1–9).
 
 ## Icona nella barra dei menu
-- Elenca le tue cartelle e apre Cerca cartelle, Impostazioni (⌘,), Diagnostica, Autorizzazioni, Guida all’uso, Segnala un bug, Controlla aggiornamenti, Informazioni, Cronologia versioni ed Esci.
+- Elenca le tue cartelle e apre Cerca cartelle, Impostazioni (⌘,), Diagnostica, Autorizzazioni, Guida all’uso, Segnala un bug, Controlla aggiornamenti, Informazioni, Cronologia versioni ed Esci. Le tre scorciatoie configurabili sono indicate accanto alle loro voci, oppure Nessuna se non impostate.
 - Attiva o disattiva la barra laterale, oppure la nasconde solo nell’app in primo piano (Nascondi la barra laterale in “…”).
 - Trascina le cartelle sull’icona per aggiungerle ai Preferiti.
 - Se riapri Hopsheet mentre è già in esecuzione (ad esempio dalla cartella Applicazioni), si aprono le Impostazioni.

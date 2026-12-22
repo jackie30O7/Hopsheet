@@ -351,7 +351,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         targetApp = currentFrontApp()
         dialogBeforeMenu = DialogFinder.currentDialogFrame() != nil
         menu.removeAllItems()
-        menu.addItem(ClosureMenuItem(title: L("Search Folders…")) { [weak self] in self?.openSearch() })
+        // 三組可以自己設定的快捷鍵：後面顯示組合，沒設定的顯示「無」
+        let searchItem = ClosureMenuItem(title: L("Search Folders…")) { [weak self] in self?.openSearch() }
+        let finderItem = ClosureMenuItem(title: L("Jump to Finder Window")) { [weak self] in
+            // 等選單收起來再跳
+            DispatchQueue.main.async { self?.jumpToFrontFinderWindow() }
+        }
+        if !dialogBeforeMenu { finderItem.action = nil }   // 沒有存檔／開啟視窗時不能跳，顯示成灰色
+        let folderMenuItem = ClosureMenuItem(title: L("Show Folder Menu")) { [weak self] in
+            DispatchQueue.main.async { self?.showPopupMenu() }
+        }
+        for (item, shortcut) in [(searchItem, Store.searchShortcut), (finderItem, Store.finderShortcut),
+                                 (folderMenuItem, Store.shortcut)] {
+            Shortcut.show(shortcut, on: item)
+            menu.addItem(item)
+        }
         menu.addItem(.separator())
         addFolderItems(to: menu)
         menu.addItem(.separator())
@@ -380,12 +394,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(permissions)
 
         menu.addItem(.separator())
-        if let shortcut = Store.shortcut {
-            let hint = NSMenuItem(title: String(format: L("Shortcut: %@"), shortcut.label),
-                                  action: nil, keyEquivalent: "")
-            hint.isEnabled = false
-            menu.addItem(hint)
-        }
         menu.addItem(ClosureMenuItem(title: L("User Guide…")) { DocWindow.showHelp() })
         menu.addItem(ClosureMenuItem(title: L("Report a Bug…")) { NSWorkspace.shared.open(About.bugReport) })
         menu.addItem(ClosureMenuItem(title: L("Check for Updates…")) { Updater.check(userInitiated: true) })

@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.14.0
+
+- New: the menu bar menu shows the shortcut next to Search Folders, Jump to Finder Window and Show Folder Menu, or None if you have not set one. The last two are new menu items.
+
 ## 4.13.4
 
 - Fixed: when Finder is busy, the "jump to Finder window" shortcut and the Finder toolbar menu could use an older Finder window. They no longer guess.
@@ -156,6 +160,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.14.0
+
+- 新增：選單列選單裡的「搜尋資料夾」、「跳到 Finder 視窗」和「叫出資料夾選單」後面會顯示快捷鍵，沒設定的顯示「無」。後兩個是新的選單項目。
 
 ## 4.13.4
 

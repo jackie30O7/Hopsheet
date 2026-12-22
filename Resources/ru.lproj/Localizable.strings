@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "Восстанавливать буфер обмена после перехода";
 "Right" = "Справа";
 "Settings…" = "Настройки…";
-"Shortcut: %@" = "Сочетание клавиш: %@";
 "Show Sidebar Next to Save Dialogs" = "Показывать боковую панель рядом с окнами сохранения";
 "Show in Finder" = "Показать в Finder";
 "Show sections:" = "Показывать разделы:";
@@ -219,3 +218,6 @@
 "Import" = "Импортировать";
 "Import finished" = "Импорт завершён";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Новых папок в избранном: %1$d. Не найдено на этом Mac: %2$d.";
+"None" = "Нет";
+"Show Folder Menu" = "Показать меню папок";
+"Jump to Finder Window" = "Перейти к окну Finder";

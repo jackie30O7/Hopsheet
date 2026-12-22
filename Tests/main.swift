@@ -395,6 +395,22 @@ MainActor.assumeIsolated {
     try? FileManager.default.removeItem(atPath: dir)
 }
 
+MainActor.assumeIsolated {
+    print("選單後面的快捷鍵")
+    @MainActor func item(_ shortcut: Shortcut?) -> NSMenuItem {
+        let item = NSMenuItem(title: "x", action: nil, keyEquivalent: "")
+        Shortcut.show(shortcut, on: item)
+        return item
+    }
+    let normal = item(.default)
+    check("⌃⌥F", normal.keyEquivalent == "f" && normal.keyEquivalentModifierMask == [.control, .option] && normal.badge == nil)
+    check("沒設定時顯示「無」", item(nil).badge?.stringValue == L("None") && item(nil).keyEquivalent.isEmpty)
+    let f5 = item(Shortcut(keyCode: 96, modifiers: 0, character: nil))
+    check("F5", f5.keyEquivalent.unicodeScalars.first?.value == 0xF708 && f5.keyEquivalentModifierMask.isEmpty)
+    check("⌃空白鍵", item(Shortcut(keyCode: 49, modifiers: 4096, character: nil)).keyEquivalent == " ")
+    check("沒有名稱的按鍵也看得到", item(Shortcut(keyCode: 127, modifiers: 4096, character: nil)).badge != nil)
+}
+
 // 全部設定有沒有漏：把每一項都設成非預設值，匯出、清空、匯入，再逐項比對儲存的內容
 MainActor.assumeIsolated {
     print("全部設定：逐項比對")

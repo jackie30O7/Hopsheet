@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "Restaurer le presse-papiers après le saut";
 "Right" = "Droite";
 "Settings…" = "Réglages…";
-"Shortcut: %@" = "Raccourci : %@";
 "Show Sidebar Next to Save Dialogs" = "Afficher la barre latérale à côté des fenêtres d’enregistrement";
 "Show in Finder" = "Afficher dans le Finder";
 "Show sections:" = "Sections affichées :";
@@ -219,3 +218,6 @@
 "Import" = "Importer";
 "Import finished" = "Importation terminée";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Nouveaux favoris : %1$d. Dossiers introuvables sur ce Mac : %2$d.";
+"None" = "Aucun";
+"Show Folder Menu" = "Afficher le menu des dossiers";
+"Jump to Finder Window" = "Aller à la fenêtre du Finder";

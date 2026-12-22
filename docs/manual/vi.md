@@ -43,7 +43,7 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - Bấm nút trong bất kỳ cửa sổ Finder nào để thêm thư mục hiện tại vào Mục ưa thích, sao chép đường dẫn, hoặc đi đến thư mục gần đây hay ưa thích (ở đây cũng dùng được 1–9).
 
 ## Biểu tượng trên thanh menu
-- Liệt kê các thư mục của bạn, và mở Tìm thư mục, Cài đặt (⌘,), Chẩn đoán, Quyền, Hướng dẫn sử dụng, Báo lỗi, Kiểm tra bản cập nhật, Giới thiệu, Lịch sử phiên bản và Thoát.
+- Liệt kê các thư mục của bạn, và mở Tìm thư mục, Cài đặt (⌘,), Chẩn đoán, Quyền, Hướng dẫn sử dụng, Báo lỗi, Kiểm tra bản cập nhật, Giới thiệu, Lịch sử phiên bản và Thoát. Ba phím tắt có thể đặt được hiển thị cạnh mục tương ứng, hoặc Không có nếu chưa đặt.
 - Bật hoặc tắt thanh bên, hoặc chỉ ẩn nó trong ứng dụng đang ở phía trước (Ẩn thanh bên trong “…”).
 - Thả thư mục lên biểu tượng để thêm vào Mục ưa thích.
 - Mở Hopsheet lần nữa khi nó đang chạy (ví dụ từ thư mục Ứng dụng) sẽ mở Cài đặt.

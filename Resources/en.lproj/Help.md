@@ -43,7 +43,7 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - Click it in any Finder window to add the current folder to Favorites, copy its path, or go to a recent or favorite folder (1–9 work here too).
 
 ## Menu bar icon
-- Lists your folders, and opens Search Folders, Settings (⌘,), Diagnostics, Permissions, User Guide, Report a Bug, Check for Updates, About, Version History and Quit.
+- Lists your folders, and opens Search Folders, Settings (⌘,), Diagnostics, Permissions, User Guide, Report a Bug, Check for Updates, About, Version History and Quit. The three shortcuts you can set are shown next to their items, or None if not set.
 - Turns the sidebar on or off, or hides it only in the app in front (Hide Sidebar in …).
 - Drop folders on the icon to add them to Favorites.
 - Opening Hopsheet again (for example from the Applications folder) while it is running opens Settings.

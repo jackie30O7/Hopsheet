@@ -43,7 +43,7 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - I-click ito sa kahit anong window ng Finder para idagdag ang kasalukuyang folder sa Mga Paborito, kopyahin ang path nito, o pumunta sa kamakailan o paboritong folder (gumagana rin dito ang 1–9).
 
 ## Icon sa menu bar
-- Nakalista rito ang mga folder mo, at dito binubuksan ang Maghanap ng Folder, Mga Setting (⌘,), Diagnostics, Mga Pahintulot, Gabay sa Paggamit, Mag-ulat ng Bug, Tingnan ang mga Update, Tungkol sa, Kasaysayan ng Bersyon at Ihinto.
+- Nakalista rito ang mga folder mo, at dito binubuksan ang Maghanap ng Folder, Mga Setting (⌘,), Diagnostics, Mga Pahintulot, Gabay sa Paggamit, Mag-ulat ng Bug, Tingnan ang mga Update, Tungkol sa, Kasaysayan ng Bersyon at Ihinto. Nakalagay sa tabi ng mga item ang tatlong shortcut na puwede mong itakda, o Wala kung hindi nakatakda.
 - Binubuksan o pinapatay ang sidebar, o itinatago ito sa app na nasa harap lang (Itago ang Sidebar sa “…”).
 - I-drop ang mga folder sa icon para idagdag sa Mga Paborito.
 - Kapag binuksan mo ulit ang Hopsheet habang tumatakbo ito (halimbawa mula sa folder na Applications), bubukas ang Mga Setting.

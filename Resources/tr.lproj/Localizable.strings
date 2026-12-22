@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "Atladıktan sonra panoyu geri yükle";
 "Right" = "Sağ";
 "Settings…" = "Ayarlar…";
-"Shortcut: %@" = "Kestirme: %@";
 "Show Sidebar Next to Save Dialogs" = "Kaydetme pencerelerinin yanında kenar çubuğunu göster";
 "Show in Finder" = "Finder'da Göster";
 "Show sections:" = "Gösterilecek bölümler:";
@@ -219,3 +218,6 @@
 "Import" = "İçe Aktar";
 "Import finished" = "İçe aktarma tamamlandı";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Yeni favoriler: %1$d. Bu Mac’te bulunamayan klasörler: %2$d.";
+"None" = "Yok";
+"Show Folder Menu" = "Klasör Menüsünü Göster";
+"Jump to Finder Window" = "Finder penceresine git";

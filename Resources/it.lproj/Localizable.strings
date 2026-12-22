@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "Ripristina gli appunti dopo il salto";
 "Right" = "Destra";
 "Settings…" = "Impostazioni…";
-"Shortcut: %@" = "Abbreviazione: %@";
 "Show Sidebar Next to Save Dialogs" = "Mostra la barra laterale accanto alle finestre di salvataggio";
 "Show in Finder" = "Mostra nel Finder";
 "Show sections:" = "Sezioni da mostrare:";
@@ -219,3 +218,6 @@
 "Import" = "Importa";
 "Import finished" = "Importazione completata";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Nuovi preferiti: %1$d. Cartelle non trovate su questo Mac: %2$d.";
+"None" = "Nessuna";
+"Show Folder Menu" = "Mostra menu cartelle";
+"Jump to Finder Window" = "Vai alla finestra del Finder";

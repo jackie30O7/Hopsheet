@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "استعادة الحافظة بعد الانتقال";
 "Right" = "اليمين";
 "Settings…" = "الإعدادات…";
-"Shortcut: %@" = "اختصار: %@";
 "Show Sidebar Next to Save Dialogs" = "إظهار الشريط الجانبي بجوار نوافذ الحفظ";
 "Show in Finder" = "إظهار في Finder";
 "Show sections:" = "الأقسام المعروضة:";
@@ -219,3 +218,6 @@
 "Import" = "استيراد";
 "Import finished" = "اكتمل الاستيراد";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "المفضلة الجديدة: %1$d. المجلدات غير الموجودة على هذا الـ Mac: %2$d.";
+"None" = "لا شيء";
+"Show Folder Menu" = "إظهار قائمة المجلدات";
+"Jump to Finder Window" = "الانتقال إلى نافذة Finder";

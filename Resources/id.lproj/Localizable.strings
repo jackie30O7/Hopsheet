@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "Pulihkan papan klip setelah melompat";
 "Right" = "Kanan";
 "Settings…" = "Pengaturan…";
-"Shortcut: %@" = "Pintasan: %@";
 "Show Sidebar Next to Save Dialogs" = "Tampilkan Bar Samping di Sebelah Dialog Simpan";
 "Show in Finder" = "Tampilkan di Finder";
 "Show sections:" = "Tampilkan bagian:";
@@ -219,3 +218,6 @@
 "Import" = "Impor";
 "Import finished" = "Impor selesai";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Favorit baru: %1$d. Folder yang tidak ditemukan di Mac ini: %2$d.";
+"None" = "Tidak ada";
+"Show Folder Menu" = "Tampilkan Menu Folder";
+"Jump to Finder Window" = "Lompat ke jendela Finder";

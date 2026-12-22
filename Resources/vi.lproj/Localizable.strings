@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "Khôi phục bộ nhớ tạm sau khi chuyển";
 "Right" = "Phải";
 "Settings…" = "Cài đặt…";
-"Shortcut: %@" = "Phím tắt: %@";
 "Show Sidebar Next to Save Dialogs" = "Hiện thanh bên cạnh hộp thoại lưu";
 "Show in Finder" = "Hiển thị trong Finder";
 "Show sections:" = "Hiển thị các mục:";
@@ -219,3 +218,6 @@
 "Import" = "Nhập";
 "Import finished" = "Đã nhập xong";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Mục ưa thích mới: %1$d. Thư mục không tìm thấy trên máy Mac này: %2$d.";
+"None" = "Không có";
+"Show Folder Menu" = "Hiện menu thư mục";
+"Jump to Finder Window" = "Chuyển đến cửa sổ Finder";

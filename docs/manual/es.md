@@ -43,7 +43,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - Haz clic en él en cualquier ventana del Finder para añadir la carpeta actual a Favoritos, copiar su ruta o ir a una carpeta reciente o favorita (1–9 también funcionan aquí).
 
 ## Icono de la barra de menús
-- Muestra tus carpetas y abre Buscar carpetas, Ajustes (⌘,), Diagnóstico, Permisos, Guía de uso, Informar de un error, Buscar actualizaciones, Acerca de, Historial de versiones y Salir.
+- Muestra tus carpetas y abre Buscar carpetas, Ajustes (⌘,), Diagnóstico, Permisos, Guía de uso, Informar de un error, Buscar actualizaciones, Acerca de, Historial de versiones y Salir. Los tres atajos que puedes configurar aparecen junto a su opción, o Ninguno si no están definidos.
 - Activa o desactiva la barra lateral, o la oculta solo en la app que está delante (Ocultar la barra lateral en “…”).
 - Suelta carpetas sobre el icono para añadirlas a Favoritos.
 - Si vuelves a abrir Hopsheet mientras está en marcha (por ejemplo, desde la carpeta Aplicaciones), se abren los Ajustes.

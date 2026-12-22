@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "जंप के बाद क्लिपबोर्ड पुनर्स्थापित करें";
 "Right" = "दाएँ";
 "Settings…" = "सेटिंग्ज़…";
-"Shortcut: %@" = "शॉर्टकट: %@";
 "Show Sidebar Next to Save Dialogs" = "सेव डायलॉग के बगल में साइडबार दिखाएँ";
 "Show in Finder" = "Finder में दिखाएँ";
 "Show sections:" = "दिखाए जाने वाले अनुभाग:";
@@ -219,3 +218,6 @@
 "Import" = "आयात करें";
 "Import finished" = "आयात पूरा हुआ";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "नए पसंदीदा: %1$d। इस Mac पर नहीं मिले फ़ोल्डर: %2$d।";
+"None" = "कोई नहीं";
+"Show Folder Menu" = "फ़ोल्डर मेनू दिखाएँ";
+"Jump to Finder Window" = "Finder विंडो पर जाएँ";

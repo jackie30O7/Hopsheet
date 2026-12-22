@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "שחזור הלוח לאחר הקפיצה";
 "Right" = "ימין";
 "Settings…" = "הגדרות…";
-"Shortcut: %@" = "קיצור מקשים: %@";
 "Show Sidebar Next to Save Dialogs" = "הצגת סרגל צד ליד חלונות השמירה";
 "Show in Finder" = "הצגה ב-Finder";
 "Show sections:" = "מקטעים להצגה:";
@@ -219,3 +218,6 @@
 "Import" = "ייבוא";
 "Import finished" = "הייבוא הושלם";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "מועדפים חדשים: %1$d. תיקיות שלא נמצאו ב‑Mac הזה: %2$d.";
+"None" = "אין";
+"Show Folder Menu" = "הצגת תפריט התיקיות";
+"Jump to Finder Window" = "מעבר לחלון Finder";

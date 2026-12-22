@@ -43,7 +43,7 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 - Cliquez dessus dans n’importe quelle fenêtre du Finder pour ajouter le dossier actuel aux Favoris, copier son chemin ou aller à un dossier récent ou favori (1–9 fonctionnent ici aussi).
 
 ## Icône de la barre des menus
-- Affiche vos dossiers et ouvre Rechercher des dossiers, Réglages (⌘,), Diagnostic, Autorisations, Guide d’utilisation, Signaler un bug, Rechercher des mises à jour, À propos, Historique des versions et Quitter.
+- Affiche vos dossiers et ouvre Rechercher des dossiers, Réglages (⌘,), Diagnostic, Autorisations, Guide d’utilisation, Signaler un bug, Rechercher des mises à jour, À propos, Historique des versions et Quitter. Les trois raccourcis réglables sont affichés à côté de leur élément, ou Aucun s’ils ne sont pas définis.
 - Active ou désactive la barre latérale, ou la masque seulement dans l’app au premier plan (Masquer la barre latérale dans « … »).
 - Déposez des dossiers sur l’icône pour les ajouter aux Favoris.
 - Si vous rouvrez Hopsheet alors qu’il est déjà lancé (par exemple depuis le dossier Applications), les Réglages s’ouvrent.

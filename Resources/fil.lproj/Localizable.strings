@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "Ibalik ang clipboard pagkatapos mag-jump";
 "Right" = "Kanan";
 "Settings…" = "Mga Setting…";
-"Shortcut: %@" = "Shortcut: %@";
 "Show Sidebar Next to Save Dialogs" = "Ipakita ang Sidebar sa Tabi ng Save Dialog";
 "Show in Finder" = "Ipakita sa Finder";
 "Show sections:" = "Ipakita ang mga seksyon:";
@@ -219,3 +218,6 @@
 "Import" = "I-import";
 "Import finished" = "Tapos na ang pag-import";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Mga bagong paborito: %1$d. Mga folder na hindi nakita sa Mac na ito: %2$d.";
+"None" = "Wala";
+"Show Folder Menu" = "Ipakita ang Menu ng Folder";
+"Jump to Finder Window" = "Pumunta sa Finder window";

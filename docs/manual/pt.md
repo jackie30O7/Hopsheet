@@ -43,7 +43,7 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - Clique nele em qualquer janela do Finder para adicionar a pasta atual aos Favoritos, copiar o caminho ou ir para uma pasta recente ou favorita (1–9 também funcionam aqui).
 
 ## Ícone na barra de menus
-- Mostra as suas pastas e abre Procurar pastas, Ajustes (⌘,), Diagnóstico, Permissões, Guia do usuário, Comunicar um erro, Procurar atualizações, Acerca, Histórico de versões e Encerrar.
+- Mostra as suas pastas e abre Procurar pastas, Ajustes (⌘,), Diagnóstico, Permissões, Guia do usuário, Comunicar um erro, Procurar atualizações, Acerca, Histórico de versões e Encerrar. Os três atalhos que pode definir aparecem ao lado dos respetivos itens, ou Nenhum se não estiverem definidos.
 - Ativa ou desativa a barra lateral, ou oculta-a só na app em primeiro plano (Ocultar a barra lateral em “…”).
 - Largue pastas sobre o ícone para as adicionar aos Favoritos.
 - Se abrir o Hopsheet de novo enquanto está em execução (por exemplo, a partir da pasta Aplicações), abrem-se os Ajustes.

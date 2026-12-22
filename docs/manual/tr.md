@@ -43,7 +43,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - Herhangi bir Finder penceresinde düğmeye tıklayarak geçerli klasörü Favoriler’e ekleyebilir, yolunu kopyalayabilir ya da son kullanılan veya favori bir klasöre gidebilirsiniz (1–9 burada da çalışır).
 
 ## Menü çubuğu simgesi
-- Klasörlerinizi listeler; Klasör Ara, Ayarlar (⌘,), Tanılama, İzinler, Kullanım Kılavuzu, Hata Bildir, Güncellemeleri Denetle, Hakkında, Sürüm Geçmişi ve Çık öğelerini açar.
+- Klasörlerinizi listeler; Klasör Ara, Ayarlar (⌘,), Tanılama, İzinler, Kullanım Kılavuzu, Hata Bildir, Güncellemeleri Denetle, Hakkında, Sürüm Geçmişi ve Çık öğelerini açar. Ayarlayabileceğiniz üç kısayol öğelerinin yanında gösterilir; ayarlanmamışsa Yok yazar.
 - Kenar çubuğunu açar veya kapatır ya da yalnızca öndeki uygulamada gizler (“…” içinde kenar çubuğunu gizle).
 - Klasörleri simgenin üzerine bırakarak Favoriler’e ekleyin.
 - Hopsheet çalışırken onu yeniden açarsanız (örneğin Uygulamalar klasöründen) Ayarlar açılır.

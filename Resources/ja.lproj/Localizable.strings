@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "ジャンプ後にクリップボードを元に戻す";
 "Right" = "右";
 "Settings…" = "設定…";
-"Shortcut: %@" = "ショートカット：%@";
 "Show Sidebar Next to Save Dialogs" = "保存ダイアログの横にサイドバーを表示";
 "Show in Finder" = "Finder で表示";
 "Show sections:" = "表示するセクション：";
@@ -219,3 +218,6 @@
 "Import" = "読み込む";
 "Import finished" = "読み込みが完了しました";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "追加したよく使う項目：%1$d。この Mac で見つからないフォルダ：%2$d。";
+"None" = "なし";
+"Show Folder Menu" = "フォルダメニューを表示";
+"Jump to Finder Window" = "Finder ウインドウへ移動";

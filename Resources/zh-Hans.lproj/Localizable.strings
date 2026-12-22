@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "跳转后恢复剪贴板";
 "Right" = "右侧";
 "Settings…" = "设置…";
-"Shortcut: %@" = "快捷键：%@";
 "Show Sidebar Next to Save Dialogs" = "在存储窗口旁显示侧边栏";
 "Show in Finder" = "在 Finder 中显示";
 "Show sections:" = "显示区块：";
@@ -219,3 +218,6 @@
 "Import" = "导入";
 "Import finished" = "导入完成";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "新添加的个人收藏：%1$d 个。这台 Mac 上找不到的文件夹：%2$d 个。";
+"None" = "无";
+"Show Folder Menu" = "打开文件夹菜单";
+"Jump to Finder Window" = "跳到 Finder 窗口";

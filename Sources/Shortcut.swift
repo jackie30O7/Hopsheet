@@ -63,10 +63,49 @@ struct Shortcut: Equatable, Codable {
         kVK_F18: "F18", kVK_F19: "F19", kVK_F20: "F20",
     ]
 
-    private static let functionKeys: Set<Int> = [
+    private static let functionKeys = Set(functionKeyOrder)
+    private static let functionKeyOrder = [
         kVK_F1, kVK_F2, kVK_F3, kVK_F4, kVK_F5, kVK_F6, kVK_F7, kVK_F8, kVK_F9, kVK_F10,
         kVK_F11, kVK_F12, kVK_F13, kVK_F14, kVK_F15, kVK_F16, kVK_F17, kVK_F18, kVK_F19, kVK_F20,
     ]
+
+    /// 選單項目後面顯示用的字：一般按鍵用它打出的字，特殊按鍵用 AppKit 規定的字
+    @MainActor private var menuCharacter: String? {
+        if let index = Self.functionKeyOrder.firstIndex(of: keyCode) {
+            return UnicodeScalar(NSF1FunctionKey + index).map { String(Character($0)) }
+        }
+        if let code = Self.menuCodes[keyCode] { return UnicodeScalar(code).map { String(Character($0)) } }
+        guard let text = effectiveCharacter, text.count == 1 else { return nil }
+        return text
+    }
+
+    private static let menuCodes: [Int: Int] = [
+        kVK_Space: 0x20, kVK_Return: 0x0D, kVK_Tab: 0x09, kVK_Escape: 0x1B,
+        kVK_LeftArrow: NSLeftArrowFunctionKey, kVK_RightArrow: NSRightArrowFunctionKey,
+        kVK_UpArrow: NSUpArrowFunctionKey, kVK_DownArrow: NSDownArrowFunctionKey,
+        kVK_Home: NSHomeFunctionKey, kVK_End: NSEndFunctionKey,
+        kVK_PageUp: NSPageUpFunctionKey, kVK_PageDown: NSPageDownFunctionKey, kVK_ForwardDelete: NSDeleteFunctionKey,
+    ]
+
+    /// 在選單項目後面顯示快捷鍵；沒有設定就顯示「無」
+    @MainActor static func show(_ shortcut: Shortcut?, on item: NSMenuItem) {
+        guard let shortcut else {
+            item.badge = NSMenuItemBadge(string: L("None"))
+            return
+        }
+        guard let key = shortcut.menuCharacter else {
+            item.badge = NSMenuItemBadge(string: shortcut.label)
+            return
+        }
+        var mask: NSEvent.ModifierFlags = []
+        if shortcut.modifiers & controlKey != 0 { mask.insert(.control) }
+        if shortcut.modifiers & optionKey != 0 { mask.insert(.option) }
+        if shortcut.modifiers & shiftKey != 0 { mask.insert(.shift) }
+        if shortcut.modifiers & cmdKey != 0 { mask.insert(.command) }
+        item.allowsAutomaticKeyEquivalentLocalization = false   // 要和設定裡顯示的一樣
+        item.keyEquivalent = key
+        item.keyEquivalentModifierMask = mask
+    }
 
     static func keyName(_ keyCode: Int, _ character: String?) -> String {
         if let name = names[keyCode] { return name }

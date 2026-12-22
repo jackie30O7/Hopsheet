@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "بازگرداندن کلیپ‌بورد پس از پرش";
 "Right" = "راست";
 "Settings…" = "تنظیمات…";
-"Shortcut: %@" = "میان‌بر: %@";
 "Show Sidebar Next to Save Dialogs" = "نمایش نوار کناری کنار پنجره‌های ذخیره";
 "Show in Finder" = "نمایش در Finder";
 "Show sections:" = "بخش‌های قابل نمایش:";
@@ -219,3 +218,6 @@
 "Import" = "ورود";
 "Import finished" = "ورود کامل شد";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "علاقه‌مندی‌های جدید: %1$d. پوشه‌های پیدانشده در این Mac: %2$d.";
+"None" = "هیچ";
+"Show Folder Menu" = "نمایش منوی پوشه‌ها";
+"Jump to Finder Window" = "پرش به پنجرهٔ Finder";

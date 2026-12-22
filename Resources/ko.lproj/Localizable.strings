@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "이동 후 클립보드 복원";
 "Right" = "오른쪽";
 "Settings…" = "설정…";
-"Shortcut: %@" = "단축키: %@";
 "Show Sidebar Next to Save Dialogs" = "저장 대화상자 옆에 사이드바 표시";
 "Show in Finder" = "Finder에서 보기";
 "Show sections:" = "표시할 섹션:";
@@ -219,3 +218,6 @@
 "Import" = "가져오기";
 "Import finished" = "가져오기 완료";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "새 즐겨찾기: %1$d개. 이 Mac에서 찾을 수 없는 폴더: %2$d개.";
+"None" = "없음";
+"Show Folder Menu" = "폴더 메뉴 보기";
+"Jump to Finder Window" = "Finder 윈도우로 이동";

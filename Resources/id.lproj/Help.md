@@ -43,7 +43,7 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - Klik tombol ini di jendela Finder mana pun untuk menambahkan folder saat ini ke Favorit, menyalin jalurnya, atau membuka folder terbaru atau favorit (1–9 juga berfungsi di sini).
 
 ## Ikon bar menu
-- Menampilkan folder Anda, serta membuka Cari Folder, Pengaturan (⌘,), Diagnostik, Izin, Panduan Pengguna, Laporkan Bug, Periksa Pembaruan, Tentang, Riwayat Versi, dan Keluar.
+- Menampilkan folder Anda, serta membuka Cari Folder, Pengaturan (⌘,), Diagnostik, Izin, Panduan Pengguna, Laporkan Bug, Periksa Pembaruan, Tentang, Riwayat Versi, dan Keluar. Tiga pintasan yang bisa diatur ditampilkan di samping itemnya, atau Tidak ada jika belum diatur.
 - Menyalakan atau mematikan bar samping, atau menyembunyikannya hanya di aplikasi yang sedang di depan (Sembunyikan Bar Samping di “…”).
 - Jatuhkan folder ke ikon untuk menambahkannya ke Favorit.
 - Membuka Hopsheet lagi saat sedang berjalan (misalnya dari folder Aplikasi) akan membuka Pengaturan.

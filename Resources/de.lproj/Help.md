@@ -43,7 +43,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - Klicke in einem beliebigen Finder-Fenster darauf, um den aktuellen Ordner zu den Favoriten hinzuzufügen, seinen Pfad zu kopieren oder zu einem zuletzt benutzten oder favorisierten Ordner zu gehen (1–9 funktionieren auch hier).
 
 ## Menüleistensymbol
-- Zeigt deine Ordner an und öffnet „Ordner suchen“, „Einstellungen“ (⌘,), „Diagnose“, „Berechtigungen“, „Bedienungsanleitung“, „Fehler melden“, „Nach Updates suchen“, „Über Hopsheet“, „Versionsverlauf“ und „Beenden“.
+- Zeigt deine Ordner an und öffnet „Ordner suchen“, „Einstellungen“ (⌘,), „Diagnose“, „Berechtigungen“, „Bedienungsanleitung“, „Fehler melden“, „Nach Updates suchen“, „Über Hopsheet“, „Versionsverlauf“ und „Beenden“. Die drei einstellbaren Kurzbefehle stehen neben ihren Einträgen, oder „Keiner“, wenn keiner festgelegt ist.
 - Schaltet die Seitenleiste ein oder aus oder blendet sie nur in der vorderen App aus („Seitenleiste in „…“ ausblenden“).
 - Lege Ordner auf dem Symbol ab, um sie zu den Favoriten hinzuzufügen.
 - Öffnest du Hopsheet erneut, während es läuft (zum Beispiel aus dem Ordner „Programme“), öffnen sich die Einstellungen.

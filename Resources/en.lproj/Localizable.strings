@@ -55,7 +55,6 @@
 "Restore clipboard after jumping" = "Restore clipboard after jumping";
 "Right" = "Right";
 "Settings…" = "Settings…";
-"Shortcut: %@" = "Shortcut: %@";
 "Show Sidebar Next to Save Dialogs" = "Show Sidebar Next to Save Dialogs";
 "Show in Finder" = "Show in Finder";
 "Show sections:" = "Show sections:";
@@ -219,3 +218,6 @@
 "Import" = "Import";
 "Import finished" = "Import finished";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "New favorites: %1$d. Folders not found on this Mac: %2$d.";
+"None" = "None";
+"Show Folder Menu" = "Show Folder Menu";
+"Jump to Finder Window" = "Jump to Finder Window";
