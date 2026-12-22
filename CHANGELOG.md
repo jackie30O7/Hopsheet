@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.10
+
+- Fixed: pointing at a folder on a sleeping drive, or one not yet downloaded from iCloud, could freeze Hopsheet until it was read.
+
 ## 4.19.9
 
 - Faster: Search Folders responds sooner while typing when there are many favorites and aliases.
@@ -261,6 +265,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.10
+
+- 修正：游標移到睡著的硬碟上、或 iCloud 還沒下載的資料夾時，Hopsheet 可能卡住，直到讀完為止。
 
 ## 4.19.9
 

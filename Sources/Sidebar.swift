@@ -36,8 +36,15 @@ final class RowView: NSView {
         didSet {
             needsDisplay = true
             if hovering, hasSubfolders == nil {
-                // 網路磁碟讀資料夾可能很慢：不先檢查，直接顯示 ›
-                hasSubfolders = SubfolderMenu.isLocal(path) ? SubfolderMenu.hasSubfolders(path) : true
+                // 網路磁碟讀資料夾可能很慢：不先檢查，直接顯示 ›。
+                // 其他的在背景檢查，很慢（硬碟睡著、iCloud 還沒下載）時也先顯示 ›，有答案再更新
+                hasSubfolders = SubfolderMenu.readInBackground(waitAtMost: 0.05) { [path] in
+                    !SubfolderMenu.isLocal(path) || SubfolderMenu.hasSubfolders(path)
+                } late: { [weak self] in
+                    guard let self else { return }
+                    self.hasSubfolders = $0
+                    self.chevron.isHidden = !(self.hovering && $0)
+                } ?? true
             }
             chevron.isHidden = !(hovering && hasSubfolders == true)
             if !hovering { cancelSubfolderTimer() }

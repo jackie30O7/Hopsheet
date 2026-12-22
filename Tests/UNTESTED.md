@@ -4,7 +4,7 @@ Features that have not been tried under real conditions yet. The code has been r
 
 **Help wanted:** these items need hardware, apps or setups the maintainer does not have. If you can try one, please submit a [test report](https://github.com/jackie30O7/Hopsheet/issues/new?template=test_report.yml), whether it worked or not. One item is enough, and no programming is needed.
 
-Last updated for version 4.19.9. *[繁體中文版在下方](#還沒測試的功能)*
+Last updated for version 4.19.10. *[繁體中文版在下方](#還沒測試的功能)*
 
 ## Needs another Mac or other hardware
 
@@ -15,7 +15,8 @@ Last updated for version 4.19.9. *[繁體中文版在下方](#還沒測試的功
 | Multiple displays | Move a Save dialog between displays, and across the edge of two | The sidebar appears next to the dialog, on the display showing most of it | Calculation only |
 | Small display | Use 1280×800 or a "Larger Text" setting, open Settings and Permissions | Both fit the screen and scroll to the last row | Simulated heights of 560–700 points |
 | Disconnected network drive | Add a folder on a file server to Favorites, disconnect the server, open a Save dialog and point at it | Hopsheet stays responsive | Simulated slow reads |
-| Sleeping external drive | Open a folder on a drive that has spun down | The folder opens once the drive is awake | Code review only |
+| Sleeping external drive | Point at, then open, a folder on a drive that has spun down | Hopsheet stays responsive; the folder opens once the drive is awake | Simulated slow reads |
+| Folder in iCloud Drive that has not been downloaded | Point at the folder in the sidebar while offline | Hopsheet stays responsive | Simulated slow reads |
 | Everyday use on Intel, and on macOS 14 to 26 | Use the sidebar, menu and search | Same as on Apple silicon and macOS 27 | CI builds and runs the automated tests on both processor types |
 
 ## Changes something on the Mac in use
@@ -34,9 +35,10 @@ Last updated for version 4.19.9. *[繁體中文版在下方](#還沒測試的功
 | French, Belgian and Czech keyboards | Switch the keyboard layout and use ⌘1 to ⌘0 | The hints show digits and the keys work | Key lookup only |
 | Right-to-left languages | Switch to Arabic, Hebrew or Persian and relaunch | Windows and the sidebar are mirrored correctly | Layout checks only |
 
-## Known limitation
+## Known limitations
 
-macOS's own Go to Folder field does not accept folder names that begin with `~` or contain a tab or line break. Hopsheet cannot jump to those folders. The next jump works normally.
+- macOS's own Go to Folder field does not accept folder names that begin with `~` or contain a tab or line break. Hopsheet cannot jump to those folders. The next jump works normally.
+- If another app's floating panel (such as a launcher) holds the keyboard focus, the jump does not happen. Click the dialog and try again.
 
 ---
 
@@ -46,7 +48,7 @@ macOS's own Go to Folder field does not accept folder names that begin with `~` 
 
 **徵求協助測試：** 這些項目需要維護者沒有的設備、App 或環境。如果你能測其中一項，不論成功或失敗，都歡迎填寫[測試回報](https://github.com/jackie30O7/Hopsheet/issues/new?template=test_report.yml)。只測一項也可以，不需要會寫程式。
 
-對應版本：4.19.9
+對應版本：4.19.10
 
 ## 需要另一台 Mac 或其他設備
 
@@ -57,7 +59,8 @@ macOS's own Go to Folder field does not accept folder names that begin with `~` 
 | 多螢幕 | 把存檔視窗移到不同螢幕，也試試跨在兩個螢幕中間 | 側邊欄在存檔視窗旁邊，並出現在佔最多的那個螢幕 | 只測過位置計算 |
 | 小螢幕 | 用 1280×800 或「放大文字」，打開設定和權限視窗 | 視窗放得下，可以捲到最後一列 | 模擬 560–700 點的高度 |
 | 斷線的網路磁碟 | 把檔案伺服器上的資料夾加入我的最愛，中斷連線，打開存檔視窗並把游標移到它上面 | Hopsheet 不會卡住 | 模擬讀取很慢的情況 |
-| 睡著的外接硬碟 | 打開已停轉硬碟上的資料夾 | 硬碟醒來後會打開 | 只檢查過程式 |
+| 睡著的外接硬碟 | 游標移到已停轉硬碟上的資料夾，再打開它 | Hopsheet 不會卡住，硬碟醒來後會打開 | 模擬讀取很慢的情況 |
+| iCloud Drive 上還沒下載的資料夾 | 離線時把游標移到側邊欄裡的那個資料夾 | Hopsheet 不會卡住 | 模擬讀取很慢的情況 |
 | 在 Intel 和 macOS 14 到 26 上日常使用 | 使用側邊欄、選單和搜尋 | 和 Apple 晶片、macOS 27 上一樣 | CI 在兩種處理器上編譯並跑自動測試 |
 
 ## 會動到正在使用的 Mac
@@ -78,4 +81,5 @@ macOS's own Go to Folder field does not accept folder names that begin with `~` 
 
 ## 已知限制
 
-macOS 內建的「前往資料夾」不接受以 `~` 開頭，或含有 Tab、換行的資料夾名稱，所以 Hopsheet 沒辦法跳到這些資料夾。下一次跳轉會正常。
+- macOS 內建的「前往資料夾」不接受以 `~` 開頭，或含有 Tab、換行的資料夾名稱，所以 Hopsheet 沒辦法跳到這些資料夾。下一次跳轉會正常。
+- 其他 App 的浮動面板（例如快速啟動工具）正在接收鍵盤輸入時，不會跳轉。點一下對話框再試一次即可。

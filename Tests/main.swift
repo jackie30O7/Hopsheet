@@ -633,5 +633,15 @@ MainActor.assumeIsolated {
     try? fm.removeItem(atPath: base)
 }
 
+MainActor.assumeIsolated {
+    var lateValue: Int?
+    let start = Date()
+    let fast = SubfolderMenu.readInBackground(waitAtMost: 2) { 1 } late: { lateValue = $0 }
+    let slow = SubfolderMenu.readInBackground(waitAtMost: 0.05) { Thread.sleep(forTimeInterval: 0.6); return 2 } late: { lateValue = $0 }
+    check("讀得快就直接有結果，讀得慢不會卡住", fast == 1 && slow == nil && Date().timeIntervalSince(start) < 0.5)
+    RunLoop.main.run(until: Date() + 1)
+    check("讀得慢的結果之後會補上，讀得快的不會重複通知", lateValue == 2)
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

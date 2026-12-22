@@ -2,13 +2,14 @@
 // SubfolderMenu.swift — browse subfolders level by level from a context menu
 
 import Cocoa
+import os
 
 /// 打開時才讀取資料夾內容的選單。沒有子資料夾的項目點一下就跳；
 /// 有子資料夾的項目再展開一層，最上面是「跳到這裡」
 @MainActor
 final class SubfolderMenu: NSMenu, NSMenuDelegate {
     /// 每一層最多列幾個，太多會讓選單又長又慢
-    static let limit = 100
+    nonisolated static let limit = 100
 
     private let folder: String
     private let includeSelf: Bool
@@ -30,30 +31,58 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
         MainActor.assumeIsolated { rebuild() }
     }
 
-    /// 正在背景讀取網路磁碟（斷線時可能很久才有答案，不要重複讀）
+    /// 正在背景讀取（斷線的網路磁碟可能很久才有答案，不要重複讀）
     private var loading = false
 
+    /// 子資料夾，以及它底下還有沒有下一層
+    typealias Child = (path: String, expandable: Bool)
+
     private func rebuild() {
-        // 網路磁碟斷線時讀取會卡很久，所以在背景讀，讀到之前先顯示「…」
-        guard Self.isLocal(folder) else {
-            guard !loading else { return }
-            loading = true
-            removeAllItems()
-            let wait = NSMenuItem(title: "…", action: nil, keyEquivalent: "")
-            wait.isEnabled = false
-            addItem(wait)
-            Task { [weak self, folder] in
-                let children = await Task.detached(priority: .userInitiated) { Self.subfolders(of: folder) }.value
-                self?.loading = false
-                self?.fill(children, local: false)
-            }
+        guard !loading else { return }
+        loading = true
+        // 一律在背景讀：網路磁碟、睡著的外接硬碟、iCloud 上還沒下載的資料夾都可能很慢。
+        // 平常一下子就讀完，直接顯示；讀得慢才先顯示「…」，讀到再填進去
+        let children = Self.readInBackground(waitAtMost: 0.1) { [folder] in Self.children(of: folder) } late: { [weak self] in
+            self?.loading = false
+            self?.fill($0)
+        }
+        if let children {
+            loading = false
+            fill(children)
             return
         }
-        fill(Self.subfolders(of: folder), local: true)
+        removeAllItems()
+        let wait = NSMenuItem(title: "…", action: nil, keyEquivalent: "")
+        wait.isEnabled = false
+        addItem(wait)
     }
 
-    /// local = false：網路磁碟，不逐一檢查每個子資料夾還有沒有下一層，一律可以再展開
-    private func fill(_ children: [String], local: Bool) {
+    /// 在背景執行 work，最多等 seconds 秒。等得到就直接回傳；等不到回傳 nil，之後在主執行緒呼叫 late
+    static func readInBackground<T: Sendable>(waitAtMost seconds: Double, _ work: @escaping @Sendable () -> T,
+                                              late: @escaping @MainActor (T) -> Void) -> T? {
+        let box = OSAllocatedUnfairLock<(value: T?, gaveUp: Bool)>(initialState: (nil, false))
+        let done = DispatchSemaphore(value: 0)
+        nonisolated(unsafe) let late = late
+        DispatchQueue.global(qos: .userInitiated).async {
+            let value = work()
+            let gaveUp = box.withLock { $0.value = value; return $0.gaveUp }
+            done.signal()
+            if gaveUp { DispatchQueue.main.async { MainActor.assumeIsolated { late(value) } } }
+        }
+        _ = done.wait(timeout: .now() + seconds)
+        // 剛好在放棄的瞬間讀完，也算等到了，不會又呼叫一次 late
+        return box.withLock { if $0.value == nil { $0.gaveUp = true }; return $0.value }
+    }
+
+    /// 要列出來的子資料夾。網路磁碟上的不逐一檢查還有沒有下一層，一律可以再展開
+    nonisolated private static func children(of folder: String) -> [Child] {
+        let local = isLocal(folder)
+        return subfolders(of: folder).enumerated().map { index, path in
+            (path, index < limit && (!local || hasSubfolders(path)))
+        }
+    }
+
+    private func fill(_ children: [Child]) {
         removeAllItems()
         if includeSelf {
             let here = ClosureMenuItem(title: String(format: L("Jump to “%@”"), Store.displayName(for: folder))) {
@@ -70,16 +99,16 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
             return
         }
         for child in children.prefix(Self.limit) {
-            let name = Folders.displayName(for: child)
+            let name = Folders.displayName(for: child.path)
             let item: NSMenuItem
-            if !local || Self.hasSubfolders(child) {
+            if child.expandable {
                 item = NSMenuItem(title: name, action: nil, keyEquivalent: "")
-                item.submenu = SubfolderMenu(folder: child, includeSelf: true, onPick: onPick)
+                item.submenu = SubfolderMenu(folder: child.path, includeSelf: true, onPick: onPick)
             } else {
-                item = ClosureMenuItem(title: name) { [onPick] in onPick(child) }
+                item = ClosureMenuItem(title: name) { [onPick] in onPick(child.path) }
             }
-            item.image = Self.icon(for: child)
-            item.toolTip = child
+            item.image = Self.icon(for: child.path)
+            item.toolTip = child.path
             addItem(item)
         }
         if children.count > Self.limit {
@@ -110,12 +139,12 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
         .sorted { ($0 as NSString).lastPathComponent.localizedStandardCompare(($1 as NSString).lastPathComponent) == .orderedAscending }
     }
 
-    static func isLocal(_ path: String) -> Bool {
+    nonisolated static func isLocal(_ path: String) -> Bool {
         !Folders.isOnNetworkVolume(path)   // 不問伺服器，斷線時也不會卡住
     }
 
     /// 直接讀目錄清單裡的類型，不逐一查詢每個檔案：資料夾裡有上千張照片時，選單才不會卡住
-    static func hasSubfolders(_ folder: String) -> Bool {
+    nonisolated static func hasSubfolders(_ folder: String) -> Bool {
         // 符號連結（例如 /tmp）打不開，改看 subfolders(of:) 列不列得出來
         let fd = Darwin.open(folder, O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC)
         guard fd >= 0 else { return !subfolders(of: folder).isEmpty }
