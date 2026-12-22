@@ -11,6 +11,7 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - Di con trỏ lên dấu **›** cạnh thư mục để duyệt các thư mục con theo từng cấp, rồi bấm vào một thư mục để nhảy đến đó.
 - Bấm chuột phải vào thư mục để duyệt thư mục con, thêm vào hoặc xóa khỏi Mục ưa thích, đổi tên mục ưa thích, xóa khỏi Gần đây, cho hộp thoại của ứng dụng này luôn bắt đầu ở đó, hiển thị trong Finder, hoặc sao chép đường dẫn.
 - Để thêm thư mục vào Mục ưa thích bằng cách kéo, hãy thả chúng lên biểu tượng trên thanh menu hoặc vào danh sách trong Cài đặt → Mục ưa thích.
+- **VoiceOver**: mỗi thư mục trong thanh bên là một nút mà VoiceOver đọc và nhấn được, kèm menu và thư mục con dưới dạng hành động. Khi tìm thư mục, kết quả đang chọn sẽ được đọc lên.
 
 ## Menu phím tắt
 - Nhấn phím tắt (mặc định ⌃⌥F) để hiện cùng danh sách thư mục ngay tại con trỏ, trong bất kỳ ứng dụng nào.

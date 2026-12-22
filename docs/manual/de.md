@@ -11,6 +11,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - Bewege den Zeiger auf das **›** neben einem Ordner, um Ebene für Ebene durch seine Unterordner zu blättern, und klicke auf einen, um dorthin zu springen.
 - Klicke mit der rechten Maustaste auf einen Ordner, um seine Unterordner zu durchsuchen, ihn zu den Favoriten hinzuzufügen oder daraus zu entfernen, einen Favoriten umzubenennen, ihn aus „Zuletzt benutzt“ zu entfernen, die Dialoge dieser App immer dort beginnen zu lassen, ihn im Finder zu zeigen oder seinen Pfad zu kopieren.
 - Um Ordner per Ziehen zu den Favoriten hinzuzufügen, lege sie auf dem Menüleistensymbol ab oder auf der Liste unter „Einstellungen“ → „Favoriten“.
+- **VoiceOver**: Jeder Ordner in der Seitenleiste ist eine Taste, die VoiceOver vorliest und drücken kann; Menü und Unterordner stehen als Aktionen bereit. In der Ordnersuche wird das ausgewählte Ergebnis vorgelesen.
 
 ## Das Kurzbefehl-Menü
 - Drücke den Kurzbefehl (standardmäßig ⌃⌥F), um dieselbe Ordnerliste am Zeiger anzuzeigen – in jeder App.

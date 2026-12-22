@@ -96,6 +96,38 @@ final class RowView: NSView {
         fatalError("init(coder:) has not been implemented")
     }
 
+    // MARK: 旁白（VoiceOver）：整列是一個按鈕，唸出資料夾名稱，可以按、可以叫出選單和子資料夾
+
+    override func isAccessibilityElement() -> Bool { true }
+    override func accessibilityRole() -> NSAccessibility.Role? { .button }
+    override func accessibilityLabel() -> String? { Store.displayName(for: path) }
+    override func accessibilityHelp() -> String? { (path as NSString).abbreviatingWithTildeInPath }
+    override func accessibilityChildren() -> [Any]? { [] }
+
+    override func accessibilityPerformPress() -> Bool {
+        guard let onClick else { return false }
+        // 先回覆旁白，再跳轉或跳出選單，免得旁白等到逾時
+        DispatchQueue.main.async { [path] in onClick(path) }
+        return true
+    }
+
+    override func accessibilityPerformShowMenu() -> Bool {
+        guard menuProvider != nil else { return false }
+        DispatchQueue.main.async { [weak self] in
+            guard let self, self.window?.isVisible == true, let menu = self.menuProvider?(self.path) else { return }
+            menu.popUp(positioning: nil, at: NSPoint(x: self.bounds.minX, y: self.bounds.midY), in: self)
+        }
+        return true
+    }
+
+    override func accessibilityCustomActions() -> [NSAccessibilityCustomAction]? {
+        guard subfolderMenuProvider != nil else { return nil }
+        return [NSAccessibilityCustomAction(name: L("Subfolders")) { [weak self] in
+            DispatchQueue.main.async { self?.showSubfolders() }
+            return true
+        }]
+    }
+
     // 整列都當成可點的區域，第一下點擊就有效（視窗不必先被啟用）
     override func hitTest(_ point: NSPoint) -> NSView? { frame.contains(point) ? self : nil }
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
@@ -160,8 +192,14 @@ final class RowView: NSView {
 
     override func draw(_ dirtyRect: NSRect) {
         guard hovering else { return }
-        NSColor.controlAccentColor.withAlphaComponent(0.3).setFill()
+        // 系統設定開了「增加對比」時，底色加深並加上外框
+        let strong = NSWorkspace.shared.accessibilityDisplayShouldIncreaseContrast
+        NSColor.controlAccentColor.withAlphaComponent(strong ? 0.5 : 0.3).setFill()
         NSBezierPath(roundedRect: bounds, xRadius: 5, yRadius: 5).fill()
+        if strong {
+            NSColor.labelColor.setStroke()
+            NSBezierPath(roundedRect: bounds.insetBy(dx: 0.5, dy: 0.5), xRadius: 5, yRadius: 5).stroke()
+        }
     }
 }
 
@@ -235,6 +273,7 @@ final class SidebarController: NSObject {
 
     private func buildChrome() {
         panel.isFloatingPanel = true
+        panel.title = "Hopsheet"   // 沒有標題列，只給旁白唸
         panel.level = .floating
         panel.hidesOnDeactivate = false
         panel.becomesKeyOnlyIfNeeded = true

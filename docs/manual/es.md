@@ -11,6 +11,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - Pasa el puntero sobre la **›** junto a una carpeta para explorar sus subcarpetas nivel a nivel, y haz clic en una para saltar allí.
 - Haz clic derecho en una carpeta para explorar sus subcarpetas, añadirla a Favoritos o quitarla, renombrar un favorito, quitarla de Recientes, hacer que los cuadros de diálogo de esta app empiecen siempre ahí, mostrarla en el Finder o copiar su ruta.
 - Para añadir carpetas a Favoritos arrastrándolas, suéltalas sobre el icono de la barra de menús o sobre la lista de Ajustes → Favoritos.
+- **VoiceOver**: cada carpeta de la barra lateral es un botón que VoiceOver lee y puede pulsar, con su menú y sus subcarpetas como acciones. En la búsqueda de carpetas se lee en voz alta el resultado seleccionado.
 
 ## El menú de atajo
 - Pulsa el atajo (⌃⌥F por omisión) para mostrar la misma lista de carpetas junto al puntero, en cualquier app.

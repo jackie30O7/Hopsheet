@@ -25,6 +25,7 @@
 - **Works with Firefox and Thunderbird** dialogs too.
 - **Setup window** on first launch that walks through each permission.
 - **Updates from GitHub Releases** — Check for Updates… in the menu, or an automatic check at most once a day.
+- **VoiceOver support** — sidebar folders are buttons VoiceOver can read and press, and Search Folders reads the selected result.
 - **20 languages**, with right-to-left layout for Arabic, Hebrew and Persian.
 - **User Guide and Version History** in the menu bar menu: every feature explained in your language ([read it online](docs/manual/README.md)), and what changed in each version.
 - Plain Swift, no dependencies.

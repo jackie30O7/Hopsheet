@@ -11,6 +11,7 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - Move the pointer over the **›** next to a folder to browse its subfolders, level by level, and click one to jump there.
 - Right-click a folder to browse its subfolders, add it to or remove it from Favorites, rename a favorite, remove it from Recent, always start this app's dialogs there, show it in Finder, or copy its path.
 - To add folders to Favorites by dragging, drop them on the menu bar icon or on the list in Settings → Favorites.
+- **VoiceOver**: each folder in the sidebar is a button that VoiceOver reads and can press, with its menu and subfolders as actions. In Search Folders, the selected result is read aloud.
 
 ## The shortcut menu
 - Press the shortcut (⌃⌥F by default) to show the same folder list at the pointer, in any app.

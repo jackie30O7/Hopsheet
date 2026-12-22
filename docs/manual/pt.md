@@ -11,6 +11,7 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - Passe o cursor sobre o **›** ao lado de uma pasta para percorrer as subpastas, nível a nível, e clique numa para saltar para lá.
 - Clique com o botão direito numa pasta para explorar as subpastas, adicioná-la ou removê-la dos Favoritos, mudar o nome de um favorito, removê-la dos Recentes, fazer com que as caixas de diálogo desta app comecem sempre lá, mostrá-la no Finder ou copiar o caminho.
 - Para adicionar pastas aos Favoritos arrastando-as, largue-as sobre o ícone da barra de menus ou sobre a lista em Ajustes → Favoritos.
+- **VoiceOver**: cada pasta na barra lateral é um botão que o VoiceOver lê e pode pressionar, com o menu e as subpastas como ações. Na busca de pastas, o resultado selecionado é lido em voz alta.
 
 ## O menu do atalho
 - Prima o atalho (⌃⌥F por omissão) para mostrar a mesma lista de pastas junto ao cursor, em qualquer app.

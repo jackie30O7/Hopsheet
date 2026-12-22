@@ -295,6 +295,23 @@ MainActor.assumeIsolated {
     check("本機路徑照常直接檢查", PathCheck.isFolder(NSHomeDirectory()) && !PathCheck.isFolder(NSHomeDirectory() + "/不存在-\(UUID().uuidString)"))
 }
 
+// 旁白（VoiceOver）
+MainActor.assumeIsolated {
+    let home = NSHomeDirectory()
+    let row = RowView(path: home)
+    var pressed = ""
+    row.onClick = { pressed = $0 }
+    check("旁白：側邊欄的列是按鈕，有名稱和路徑", row.isAccessibilityElement() && row.accessibilityRole() == .button
+          && row.accessibilityLabel() == Store.displayName(for: home) && row.accessibilityHelp() == "~")
+    check("旁白：沒有選單時不假裝有", !row.accessibilityPerformShowMenu() && row.accessibilityCustomActions() == nil)
+    let accepted = row.accessibilityPerformPress()
+    RunLoop.main.run(until: Date().addingTimeInterval(0.1))
+    check("旁白：按下去等於點一下", accepted && pressed == home)
+    let spoken = FolderSearchController.spokenInfo(isFavorite: true, aliases: ["wk", "work"], source: L("Recent"))
+    check("旁白：搜尋結果不唸符號", spoken == "\(L("Favorites")), \(L("Aliases")): wk, work, \(L("Recent"))")
+    check("旁白：我的最愛不重複唸", FolderSearchController.spokenInfo(isFavorite: true, aliases: [], source: L("Favorites")) == L("Favorites"))
+}
+
 // 資料夾別名
 check("別名用逗號、頓號分開", Store.parseAliases("wk, 工作、 proj ; ") == ["wk", "工作", "proj"])
 check("別名去掉重複（不分大小寫）", Store.parseAliases("WK, wk, Wk") == ["WK"])

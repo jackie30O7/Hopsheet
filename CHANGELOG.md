@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.12.0
+
+- New: VoiceOver support. Folders in the sidebar are now buttons that VoiceOver reads and can press, with their menu and subfolders as actions. Search Folders reads the selected result aloud, including its aliases and whether it is a favorite.
+- Improved: with Increase Contrast turned on in System Settings, the highlighted folder in the sidebar is easier to see.
+
 ## 4.11.3
 
 - Improved: when a dialog doesn't accept the path directly, Hopsheet now inserts it without using the keyboard before falling back to typing, so input methods can't get in the way.
@@ -126,6 +131,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.12.0
+
+- 新功能：支援旁白（VoiceOver）。側邊欄的資料夾現在是旁白可以唸出和按下的按鈕，也能叫出選單和子資料夾。搜尋資料夾會唸出目前選到的結果，包括別名和是不是我的最愛。
+- 改進：系統設定開啟「增加對比」時，側邊欄裡反白的資料夾更容易看清楚。
 
 ## 4.11.3
 

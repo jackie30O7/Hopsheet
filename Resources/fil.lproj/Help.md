@@ -11,6 +11,7 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - Itapat ang pointer sa **›** sa tabi ng folder para silipin ang mga subfolder nito, isa-isang antas, at i-click ang isa para pumunta roon.
 - I-right-click ang folder para i-browse ang mga subfolder nito, idagdag o alisin ito sa Mga Paborito, palitan ang pangalan ng paborito, alisin ito sa Kamakailan, laging doon simulan ang mga dialog ng app na ito, ipakita ito sa Finder, o kopyahin ang path nito.
 - Para magdagdag ng folder sa Mga Paborito sa pag-drag, i-drop ito sa icon sa menu bar o sa listahan sa Mga Setting → Mga Paborito.
+- **VoiceOver**: ang bawat folder sa sidebar ay button na nababasa at napipindot ng VoiceOver, kasama ang menu at mga subfolder nito bilang mga aksyon. Sa paghahanap ng folder, binabasa nang malakas ang napiling resulta.
 
 ## Ang shortcut menu
 - Pindutin ang shortcut (⌃⌥F bilang default) para ipakita ang parehong listahan ng folder sa tabi ng pointer, sa kahit anong app.

@@ -41,6 +41,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         super.init()
         panel.title = L("Search Folders")
         panel.titlebarAppearsTransparent = true
+        field.setAccessibilityLabel(L("Search Folders"))
+        table.setAccessibilityLabel(L("Search Folders"))
         panel.isFloatingPanel = true
         panel.level = .modalPanel
         panel.hidesOnDeactivate = false
@@ -313,6 +315,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         results = list
         table.reloadData()
         if !results.isEmpty { table.selectRowIndexes([0], byExtendingSelection: false); table.scrollRowToVisible(0) }
+        announceSelection()   // 選取的列號沒變時不會有通知，但資料夾可能換了
         if q.count >= 2 && query != nil && spotlight.isEmpty && (query?.isGathering ?? false) {
             status.stringValue = L("Searching…")
         } else if results.isEmpty {
@@ -409,6 +412,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             table.selectRowIndexes([first], byExtendingSelection: false)
             table.scrollRowToVisible(first)
         }
+        announceSelection()
         let place = (base as NSString).abbreviatingWithTildeInPath
         if !childrenLoaded {
             status.stringValue = "📂 " + place + " · " + L("Searching…")
@@ -452,6 +456,42 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         let row = min(max(table.selectedRow + delta, 0), results.count - 1)
         table.selectRowIndexes([row], byExtendingSelection: false)
         table.scrollRowToVisible(row)
+    }
+
+    // MARK: 旁白（VoiceOver）
+
+    private var announceWork: DispatchWorkItem?
+    private var lastAnnounced = ""
+
+    func tableViewSelectionDidChange(_ notification: Notification) { announceSelection() }
+
+    /// 焦點一直在搜尋框，旁白不會自己唸清單裡選到哪一個，所以由這裡通知它唸
+    private func announceSelection() {
+        announceWork?.cancel()
+        guard NSWorkspace.shared.isVoiceOverEnabled else { return }
+        // 稍等一下：打字或連按方向鍵時只唸最後停下來的那一個
+        let work = DispatchWorkItem { [weak self] in
+            guard let self, self.panel.isVisible, self.results.indices.contains(self.table.selectedRow) else { return }
+            let r = self.results[self.table.selectedRow]
+            let text = [Store.displayName(for: r.path),
+                        Self.spokenInfo(isFavorite: Store.favorites.contains(r.path), aliases: Store.aliases(for: r.path), source: r.source),
+                        (r.path as NSString).abbreviatingWithTildeInPath].filter { !$0.isEmpty }.joined(separator: ", ")
+            guard text != self.lastAnnounced else { return }
+            self.lastAnnounced = text
+            NSAccessibility.post(element: self.panel, notification: .announcementRequested,
+                                 userInfo: [.announcement: text, .priority: NSAccessibilityPriorityLevel.high.rawValue])
+        }
+        announceWork = work
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.35, execute: work)
+    }
+
+    /// 右邊那欄唸成文字：「我的最愛, 別名: wk, 最近使用」
+    static func spokenInfo(isFavorite: Bool, aliases: [String], source: String) -> String {
+        var parts: [String] = []
+        if isFavorite, source != L("Favorites") { parts.append(L("Favorites")) }
+        if !aliases.isEmpty { parts.append(L("Aliases") + ": " + aliases.joined(separator: ", ")) }
+        if !source.isEmpty { parts.append(source) }
+        return parts.joined(separator: ", ")
     }
 
     @objc private func doubleClicked() { choose(openInFinder: NSEvent.modifierFlags.contains(.option)) }
@@ -600,6 +640,9 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             .filter { !$0.isEmpty }.joined(separator: "  ·  ")
         info.append(NSAttributedString(string: rest, attributes: [.foregroundColor: NSColor.tertiaryLabelColor, .font: small]))
         source.attributedStringValue = info
+        // 旁白不唸 ♥、🏷 這些符號，改唸文字
+        source.setAccessibilityLabel(Self.spokenInfo(isFavorite: Store.favorites.contains(r.path), aliases: aliases, source: r.source))
+        icon.setAccessibilityElement(false)
         source.alignment = .right
         source.setContentCompressionResistancePriority(.required, for: .horizontal)
         for v in [icon, name, path, source] { v.translatesAutoresizingMaskIntoConstraints = false; cell.addSubview(v) }
