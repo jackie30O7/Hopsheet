@@ -215,7 +215,7 @@
 "Export All Settings…" = "Tüm Ayarları Dışa Aktar…";
 "Import All Settings…" = "Tüm Ayarları İçe Aktar…";
 "Replace the settings on this Mac?" = "Bu Mac’teki ayarlar değiştirilsin mi?";
-"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "Favoriler, takma adlar ve başlangıç klasörleri mevcut olanlara eklenir. Diğer ayarlar değiştirilir.";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced. For items in both, the name, order and start folder come from the file." = "Favoriler, takma adlar ve başlangıç klasörleri mevcut olanlara eklenir. Diğer ayarlar değiştirilir. Her ikisinde de bulunan öğelerde ad, sıra ve başlangıç klasörü dosyadan alınır.";
 "Import" = "İçe Aktar";
 "Import finished" = "İçe aktarma tamamlandı";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Yeni favoriler: %1$d. Bu Mac’te bulunamayan klasörler: %2$d.";

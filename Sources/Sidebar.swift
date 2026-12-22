@@ -60,7 +60,7 @@ final class RowView: NSView {
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
 
-        let image = NSWorkspace.shared.icon(forFile: path)
+        let image = Folders.icon(for: path)
         image.size = NSSize(width: 16, height: 16)
         let icon = NSImageView(image: image)
         let name = NSTextField(labelWithString: Store.displayName(for: path))
@@ -559,14 +559,15 @@ final class SidebarController: NSObject {
         startFolderMissingSince = nil
         guard startFolderApplied != pid else { return }
         startFolderApplied = pid
-        guard let bundleID = front.bundleIdentifier, let folder = Store.appStartFolders[bundleID],
-              Folders.isFolder(folder) else { return }
-        // 等對話框準備好再跳；這段時間如果換了 App 或對話框關了就不跳
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-            guard NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
-                  DialogFinder.currentDialogFrame() != nil else { return }
-            Log.jump.notice("Jumping to the app's start folder")
-            Jumper.go(to: folder)
+        guard let bundleID = front.bundleIdentifier, let folder = Store.appStartFolders[bundleID] else { return }
+        PathCheck.ifFolder(folder) {
+            // 等對話框準備好再跳；這段時間如果換了 App 或對話框關了就不跳
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                guard NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
+                      DialogFinder.currentDialogFrame() != nil else { return }
+                Log.jump.notice("Jumping to the app's start folder")
+                Jumper.go(to: folder)
+            }
         }
     }
 

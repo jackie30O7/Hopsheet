@@ -2,6 +2,7 @@
 // Folders.swift — folder sources: Finder windows and recent folders
 
 import Cocoa
+import UniformTypeIdentifiers
 import os
 
 // MARK: - 資料夾來源
@@ -13,21 +14,54 @@ enum Folders {
         return FileManager.default.fileExists(atPath: path, isDirectory: &isDir) && isDir.boolValue
     }
 
+    /// 在網路磁碟上？只查系統已經知道的掛載清單，不碰磁碟本身，伺服器斷線也不會卡住
+    nonisolated static func isOnNetworkVolume(_ path: String) -> Bool {
+        let count = getfsstat(nil, 0, MNT_NOWAIT)
+        guard count > 0 else { return false }
+        let blank: statfs = .init()
+        var mounts = Array(repeating: blank, count: Int(count) + 4)
+        let filled = getfsstat(&mounts, Int32(mounts.count * MemoryLayout<statfs>.stride), MNT_NOWAIT)
+        guard filled > 0 else { return false }
+        var best = 0
+        var network = false
+        for var mount in mounts.prefix(Int(filled)) {
+            let point = withUnsafeBytes(of: &mount.f_mntonname) { String(decoding: $0.prefix { $0 != 0 }, as: UTF8.self) }
+            guard point.count >= best, point == "/" || path == point || path.hasPrefix(point + "/") else { continue }
+            best = point.count
+            network = mount.f_flags & UInt32(MNT_LOCAL) == 0
+        }
+        return network
+    }
+
+    /// 圖示和名稱：網路磁碟上的不去讀磁碟，用一般的資料夾圖示和路徑的最後一段
+    static func icon(for path: String) -> NSImage {
+        isOnNetworkVolume(path) ? NSWorkspace.shared.icon(for: .folder) : NSWorkspace.shared.icon(forFile: path)
+    }
+
+    nonisolated static func displayName(for path: String) -> String {
+        isOnNetworkVolume(path) ? (path as NSString).lastPathComponent : FileManager.default.displayName(atPath: path)
+    }
+
     /// Finder 每個視窗目前顯示的資料夾，由前到後。
     /// 先用輔助使用 API 讀視窗的「文件」屬性（快、不需要「自動化」權限）；
     /// 讀不到時才改用 AppleScript。做法參考 right-folder 的 FinderFolders.swift（MIT，見 THIRD_PARTY_NOTICES.md）。
-    static func finderWindows() -> ([String], String?) {
+    /// allowStale = false：會直接拿最前面的視窗來用時，不能用舊的結果，否則可能跳到或存到錯的資料夾
+    static func finderWindows(allowStale: Bool = true) -> ([String], String?) {
         let viaAX = finderWindowsViaAccessibility()
         if !viaAX.isEmpty { return (viaAX, nil) }
         // 剛讀過（例如側邊欄在背景讀完）就直接用，打開選單不必再等 Finder
-        if let cached = lastFinderResult, Date().timeIntervalSince(cached.time) < 1.5 {
+        if allowStale, let cached = lastFinderResult, Date().timeIntervalSince(cached.time) < 1.5 {
             return (cached.paths, cached.error)
         }
         // Finder 很忙時最多等 0.6 秒；等不到就先用上一次讀到的，晚到的結果存起來給下次用
-        guard let output = FinderScript.run(finderWindowsScript, waitAtMost: 0.6, late: { output in
+        guard let output = FinderScript.run(finderWindowsScript, waitAtMost: allowStale ? 0.6 : 1.0, late: { output in
             let result = parseFinderWindows(output)
             lastFinderResult = (result.0, result.1, Date())
         }) else {
+            guard allowStale else {
+                Log.app.notice("Finder is busy; its front window is unknown")
+                return ([], nil)
+            }
             Log.app.notice("Finder is busy; using the last known Finder windows")
             return (lastFinderResult?.paths ?? [], nil)
         }
@@ -284,6 +318,21 @@ enum PathCheck {
             }
         }
         return cache[path]?.exists ?? true
+    }
+
+    /// 確認過真的在才呼叫 then。外接硬碟和網路磁碟在背景檢查；超過 2 秒才有答案就算了
+    static func ifFolder(_ path: String, then: @escaping @MainActor () -> Void) {
+        guard isSlowPath(path) else {
+            if Folders.isFolder(path) { then() }
+            return
+        }
+        let start = Date()
+        DispatchQueue.global(qos: .userInitiated).async {
+            var isDir: ObjCBool = false
+            guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue,
+                  Date().timeIntervalSince(start) < 2 else { return }
+            DispatchQueue.main.async { MainActor.assumeIsolated { then() } }
+        }
     }
 
     static func exists(_ path: String) -> Bool {

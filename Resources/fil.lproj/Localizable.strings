@@ -215,7 +215,7 @@
 "Export All Settings…" = "I-export ang Lahat ng Setting…";
 "Import All Settings…" = "I-import ang Lahat ng Setting…";
 "Replace the settings on this Mac?" = "Palitan ang mga setting sa Mac na ito?";
-"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "Idaragdag ang mga paborito, alias at panimulang folder sa mga mayroon ka na. Papalitan ang ibang setting.";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced. For items in both, the name, order and start folder come from the file." = "Idaragdag ang mga paborito, alias at panimulang folder sa mga mayroon ka na. Papalitan ang ibang setting. Para sa mga item na nasa pareho, ang pangalan, ayos at panimulang folder ay kukunin sa file.";
 "Import" = "I-import";
 "Import finished" = "Tapos na ang pag-import";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Mga bagong paborito: %1$d. Mga folder na hindi nakita sa Mac na ito: %2$d.";

@@ -40,18 +40,23 @@ enum DocWindow {
         return lines[first...].joined(separator: "\n")
     }
 
+    private static let defaultSize = NSSize(width: 620, height: 640)
+
     private static func show(id: String, title: String, markdown: String) {
         if let window = windows[id] {
             window.title = title
             // 關著的時候可能匯入過設定：用存下來的大小（平常存的就是現在的大小，不會變）
-            if !window.isVisible, !window.isMiniaturized { window.setFrameUsingName(window.frameAutosaveName) }
+            if !window.isVisible, !window.isMiniaturized, !window.setFrameUsingName(window.frameAutosaveName) {
+                window.setContentSize(defaultSize)   // 重設過設定：回到預設大小
+                window.center()
+            }
             (window.contentView as? NSScrollView).flatMap { $0.documentView as? NSTextView }?
                 .textStorage?.setAttributedString(render(markdown))
             NSApp.activate(ignoringOtherApps: true)
             window.makeKeyAndOrderFront(nil)
             return
         }
-        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 620, height: 640),
+        let window = NSWindow(contentRect: NSRect(origin: .zero, size: defaultSize),
                               styleMask: [.titled, .closable, .resizable, .miniaturizable],
                               backing: .buffered, defer: false)
         window.title = title

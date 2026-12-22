@@ -71,7 +71,7 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
     }
 
     private static func icon(for path: String) -> NSImage {
-        let icon = NSWorkspace.shared.icon(forFile: path)
+        let icon = Folders.icon(for: path)
         icon.size = NSSize(width: 16, height: 16)
         return icon
     }

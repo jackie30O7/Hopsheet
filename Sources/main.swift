@@ -228,10 +228,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     private func register(_ shortcut: Shortcut?, id: UInt32) {
         guard let shortcut else { return }
+        guard let code = UInt32(exactly: shortcut.currentKeyCode), let modifiers = UInt32(exactly: shortcut.modifiers) else {
+            HotKeyStatus.failed.insert(id)   // 存下來的值壞了：不註冊，也不要當掉
+            return
+        }
         // 依目前的鍵盤配置找同一個字（Dvorak、AZERTY 等也按得到同一個字母）
         let hotKeyID = EventHotKeyID(signature: OSType(0x464A4D50), id: id) // "FJMP"
         var ref: EventHotKeyRef?
-        let status = RegisterEventHotKey(UInt32(shortcut.currentKeyCode), UInt32(shortcut.modifiers), hotKeyID,
+        let status = RegisterEventHotKey(code, modifiers, hotKeyID,
                                          GetApplicationEventTarget(), 0, &ref)
         if status == noErr, let ref {
             hotKeyRefs.append(ref)
@@ -248,7 +252,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             NSSound.beep()
             return
         }
-        guard let path = Folders.finderWindows().0.first else {
+        guard let path = Folders.finderWindows(allowStale: false).0.first else {
             Log.jump.notice("Finder shortcut: no Finder window")
             NSSound.beep()
             return
@@ -481,7 +485,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             item.target = self
             item.representedObject = path
             item.toolTip = path
-            let icon = NSWorkspace.shared.icon(forFile: path)
+            let icon = Folders.icon(for: path)
             icon.size = NSSize(width: 16, height: 16)
             item.image = icon
             menu.addItem(item)

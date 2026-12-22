@@ -215,7 +215,7 @@
 "Export All Settings…" = "ייצוא כל ההגדרות…";
 "Import All Settings…" = "ייבוא כל ההגדרות…";
 "Replace the settings on this Mac?" = "להחליף את ההגדרות ב‑Mac הזה?";
-"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "מועדפים, כינויים ותיקיות התחלה נוספים לקיימים. שאר ההגדרות מוחלפות.";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced. For items in both, the name, order and start folder come from the file." = "מועדפים, כינויים ותיקיות התחלה נוספים לקיימים. שאר ההגדרות מוחלפות. בפריטים שקיימים בשניהם, השם, הסדר ותיקיית ההתחלה נלקחים מהקובץ.";
 "Import" = "ייבוא";
 "Import finished" = "הייבוא הושלם";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "מועדפים חדשים: %1$d. תיקיות שלא נמצאו ב‑Mac הזה: %2$d.";

@@ -56,14 +56,14 @@ enum Store {
 
     /// 側邊欄、選單、設定裡顯示的名稱：有自訂名稱就用它，否則用資料夾名稱
     static func displayName(for path: String) -> String {
-        favoriteNames[path] ?? FileManager.default.displayName(atPath: path)
+        favoriteNames[path] ?? Folders.displayName(for: path)
     }
 
     /// 設定自訂名稱；空白就恢復成資料夾名稱
     static func setCustomName(_ name: String?, for path: String) {
         var names = favoriteNames
         let trimmed = name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        if trimmed.isEmpty || trimmed == FileManager.default.displayName(atPath: path) {
+        if trimmed.isEmpty || trimmed == Folders.displayName(for: path) {
             names[path] = nil
         } else {
             names[path] = trimmed
@@ -309,7 +309,12 @@ enum Store {
         }
         set {
             for name in windowFrameNames {
-                guard let frame = newValue[name], isValidWindowFrame(frame) else { continue }
+                guard let frame = newValue[name] else {
+                    // 匯出時還沒調整過大小：回到預設
+                    defaults.removeObject(forKey: "NSWindow Frame " + name)
+                    continue
+                }
+                guard isValidWindowFrame(frame) else { continue }
                 defaults.set(frame, forKey: "NSWindow Frame " + name)
             }
         }
@@ -502,6 +507,8 @@ enum FavoritesFile {
             guard path == payload.home || path.hasPrefix(payload.home + "/") else { return path }
             return NSHomeDirectory() + path.dropFirst(payload.home.count)
         }
+        // 檔案裡真的有全部設定，才照檔案改掉已經有的名稱和順序
+        let replace = includeSettings && payload.settings != nil
         var list = Store.favorites
         var names: [(String, String)] = []
         var fileOrder: [String] = []
@@ -511,9 +518,10 @@ enum FavoritesFile {
             let path = translate(entry.path)
             if list.contains(path) {
                 // 已經有了：匯入全部設定時，自訂名稱和順序照檔案的
-                if includeSettings {
+                // 檔案裡沒有自訂名稱的，也要清掉後來取的名稱。重複的只算第一個
+                if replace, !fileOrder.contains(path) {
                     fileOrder.append(path)
-                    if let name = entry.name { names.append((path, name)) }
+                    names.append((path, entry.name ?? ""))
                 }
                 continue
             }
@@ -527,7 +535,7 @@ enum FavoritesFile {
             if let name = entry.name { names.append((path, name)) }
             added += 1
         }
-        if includeSettings {
+        if replace {
             // 檔案裡的照檔案的順序排前面，這台 Mac 自己才有的接在後面
             list = fileOrder + list.filter { !fileOrder.contains($0) }
         }
@@ -573,9 +581,7 @@ enum FavoriteBookmarks {
     }
 
     private static func isLocal(_ path: String) -> Bool {
-        var info = statfs()
-        guard statfs(path, &info) == 0 else { return false }
-        return (info.f_flags & UInt32(MNT_LOCAL)) != 0
+        !Folders.isOnNetworkVolume(path)
     }
 }
 

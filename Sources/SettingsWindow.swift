@@ -29,7 +29,7 @@ enum FavoriteRenamer {
         alert.messageText = L("Rename Favorite")
         alert.informativeText = L("Leave empty to use the folder's name.")
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 280, height: 24))
-        field.placeholderString = FileManager.default.displayName(atPath: path)
+        field.placeholderString = Folders.displayName(for: path)
         field.stringValue = Store.customName(for: path) ?? ""
         alert.accessoryView = field
         alert.addButton(withTitle: L("Rename"))
@@ -112,7 +112,8 @@ final class SettingsWindowController: NSObject {
         window.title = L("Hopsheet Settings")
         window.isReleasedWhenClosed = false
 
-        let tabs = NSTabView()
+        // 先給大小：從 0 開始的話，扣掉分頁的邊框後寬度會變負的
+        let tabs = NSTabView(frame: NSRect(x: 0, y: 0, width: windowWidth, height: windowHeight))
         tabs.addTabViewItem(tab(L("General"), generalPane(), fill: false))
         tabs.addTabViewItem(tab(L("Sidebar"), sidebarPane(), fill: false))
         tabs.addTabViewItem(tab(L("Favorites"), favoritesPane(), fill: true))
@@ -574,7 +575,7 @@ final class SettingsWindowController: NSObject {
             return
         }
         for (path, aliases) in all {
-            let image = NSWorkspace.shared.icon(forFile: path)
+            let image = Folders.icon(for: path)
             image.size = NSSize(width: 18, height: 18)
             let icon = NSImageView(image: image)
             icon.widthAnchor.constraint(equalToConstant: 18).isActive = true
@@ -582,7 +583,7 @@ final class SettingsWindowController: NSObject {
             tags.font = .systemFont(ofSize: 13, weight: .semibold)
             tags.textColor = .controlAccentColor
             tags.lineBreakMode = .byTruncatingTail
-            let exists = FileManager.default.fileExists(atPath: path)
+            let exists = PathCheck.exists(path)
             let location = NSTextField(labelWithString: (path as NSString).abbreviatingWithTildeInPath + (exists ? "" : "  ⚠️ " + L("Folder not found")))
             location.font = .systemFont(ofSize: 11)
             location.textColor = .secondaryLabelColor
@@ -615,7 +616,7 @@ final class SettingsWindowController: NSObject {
             return
         }
         for (index, path) in favorites.enumerated() {
-            let image = NSWorkspace.shared.icon(forFile: path)
+            let image = Folders.icon(for: path)
             image.size = NSSize(width: 18, height: 18)
             let icon = NSImageView(image: image)
             icon.widthAnchor.constraint(equalToConstant: 18).isActive = true
@@ -672,7 +673,7 @@ final class SettingsWindowController: NSObject {
             if try FavoritesFile.hasSettings(at: url) {
                 let confirm = NSAlert()
                 confirm.messageText = L("Replace the settings on this Mac?")
-                confirm.informativeText = L("Favorites, aliases and start folders are added to the ones you have. Other settings are replaced.")
+                confirm.informativeText = L("Favorites, aliases and start folders are added to the ones you have. Other settings are replaced. For items in both, the name, order and start folder come from the file.")
                 confirm.addButton(withTitle: L("Import"))
                 confirm.addButton(withTitle: L("Cancel"))
                 guard confirm.runModal() == .alertFirstButtonReturn else { return }

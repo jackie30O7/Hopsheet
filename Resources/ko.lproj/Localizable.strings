@@ -215,7 +215,7 @@
 "Export All Settings…" = "모든 설정 내보내기…";
 "Import All Settings…" = "모든 설정 가져오기…";
 "Replace the settings on this Mac?" = "이 Mac의 설정을 대치하시겠습니까?";
-"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "즐겨찾기, 별칭, 시작 폴더는 기존 항목에 추가되고, 다른 설정은 대치됩니다.";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced. For items in both, the name, order and start folder come from the file." = "즐겨찾기, 별칭, 시작 폴더는 기존 항목에 추가되고, 다른 설정은 대치됩니다. 양쪽에 모두 있는 항목은 파일의 이름, 순서, 시작 폴더를 따릅니다.";
 "Import" = "가져오기";
 "Import finished" = "가져오기 완료";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "새 즐겨찾기: %1$d개. 이 Mac에서 찾을 수 없는 폴더: %2$d개.";

@@ -215,7 +215,7 @@
 "Export All Settings…" = "Alle Einstellungen exportieren …";
 "Import All Settings…" = "Alle Einstellungen importieren …";
 "Replace the settings on this Mac?" = "Einstellungen auf diesem Mac ersetzen?";
-"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "Favoriten, Aliasse und Startordner werden zu den vorhandenen hinzugefügt. Andere Einstellungen werden ersetzt.";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced. For items in both, the name, order and start folder come from the file." = "Favoriten, Aliasse und Startordner werden zu den vorhandenen hinzugefügt. Andere Einstellungen werden ersetzt. Bei Einträgen, die es in beiden gibt, gelten Name, Reihenfolge und Startordner aus der Datei.";
 "Import" = "Importieren";
 "Import finished" = "Import abgeschlossen";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Neue Favoriten: %1$d. Auf diesem Mac nicht gefundene Ordner: %2$d.";

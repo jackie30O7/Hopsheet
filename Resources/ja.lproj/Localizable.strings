@@ -215,7 +215,7 @@
 "Export All Settings…" = "すべての設定を書き出す…";
 "Import All Settings…" = "すべての設定を読み込む…";
 "Replace the settings on this Mac?" = "この Mac の設定を置き換えますか？";
-"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "よく使う項目、別名、開始フォルダは今あるものに追加されます。その他の設定は置き換えられます。";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced. For items in both, the name, order and start folder come from the file." = "よく使う項目、別名、開始フォルダは今あるものに追加されます。その他の設定は置き換えられます。両方にある項目は、名前、順番、開始フォルダがファイルの内容になります。";
 "Import" = "読み込む";
 "Import finished" = "読み込みが完了しました";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "追加したよく使う項目：%1$d。この Mac で見つからないフォルダ：%2$d。";

@@ -4,6 +4,13 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.13.4
+
+- Fixed: when Finder is busy, the "jump to Finder window" shortcut and the Finder toolbar menu could use an older Finder window. They no longer guess.
+- Fixed: importing all settings now also restores favorites that had no custom name and windows that were never resized, ignores duplicate favorites, and leaves names and order alone when the file only contains favorites.
+- Fixed: a damaged shortcut in a settings file could crash Hopsheet.
+- Fixed: more places that could freeze when a network drive is disconnected.
+
 ## 4.13.3
 
 - Changed: the automatic update check is now off by default. Turn it on in Settings → General if you want it; Check for Updates… in the menu always works.
@@ -149,6 +156,13 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.13.4
+
+- 修正：Finder 很忙時，「跳到 Finder 視窗」快捷鍵和 Finder 工具列選單可能用到之前的 Finder 視窗。現在不會再用猜的。
+- 修正：匯入全部設定時，原本沒有自訂名稱的我的最愛、沒調整過大小的視窗也會恢復；重複的我的最愛只留一個；檔案裡只有我的最愛時，不會改掉現有的名稱和順序。
+- 修正：設定檔裡的快捷鍵壞掉時，可能讓 Hopsheet 當掉。
+- 修正：網路磁碟斷線時，還有幾個地方可能卡住。
 
 ## 4.13.3
 

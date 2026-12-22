@@ -215,7 +215,7 @@
 "Export All Settings…" = "صدور همهٔ تنظیمات…";
 "Import All Settings…" = "ورود همهٔ تنظیمات…";
 "Replace the settings on this Mac?" = "تنظیمات این Mac جایگزین شود؟";
-"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "علاقه‌مندی‌ها، نام‌های مستعار و پوشه‌های شروع به موارد موجود افزوده می‌شوند. بقیهٔ تنظیمات جایگزین می‌شوند.";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced. For items in both, the name, order and start folder come from the file." = "علاقه‌مندی‌ها، نام‌های مستعار و پوشه‌های شروع به موارد موجود افزوده می‌شوند. بقیهٔ تنظیمات جایگزین می‌شوند. برای مواردی که در هر دو هستند، نام، ترتیب و پوشهٔ شروع از فایل گرفته می‌شود.";
 "Import" = "ورود";
 "Import finished" = "ورود کامل شد";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "علاقه‌مندی‌های جدید: %1$d. پوشه‌های پیدانشده در این Mac: %2$d.";

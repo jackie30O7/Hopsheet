@@ -69,10 +69,10 @@ enum FinderToolbar {
     /// Finder 工具列選單的內容
     static func menu(target: AnyObject) -> NSMenu {
         let menu = NSMenu()
-        let current = Folders.finderWindows().0.first
+        let current = Folders.finderWindows(allowStale: false).0.first
         if let current {
             let header = NSMenuItem(title: Store.displayName(for: current), action: nil, keyEquivalent: "")
-            let icon = NSWorkspace.shared.icon(forFile: current)
+            let icon = Folders.icon(for: current)
             icon.size = NSSize(width: 16, height: 16)
             header.image = icon
             header.isEnabled = false
@@ -114,7 +114,7 @@ enum FinderToolbar {
             let item = ClosureMenuItem(title: Store.displayName(for: path)) { showInFrontFinderWindow(path) }
             item.representedObject = path
             item.toolTip = path
-            let icon = NSWorkspace.shared.icon(forFile: path)
+            let icon = Folders.icon(for: path)
             icon.size = NSSize(width: 16, height: 16)
             item.image = icon
             menu.addItem(item)

@@ -215,7 +215,7 @@
 "Export All Settings…" = "匯出全部設定…";
 "Import All Settings…" = "匯入全部設定…";
 "Replace the settings on this Mac?" = "要取代這台 Mac 上的設定嗎？";
-"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "我的最愛、別名和起始資料夾會加到原有的裡面，其他設定會被取代。";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced. For items in both, the name, order and start folder come from the file." = "我的最愛、別名和起始資料夾會加到原有的裡面，其他設定會被取代。兩邊都有的項目，名稱、順序和起始資料夾以檔案為準。";
 "Import" = "匯入";
 "Import finished" = "匯入完成";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "新加入的我的最愛：%1$d 個。這台 Mac 上找不到的資料夾：%2$d 個。";

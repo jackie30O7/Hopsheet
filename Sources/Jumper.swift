@@ -64,6 +64,12 @@ enum AX {
         AXUIElementSetAttributeValue(element, kAXSelectedTextAttribute as CFString, text as CFString) == .success
     }
 
+    static func selectAll(in element: AXUIElement, atLeast length: Int) {
+        var range = CFRange(location: 0, length: string(element, kAXValueAttribute)?.utf16.count ?? length)
+        guard let value = AXValueCreate(.cfRange, &range) else { return }
+        AXUIElementSetAttributeValue(element, kAXSelectedTextRangeAttribute as CFString, value)
+    }
+
     /// 由下往上列出祖先元素（不含自己）
     static func ancestors(of element: AXUIElement, limit: Int = 24) -> [AXUIElement] {
         var out: [AXUIElement] = []
@@ -335,11 +341,18 @@ enum Jumper {
                 // 這樣不經過鍵盤，開著注音、日文等輸入法也不會被攔截
                 guard stillThere() else { return .failed }
                 _ = AX.setValue("", in: field)
-                if !(AX.insertText(text, in: field) && holds(AX.string(field, kAXValueAttribute), path)) {
+                var inserted = AX.insertText(text, in: field)
+                if inserted, !holds(AX.string(field, kAXValueAttribute), path) {
+                    // 有些欄位晚一點才更新內容
+                    try? await Task.sleep(for: .milliseconds(60))
+                    inserted = holds(AX.string(field, kAXValueAttribute), path)
+                }
+                if !inserted {
                     // 還是不行才模擬打字
                     Log.jump.notice("Field ignored direct entry; typing the path")
                     guard stillThere() else { return .failed }
                     _ = AX.setValue("", in: field)
+                    AX.selectAll(in: field, atLeast: text.utf16.count)   // 清不掉的話就選起來，打字時會取代，不會接在後面
                     Keys.type(text)
                 }
             }

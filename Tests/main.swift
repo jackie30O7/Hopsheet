@@ -473,6 +473,33 @@ MainActor.assumeIsolated {
     Store.favorites = [three, one, two]
     _ = try! FavoritesFile.importFavorites(from: file, includeSettings: true)
     check("這台自己加的我的最愛會留著，排在後面", Store.favorites == [two, one, three])
+    // 匯出時沒有自訂名稱的，之後取的名稱要清掉
+    Store.setCustomName("後來取的", for: one)
+    _ = try! FavoritesFile.importFavorites(from: file, includeSettings: true)
+    check("匯出時沒有自訂名稱的，匯入後也沒有", Store.customName(for: one) == nil && Store.customName(for: two) == "第二")
+    // 用「匯入全部設定」選到只有我的最愛的檔案：不改名稱和順序
+    let onlyFavorites = URL(fileURLWithPath: base + "/fav.json")
+    try! FavoritesFile.export(to: onlyFavorites)
+    Store.favorites = [three, one, two]
+    Store.setCustomName("新名字", for: two)
+    _ = try! FavoritesFile.importFavorites(from: onlyFavorites, includeSettings: true)
+    check("檔案裡只有我的最愛時，不改名稱和順序", Store.favorites == [three, one, two] && Store.customName(for: two) == "新名字")
+    // 同一個資料夾寫了兩次、快捷鍵的值壞掉、沒有視窗大小
+    var json = try! JSONSerialization.jsonObject(with: Data(contentsOf: file)) as! [String: Any]
+    json["favorites"] = [["path": one], ["path": two], ["path": one]]
+    var settings = json["settings"] as! [String: Any]
+    settings["shortcut"] = ["keyCode": 3, "modifiers": -1]
+    settings["finderShortcut"] = ["keyCode": 122, "modifiers": 4294971392]
+    settings["windowFrames"] = [String: String]()
+    json["settings"] = settings
+    let odd = URL(fileURLWithPath: base + "/odd.json")
+    try! JSONSerialization.data(withJSONObject: json).write(to: odd)
+    let goodShortcut = Store.shortcut, goodFinder = Store.finderShortcut
+    _ = try! FavoritesFile.importFavorites(from: odd, includeSettings: true)
+    check("重複的我的最愛只留一個", Store.favorites == [one, two, three])
+    check("壞掉的快捷鍵不採用", goodShortcut != nil && Store.shortcut == goodShortcut && Store.finderShortcut == goodFinder)
+    check("匯出時沒調整過的視窗，匯入後回到預設大小", Store.windowFrames.isEmpty)
+    check("本機資料夾不算網路磁碟", !Folders.isOnNetworkVolume(one) && !Folders.isOnNetworkVolume("/") && !Folders.isOnNetworkVolume("/Volumes/not-mounted/x"))
     Store.setCustomName("本機的名字", for: two)
     _ = try! FavoritesFile.importFavorites(from: file)
     check("只匯入我的最愛時，不改已經有的名稱", Store.displayName(for: two) == "本機的名字")

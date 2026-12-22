@@ -618,7 +618,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
         let r = results[row]
         let cell = NSTableCellView()
-        let icon = NSImageView(image: NSWorkspace.shared.icon(forFile: r.path))
+        let icon = NSImageView(image: Folders.icon(for: r.path))
         icon.imageScaling = .scaleProportionallyUpOrDown
         let name = NSTextField(labelWithString: "")
         name.font = .systemFont(ofSize: 13, weight: .medium)

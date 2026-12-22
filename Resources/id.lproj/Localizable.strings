@@ -215,7 +215,7 @@
 "Export All Settings…" = "Ekspor Semua Pengaturan…";
 "Import All Settings…" = "Impor Semua Pengaturan…";
 "Replace the settings on this Mac?" = "Ganti pengaturan di Mac ini?";
-"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "Favorit, alias, dan folder awal ditambahkan ke yang sudah ada. Pengaturan lain akan diganti.";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced. For items in both, the name, order and start folder come from the file." = "Favorit, alias, dan folder awal ditambahkan ke yang sudah ada. Pengaturan lain akan diganti. Untuk item yang ada di keduanya, nama, urutan, dan folder awal diambil dari file.";
 "Import" = "Impor";
 "Import finished" = "Impor selesai";
 "New favorites: %1$d. Folders not found on this Mac: %2$d." = "Favorit baru: %1$d. Folder yang tidak ditemukan di Mac ini: %2$d.";
