@@ -315,9 +315,11 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         let favorites = Store.favorites
         let counts = Store.useCounts
         let recentSource = L("Recent")
+        // 每打一個字都會跑到這裡，所以名稱和別名整份只讀一次，不要每一筆都重讀
+        let customNames = Store.favoriteNames, allAliases = Store.folderAliases
         let scored = local.enumerated().compactMap { index, r -> (Int, Int, Int, Int, Result)? in
-            let aliases = Store.aliases(for: r.path)
-            guard let s = Self.score(r.path, name: Store.displayName(for: r.path), aliases: aliases, query: q) else { return nil }
+            let aliases = allAliases[r.path] ?? []
+            guard let s = Self.score(r.path, name: customNames[r.path] ?? Folders.displayName(for: r.path), aliases: aliases, query: q) else { return nil }
             let uses = counts[r.path] ?? 0
             let favoriteIndex = favorites.firstIndex(of: r.path)
             let g = Self.group(isFavorite: favoriteIndex != nil, hasAlias: !aliases.isEmpty, used: uses > 0 || r.source == recentSource)

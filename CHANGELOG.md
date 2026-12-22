@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.9
+
+- Faster: Search Folders responds sooner while typing when there are many favorites and aliases.
+
 ## 4.19.8
 
 - Fixed: after a jump to a folder name macOS doesn't accept, every later jump in that dialog failed too.
@@ -257,6 +261,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.9
+
+- 加快：我的最愛和別名很多時，搜尋資料夾打字的反應更快。
 
 ## 4.19.8
 

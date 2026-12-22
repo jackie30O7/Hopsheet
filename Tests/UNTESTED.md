@@ -1,8 +1,10 @@
 # Untested features
 
-Features that have not been tried under real conditions yet. The code has been reviewed, and parts are covered by automated or simulated tests, as noted. When an item has been tested, delete it from both lists, or open an issue if it fails.
+Features that have not been tried under real conditions yet. The code has been reviewed, and parts are covered by automated or simulated tests, as noted. Results are updated here as they come in.
 
-Last updated for version 4.19.8. *[繁體中文版在下方](#還沒測試的功能)*
+**Help wanted:** these items need hardware, apps or setups the maintainer does not have. If you can try one, please submit a [test report](https://github.com/jackie30O7/Hopsheet/issues/new?template=test_report.yml), whether it worked or not. One item is enough, and no programming is needed.
+
+Last updated for version 4.19.9. *[繁體中文版在下方](#還沒測試的功能)*
 
 ## Needs another Mac or other hardware
 
@@ -29,7 +31,6 @@ Last updated for version 4.19.8. *[繁體中文版在下方](#還沒測試的功
 | Feature | How to test | Expected result | Covered so far |
 |---|---|---|---|
 | Clicking two folders quickly in Firefox | Open a Save dialog in Firefox and click two folders in a row | It goes to the first one; the clipboard is unchanged | Simulated key presses |
-| Floating windows over a sandboxed app's dialog | Open a Save dialog in a sandboxed app, click a floating note, press ⌘1 | Nothing is typed into the note | Tested with an ordinary app |
 | French, Belgian and Czech keyboards | Switch the keyboard layout and use ⌘1 to ⌘0 | The hints show digits and the keys work | Key lookup only |
 | Right-to-left languages | Switch to Arabic, Hebrew or Persian and relaunch | Windows and the sidebar are mirrored correctly | Layout checks only |
 
@@ -41,9 +42,11 @@ macOS's own Go to Folder field does not accept folder names that begin with `~` 
 
 # 還沒測試的功能
 
-這裡列出還沒有在真實情況下試過的功能。程式都檢查過，部分也有自動測試或模擬測試，寫在「目前測到哪裡」。測過的項目請從中英文兩份清單刪掉；如果有問題，請回報 issue。
+這裡列出還沒有在真實情況下試過的功能。程式都檢查過，部分也有自動測試或模擬測試，寫在「目前測到哪裡」。收到結果後會更新這份清單。
 
-對應版本：4.19.8
+**徵求協助測試：** 這些項目需要維護者沒有的設備、App 或環境。如果你能測其中一項，不論成功或失敗，都歡迎填寫[測試回報](https://github.com/jackie30O7/Hopsheet/issues/new?template=test_report.yml)。只測一項也可以，不需要會寫程式。
+
+對應版本：4.19.9
 
 ## 需要另一台 Mac 或其他設備
 
@@ -70,7 +73,6 @@ macOS's own Go to Folder field does not accept folder names that begin with `~` 
 | 功能 | 怎麼測 | 應該的結果 | 目前測到哪裡 |
 |---|---|---|---|
 | 在 Firefox 快速連點兩個資料夾 | 在 Firefox 打開存檔視窗，連續點兩個資料夾 | 跳到第一個，剪貼簿內容不變 | 模擬按鍵 |
-| 沙盒 App 的存檔視窗加上浮動視窗 | 在沙盒 App 打開存檔視窗，點一下浮動的便條紙，再按 ⌘1 | 便條紙不會被打進任何文字 | 用一般 App 測過 |
 | 法文、比利時文、捷克文鍵盤 | 切換鍵盤配置，使用 ⌘1 到 ⌘0 | 提示顯示數字，按鍵有效 | 只測過按鍵對應 |
 | 由右到左的語言 | 切換成阿拉伯文、希伯來文或波斯文並重新啟動 | 視窗和側邊欄左右相反，排版正確 | 只檢查過排版 |
 

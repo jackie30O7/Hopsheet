@@ -1,0 +1,33 @@
+name: Test report / 測試回報
+description: Report the result of an item in Tests/UNTESTED.md / 回報 Tests/UNTESTED.md 裡某一項的測試結果
+title: "Test report: "
+body:
+  - type: input
+    id: item
+    attributes:
+      label: Item tested / 測試項目
+      placeholder: Multiple displays / 多螢幕
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Result / 結果
+      options:
+        - Works as expected / 符合預期
+        - Partly works / 部分正常
+        - Does not work / 不正常
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Mac, macOS and Hopsheet version / Mac 機型、macOS 與 Hopsheet 版本
+      placeholder: MacBook Air M2, macOS 15.6, Hopsheet 4.19.4
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened / 實際情況
+      description: Required if it did not work. Remove personal information first. / 不正常時請說明，並先移除個人資料。

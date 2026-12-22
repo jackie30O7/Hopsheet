@@ -80,7 +80,7 @@ bash Tests/run.sh    # 執行測試
 
 ## 參與貢獻
 
-請見 [CONTRIBUTING.md](CONTRIBUTING.md#參與貢獻)，歡迎協助修正翻譯。
+請見 [CONTRIBUTING.md](CONTRIBUTING.md#參與貢獻)，歡迎協助修正翻譯，也徵求[在其他設備和 App 上協助測試](Tests/UNTESTED.md#還沒測試的功能)。
 
 ## 授權
 

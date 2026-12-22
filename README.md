@@ -80,7 +80,7 @@ Use **Settings → Advanced → Uninstall Hopsheet…**. This removes the app, t
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections to translations are welcome.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections to translations are welcome, and help is wanted with [testing on other hardware and apps](Tests/UNTESTED.md).
 
 ## License
 

@@ -47,7 +47,7 @@ enum Store {
 
     // MARK: 我的最愛的自訂名稱（只改 Hopsheet 裡顯示的名稱，不改真正的資料夾）
 
-    private static var favoriteNames: [String: String] {
+    private(set) static var favoriteNames: [String: String] {
         get { defaults.dictionary(forKey: "favoriteNames") as? [String: String] ?? [:] }
         set { defaults.set(newValue, forKey: "favoriteNames") }
     }
