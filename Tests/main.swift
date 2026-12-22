@@ -420,6 +420,10 @@ MainActor.assumeIsolated {
     check("沒有我的最愛時，最近使用從 1 開始", FolderShortcuts.folder(slot: 1, shown: nil) == "/bin")
     check("側邊欄開著時照畫面上的順序", FolderShortcuts.folder(slot: 2, shown: ["/a", "/b"]) == "/b"
           && FolderShortcuts.folder(slot: 3, shown: ["/a", "/b"]) == nil)
+    check("選單編號：側邊欄沒開時連續編號，第十一個沒有",
+          FolderShortcuts.numbers(for: (1...11).map(String.init), shown: nil) == (1...10).map { $0 } + [nil])
+    check("選單編號：側邊欄開著時和它一樣，隱藏的區域不編",
+          FolderShortcuts.numbers(for: ["/fav", "/a", "/b", "/a"], shown: ["/a", "/b", "/a"]) == [nil, 1, 2, 3])
     Store.favorites = savedFavorites; Store.history = savedHistory; Store.includeFinderRecent = savedFinder
     check("快捷鍵的樣子是 ⌘1–⌘9、⌘0 和 ⌃⌥1–⌃⌥0", FolderShortcuts.slots.allSatisfy {
         text(FolderShortcuts.shortcut(slot: $0, inDialog: true)) == "⌘\($0 % 10)"

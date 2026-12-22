@@ -539,12 +539,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // 快捷鍵由上到下連續編號，見 FolderShortcuts
         Store.repairFavorites()
         let favorites = Store.favorites, recent = Folders.recent()
-        let slot: (Int) -> (Int) -> Int? = { before in
-            { showShortcuts && FolderShortcuts.slots.contains(before + $0 + 1) ? before + $0 + 1 : nil }
-        }
+        let (finder, errorText) = Folders.finderWindows()
+        let all = favorites + recent + finder
+        let numbers = showShortcuts ? FolderShortcuts.numbers(for: all, shown: sidebar.visibleFolders)
+                                    : all.map { _ in nil }
+        let slot: (Int) -> (Int) -> Int? = { before in { numbers[before + $0] } }
         addSection(L("Favorites"), favorites, to: menu, keepEmpty: true, slot: slot(0))
         addSection(L("Recent"), recent, to: menu, slot: slot(favorites.count))
-        let (finder, errorText) = Folders.finderWindows()
         if let errorText = errorText {
             menu.addItem(.separator())
             let err = NSMenuItem(title: "⚠️ " + String(format: L("Can't read Finder: %@"), errorText), action: nil, keyEquivalent: "")
@@ -616,7 +617,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func pick(_ sender: NSMenuItem) {
         guard let path = sender.representedObject as? String else { return }
-        targetApp?.activate(options: [])
+        // Hopsheet 自己的視窗在前面（例如設定）：沒有對話框可以跳，在 Finder 打開
+        guard let targetApp else { FinderTabs.open(path); return }
+        targetApp.activate(options: [])
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { Jumper.go(to: path) }
     }
 

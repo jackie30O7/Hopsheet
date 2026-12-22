@@ -278,7 +278,7 @@ enum Jumper {
                 // 備用做法會按 ⇧⌘G、⌘A、⌘V、Enter：如果前面其實沒有存檔視窗（例如從選單列直接選資料夾），
                 // 這幾個鍵在文書 App 裡會全選並蓋掉文件內容。所以只在確定有對話框時才用；
                 // 其他情況（包括前面是 Finder）改成在 Finder 打開那個資料夾，不會動到目前的標籤頁。
-                if DialogFinder.hasDialog(app) {
+                if DialogFinder.canType(into: app) {
                     legacyGo(to: path)
                 } else {
                     FinderTabs.open(path)
@@ -415,7 +415,7 @@ enum Jumper {
     /// 同一個 App 還在最前面，而且有存檔／開啟視窗
     private static func dialogStillFront(_ pid: pid_t?) -> Bool {
         guard let front = NSWorkspace.shared.frontmostApplication, front.processIdentifier == pid else { return false }
-        return DialogFinder.hasDialog(front)
+        return DialogFinder.canType(into: front)
     }
 
     static func legacyGo(to path: String) {

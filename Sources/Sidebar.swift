@@ -384,12 +384,9 @@ final class SidebarController: NSObject {
         let wantSidebar = Store.showSidebar && anySection && !hiddenHere
         let found = (wantSidebar || Store.clickFinderToJump || Store.learnSavedFolders
                      || Store.folderShortcuts || !Store.appStartFolders.isEmpty)
-            ? DialogFinder.currentDialogFrame() : nil
-        // 和 DialogFinder.hasDialog 同樣的條件，不用再偵測一次
-        dialogOpen = found != nil && front?.bundleIdentifier != "com.apple.finder"
-            && front?.processIdentifier != ProcessInfo.processInfo.processIdentifier
-        if found != nil, let front, front.bundleIdentifier != "com.apple.finder",
-           front.processIdentifier != ProcessInfo.processInfo.processIdentifier {
+            ? DialogFinder.currentDialog() : nil
+        dialogOpen = found.map { DialogFinder.owns(front, $0) } ?? false
+        if dialogOpen, let front {
             lastDialog = (front.processIdentifier, Date())
         } else if found == nil, let last = lastDialog, front?.processIdentifier == last.pid {
             // 對話框已經關了（同一個 App 還在前面）：之後點 Finder 視窗不該再把它叫回來
@@ -397,7 +394,8 @@ final class SidebarController: NSObject {
         }
         trackSaves(dialogOpen: found != nil, front: front)
         applyStartFolder(dialogOpen: found != nil, front: front)
-        guard wantSidebar, let dialog = found else {
+        // 點了桌面或 Hopsheet 的視窗時，跳轉送不到對話框，所以先收起來；點回對話框就會再出現
+        guard wantSidebar, dialogOpen, let dialog = found?.frame else {
             if panel.isVisible {
                 panel.orderOut(nil)
                 resetRowHover()
@@ -601,8 +599,8 @@ final class SidebarController: NSObject {
         PathCheck.ifFolder(folder) {
             // 等對話框準備好再跳；這段時間如果換了 App 或對話框關了就不跳
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
-                guard NSWorkspace.shared.frontmostApplication?.processIdentifier == pid,
-                      DialogFinder.currentDialogFrame() != nil else { return }
+                let front = NSWorkspace.shared.frontmostApplication
+                guard front?.processIdentifier == pid, DialogFinder.hasDialog(front) else { return }
                 Log.jump.notice("Jumping to the app's start folder")
                 Jumper.go(to: folder)
             }

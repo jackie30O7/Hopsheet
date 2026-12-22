@@ -12,8 +12,8 @@ enum FinderTabs {
 
     static func open(_ path: String) {
         guard Store.openInTabs, AXIsProcessTrusted() else { openNormally(path); return }
-        // 先確認資料夾還在，不然會留下一個空的標籤頁
-        PathCheck.ifFolder(path) {
+        // 先確認資料夾還在，不然會留下一個空的標籤頁。睡著的外接硬碟可能要好幾秒才醒，等到有答案為止
+        PathCheck.ifFolder(path, limit: .infinity) {
             // 連續打開好幾個時一個一個來，不然分不出哪個標籤頁是誰的
             let previous = last
             last = Task { @MainActor in
@@ -21,7 +21,7 @@ enum FinderTabs {
                 if await !openInNewTab(path) { openNormally(path) }
             }
         } otherwise: {
-            Log.app.notice("Folder to open in Finder is missing or not responding")
+            Log.app.notice("Folder to open in Finder is missing")
             NSSound.beep()
         }
     }

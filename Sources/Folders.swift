@@ -320,8 +320,8 @@ enum PathCheck {
         return cache[path]?.exists ?? true
     }
 
-    /// 確認過真的在才呼叫 then，不在就呼叫 otherwise。外接硬碟和網路磁碟在背景檢查；超過 2 秒才有答案就算不在
-    static func ifFolder(_ path: String, then: @escaping @MainActor () -> Void,
+    /// 確認過真的在才呼叫 then，不在就呼叫 otherwise。外接硬碟和網路磁碟在背景檢查；超過 limit 秒才有答案就算不在
+    static func ifFolder(_ path: String, limit: TimeInterval = 2, then: @escaping @MainActor () -> Void,
                          otherwise: @escaping @MainActor () -> Void = {}) {
         guard isSlowPath(path) else {
             if Folders.isFolder(path) { then() } else { otherwise() }
@@ -331,7 +331,7 @@ enum PathCheck {
         DispatchQueue.global(qos: .userInitiated).async {
             var isDir: ObjCBool = false
             let found = FileManager.default.fileExists(atPath: path, isDirectory: &isDir) && isDir.boolValue
-                && Date().timeIntervalSince(start) < 2
+                && Date().timeIntervalSince(start) < limit
             DispatchQueue.main.async { MainActor.assumeIsolated { found ? then() : otherwise() } }
         }
     }

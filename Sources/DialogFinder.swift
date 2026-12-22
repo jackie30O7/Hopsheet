@@ -56,21 +56,50 @@ enum DialogFinder {
     /// 點桌面讓 Finder 變成最前面、或 Hopsheet 自己的視窗在前面時，別的 App 的對話框仍可能是最上層的視窗，
     /// 但按鍵送不到它那裡，所以不算
     static func hasDialog(_ app: NSRunningApplication?) -> Bool {
+        guard let dialog = currentDialog() else { return false }
+        return owns(app, dialog)
+    }
+
+    static func owns(_ app: NSRunningApplication?, _ dialog: Dialog) -> Bool {
         guard let app, app.bundleIdentifier != "com.apple.finder",
               app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return false }
-        return currentDialogFrame() != nil
+        return dialog.pid == nil || dialog.pid == app.processIdentifier
+    }
+
+    /// 可不可以對 app 送出模擬按鍵（全選、貼上、Enter）。比 hasDialog 嚴格：
+    /// 系統程序裡的對話框看不出是誰的，所以 app 一定要有視窗，而且沒有任何視窗浮在對話框上面
+    /// （例如置頂的便條紙），不然按鍵會蓋掉使用者在那個視窗裡打的字
+    static func canType(into app: NSRunningApplication?) -> Bool {
+        guard let app, let dialog = currentDialog(), owns(app, dialog) else { return false }
+        if dialog.pid != nil { return true }
+        guard let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements],
+                                                    kCGNullWindowID) as? [[String: Any]] else { return false }
+        for info in list {
+            // Dock 層級以上是選單列圖示、選單這類，不是打字的地方
+            guard let layer = info[kCGWindowLayer as String] as? Int, layer < Int(CGWindowLevelForKey(.dockWindow)),
+                  let pid = info[kCGWindowOwnerPID as String] as? pid_t else { continue }
+            if pid == app.processIdentifier { return layer == 0 }   // 由前到後，第一個就是它最上面的視窗
+        }
+        return false
+    }
+
+    struct Dialog {
+        let frame: NSRect   // Cocoa 座標
+        let pid: pid_t?     // 對話框在哪個 App 的程序裡；在系統的程序裡時是 nil
     }
 
     /// 最前面的視窗是存檔／開啟視窗時，回傳它的位置（Cocoa 座標）
-    static func currentDialogFrame() -> NSRect? {
+    static func currentDialogFrame() -> NSRect? { currentDialog()?.frame }
+
+    static func currentDialog() -> Dialog? {
         guard let front = frontWindows(max: 1).first else { return nil }
         if isPanelService(pid: front.pid, owner: front.owner) {
-            return toCocoa(front.rect)
+            return Dialog(frame: toCocoa(front.rect), pid: nil)
         }
         // 舊版 macOS：對話框在 App 自己的程序裡，用輔助使用 API 檢查
-        if let frame = accessibilityDialogFrame(pid: front.pid) { return frame }
+        if let frame = accessibilityDialogFrame(pid: front.pid) { return Dialog(frame: frame, pid: front.pid) }
         // Firefox、Thunderbird 等 Gecko 程式：對話框輔助使用 API 看不到
-        return geckoDialogFrame(front)
+        return geckoDialogFrame(front).map { Dialog(frame: $0, pid: front.pid) }
     }
 
     // MARK: Gecko（Firefox 系列）的對話框

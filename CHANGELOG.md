@@ -4,6 +4,15 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.1
+
+- Fixed: while another app had a Save dialog open, a folder shortcut pressed in a floating window (such as a note kept on top) could replace the text there.
+- Fixed: the menu's ⌘ numbers could differ from the sidebar's when a sidebar section was hidden.
+- Fixed: folders on a sleeping external drive did not open in Finder.
+- Fixed: the sidebar showed symbols instead of digits on French, Belgian and Czech keyboards.
+- Fixed: choosing a folder from the menu did nothing while a Hopsheet window was in front.
+- Fixed: after clicking the desktop, the sidebar stayed next to the dialog although it could not be used.
+
 ## 4.19.0
 
 - Changed: folder shortcuts are numbered continuously from the top: favorites, then recent folders, then Finder windows, from ⌘1 to ⌘9 and ⌘0. With two favorites, recent folders start at ⌘3. The menu, the sidebar and the keys always show the same numbers.
@@ -207,6 +216,15 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.1
+
+- 修正：別的 App 開著存檔視窗時，在浮動視窗（例如置頂的便條紙）裡按資料夾快捷鍵，可能蓋掉那裡的文字。
+- 修正：隱藏側邊欄的某一區時，選單的 ⌘ 數字可能和側邊欄不一樣。
+- 修正：外接硬碟睡著時，上面的資料夾無法在 Finder 打開。
+- 修正：使用法文、比利時文、捷克文鍵盤時，側邊欄的快捷鍵顯示成符號而不是數字。
+- 修正：Hopsheet 的視窗在前面時，從選單選資料夾沒有反應。
+- 修正：點了桌面之後，側邊欄還留在對話框旁邊，但點了沒有用。
 
 ## 4.19.0
 

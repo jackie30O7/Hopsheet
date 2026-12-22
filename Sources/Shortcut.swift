@@ -166,7 +166,19 @@ enum FolderShortcuts {
     /// 顯示在側邊欄的提示，例如「⌘1」；關閉、或和自己設定的快捷鍵相同時沒有
     static func dialogLabel(slot: Int) -> String? {
         guard slots.contains(slot), Store.folderShortcuts, isFree(slot: slot, inDialog: true) else { return nil }
-        return shortcut(slot: slot, inDialog: true).label
+        return "⌘" + key(slot)   // 法文等鍵盤的上排不按 Shift 是符號，這裡一律顯示數字，和選單一樣
+    }
+
+    /// 選單裡每個資料夾的編號。側邊欄開著時照它顯示的編號（可能隱藏了某一區），它沒有的就不編
+    static func numbers(for paths: [String], shown: [String]?) -> [Int?] {
+        guard let shown else { return paths.indices.map { slots.contains($0 + 1) ? $0 + 1 : nil } }
+        var left: [String: [Int]] = [:]
+        for (index, path) in shown.enumerated() where slots.contains(index + 1) { left[path, default: []].append(index + 1) }
+        return paths.map { path in
+            guard let first = left[path]?.first else { return nil }
+            left[path]?.removeFirst()
+            return first
+        }
     }
 
     /// 按下某個按鍵時要去的資料夾。
