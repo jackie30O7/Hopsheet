@@ -55,6 +55,16 @@ MainActor.assumeIsolated {
     check("自訂名稱還在", Store.displayName(for: renamed) == "短名稱")
     let again = try! FavoritesFile.importFavorites(from: file)
     check("再匯入一次不會重複", again.added == 0 && Store.favorites.count == 2)
+    let kept = (Store.favorites, Store.folderAliases, Store.appStartFolders)
+    try! #"{"app":"Hopsheet","version":1,"home":"/x","favorites":[{"path":"../.."},{"path":"."}],"aliases":{"..":["up"]},"settings":{"appStartFolders":{"a.b":"../.."}}}"#
+        .write(to: file, atomically: true, encoding: .utf8)
+    let relative = try! FavoritesFile.importFavorites(from: file, includeSettings: true)
+    check("不是完整路徑的資料夾不會匯入", relative.added == 0 && Store.favorites == kept.0
+          && Store.folderAliases == kept.1 && Store.appStartFolders == kept.2)
+    // 檔案裡沒寫快捷鍵就是停用，測完恢復成預設
+    for key in UserDefaults.standard.dictionaryRepresentation().keys where key.lowercased().hasSuffix("shortcut") {
+        UserDefaults.standard.removeObject(forKey: key)
+    }
     try? "not json".write(to: file, atomically: true, encoding: .utf8)
     check("壞掉的檔案會丟出錯誤", (try? FavoritesFile.importFavorites(from: file)) == nil)
 

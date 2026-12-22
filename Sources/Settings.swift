@@ -493,8 +493,7 @@ enum FavoritesFile {
             var folders = Store.appStartFolders
             for (app, oldPath) in appStartFolders ?? [:] {
                 let path = translate(oldPath)
-                var isDir: ObjCBool = false
-                guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else {
+                guard isFolder(path) else {
                     missing.insert(path)
                     continue
                 }
@@ -503,6 +502,12 @@ enum FavoritesFile {
             Store.appStartFolders = folders
             return missing
         }
+    }
+
+    /// 只收完整路徑：像 ../.. 這種相對路徑會隨著 Hopsheet 從哪裡啟動而指到不同的地方
+    private static func isFolder(_ path: String) -> Bool {
+        var isDir: ObjCBool = false
+        return path.hasPrefix("/") && FileManager.default.fileExists(atPath: path, isDirectory: &isDir) && isDir.boolValue
     }
 
     static func hasSettings(at url: URL) throws -> Bool {
@@ -546,8 +551,7 @@ enum FavoritesFile {
                 }
                 continue
             }
-            var isDir: ObjCBool = false
-            guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else {
+            guard isFolder(path) else {
                 missingPaths.insert(path)
                 continue
             }
@@ -566,7 +570,7 @@ enum FavoritesFile {
         var aliases = Store.folderAliases
         for (oldPath, list) in payload.aliases ?? [:] {
             let path = translate(oldPath)
-            guard FileManager.default.fileExists(atPath: path) else { missingPaths.insert(path); continue }
+            guard isFolder(path) else { missingPaths.insert(path); continue }
             aliases[path] = Store.parseAliases(((aliases[path] ?? []) + list).joined(separator: ","))
         }
         Store.folderAliases = aliases

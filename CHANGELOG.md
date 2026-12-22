@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.5
+
+- Fixed: importing a file that had been edited by hand could add folders without a full path (such as `../..`). They are now skipped.
+
 ## 4.19.4
 
 - Fixed: pointing at a folder on a network drive that had disconnected could freeze Hopsheet. Subfolders on network drives are now read in the background.
@@ -239,6 +243,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.5
+
+- 修正：匯入手動改過的檔案時，可能加入不是完整路徑的資料夾（例如 `../..`）。現在會略過。
 
 ## 4.19.4
 
