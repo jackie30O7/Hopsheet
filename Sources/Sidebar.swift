@@ -238,6 +238,9 @@ final class SidebarController: NSObject {
     private let stack = NSStackView()
     private var timer: Timer?
     private var pollInterval: TimeInterval = 0
+    private var shownFolders: [String] = []
+    /// 側邊欄開著時，畫面上由上到下的資料夾；沒開著是 nil
+    var visibleFolders: [String]? { panel.isVisible ? shownFolders : nil }
     /// 前面有沒有存檔／開啟視窗；改變時通知（⌘1–⌘9 只在有的時候註冊）
     private(set) var dialogOpen = false {
         didSet { if dialogOpen != oldValue { onDialogChange?() } }
@@ -281,7 +284,7 @@ final class SidebarController: NSObject {
                                                name: .hopsheetRecentChanged, object: nil)
     }
 
-    // 順序變了就馬上更新，畫面上的順序才會和 ⌘4–⌘6 一致
+    // 順序變了就馬上更新，⌘ 數字也跟著重排
     @objc private func recentChanged() {
         DispatchQueue.main.async { [weak self] in
             guard let self, self.panel.isVisible else { return }
@@ -531,16 +534,17 @@ final class SidebarController: NSObject {
         let titles = [L("Favorites"), L("Recent"), L("Finder Windows")]
         let emptyTexts = [L("(Right-click a folder to add)"), L("(No history yet)"), L("(No open folders)")]
         let visible = [Store.showFavoritesSection, Store.showRecentSection, Store.showFinderSection]
+        shownFolders = zip(data, visible).flatMap { $1 ? $0 : [] }
+        var slot = 0   // 快捷鍵照畫面由上到下連續編號
         for (index, paths) in data.enumerated() where visible[index] {
             if let last = stack.arrangedSubviews.last { stack.setCustomSpacing(10, after: last) }
             stack.addArrangedSubview(header(titles[index]))
             if paths.isEmpty {
                 stack.addArrangedSubview(note(emptyTexts[index]))
             }
-            for (position, path) in paths.enumerated() {
-                // 區域的順序和 FolderShortcuts.Section 一樣
-                let digit = FolderShortcuts.Section(rawValue: index).flatMap { FolderShortcuts.digit($0, position) }
-                let row = RowView(path: path, shortcut: digit.flatMap(FolderShortcuts.dialogLabel))
+            for path in paths {
+                slot += 1
+                let row = RowView(path: path, shortcut: FolderShortcuts.dialogLabel(slot: slot))
                 row.onClick = { [weak self] path in
                     Jumper.go(to: path)
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }

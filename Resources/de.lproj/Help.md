@@ -14,7 +14,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - **VoiceOver**: Jeder Ordner in der Seitenleiste ist eine Taste, die VoiceOver vorliest und drücken kann; Menü und Unterordner stehen als Aktionen bereit. In der Ordnersuche wird das ausgewählte Ergebnis vorgelesen.
 
 ## Das Kurzbefehl-Menü
-- Drücke den Kurzbefehl (standardmäßig ⌃⌥F), um dieselbe Ordnerliste am Zeiger anzuzeigen – in jeder App. Auch ohne Menü: ⌘1–⌘3 springen zu den ersten drei Favoriten, ⌘4–⌘6 zu den drei zuletzt benutzten Ordnern, ⌘7–⌘9 zu den vordersten drei Finder-Fenstern. In den Einstellungen abschaltbar. ⌘ mit einer Ziffer funktioniert, solange ein Öffnen- oder Sichern-Dialog vorne ist. Überall sonst ⌃⌥ mit derselben Ziffer verwenden. Die Seitenleiste zeigt diese Tasten neben den Ordnern an.
+- Drücke den Kurzbefehl (standardmäßig ⌃⌥F), um dieselbe Ordnerliste am Zeiger anzuzeigen – in jeder App. Auch ohne Menü: ⌘1–⌘9 und ⌘0 springen zu den ersten zehn Ordnern: zuerst Favoriten, dann zuletzt benutzte Ordner, dann Finder-Fenster. Bei zwei Favoriten beginnen die zuletzt benutzten Ordner also bei ⌘3. In den Einstellungen abschaltbar. ⌘ mit einer Ziffer funktioniert, solange ein Öffnen- oder Sichern-Dialog vorne ist. Überall sonst ⌃⌥ mit derselben Ziffer verwenden. Die Seitenleiste zeigt diese Tasten neben den Ordnern an.
 - Drücke 1–9, um einen der ersten neun Ordner zu wählen. Halte ⌥ gedrückt (⌥1–⌥9), um ihn stattdessen im Finder zu öffnen.
 - Drücke F, um „Ordner suchen“ zu öffnen.
 - Ist kein Dialog offen, wird der Ordner im Finder geöffnet. Ist bereits ein Finder-Fenster offen, erscheint er dort als neuer Tab; das lässt sich in den Einstellungen ändern.

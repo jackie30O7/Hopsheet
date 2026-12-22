@@ -410,17 +410,20 @@ MainActor.assumeIsolated {
     let parsed = FinderTabs.parse("12 file:///tmp/a%20b/\n13 \n14 file:///\n")
     check("Finder 標籤頁清單", parsed.map(\.id) == [12, 13, 14] && parsed.map(\.path) == ["/tmp/a b", nil, "/"])
     check("路徑裡的引號", FinderTabs.escaped("/a\"b\\c") == "/a\\\"b\\\\c")
-    check("固定快捷鍵：我的最愛 1–3，最近使用 4–6，Finder 7–9",
-          (0..<4).map { FolderShortcuts.digit(.favorites, $0) } == [1, 2, 3, nil]
-          && (0..<4).map { FolderShortcuts.digit(.recent, $0) } == [4, 5, 6, nil]
-          && (0..<4).map { FolderShortcuts.digit(.finder, $0) } == [7, 8, 9, nil])
-    let savedFavorites = Store.favorites
+    let savedFavorites = Store.favorites, savedHistory = Store.history, savedFinder = Store.includeFinderRecent
     Store.favorites = ["/tmp", "/usr"]
-    check("⌘1、⌘2 是我的最愛的前兩個，⌘3 沒有", (1...3).map { FolderShortcuts.folder(digit: $0) } == ["/tmp", "/usr", nil])
-    Store.favorites = savedFavorites
-    check("固定快捷鍵的樣子是 ⌘1–⌘9 和 ⌃⌥1–⌃⌥9", (1...9).allSatisfy {
-        text(FolderShortcuts.shortcut(digit: $0, inDialog: true)) == "⌘\($0)"
-        && text(FolderShortcuts.shortcut(digit: $0, inDialog: false)) == "⌃⌥\($0)"
+    Store.history = ["/bin", "/Library"]
+    Store.includeFinderRecent = false
+    check("快捷鍵連續編號：兩個我的最愛是 1、2，最近使用從 3 開始",
+          (1...4).map { FolderShortcuts.folder(slot: $0, shown: nil) } == ["/tmp", "/usr", "/bin", "/Library"])
+    Store.favorites = []
+    check("沒有我的最愛時，最近使用從 1 開始", FolderShortcuts.folder(slot: 1, shown: nil) == "/bin")
+    check("側邊欄開著時照畫面上的順序", FolderShortcuts.folder(slot: 2, shown: ["/a", "/b"]) == "/b"
+          && FolderShortcuts.folder(slot: 3, shown: ["/a", "/b"]) == nil)
+    Store.favorites = savedFavorites; Store.history = savedHistory; Store.includeFinderRecent = savedFinder
+    check("快捷鍵的樣子是 ⌘1–⌘9、⌘0 和 ⌃⌥1–⌃⌥0", FolderShortcuts.slots.allSatisfy {
+        text(FolderShortcuts.shortcut(slot: $0, inDialog: true)) == "⌘\($0 % 10)"
+        && text(FolderShortcuts.shortcut(slot: $0, inDialog: false)) == "⌃⌥\($0 % 10)"
     })
     var answers: [String] = []
     PathCheck.ifFolder("/tmp", then: { answers.append("yes") }, otherwise: { answers.append("no") })
@@ -429,12 +432,13 @@ MainActor.assumeIsolated {
     check("Finder 和 Hopsheet 自己不算有對話框", !DialogFinder.hasDialog(nil) && !DialogFinder.hasDialog(.current)
           && !DialogFinder.hasDialog(NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first))
     let savedSearch = Store.searchShortcut
-    Store.searchShortcut = FolderShortcuts.shortcut(digit: 2, inDialog: true)
-    check("自己設定的快捷鍵優先", !FolderShortcuts.isFree(digit: 2, inDialog: true)
-          && FolderShortcuts.isFree(digit: 2, inDialog: false) && FolderShortcuts.isFree(digit: 3, inDialog: true))
-    check("側邊欄的快捷鍵提示", FolderShortcuts.dialogLabel(digit: 2) == nil && FolderShortcuts.dialogLabel(digit: 3) == "⌘3")
+    Store.searchShortcut = FolderShortcuts.shortcut(slot: 2, inDialog: true)
+    check("自己設定的快捷鍵優先", !FolderShortcuts.isFree(slot: 2, inDialog: true)
+          && FolderShortcuts.isFree(slot: 2, inDialog: false) && FolderShortcuts.isFree(slot: 3, inDialog: true))
+    check("側邊欄的快捷鍵提示", FolderShortcuts.dialogLabel(slot: 2) == nil && FolderShortcuts.dialogLabel(slot: 3) == "⌘3"
+          && FolderShortcuts.dialogLabel(slot: 10) == "⌘0" && FolderShortcuts.dialogLabel(slot: 11) == nil)
     Store.folderShortcuts = false
-    check("關閉後側邊欄不顯示", FolderShortcuts.dialogLabel(digit: 3) == nil)
+    check("關閉後側邊欄不顯示", FolderShortcuts.dialogLabel(slot: 3) == nil)
     Store.folderShortcuts = true
     Store.searchShortcut = savedSearch
 }

@@ -294,7 +294,7 @@ enum Store {
         set { defaults.set(newValue, forKey: "updateAutoCheck") }
     }
 
-    /// 固定快捷鍵 ⌘1–⌘9、⌃⌥1–⌃⌥9（我的最愛、最近使用、Finder 視窗）
+    /// 資料夾快捷鍵 ⌘1–⌘0、⌃⌥1–⌃⌥0（我的最愛、最近使用、Finder 視窗，連續編號）
     static var folderShortcuts: Bool {
         get { bool("folderShortcuts", true) }
         set { defaults.set(newValue, forKey: "folderShortcuts") }

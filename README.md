@@ -18,7 +18,7 @@
   - **Recent** — folders you jumped to, saved to or opened from, plus Finder's recent folders
   - **Finder Windows** — every folder open in Finder
 - **Browse subfolders** by pointing at the **›** next to a folder.
-- **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the pointer; 1–9 pick a folder, ⌥ opens it in Finder instead. ⌘1–⌘3 jump straight to your first three favorites, ⌘4–⌘6 to the three most recent folders and ⌘7–⌘9 to the three frontmost Finder windows. ⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number.
+- **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the pointer; 1–9 pick a folder, ⌥ opens it in Finder instead. ⌘1–⌘9 and ⌘0 jump straight to the first ten folders: favorites, then recent folders, then Finder windows. ⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number.
 - **Opens folders as Finder tabs** — when a Finder window is already open, folders open there as a new tab (optional).
 - **Start folder per app** — e.g. always start Safari's downloads in one folder.
 - **Click a Finder window** while a dialog is open to send the dialog there (optional).

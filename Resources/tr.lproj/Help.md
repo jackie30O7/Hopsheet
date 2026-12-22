@@ -14,7 +14,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - **VoiceOver**: kenar çubuğundaki her klasör, VoiceOver’ın okuyup basabildiği bir düğmedir; menüsü ve alt klasörleri eylem olarak sunulur. Klasör aramasında seçili sonuç sesli okunur.
 
 ## Kısayol menüsü
-- Kısayola (varsayılan ⌃⌥F) basarak aynı klasör listesini herhangi bir uygulamada işaretçinin yanında gösterin. Menüyü açmadan: ⌘1–⌘3 ilk üç favoriye, ⌘4–⌘6 en son üç klasöre, ⌘7–⌘9 en öndeki üç Finder penceresine gider. Ayarlar’dan kapatılabilir. ⌘ ve rakam, önde bir Aç veya Kaydet iletişim kutusu varken çalışır. Başka yerlerde aynı rakamla ⌃⌥ kullanın. Kenar çubuğu bu tuşları klasörlerin yanında gösterir.
+- Kısayola (varsayılan ⌃⌥F) basarak aynı klasör listesini herhangi bir uygulamada işaretçinin yanında gösterin. Menüyü açmadan: ⌘1–⌘9 ve ⌘0 ilk on klasöre gider: önce favoriler, sonra son klasörler, sonra Finder pencereleri. Örneğin iki favori varsa son klasörler ⌘3’ten başlar. Ayarlar’dan kapatılabilir. ⌘ ve rakam, önde bir Aç veya Kaydet iletişim kutusu varken çalışır. Başka yerlerde aynı rakamla ⌃⌥ kullanın. Kenar çubuğu bu tuşları klasörlerin yanında gösterir.
 - İlk dokuz klasörden birini seçmek için 1–9’a basın. Bunun yerine Finder’da açmak için ⌥ tuşunu basılı tutun (⌥1–⌥9).
 - Klasör Ara’yı açmak için F’ye basın.
 - Açık bir iletişim kutusu yoksa klasör Finder’da açılır. Zaten açık bir Finder penceresi varsa orada yeni sekmede açılır; bunu Ayarlar’dan değiştirebilirsiniz.

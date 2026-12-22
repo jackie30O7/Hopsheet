@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.0
+
+- Changed: folder shortcuts are numbered continuously from the top: favorites, then recent folders, then Finder windows, from ⌘1 to ⌘9 and ⌘0. With two favorites, recent folders start at ⌘3. The menu, the sidebar and the keys always show the same numbers.
+
 ## 4.18.2
 
 - New: the sidebar shows ⌘1–⌘9 next to the folders, so you can see which key goes where.
@@ -203,6 +207,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.0
+
+- 變更：資料夾快捷鍵改成由上到下連續編號：我的最愛、最近使用、Finder 視窗，從 ⌘1 到 ⌘9 再到 ⌘0。例如有兩個我的最愛時，最近使用從 ⌘3 開始。選單、側邊欄和按鍵用的是同一套編號。
 
 ## 4.18.2
 

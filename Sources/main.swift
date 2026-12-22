@@ -27,10 +27,10 @@ enum HotKey {
             switch id {
             case HotKeyStatus.finderID: delegate.jumpToFrontFinderWindow()
             case HotKeyStatus.searchID: delegate.showSearchFromShortcut()
-            case FolderShortcuts.anywhereID + 1...FolderShortcuts.anywhereID + 9:
-                delegate.goToFolder(digit: Int(id - FolderShortcuts.anywhereID), inDialog: false)
-            case FolderShortcuts.dialogID + 1...FolderShortcuts.dialogID + 9:
-                delegate.goToFolder(digit: Int(id - FolderShortcuts.dialogID), inDialog: true)
+            case FolderShortcuts.anywhereID + 1...FolderShortcuts.anywhereID + 10:
+                delegate.goToFolder(slot: Int(id - FolderShortcuts.anywhereID), inDialog: false)
+            case FolderShortcuts.dialogID + 1...FolderShortcuts.dialogID + 10:
+                delegate.goToFolder(slot: Int(id - FolderShortcuts.dialogID), inDialog: true)
             default: delegate.showPopupMenu()
             }
         }
@@ -44,7 +44,7 @@ enum HotKey {
 final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var statusItem: NSStatusItem!
     private var hotKeyRefs: [EventHotKeyRef] = []
-    private var dialogKeyRefs: [EventHotKeyRef] = []   // ⌘1–⌘9，只在有存檔／開啟視窗時註冊
+    private var dialogKeyRefs: [EventHotKeyRef] = []   // ⌘1–⌘0，只在有存檔／開啟視窗時註冊
     private var menuIsOpen = false
     private var folderJump: Task<Void, Never>?
     private var hotKeyHandlerInstalled = false
@@ -232,12 +232,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         register(Store.finderShortcut, id: HotKeyStatus.finderID)
         register(Store.searchShortcut, id: HotKeyStatus.searchID)
         guard Store.folderShortcuts else { return }
-        for digit in 1...9 where FolderShortcuts.isFree(digit: digit, inDialog: false) {
-            register(FolderShortcuts.shortcut(digit: digit, inDialog: false), id: FolderShortcuts.anywhereID + UInt32(digit))
+        for slot in FolderShortcuts.slots where FolderShortcuts.isFree(slot: slot, inDialog: false) {
+            register(FolderShortcuts.shortcut(slot: slot, inDialog: false), id: FolderShortcuts.anywhereID + UInt32(slot))
         }
     }
 
-    /// ⌘1–⌘9 只在存檔／開啟視窗在前面時接管，其他時候留給各個 App 自己用。
+    /// ⌘1–⌘0 只在存檔／開啟視窗在前面時接管，其他時候留給各個 App 自己用。
     /// 搜尋視窗和選單開著時也不接管：它們自己會處理 ⌘ 加數字
     private func updateDialogKeys(force: Bool = false) {
         let wanted = Store.folderShortcuts && !hotKeySuspended && !menuIsOpen && search == nil && (sidebar?.dialogOpen ?? false)
@@ -246,22 +246,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if !dialogKeyRefs.isEmpty { Log.app.debug("⌘ number keys released") }
         dialogKeyRefs = []
         guard wanted else { return }
-        for digit in 1...9 where FolderShortcuts.isFree(digit: digit, inDialog: true) {
-            register(FolderShortcuts.shortcut(digit: digit, inDialog: true), id: FolderShortcuts.dialogID + UInt32(digit), dialogOnly: true)
+        for slot in FolderShortcuts.slots where FolderShortcuts.isFree(slot: slot, inDialog: true) {
+            register(FolderShortcuts.shortcut(slot: slot, inDialog: true), id: FolderShortcuts.dialogID + UInt32(slot), dialogOnly: true)
         }
         Log.app.debug("Dialog in front: \(self.dialogKeyRefs.count) ⌘ number keys active")
     }
 
     /// 固定快捷鍵：直接跳到那個資料夾；前面沒有存檔視窗時在 Finder 打開（和點選單一樣）
-    func goToFolder(digit: Int, inDialog: Bool) {
+    func goToFolder(slot: Int, inDialog: Bool) {
         // 存檔視窗剛關掉、按鍵還沒還給 App 的那一瞬間：什麼都不做，不要突然跳出 Finder
         let front = NSWorkspace.shared.frontmostApplication
         if inDialog && !DialogFinder.hasDialog(front) {
-            Log.jump.notice("Folder shortcut \(digit): the dialog is already gone")
+            Log.jump.notice("Folder shortcut \(slot): the dialog is already gone")
             return
         }
-        guard let path = FolderShortcuts.folder(digit: digit) else {
-            Log.jump.notice("Folder shortcut \(digit): no folder")
+        guard let path = FolderShortcuts.folder(slot: slot, shown: sidebar.visibleFolders) else {
+            Log.jump.notice("Folder shortcut \(slot): no folder")
             NSSound.beep()
             return
         }
@@ -286,7 +286,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             // 等放開按鍵的時候換了 App、或對話框關了，就不要跳
             let now = NSWorkspace.shared.frontmostApplication
             guard now?.processIdentifier == front?.processIdentifier, !inDialog || DialogFinder.hasDialog(now) else {
-                Log.jump.notice("Folder shortcut \(digit): the front app or dialog changed")
+                Log.jump.notice("Folder shortcut \(slot): the front app or dialog changed")
                 return
             }
             Jumper.go(to: path)
@@ -536,12 +536,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// showShortcuts：在前幾個資料夾後面顯示固定快捷鍵（跳出來的選單用自己的 1–9，不顯示）
     private func addFolderItems(to menu: NSMenu, showShortcuts: Bool = false) {
         // 順序：我的最愛 → 最近使用 → Finder 視窗（已經開在 Finder 裡了，最不需要）
-        let digit: (FolderShortcuts.Section) -> (Int) -> Int? = { section in
-            { showShortcuts ? FolderShortcuts.digit(section, $0) : nil }
-        }
+        // 快捷鍵由上到下連續編號，見 FolderShortcuts
         Store.repairFavorites()
-        addSection(L("Favorites"), Store.favorites, to: menu, keepEmpty: true, digit: digit(.favorites))
-        addSection(L("Recent"), Folders.recent(), to: menu, digit: digit(.recent))
+        let favorites = Store.favorites, recent = Folders.recent()
+        let slot: (Int) -> (Int) -> Int? = { before in
+            { showShortcuts && FolderShortcuts.slots.contains(before + $0 + 1) ? before + $0 + 1 : nil }
+        }
+        addSection(L("Favorites"), favorites, to: menu, keepEmpty: true, slot: slot(0))
+        addSection(L("Recent"), recent, to: menu, slot: slot(favorites.count))
         let (finder, errorText) = Folders.finderWindows()
         if let errorText = errorText {
             menu.addItem(.separator())
@@ -554,12 +556,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 }
             })
         } else {
-            addSection(L("Finder Windows"), finder, to: menu, digit: digit(.finder))
+            addSection(L("Finder Windows"), finder, to: menu, slot: slot(favorites.count + recent.count))
         }
     }
 
     private func addSection(_ title: String, _ paths: [String], to menu: NSMenu, keepEmpty: Bool = false,
-                            digit: (Int) -> Int? = { _ in nil }) {
+                            slot: (Int) -> Int? = { _ in nil }) {
         guard keepEmpty || !paths.isEmpty else { return }
         if let last = menu.items.last, !last.isSeparatorItem { menu.addItem(.separator()) }
         let header = NSMenuItem(title: title, action: nil, keyEquivalent: "")
@@ -597,10 +599,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             alternate.keyEquivalentModifierMask = .option
             // 選單開著時按 ⌘ 加數字就選它。替代項目要用同一個數字再加 ⌥，
             // 兩個的差別只有 ⌥，沒按 ⌥ 時才會顯示資料夾名稱
-            if let number = digit(index), Store.folderShortcuts, FolderShortcuts.isFree(digit: number, inDialog: true) {
-                item.keyEquivalent = String(number)
+            if let number = slot(index), Store.folderShortcuts, FolderShortcuts.isFree(slot: number, inDialog: true) {
+                item.keyEquivalent = FolderShortcuts.key(number)
                 item.keyEquivalentModifierMask = .command
-                alternate.keyEquivalent = String(number)
+                alternate.keyEquivalent = FolderShortcuts.key(number)
                 alternate.keyEquivalentModifierMask = [.command, .option]
             }
             menu.addItem(alternate)

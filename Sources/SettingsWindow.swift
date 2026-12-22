@@ -264,7 +264,7 @@ final class SettingsWindowController: NSObject {
         }
         let shortcut = row([recorder, reset])
 
-        let folderKeys = checkbox("\(L("Favorites")) ⌘1–3 · \(L("Recent")) ⌘4–6 · \(L("Finder Windows")) ⌘7–9", Store.folderShortcuts) { on in
+        let folderKeys = checkbox("⌘1–⌘9, ⌘0 (\(L("Favorites")) · \(L("Recent")) · \(L("Finder Windows")))", Store.folderShortcuts) { on in
             Store.folderShortcuts = on
             Store.changed()
         }

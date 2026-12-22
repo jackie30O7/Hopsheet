@@ -14,7 +14,7 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - **VoiceOver**: cada pasta na barra lateral é um botão que o VoiceOver lê e pode pressionar, com o menu e as subpastas como ações. Na busca de pastas, o resultado selecionado é lido em voz alta.
 
 ## O menu do atalho
-- Prima o atalho (⌃⌥F por omissão) para mostrar a mesma lista de pastas junto ao cursor, em qualquer app. Sem abrir o menu: ⌘1–⌘3 vão para os três primeiros favoritos, ⌘4–⌘6 para as três pastas mais recentes e ⌘7–⌘9 para as três janelas do Finder mais à frente. Pode desativá-los nos Ajustes. ⌘ e um número funciona quando há uma caixa de diálogo Abrir ou Guardar à frente. Noutros sítios, use ⌃⌥ e o mesmo número. A barra lateral mostra estas teclas ao lado das pastas.
+- Prima o atalho (⌃⌥F por omissão) para mostrar a mesma lista de pastas junto ao cursor, em qualquer app. Sem abrir o menu: ⌘1–⌘9 e ⌘0 vão para as dez primeiras pastas: primeiro os favoritos, depois as recentes e depois as janelas do Finder. Com dois favoritos, por exemplo, as recentes começam em ⌘3. Pode desativá-los nos Ajustes. ⌘ e um número funciona quando há uma caixa de diálogo Abrir ou Guardar à frente. Noutros sítios, use ⌃⌥ e o mesmo número. A barra lateral mostra estas teclas ao lado das pastas.
 - Prima 1–9 para escolher uma das primeiras nove pastas. Mantenha ⌥ premida (⌥1–⌥9) para a abrir antes no Finder.
 - Prima F para abrir Procurar pastas.
 - Se não houver nenhuma caixa de diálogo aberta, a pasta abre no Finder. Se já houver uma janela do Finder aberta, abre nela como novo separador; pode alterar isto nos Ajustes.
