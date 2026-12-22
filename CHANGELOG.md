@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.15.1
+
+- Fixed: the menu bar menu showed "Open in Finder" for the folders with shortcuts even without holding ⌥.
+
 ## 4.15.0
 
 - New: fixed shortcuts for folders. ⌃⌥1–⌃⌥6 jump to the open Finder windows from front to back, ⌃⌥7–⌃⌥9 to the three most recent folders. They are shown in the menu bar menu and can be turned off in Settings → General.
@@ -164,6 +168,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.15.1
+
+- 修正：選單列選單裡有快捷鍵的資料夾，沒按住 ⌥ 也會顯示成「在 Finder 中打開」。
 
 ## 4.15.0
 

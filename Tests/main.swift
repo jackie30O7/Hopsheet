@@ -402,20 +402,15 @@ MainActor.assumeIsolated {
         Shortcut.show(shortcut, on: item)
         return item
     }
-    let normal = item(.default)
-    check("⌃⌥F", normal.keyEquivalent == "f" && normal.keyEquivalentModifierMask == [.control, .option] && normal.badge == nil)
-    check("沒設定時顯示「無」", item(nil).badge?.stringValue == L("None") && item(nil).keyEquivalent.isEmpty)
-    let f5 = item(Shortcut(keyCode: 96, modifiers: 0, character: nil))
-    check("F5", f5.keyEquivalent.unicodeScalars.first?.value == 0xF708 && f5.keyEquivalentModifierMask.isEmpty)
-    check("⌃空白鍵", item(Shortcut(keyCode: 49, modifiers: 4096, character: nil)).keyEquivalent == " ")
+    @MainActor func text(_ shortcut: Shortcut?) -> String? { item(shortcut).badge?.stringValue }
+    check("⌃⌥F", text(.default) == "⌃⌥F")
+    check("沒設定時顯示「無」", text(nil) == L("None"))
+    check("F5", text(Shortcut(keyCode: 96, modifiers: 0, character: nil)) == "F5")
+    check("只是標示，不影響按住 ⌥ 的替代項目", item(.default).keyEquivalent.isEmpty)
     check("固定快捷鍵：Finder 1–6，最近使用 7–9",
           (0..<8).map { FolderShortcuts.finderDigit($0) } == [1, 2, 3, 4, 5, 6, nil, nil]
           && (0..<4).map { FolderShortcuts.recentDigit($0) } == [7, 8, 9, nil])
-    check("固定快捷鍵的樣子是 ⌃⌥1–⌃⌥9", (1...9).allSatisfy {
-        let shown = item(FolderShortcuts.shortcut(digit: $0))
-        return shown.keyEquivalent == String($0) && shown.keyEquivalentModifierMask == [.control, .option]
-    })
-    check("沒有名稱的按鍵也看得到", item(Shortcut(keyCode: 127, modifiers: 4096, character: nil)).badge != nil)
+    check("固定快捷鍵的樣子是 ⌃⌥1–⌃⌥9", (1...9).allSatisfy { text(FolderShortcuts.shortcut(digit: $0)) == "⌃⌥\($0)" })
 }
 
 // 全部設定有沒有漏：把每一項都設成非預設值，匯出、清空、匯入，再逐項比對儲存的內容

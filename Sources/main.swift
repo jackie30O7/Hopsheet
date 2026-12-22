@@ -529,7 +529,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             alternate.representedObject = path
             if let number = digit(index), FolderShortcuts.active.contains(number) {
                 Shortcut.show(FolderShortcuts.shortcut(digit: number), on: item)
-                alternate.keyEquivalent = item.keyEquivalent   // 要一樣，按住 ⌥ 才會換成這一項
             }
             alternate.image = icon
             alternate.isAlternate = true
