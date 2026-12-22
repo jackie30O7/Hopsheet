@@ -37,8 +37,19 @@ enum FinderToolbar {
                 try? fm.removeItem(at: contents)
                 try fm.copyItem(at: source.appendingPathComponent("Contents"), to: contents)
             }
+            removeQuarantine(from: target)
         } catch {
             Log.app.error("Could not install the Finder toolbar helper: \((error as NSError).domain, privacy: .public) \((error as NSError).code, privacy: .public)")
+        }
+    }
+
+    /// 拿掉「從網路下載」的標記，只用在 Hopsheet 自己複製出來的工具列小 App。
+    /// 下載的 Hopsheet 帶著這個標記，複製時會跟著過去；使用者已經允許過 Hopsheet，
+    /// 但 macOS 會把小 App 當成另一個 App 再擋一次，按工具列按鈕就沒有反應
+    static func removeQuarantine(from app: URL) {
+        let inside = FileManager.default.enumerator(at: app, includingPropertiesForKeys: nil)?.compactMap { $0 as? URL } ?? []
+        for file in [app] + inside {
+            removexattr(file.path, "com.apple.quarantine", XATTR_NOFOLLOW)   // 本來就沒有的話什麼都不會發生
         }
     }
 

@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.3
+
+- Fixed: in a downloaded copy, macOS could block the Finder toolbar button. Hopsheet now removes the "downloaded from the internet" mark from the small toolbar app it installs, and from nothing else.
+
 ## 4.19.2
 
 - Fixed: uninstalling could leave Finder closed. Finder is also never force-quit any more, so a running copy is not interrupted.
@@ -227,6 +231,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.3
+
+- 修正：從網路下載的版本，Finder 工具列按鈕可能被 macOS 擋下。Hopsheet 安裝工具列小 App 時，現在會移除它的「從網路下載」標記，不會動到其他檔案。
 
 ## 4.19.2
 

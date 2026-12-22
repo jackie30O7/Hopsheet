@@ -424,6 +424,18 @@ MainActor.assumeIsolated {
     check("沒有我的最愛時，最近使用從 1 開始", FolderShortcuts.folder(slot: 1, shown: nil) == "/bin")
     check("側邊欄開著時照畫面上的順序", FolderShortcuts.folder(slot: 2, shown: ["/a", "/b"]) == "/b"
           && FolderShortcuts.folder(slot: 3, shown: ["/a", "/b"]) == nil)
+    // 工具列小 App：複製出來的那份要拿掉「從網路下載」的標記，來源和旁邊的檔案不動
+    let box = FileManager.default.temporaryDirectory.appendingPathComponent("hopsheet-quarantine-\(UUID().uuidString)")
+    let helper = box.appendingPathComponent("Copy.app"), inner = helper.appendingPathComponent("Contents/file")
+    let beside = box.appendingPathComponent("other")
+    try? FileManager.default.createDirectory(at: inner.deletingLastPathComponent(), withIntermediateDirectories: true)
+    for file in [inner, beside] { try? Data().write(to: file) }
+    for file in [helper, inner, beside] { setxattr(file.path, "com.apple.quarantine", "0081;0;x;", 9, 0, 0) }
+    @MainActor func marked(_ url: URL) -> Bool { getxattr(url.path, "com.apple.quarantine", nil, 0, 0, 0) >= 0 }
+    let before = marked(helper) && marked(inner)
+    FinderToolbar.removeQuarantine(from: helper)
+    check("工具列小 App 拿掉下載標記，其他檔案不動", before && !marked(helper) && !marked(inner) && marked(beside))
+    try? FileManager.default.removeItem(at: box)
     let savedCounts = Store.useCounts
     Store.useCounts = Dictionary(uniqueKeysWithValues: (1...300).map { ("/n\($0)", $0 == 1 ? 400 : 2) })
     for i in 1...20 { Store.addHistory("/new\(i)") }
