@@ -226,3 +226,4 @@
 "Delete or ←: previous level" = "Delete または ←：前の階層";
 "Esc: close" = "Esc：閉じる";
 "⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "⌘ と数字は、「開く」「保存」ダイアログが手前にあるときに使えます。それ以外では ⌃⌥ と同じ数字を使います。";
+"Hopsheet is running from a disk image or a temporary location. Move it to the Applications folder, open it from there, and try again." = "Hopsheet はディスクイメージまたは一時的な場所から実行されています。「アプリケーション」フォルダに移動し、そこから開いて、もう一度お試しください。";

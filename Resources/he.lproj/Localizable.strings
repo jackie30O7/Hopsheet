@@ -226,3 +226,4 @@
 "Delete or ←: previous level" = "Delete או ←: הרמה הקודמת";
 "Esc: close" = "Esc: סגירה";
 "⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "⌘ עם ספרה פועל כשתיבת דו־שיח של פתיחה או שמירה נמצאת מלפנים. בכל מקום אחר יש להשתמש ב-⌃⌥ עם אותה ספרה.";
+"Hopsheet is running from a disk image or a temporary location. Move it to the Applications folder, open it from there, and try again." = "Hopsheet פועל מתוך תמונת דיסק או ממיקום זמני. יש להעביר אותו לתיקיית היישומים, לפתוח אותו משם ולנסות שוב.";

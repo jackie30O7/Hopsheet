@@ -142,7 +142,11 @@ final class PermissionsWindowController: NSObject, NSWindowDelegate {
                      if SMAppService.mainApp.status == .requiresApproval {
                          SMAppService.openSystemSettingsLoginItems()
                      } else {
-                         try? LoginItem.set(true)
+                         do {
+                             try LoginItem.set(true)
+                         } catch {
+                             NSAlert(error: error).runModal()
+                         }
                          Store.changed()
                          controller.refresh()
                      }

@@ -675,7 +675,9 @@ MainActor.assumeIsolated {
     let delegate = AppDelegate()
     app.delegate = delegate
     app.setActivationPolicy(.accessory)   // 只出現在選單列，不佔 Dock
-    withExtendedLifetime(delegate) {
-        app.run()
+    if SingleInstance.claim() {
+        withExtendedLifetime(delegate) {
+            app.run()
+        }
     }
 }

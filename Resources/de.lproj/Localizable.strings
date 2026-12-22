@@ -226,3 +226,4 @@
 "Delete or ←: previous level" = "Löschen oder ←: eine Ebene zurück";
 "Esc: close" = "Esc: schließen";
 "⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "⌘ mit einer Ziffer funktioniert, solange ein Öffnen- oder Sichern-Dialog vorne ist. Überall sonst ⌃⌥ mit derselben Ziffer verwenden.";
+"Hopsheet is running from a disk image or a temporary location. Move it to the Applications folder, open it from there, and try again." = "Hopsheet läuft von einem Image oder einem temporären Ort. Bewege es in den Ordner „Programme“, öffne es dort und versuche es erneut.";

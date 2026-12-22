@@ -226,3 +226,4 @@
 "Delete or ←: previous level" = "Delete o ←: nakaraang antas";
 "Esc: close" = "Esc: isara";
 "⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "Gumagana ang ⌘ at numero kapag nasa harap ang Open o Save na dialog. Sa ibang lugar, gamitin ang ⌃⌥ at ang parehong numero.";
+"Hopsheet is running from a disk image or a temporary location. Move it to the Applications folder, open it from there, and try again." = "Tumatakbo ang Hopsheet mula sa disk image o pansamantalang lokasyon. Ilipat ito sa folder na Applications, buksan mula roon, at subukan ulit.";

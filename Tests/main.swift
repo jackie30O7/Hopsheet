@@ -657,5 +657,17 @@ do {
     check("硬碟醒來後會補上結果", slow.value(for: "/Volumes/asleep/1") == "讀到 /Volumes/asleep/1")
 }
 
+do {
+    let t = Date()
+    func copy(_ v: String, _ after: Double, _ pid: pid_t) -> SingleInstance.Copy { .init(version: v, launched: t + after, pid: pid) }
+    let copies = [copy("4.9.0", 0, 5), copy("4.10.0", 1, 4), copy("4.10.0", 2, 3), copy("4.10.0", 2, 2)]
+    var consistent = true
+    for a in copies { for b in copies where a.pid != b.pid {
+        if SingleInstance.shouldYield(a, to: b) == SingleInstance.shouldYield(b, to: a) { consistent = false }
+    } }
+    check("同時開兩份時，一定剛好留下一份", consistent)
+    check("留下較新的；一樣新就留先打開的", SingleInstance.shouldYield(copies[0], to: copies[1]) && SingleInstance.shouldYield(copies[2], to: copies[1]))
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

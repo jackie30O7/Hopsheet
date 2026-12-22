@@ -132,6 +132,10 @@ enum Updater {
 
     private static func install(_ release: Release) {
         guard let zip = release.zip, progressWindow == nil else { return }
+        // 唯讀的位置一定換不掉，不用先下載
+        if AppLocation.isReadOnly() {
+            return installFailed(release, AppLocation.TemporaryLocation().localizedDescription)
+        }
         Log.app.notice("Downloading update \(release.version, privacy: .public)")
         let task = URLSession.shared.downloadTask(with: zip) { file, response, error in
             // 下載的暫存檔在這個 closure 結束後就會被刪掉，先搬走
@@ -214,7 +218,12 @@ enum Updater {
             try? fm.removeItem(at: staged)
             try? fm.removeItem(at: backup)
             try fm.moveItem(at: newApp, to: staged)
-            try fm.moveItem(at: current, to: backup)
+            do {
+                try fm.moveItem(at: current, to: backup)
+            } catch {
+                try? fm.removeItem(at: staged)
+                throw error
+            }
             do {
                 try fm.moveItem(at: staged, to: current)
             } catch {

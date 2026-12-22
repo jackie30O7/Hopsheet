@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.12
+
+- Fixed: opening a second copy of Hopsheet, for example from the disk image, no longer shows two sidebars and two menu bar icons. The newer copy keeps running.
+- Fixed: when Hopsheet runs from a disk image, updating and opening at login now explain that it must be moved to Applications first.
+
 ## 4.19.11
 
 - Fixed: the sidebar and menus could freeze while reading folder names and icons from a sleeping external drive.
@@ -269,6 +274,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.12
+
+- 修正：再打開另一份 Hopsheet（例如磁碟映像檔裡的）時，不會再出現兩個側邊欄和兩個選單列圖示，只留下較新的那份。
+- 修正：直接在磁碟映像檔裡執行時，更新和登入時啟動會說明要先把 App 移到「應用程式」。
 
 ## 4.19.11
 

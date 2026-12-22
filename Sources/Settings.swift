@@ -682,6 +682,7 @@ enum LoginItem {
 
     static func set(_ enabled: Bool) throws {
         if enabled {
+            guard !AppLocation.isReadOnly() else { throw AppLocation.TemporaryLocation() }
             try SMAppService.mainApp.register()
         } else {
             try SMAppService.mainApp.unregister()

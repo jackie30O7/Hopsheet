@@ -226,3 +226,4 @@
 "Delete or ←: previous level" = "Delete 或 ←：上一层";
 "Esc: close" = "Esc：关闭";
 "⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "⌘ 加数字在打开或存储对话框位于最前面时有效。其他时候请用 ⌃⌥ 加同一个数字。";
+"Hopsheet is running from a disk image or a temporary location. Move it to the Applications folder, open it from there, and try again." = "Hopsheet 正从磁盘映像或临时位置运行。请把它移到“应用程序”文件夹，从那里打开后再试一次。";
