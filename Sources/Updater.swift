@@ -8,13 +8,12 @@ import Security
 enum Updater {
     nonisolated static let repository = "jackie30O7/Hopsheet"
     private static let lastCheckKey = "updateLastCheck"
-    private static let autoKey = "updateAutoCheck"
     private static var checking = false
 
     /// 自動檢查更新（預設開啟，每天最多一次）
     static var autoCheck: Bool {
-        get { UserDefaults.standard.object(forKey: autoKey) as? Bool ?? true }
-        set { UserDefaults.standard.set(newValue, forKey: autoKey) }
+        get { Store.updateAutoCheck }
+        set { Store.updateAutoCheck = newValue }
     }
 
     static var lastCheck: Date? { UserDefaults.standard.object(forKey: lastCheckKey) as? Date }

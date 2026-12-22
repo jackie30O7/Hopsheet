@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.13.2
+
+- Fixed: exporting and importing all settings now also covers the automatic update check, and restores the names and order of favorites you already have.
+- Fixed: Reset All Settings now also resets the automatic update check and window sizes.
+
 ## 4.13.1
 
 - Fixed: exporting and importing all settings now includes the size and position of the Search Folders, User Guide and Version History windows.
@@ -139,6 +144,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.13.2
+
+- 修正：匯出和匯入全部設定現在也包含自動檢查更新的開關；已經在清單裡的我的最愛，自訂名稱和順序也會照檔案恢復。
+- 修正：「重設所有設定」現在也會重設自動檢查更新和視窗大小。
 
 ## 4.13.1
 

@@ -286,6 +286,12 @@ enum Store {
         set { defaults.set(newValue, forKey: "learnSavedFolders") }
     }
 
+    /// 自動檢查更新（Updater.autoCheck 用）
+    static var updateAutoCheck: Bool {
+        get { bool("updateAutoCheck", true) }
+        set { defaults.set(newValue, forKey: "updateAutoCheck") }
+    }
+
     static var restoreClipboard: Bool {
         get { bool("restoreClipboard", true) }
         set { defaults.set(newValue, forKey: "restoreClipboard") }
@@ -319,7 +325,8 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "searchShortcut", "learnSavedFolders", "appStartFolders", "useCounts"] {
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "searchShortcut", "learnSavedFolders", "appStartFolders", "useCounts", "updateAutoCheck"]
+            + windowFrameNames.map({ "NSWindow Frame " + $0 }) {
             defaults.removeObject(forKey: key)
         }
     }
@@ -413,6 +420,8 @@ enum FavoritesFile {
         var restoreClipboard: Bool?
         var sidebarHiddenApps: [String]?
         var appStartFolders: [String: String]?
+        /// 自動檢查更新（4.13.2 起）
+        var updateAutoCheck: Bool?
         /// 搜尋資料夾、使用說明、版本更新紀錄視窗的位置和大小（macOS 存的格式，4.13.1 起）
         var windowFrames: [String: String]?
 
@@ -425,7 +434,8 @@ enum FavoritesFile {
                      includeFinderRecent: Store.includeFinderRecent, jumpSpeed: Store.jumpSpeed,
                      clickFinderToJump: Store.clickFinderToJump, learnSavedFolders: Store.learnSavedFolders,
                      restoreClipboard: Store.restoreClipboard, sidebarHiddenApps: Store.sidebarHiddenApps,
-                     appStartFolders: Store.appStartFolders, windowFrames: Store.windowFrames)
+                     appStartFolders: Store.appStartFolders,
+                     updateAutoCheck: Store.updateAutoCheck, windowFrames: Store.windowFrames)
         }
 
         /// 套用到這台 Mac。檔案可能被改過，超出範圍的值不採用。回傳找不到的起始資料夾
@@ -450,6 +460,7 @@ enum FavoritesFile {
             if let learnSavedFolders { Store.learnSavedFolders = learnSavedFolders }
             if let restoreClipboard { Store.restoreClipboard = restoreClipboard }
             if let sidebarHiddenApps { Store.sidebarHiddenApps = sidebarHiddenApps }
+            if let updateAutoCheck { Store.updateAutoCheck = updateAutoCheck }
             if let windowFrames { Store.windowFrames = windowFrames }
             var missing = Set<String>()
             var folders = Store.appStartFolders
@@ -492,19 +503,32 @@ enum FavoritesFile {
         }
         var list = Store.favorites
         var names: [(String, String)] = []
+        var fileOrder: [String] = []
         var added = 0
         var missingPaths = Set<String>()   // 同一個資料夾在我的最愛和別名裡都找不到時只算一次
         for entry in payload.favorites {
             let path = translate(entry.path)
-            guard !list.contains(path) else { continue }
+            if list.contains(path) {
+                // 已經有了：匯入全部設定時，自訂名稱和順序照檔案的
+                if includeSettings {
+                    fileOrder.append(path)
+                    if let name = entry.name { names.append((path, name)) }
+                }
+                continue
+            }
             var isDir: ObjCBool = false
             guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else {
                 missingPaths.insert(path)
                 continue
             }
             list.append(path)
+            fileOrder.append(path)
             if let name = entry.name { names.append((path, name)) }
             added += 1
+        }
+        if includeSettings {
+            // 檔案裡的照檔案的順序排前面，這台 Mac 自己才有的接在後面
+            list = fileOrder + list.filter { !fileOrder.contains($0) }
         }
         Store.favorites = list
         for (path, name) in names { Store.setCustomName(name, for: path) }

@@ -395,5 +395,92 @@ MainActor.assumeIsolated {
     try? FileManager.default.removeItem(atPath: dir)
 }
 
+// 全部設定有沒有漏：把每一項都設成非預設值，匯出、清空、匯入，再逐項比對儲存的內容
+MainActor.assumeIsolated {
+    print("全部設定：逐項比對")
+    // 會匯出的項目
+    let exported: Set<String> = [
+        "language", "shortcut", "finderShortcut", "searchShortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
+        "showFinderSection", "showRecentSection", "showFavoritesSection", "recentLimit", "includeFinderRecent",
+        "jumpSpeed", "clickFinderToJump", "learnSavedFolders", "restoreClipboard", "sidebarHiddenApps",
+        "appStartFolders", "updateAutoCheck", "favorites", "favoriteNames", "folderAliases",
+    ]
+    // 刻意不匯出的項目
+    let excluded: Set<String> = [
+        "history", "hiddenRecent", "useCounts",                       // 個人的使用紀錄
+        "favoriteBookmarks",                                          // 只在這台 Mac 有效，匯入時重新建立
+        "updateLastCheck", "lastRunVersion", "setupShown", "migratedFromFolderJump", "finderToolbarAutoAdded",   // 內部狀態
+        "hotKey", "AppleLanguages",                                   // 舊版格式；由 language 產生
+        "NSToolbar Configuration Browser", "NSWindow Frame ",         // Finder 的工具列；視窗大小在下面另外測
+    ]
+    // 掃描原始碼裡的每一個儲存項目：以後新增設定忘了決定要不要匯出，這裡會失敗
+    var found = Set<String>()
+    let pattern = try! NSRegularExpression(pattern: #"(?:forKey: |bool\(|int\(|Key = )"([^"]+)""#)
+    for file in try! FileManager.default.contentsOfDirectory(atPath: "Sources") where file.hasSuffix(".swift") {
+        let code = try! String(contentsOfFile: "Sources/" + file, encoding: .utf8)
+        for match in pattern.matches(in: code, range: NSRange(code.startIndex..., in: code)) {
+            found.insert(String(code[Range(match.range(at: 1), in: code)!]))
+        }
+    }
+    let unknown = found.subtracting(exported).subtracting(excluded)
+    check("原始碼裡的每個儲存項目都決定了要不要匯出（共 \(found.count) 個）\(unknown.isEmpty ? "" : " 沒分類：\(unknown.sorted())")", unknown.isEmpty && found.count > 25)
+
+    let base = NSHomeDirectory() + "/Library/Caches/hopsheet-full-\(UUID().uuidString)"
+    let one = base + "/one", two = base + "/two", three = base + "/three"
+    for dir in [one, two, three] { try! FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true) }
+    let domain = { UserDefaults.standard.persistentDomain(forName: ProcessInfo.processInfo.processName) ?? [:] }
+    let clear = { for key in domain().keys { UserDefaults.standard.removeObject(forKey: key) } }
+    clear()
+    let mods = Shortcut.default.modifiers
+    Store.language = "fr"
+    Store.shortcut = Shortcut(keyCode: 40, modifiers: mods, character: "k")
+    Store.finderShortcut = Shortcut(keyCode: 37, modifiers: mods, character: "l")
+    Store.searchShortcut = Shortcut(keyCode: 49, modifiers: mods, character: nil)
+    Store.showSidebar = false; Store.sidebarPosition = 1; Store.sidebarWidth = 321
+    Store.showFinderSection = false; Store.showRecentSection = false; Store.showFavoritesSection = false
+    Store.recentLimit = 13; Store.includeFinderRecent = false; Store.jumpSpeed = 0
+    Store.clickFinderToJump = true; Store.learnSavedFolders = false; Store.restoreClipboard = false
+    Store.updateAutoCheck = false
+    Store.sidebarHiddenApps = ["com.example.a", "com.example.b"]
+    Store.appStartFolders = ["com.example.a": one]
+    Store.favorites = [two, one]
+    Store.setCustomName("第二", for: two)
+    Store.setAliases(["2nd", "第二個"], for: two)
+    Store.windowFrames = Dictionary(uniqueKeysWithValues: Store.windowFrameNames.enumerated().map { ($1, "1\($0) 20 500 400 0 0 1470 923 ") })
+    let keys = exported.union(Store.windowFrameNames.map { "NSWindow Frame " + $0 })
+    let before = domain()
+    check("每一項都真的設了值", keys.allSatisfy { before[$0] != nil })
+    let file = URL(fileURLWithPath: base + "/all.json")
+    try! FavoritesFile.export(to: file, includeSettings: true)
+
+    func compare(_ title: String) {
+        let after = domain()
+        let different = keys.filter { !((before[$0] as? NSObject)?.isEqual(after[$0]) ?? false) }.sorted()
+        check(title + (different.isEmpty ? "（\(keys.count) 項）" : " 不同：\(different)"), different.isEmpty)
+    }
+    clear()
+    _ = try! FavoritesFile.importFavorites(from: file, includeSettings: true)
+    compare("全新的 Mac：匯入後每一項都和匯出時一樣")
+
+    // 同一台 Mac：全部改掉再匯入
+    Store.resetSettings()
+    Store.favorites = [one, two]
+    Store.setCustomName("改過的名字", for: two)
+    _ = try! FavoritesFile.importFavorites(from: file, includeSettings: true)
+    compare("同一台 Mac：改掉後匯入，每一項都變回來")
+
+    Store.favorites = [three, one, two]
+    _ = try! FavoritesFile.importFavorites(from: file, includeSettings: true)
+    check("這台自己加的我的最愛會留著，排在後面", Store.favorites == [two, one, three])
+    Store.setCustomName("本機的名字", for: two)
+    _ = try! FavoritesFile.importFavorites(from: file)
+    check("只匯入我的最愛時，不改已經有的名稱", Store.displayName(for: two) == "本機的名字")
+    Store.resetSettings()
+    check("重設會清掉所有設定，只留我的最愛和別名", exported.subtracting(["favorites", "favoriteNames", "folderAliases"]).allSatisfy { domain()[$0] == nil }
+          && Store.windowFrames.isEmpty && !Store.favorites.isEmpty)
+    clear()
+    try? FileManager.default.removeItem(atPath: base)
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)
