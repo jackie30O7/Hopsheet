@@ -215,3 +215,10 @@
 "Version History…" = "Historique des versions…";
 "Version History" = "Historique des versions";
 "See what changed in this version." = "Découvrez les nouveautés de cette version.";
+"Export All Settings…" = "Exporter tous les réglages…";
+"Import All Settings…" = "Importer tous les réglages…";
+"Replace the settings on this Mac?" = "Remplacer les réglages de ce Mac ?";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "Les favoris, alias et dossiers de départ s’ajoutent aux vôtres. Les autres réglages sont remplacés.";
+"Import" = "Importer";
+"Import finished" = "Importation terminée";
+"New favorites: %1$d. Folders not found on this Mac: %2$d." = "Nouveaux favoris : %1$d. Dossiers introuvables sur ce Mac : %2$d.";

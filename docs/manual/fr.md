@@ -54,6 +54,7 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 - **Favoris** : ajouter, renommer, réordonner et retirer des favoris ; y faire glisser des dossiers depuis le Finder ; les exporter et les importer (alias compris) pour les transférer sur un autre Mac.
 - **Alias** : ajouter, modifier et retirer des alias de dossiers.
 - **Avancé** : vitesse du saut (choisissez Lente si les zones de dialogue ne sautent pas toujours), cliquer sur une fenêtre du Finder pour sauter, ajouter aux Récents les dossiers dans lesquels vous enregistrez ou depuis lesquels vous ouvrez, restaurer le presse-papiers après un saut, dossiers de départ par app, effacer l’historique des récents, réafficher les dossiers récents retirés, réinitialiser tous les réglages (les favoris sont conservés), désinstaller Hopsheet.
+- **Exporter tous les réglages** et **Importer tous les réglages** (dans Avancé) : emportez raccourcis, options de la barre latérale, dossiers de départ, favoris et alias sur un autre Mac. Les dossiers récents ne sont pas inclus ; les autorisations et l’ouverture à la connexion se règlent sur chaque Mac.
 
 ## Dossiers de départ
 - Faites en sorte que la zone de dialogue d’une app s’ouvre toujours dans le dossier de votre choix, par exemple les téléchargements de Safari. Cliquez avec le bouton droit sur un dossier de la barre latérale pendant que la zone de dialogue de cette app est ouverte, puis choisissez Toujours commencer ici dans « App ». Gérez-les dans Réglages → Avancé.

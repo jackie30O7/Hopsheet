@@ -54,6 +54,7 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - **Mga Paborito**: magdagdag, magpalit ng pangalan, mag-ayos at mag-alis ng mga paborito; mag-drag ng folder mula sa Finder; i-export at i-import ang mga ito (kasama ang mga alias) para ilipat sa ibang Mac.
 - **Mga Alias**: magdagdag, mag-edit at mag-alis ng mga alias ng folder.
 - **Advanced**: bilis ng pagtalon (piliin ang Mabagal kung minsan ay hindi tumatalon ang dialog), i-click ang window ng Finder para tumalon, idagdag sa Kamakailan ang mga folder na pinag-save-an o pinagbuksan mo, ibalik ang clipboard pagkatapos tumalon, panimulang folder bawat app, burahin ang kasaysayan ng Kamakailan, ipakita ulit ang mga inalis na kamakailang folder, i-reset ang lahat ng setting (mananatili ang mga paborito), i-uninstall ang Hopsheet.
+- **I-export ang Lahat ng Setting** at **I-import ang Lahat ng Setting** (sa Advanced): dalhin sa ibang Mac ang mga shortcut, opsyon ng sidebar, panimulang folder, paborito at alias. Hindi kasama ang mga kamakailang folder; itinatakda sa bawat Mac ang mga pahintulot at pagbukas sa pag-login.
 
 ## Mga panimulang folder
 - Gawing laging bumubukas ang dialog ng isang app sa folder na pinili mo, gaya ng downloads ng Safari. I-right-click ang folder sa sidebar habang bukas ang dialog ng app na iyon at piliin ang Laging Magsimula Dito sa “App”. Pamahalaan ang mga ito sa Mga Setting → Advanced.

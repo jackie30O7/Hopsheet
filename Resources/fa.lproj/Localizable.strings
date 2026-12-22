@@ -215,3 +215,10 @@
 "Version History…" = "تاریخچهٔ نسخه‌ها…";
 "Version History" = "تاریخچهٔ نسخه‌ها";
 "See what changed in this version." = "ببینید در این نسخه چه چیزهایی تغییر کرده است.";
+"Export All Settings…" = "صدور همهٔ تنظیمات…";
+"Import All Settings…" = "ورود همهٔ تنظیمات…";
+"Replace the settings on this Mac?" = "تنظیمات این Mac جایگزین شود؟";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "علاقه‌مندی‌ها، نام‌های مستعار و پوشه‌های شروع به موارد موجود افزوده می‌شوند. بقیهٔ تنظیمات جایگزین می‌شوند.";
+"Import" = "ورود";
+"Import finished" = "ورود کامل شد";
+"New favorites: %1$d. Folders not found on this Mac: %2$d." = "علاقه‌مندی‌های جدید: %1$d. پوشه‌های پیدانشده در این Mac: %2$d.";

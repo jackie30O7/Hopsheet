@@ -333,5 +333,48 @@ do {
     try? FileManager.default.removeItem(atPath: dir)
 }
 
+// 匯出／匯入全部設定
+MainActor.assumeIsolated {
+    print("全部設定：匯出／匯入")
+    let dir = NSHomeDirectory() + "/Library/Caches/hopsheet-settings-\(UUID().uuidString)"
+    try! FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
+    let file = URL(fileURLWithPath: dir + "/settings.json")
+    let custom = Shortcut(keyCode: 40, modifiers: Shortcut.default.modifiers, character: "k")
+    Store.resetSettings()
+    Store.shortcut = custom
+    Store.finderShortcut = nil
+    Store.sidebarPosition = 2; Store.sidebarWidth = 300; Store.jumpSpeed = 2; Store.showRecentSection = false
+    Store.language = "ja"; Store.sidebarHiddenApps = ["com.example.app"]
+    Store.appStartFolders = ["com.example.app": dir, "com.example.gone": NSHomeDirectory() + "/不存在-xyz"]
+    Store.addHistory(dir)
+    try! FavoritesFile.export(to: file, includeSettings: true)
+    var json = try! String(contentsOf: file, encoding: .utf8)
+    check("匯出檔不含最近使用和使用次數", !json.contains("history") && !json.contains("useCounts") && !json.contains("hiddenRecent"))
+    json = json.replacingOccurrences(of: NSHomeDirectory(), with: "/Users/someone-else")
+    try! json.write(to: file, atomically: true, encoding: .utf8)
+    Store.resetSettings()
+    Store.finderShortcut = custom
+    Store.appStartFolders = ["com.example.mine": dir]
+    _ = try! FavoritesFile.importFavorites(from: file)
+    check("只匯入我的最愛時不動設定", Store.sidebarPosition == 0 && Store.language.isEmpty)
+    let result = try! FavoritesFile.importFavorites(from: file, includeSettings: true)
+    check("設定都帶過來了", Store.shortcut == custom && Store.sidebarPosition == 2 && Store.sidebarWidth == 300
+          && Store.jumpSpeed == 2 && !Store.showRecentSection && Store.language == "ja" && Store.sidebarHiddenApps == ["com.example.app"])
+    check("停用的快捷鍵匯入後也是停用", Store.finderShortcut == nil)
+    check("起始資料夾：換家目錄、和原有的合併、找不到的有算到", Store.appStartFolders == ["com.example.app": dir, "com.example.mine": dir] && result.missing >= 1)
+    // 被改過或壞掉的值
+    json = json.replacingOccurrences(of: "\"sidebarWidth\" : 300", with: "\"sidebarWidth\" : 99999")
+        .replacingOccurrences(of: "\"jumpSpeed\" : 2", with: "\"jumpSpeed\" : 77")
+        .replacingOccurrences(of: "\"language\" : \"ja\"", with: "\"language\" : \"../../x\"")
+        .replacingOccurrences(of: "\"modifiers\" : \(custom.modifiers)", with: "\"modifiers\" : 0")
+    try! json.write(to: file, atomically: true, encoding: .utf8)
+    Store.resetSettings()
+    _ = try! FavoritesFile.importFavorites(from: file, includeSettings: true)
+    check("超出範圍的值不採用", Store.sidebarWidth == 360 && Store.jumpSpeed == 1 && Store.language.isEmpty)
+    check("沒有修飾鍵的快捷鍵不採用", Store.shortcut == .default)
+    Store.resetSettings()
+    try? FileManager.default.removeItem(atPath: dir)
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

@@ -215,3 +215,10 @@
 "Version History…" = "संस्करण इतिहास…";
 "Version History" = "संस्करण इतिहास";
 "See what changed in this version." = "देखें कि इस संस्करण में क्या बदला है।";
+"Export All Settings…" = "सभी सेटिंग्ज़ निर्यात करें…";
+"Import All Settings…" = "सभी सेटिंग्ज़ आयात करें…";
+"Replace the settings on this Mac?" = "इस Mac की सेटिंग्ज़ बदलें?";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "पसंदीदा, उपनाम और शुरुआती फ़ोल्डर आपके मौजूदा में जोड़े जाते हैं। बाकी सेटिंग्ज़ बदल दी जाती हैं।";
+"Import" = "आयात करें";
+"Import finished" = "आयात पूरा हुआ";
+"New favorites: %1$d. Folders not found on this Mac: %2$d." = "नए पसंदीदा: %1$d। इस Mac पर नहीं मिले फ़ोल्डर: %2$d।";

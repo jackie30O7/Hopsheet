@@ -54,6 +54,7 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - **Favorites**: add, rename, reorder and remove favorites; drag folders in from Finder; export and import them (aliases included) to move them to another Mac.
 - **Aliases**: add, edit and remove folder aliases.
 - **Advanced**: jump speed (choose Slow if dialogs sometimes don't jump), click a Finder window to jump, add folders you save to or open from to Recent, restore the clipboard after jumping, start folders per app, clear recent history, show removed recent folders again, reset all settings (favorites are kept), uninstall Hopsheet.
+- **Export All Settings** and **Import All Settings** (in Advanced): take your shortcuts, sidebar options, start folders, favorites and aliases to another Mac. Recent folders are not included; permissions and launch at login are set up on each Mac.
 
 ## Start folders
 - Make an app's dialog always open in a folder you choose, such as Safari's downloads. Right-click a folder in the sidebar while that app's dialog is open and choose Always Start Here. Manage them in Settings → Advanced.

@@ -659,13 +659,46 @@ final class SettingsWindowController: NSObject {
         }
     }
 
-    private func exportFavorites() {
+    private func exportFavorites() { export(named: "Hopsheet Favorites.json", includeSettings: false) }
+    private func exportAll() { export(named: "Hopsheet Settings.json", includeSettings: true) }
+
+    private func importAll() {
+        let panel = NSOpenPanel()
+        panel.allowedContentTypes = [.json]
+        panel.allowsMultipleSelection = false
+        guard panel.runModal() == .OK, let url = panel.url else { return }
+        do {
+            // 只有我的最愛的檔案沒有設定可以取代，不用確認
+            if try FavoritesFile.hasSettings(at: url) {
+                let confirm = NSAlert()
+                confirm.messageText = L("Replace the settings on this Mac?")
+                confirm.informativeText = L("Favorites, aliases and start folders are added to the ones you have. Other settings are replaced.")
+                confirm.addButton(withTitle: L("Import"))
+                confirm.addButton(withTitle: L("Cancel"))
+                guard confirm.runModal() == .alertFirstButtonReturn else { return }
+            }
+            let result = try FavoritesFile.importFavorites(from: url, includeSettings: true)
+            Localization.apply()
+            Store.changed()
+            let done = NSAlert()
+            done.messageText = L("Import finished")
+            done.informativeText = String(format: L("New favorites: %1$d. Folders not found on this Mac: %2$d."),
+                                          result.added, result.missing)
+            done.addButton(withTitle: L("Close"))
+            done.runModal()
+            DispatchQueue.main.async { [weak self] in self?.rebuild() }
+        } catch {
+            showError(L("Could not read this file."))
+        }
+    }
+
+    private func export(named name: String, includeSettings: Bool) {
         let panel = NSSavePanel()
-        panel.nameFieldStringValue = "Hopsheet Favorites.json"
+        panel.nameFieldStringValue = name
         panel.allowedContentTypes = [.json]
         guard panel.runModal() == .OK, let url = panel.url else { return }
         do {
-            try FavoritesFile.export(to: url)
+            try FavoritesFile.export(to: url, includeSettings: includeSettings)
         } catch {
             showError(String(format: L("Could not save the file: %@"), error.localizedDescription))
         }
@@ -782,6 +815,9 @@ final class SettingsWindowController: NSObject {
             [empty(), clear],
             [empty(), unhide],
             [empty(), reset],
+            [empty(), spacer()],
+            [empty(), button(L("Export All Settings…")) { [weak self] in self?.exportAll() }],
+            [empty(), button(L("Import All Settings…")) { [weak self] in self?.importAll() }],
             [empty(), spacer()],
             [label(L("Start folders:")), startFolders],
             [empty(), startNote],

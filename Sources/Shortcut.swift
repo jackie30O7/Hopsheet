@@ -4,7 +4,7 @@
 import Cocoa
 import Carbon
 
-struct Shortcut: Equatable {
+struct Shortcut: Equatable, Codable {
     /// 錄製時按下的實體按鍵
     var keyCode: Int
     /// Carbon 的修飾鍵（controlKey、optionKey、shiftKey、cmdKey）
@@ -34,6 +34,12 @@ struct Shortcut: Equatable {
         let mods = modifiers & (controlKey | optionKey | shiftKey | cmdKey)
         guard mods & cmdKey != 0, mods & (controlKey | optionKey) == 0 else { return false }
         return !Self.functionKeys.contains(keyCode)
+    }
+
+    /// 從檔案匯入時檢查：沒有 ⌃⌥⌘ 的一般按鍵不能當全域快捷鍵，不然那個字在每個 App 都打不出來
+    var isUsable: Bool {
+        guard (0..<128).contains(keyCode) else { return false }
+        return modifiers & (controlKey | optionKey | cmdKey) != 0 || Self.functionKeys.contains(keyCode)
     }
 
     @MainActor var label: String {

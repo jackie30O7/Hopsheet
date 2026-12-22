@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.13.0
+
+- New: export and import all settings (Settings → Advanced), to set up another Mac the same way. The file holds shortcuts, sidebar options, start folders, favorites and aliases. Recent folders are never included.
+
 ## 4.12.0
 
 - New: VoiceOver support. Folders in the sidebar are now buttons that VoiceOver reads and can press, with their menu and subfolders as actions. Search Folders reads the selected result aloud, including its aliases and whether it is a favorite.
@@ -131,6 +135,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.13.0
+
+- 新功能：匯出和匯入全部設定（設定 → 進階），可以讓另一台 Mac 用一樣的設定。檔案裡有快捷鍵、側邊欄選項、起始資料夾、我的最愛和別名，不包含最近使用的資料夾。
 
 ## 4.12.0
 

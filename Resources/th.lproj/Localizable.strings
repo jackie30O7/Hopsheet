@@ -215,3 +215,10 @@
 "Version History…" = "ประวัติเวอร์ชัน…";
 "Version History" = "ประวัติเวอร์ชัน";
 "See what changed in this version." = "ดูว่าเวอร์ชันนี้มีอะไรเปลี่ยนแปลงบ้าง";
+"Export All Settings…" = "ส่งออกการตั้งค่าทั้งหมด…";
+"Import All Settings…" = "นำเข้าการตั้งค่าทั้งหมด…";
+"Replace the settings on this Mac?" = "แทนที่การตั้งค่าบน Mac เครื่องนี้หรือไม่";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "รายการโปรด นามแฝง และโฟลเดอร์เริ่มต้นจะเพิ่มเข้ากับที่มีอยู่ การตั้งค่าอื่นจะถูกแทนที่";
+"Import" = "นำเข้า";
+"Import finished" = "นำเข้าเสร็จแล้ว";
+"New favorites: %1$d. Folders not found on this Mac: %2$d." = "รายการโปรดใหม่: %1$d โฟลเดอร์ที่ไม่พบบน Mac เครื่องนี้: %2$d";

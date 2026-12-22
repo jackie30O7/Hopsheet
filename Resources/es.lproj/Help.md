@@ -54,6 +54,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - **Favoritos**: añadir, renombrar, reordenar y quitar favoritos; arrastrar carpetas desde el Finder; exportarlos e importarlos (con sus alias) para llevarlos a otro Mac.
 - **Alias**: añadir, editar y quitar alias de carpetas.
 - **Avanzado**: velocidad del salto (elige Lenta si a veces los cuadros de diálogo no saltan), hacer clic en una ventana del Finder para saltar, añadir a Recientes las carpetas en las que guardas o desde las que abres, restaurar el portapapeles tras saltar, carpetas iniciales por app, borrar el historial de recientes, volver a mostrar las carpetas recientes quitadas, restablecer todos los ajustes (los favoritos se conservan), desinstalar Hopsheet.
+- **Exportar todos los ajustes** e **Importar todos los ajustes** (en Avanzado): lleva atajos, opciones de la barra lateral, carpetas iniciales, favoritos y alias a otro Mac. Las carpetas recientes no se incluyen; los permisos y la apertura al iniciar sesión se configuran en cada Mac.
 
 ## Carpetas iniciales
 - Haz que el cuadro de diálogo de una app se abra siempre en la carpeta que elijas, como las descargas de Safari. Haz clic derecho en una carpeta de la barra lateral mientras el cuadro de diálogo de esa app está abierto y elige Empezar siempre aquí en “App”. Gestiónalas en Ajustes → Avanzado.

@@ -363,29 +363,112 @@ enum FavoritesFile {
         var favorites: [Entry]
         /// 資料夾別名（4.6 起；舊檔案沒有這一項）
         var aliases: [String: [String]]?
+        /// 全部設定（4.13 起；只匯出我的最愛時沒有這一項）
+        var settings: Settings?
     }
 
-    static func export(to url: URL) throws {
+    /// 可以帶到另一台 Mac 的設定。不包含最近使用、使用次數（屬於個人紀錄），
+    /// 也不包含登入時啟動、權限和 Finder 工具列按鈕（每台 Mac 要各自設定）
+    struct Settings: Codable {
+        var language: String?
+        /// 三組快捷鍵：沒有這一項就是停用
+        var shortcut: Shortcut?
+        var finderShortcut: Shortcut?
+        var searchShortcut: Shortcut?
+        var showSidebar: Bool?
+        var sidebarPosition: Int?
+        var sidebarWidth: Int?
+        var showFinderSection: Bool?
+        var showRecentSection: Bool?
+        var showFavoritesSection: Bool?
+        var recentLimit: Int?
+        var includeFinderRecent: Bool?
+        var jumpSpeed: Int?
+        var clickFinderToJump: Bool?
+        var learnSavedFolders: Bool?
+        var restoreClipboard: Bool?
+        var sidebarHiddenApps: [String]?
+        var appStartFolders: [String: String]?
+
+        static func current() -> Settings {
+            Settings(language: Store.language, shortcut: Store.shortcut, finderShortcut: Store.finderShortcut,
+                     searchShortcut: Store.searchShortcut, showSidebar: Store.showSidebar,
+                     sidebarPosition: Store.sidebarPosition, sidebarWidth: Store.sidebarWidth,
+                     showFinderSection: Store.showFinderSection, showRecentSection: Store.showRecentSection,
+                     showFavoritesSection: Store.showFavoritesSection, recentLimit: Store.recentLimit,
+                     includeFinderRecent: Store.includeFinderRecent, jumpSpeed: Store.jumpSpeed,
+                     clickFinderToJump: Store.clickFinderToJump, learnSavedFolders: Store.learnSavedFolders,
+                     restoreClipboard: Store.restoreClipboard, sidebarHiddenApps: Store.sidebarHiddenApps,
+                     appStartFolders: Store.appStartFolders)
+        }
+
+        /// 套用到這台 Mac。檔案可能被改過，超出範圍的值不採用。回傳找不到的起始資料夾
+        func apply(translate: (String) -> String) -> Set<String> {
+            if let language, language.isEmpty || Localization.languages.contains(where: { $0.code == language }) {
+                Store.language = language
+            }
+            // 不能用的組合：保留這台原本的；沒有這一項：停用
+            if shortcut?.isUsable ?? true { Store.shortcut = shortcut }
+            if finderShortcut?.isUsable ?? true { Store.finderShortcut = finderShortcut }
+            if searchShortcut?.isUsable ?? true { Store.searchShortcut = searchShortcut }
+            if let showSidebar { Store.showSidebar = showSidebar }
+            if let sidebarPosition, (0...2).contains(sidebarPosition) { Store.sidebarPosition = sidebarPosition }
+            if let sidebarWidth { Store.sidebarWidth = min(max(sidebarWidth, 180), 360) }
+            if let showFinderSection { Store.showFinderSection = showFinderSection }
+            if let showRecentSection { Store.showRecentSection = showRecentSection }
+            if let showFavoritesSection { Store.showFavoritesSection = showFavoritesSection }
+            if let recentLimit { Store.recentLimit = min(max(recentLimit, 3), 20) }
+            if let includeFinderRecent { Store.includeFinderRecent = includeFinderRecent }
+            if let jumpSpeed, (0...2).contains(jumpSpeed) { Store.jumpSpeed = jumpSpeed }
+            if let clickFinderToJump { Store.clickFinderToJump = clickFinderToJump }
+            if let learnSavedFolders { Store.learnSavedFolders = learnSavedFolders }
+            if let restoreClipboard { Store.restoreClipboard = restoreClipboard }
+            if let sidebarHiddenApps { Store.sidebarHiddenApps = sidebarHiddenApps }
+            var missing = Set<String>()
+            var folders = Store.appStartFolders
+            for (app, oldPath) in appStartFolders ?? [:] {
+                let path = translate(oldPath)
+                var isDir: ObjCBool = false
+                guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else {
+                    missing.insert(path)
+                    continue
+                }
+                folders[app] = path
+            }
+            Store.appStartFolders = folders
+            return missing
+        }
+    }
+
+    static func hasSettings(at url: URL) throws -> Bool {
+        try JSONDecoder().decode(Payload.self, from: Data(contentsOf: url)).settings != nil
+    }
+
+    /// includeSettings = true：連同全部設定
+    static func export(to url: URL, includeSettings: Bool = false) throws {
         let entries = Store.favorites.map { Entry(path: $0, name: Store.customName(for: $0)) }
         let payload = Payload(home: NSHomeDirectory(), favorites: entries,
-                              aliases: Store.folderAliases.isEmpty ? nil : Store.folderAliases)
+                              aliases: Store.folderAliases.isEmpty ? nil : Store.folderAliases,
+                              settings: includeSettings ? .current() : nil)
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.prettyPrinted, .sortedKeys, .withoutEscapingSlashes]
         try encoder.encode(payload).write(to: url, options: .atomic)
     }
 
     /// 回傳：加入幾個、這台 Mac 上找不到幾個（已經在清單裡的不算）
-    static func importFavorites(from url: URL) throws -> (added: Int, missing: Int) {
+    /// includeSettings = true：檔案裡有全部設定時也一起套用
+    static func importFavorites(from url: URL, includeSettings: Bool = false) throws -> (added: Int, missing: Int) {
         let payload = try JSONDecoder().decode(Payload.self, from: Data(contentsOf: url))
+        func translate(_ path: String) -> String {
+            guard path == payload.home || path.hasPrefix(payload.home + "/") else { return path }
+            return NSHomeDirectory() + path.dropFirst(payload.home.count)
+        }
         var list = Store.favorites
         var names: [(String, String)] = []
         var added = 0
         var missingPaths = Set<String>()   // 同一個資料夾在我的最愛和別名裡都找不到時只算一次
         for entry in payload.favorites {
-            var path = entry.path
-            if path == payload.home || path.hasPrefix(payload.home + "/") {
-                path = NSHomeDirectory() + path.dropFirst(payload.home.count)
-            }
+            let path = translate(entry.path)
             guard !list.contains(path) else { continue }
             var isDir: ObjCBool = false
             guard FileManager.default.fileExists(atPath: path, isDirectory: &isDir), isDir.boolValue else {
@@ -401,14 +484,14 @@ enum FavoritesFile {
         // 別名：換成這台的家目錄，資料夾存在才加，和原有的別名合併
         var aliases = Store.folderAliases
         for (oldPath, list) in payload.aliases ?? [:] {
-            var path = oldPath
-            if path == payload.home || path.hasPrefix(payload.home + "/") {
-                path = NSHomeDirectory() + path.dropFirst(payload.home.count)
-            }
+            let path = translate(oldPath)
             guard FileManager.default.fileExists(atPath: path) else { missingPaths.insert(path); continue }
             aliases[path] = Store.parseAliases(((aliases[path] ?? []) + list).joined(separator: ","))
         }
         Store.folderAliases = aliases
+        if includeSettings, let settings = payload.settings {
+            missingPaths.formUnion(settings.apply(translate: translate))
+        }
         Store.changed()
         return (added, missingPaths.count)
     }

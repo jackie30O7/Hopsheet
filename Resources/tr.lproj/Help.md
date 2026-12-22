@@ -54,6 +54,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - **Favoriler**: favori ekleme, yeniden adlandırma, yeniden sıralama ve kaldırma; Finder’dan klasör sürükleme; başka bir Mac’e taşımak için dışa ve içe aktarma (takma adlar dahil).
 - **Takma Adlar**: klasör takma adlarını ekleme, düzenleme ve kaldırma.
 - **Gelişmiş**: atlama hızı (iletişim kutuları bazen atlamıyorsa Yavaş’ı seçin), Finder penceresine tıklayarak atlama, içine kaydettiğiniz veya içinden açtığınız klasörleri Son Kullanılanlar’a ekleme, atladıktan sonra panoyu geri yükleme, uygulamaya göre başlangıç klasörleri, son kullanılanlar geçmişini temizleme, kaldırılan son kullanılan klasörleri yeniden gösterme, tüm ayarları sıfırlama (favoriler korunur), Hopsheet’i kaldırma.
+- **Tüm Ayarları Dışa Aktar** ve **Tüm Ayarları İçe Aktar** (Gelişmiş’te): kısayolları, kenar çubuğu seçeneklerini, başlangıç klasörlerini, favorileri ve takma adları başka bir Mac’e taşıyın. Son kullanılan klasörler dahil değildir; izinler ve oturum açılışında başlatma her Mac’te ayrıca ayarlanır.
 
 ## Başlangıç klasörleri
 - Bir uygulamanın iletişim kutusunun her zaman seçtiğiniz bir klasörde, örneğin Safari’nin indirmeler klasöründe açılmasını sağlayın. O uygulamanın iletişim kutusu açıkken kenar çubuğundaki bir klasöre sağ tıklayın ve “Uygulama” içinde Her Zaman Buradan Başla’yı seçin. Bunları Ayarlar → Gelişmiş’te yönetin.

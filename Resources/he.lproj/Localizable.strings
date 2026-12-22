@@ -215,3 +215,10 @@
 "Version History…" = "היסטוריית גרסאות…";
 "Version History" = "היסטוריית גרסאות";
 "See what changed in this version." = "ראו מה השתנה בגרסה זו.";
+"Export All Settings…" = "ייצוא כל ההגדרות…";
+"Import All Settings…" = "ייבוא כל ההגדרות…";
+"Replace the settings on this Mac?" = "להחליף את ההגדרות ב‑Mac הזה?";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "מועדפים, כינויים ותיקיות התחלה נוספים לקיימים. שאר ההגדרות מוחלפות.";
+"Import" = "ייבוא";
+"Import finished" = "הייבוא הושלם";
+"New favorites: %1$d. Folders not found on this Mac: %2$d." = "מועדפים חדשים: %1$d. תיקיות שלא נמצאו ב‑Mac הזה: %2$d.";

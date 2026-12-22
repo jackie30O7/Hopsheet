@@ -54,6 +54,7 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - **Favoritos**: adicionar, mudar o nome, reordenar e remover favoritos; arrastar pastas do Finder; exportá-los e importá-los (com as alcunhas) para os levar para outro Mac.
 - **Alcunhas**: adicionar, editar e remover alcunhas de pastas.
 - **Avançado**: velocidade do salto (escolha Lenta se as caixas de diálogo às vezes não saltam), clicar numa janela do Finder para saltar, adicionar aos Recentes as pastas onde guarda ou a partir das quais abre, repor a área de transferência depois do salto, pastas iniciais por app, limpar o histórico de recentes, voltar a mostrar pastas recentes removidas, repor todos os ajustes (os favoritos são mantidos), desinstalar o Hopsheet.
+- **Exportar todos os ajustes** e **Importar todos os ajustes** (em Avançado): leve atalhos, opções da barra lateral, pastas iniciais, favoritos e apelidos para outro Mac. As pastas recentes não são incluídas; as permissões e a abertura no início de sessão são configuradas em cada Mac.
 
 ## Pastas iniciais
 - Faça com que a caixa de diálogo de uma app abra sempre numa pasta à sua escolha, como as transferências do Safari. Clique com o botão direito numa pasta da barra lateral enquanto a caixa de diálogo dessa app está aberta e escolha Começar sempre aqui em “App”. Faça a gestão em Ajustes → Avançado.

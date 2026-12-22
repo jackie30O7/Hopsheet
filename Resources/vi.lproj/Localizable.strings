@@ -215,3 +215,10 @@
 "Version History…" = "Lịch sử phiên bản…";
 "Version History" = "Lịch sử phiên bản";
 "See what changed in this version." = "Xem những thay đổi trong phiên bản này.";
+"Export All Settings…" = "Xuất tất cả cài đặt…";
+"Import All Settings…" = "Nhập tất cả cài đặt…";
+"Replace the settings on this Mac?" = "Thay thế cài đặt trên máy Mac này?";
+"Favorites, aliases and start folders are added to the ones you have. Other settings are replaced." = "Mục ưa thích, bí danh và thư mục bắt đầu được thêm vào những gì bạn đang có. Các cài đặt khác sẽ bị thay thế.";
+"Import" = "Nhập";
+"Import finished" = "Đã nhập xong";
+"New favorites: %1$d. Folders not found on this Mac: %2$d." = "Mục ưa thích mới: %1$d. Thư mục không tìm thấy trên máy Mac này: %2$d.";

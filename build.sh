@@ -13,7 +13,7 @@ source Tools/preflight.sh
 preflight_build
 
 APP="Hopsheet.app"
-VERSION="4.12.0"
+VERSION="4.13.0"
 MIN_MACOS="14.0"
 BUILD_DIR=".build"
 

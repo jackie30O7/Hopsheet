@@ -54,6 +54,7 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - **Mục ưa thích**: thêm, đổi tên, sắp xếp lại và xóa mục ưa thích; kéo thư mục từ Finder vào; xuất và nhập (kèm bí danh) để chuyển sang máy Mac khác.
 - **Bí danh**: thêm, sửa và xóa bí danh thư mục.
 - **Nâng cao**: tốc độ nhảy (chọn Chậm nếu đôi khi hộp thoại không nhảy), bấm vào cửa sổ Finder để nhảy, thêm thư mục bạn lưu vào hoặc mở tệp từ đó vào Gần đây, khôi phục bộ nhớ tạm sau khi nhảy, thư mục bắt đầu cho từng ứng dụng, xóa lịch sử gần đây, hiện lại các thư mục gần đây đã xóa, đặt lại mọi cài đặt (mục ưa thích được giữ lại), gỡ cài đặt Hopsheet.
+- **Xuất tất cả cài đặt** và **Nhập tất cả cài đặt** (trong Nâng cao): mang phím tắt, tùy chọn thanh bên, thư mục bắt đầu, mục ưa thích và bí danh sang máy Mac khác. Không bao gồm thư mục gần đây; quyền và việc mở khi đăng nhập được đặt riêng trên từng máy Mac.
 
 ## Thư mục bắt đầu
 - Cho hộp thoại của một ứng dụng luôn mở ở thư mục bạn chọn, chẳng hạn thư mục tải về của Safari. Bấm chuột phải vào một thư mục trên thanh bên khi hộp thoại của ứng dụng đó đang mở và chọn Luôn bắt đầu ở đây trong “Ứng dụng”. Quản lý trong Cài đặt → Nâng cao.

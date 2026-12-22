@@ -54,6 +54,7 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 - **Preferiti**: aggiungi, rinomina, riordina e rimuovi i preferiti; trascinaci cartelle dal Finder; esportali e importali (alias inclusi) per spostarli su un altro Mac.
 - **Alias**: aggiungi, modifica e rimuovi gli alias delle cartelle.
 - **Avanzate**: velocità del salto (scegli Lenta se a volte le finestre di dialogo non saltano), clic su una finestra del Finder per saltare, aggiungi ai Recenti le cartelle in cui salvi o da cui apri, ripristina gli appunti dopo il salto, cartelle iniziali per ogni app, cancella la cronologia dei recenti, mostra di nuovo le cartelle recenti rimosse, ripristina tutte le impostazioni (i preferiti vengono mantenuti), disinstalla Hopsheet.
+- **Esporta tutte le impostazioni** e **Importa tutte le impostazioni** (in Avanzate): porta abbreviazioni, opzioni della barra laterale, cartelle iniziali, preferiti e alias su un altro Mac. Le cartelle recenti non sono incluse; permessi e apertura al login si impostano su ogni Mac.
 
 ## Cartelle iniziali
 - Fai sì che la finestra di dialogo di un’app si apra sempre in una cartella a tua scelta, ad esempio i download di Safari. Fai clic destro su una cartella nella barra laterale mentre è aperta la finestra di dialogo di quell’app e scegli Inizia sempre da qui in “App”. Gestiscile in Impostazioni → Avanzate.

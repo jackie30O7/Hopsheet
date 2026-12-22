@@ -54,6 +54,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - **Favoriten**: Favoriten hinzufügen, umbenennen, neu ordnen und entfernen; Ordner aus dem Finder hineinziehen; sie exportieren und importieren (samt Aliassen), um sie auf einen anderen Mac mitzunehmen.
 - **Aliasse**: Ordner-Aliasse hinzufügen, bearbeiten und entfernen.
 - **Erweitert**: Sprunggeschwindigkeit (wähle „Langsam“, wenn Dialoge manchmal nicht springen), per Klick auf ein Finder-Fenster springen, Ordner, in die du sicherst oder aus denen du öffnest, zu „Zuletzt benutzt“ hinzufügen, Zwischenablage nach dem Springen wiederherstellen, Startordner pro App, Verlauf „Zuletzt benutzt“ löschen, entfernte zuletzt benutzte Ordner wieder anzeigen, alle Einstellungen zurücksetzen (Favoriten bleiben erhalten), Hopsheet deinstallieren.
+- **Alle Einstellungen exportieren** und **Alle Einstellungen importieren** (unter „Erweitert“): Kurzbefehle, Seitenleistenoptionen, Startordner, Favoriten und Aliasse auf einen anderen Mac übertragen. Zuletzt benutzte Ordner sind nicht enthalten; Berechtigungen und das Öffnen bei der Anmeldung richtest du auf jedem Mac selbst ein.
 
 ## Startordner
 - Lass den Dialog einer App immer in einem Ordner deiner Wahl öffnen, etwa im Download-Ordner von Safari. Klicke dazu mit der rechten Maustaste auf einen Ordner in der Seitenleiste, während der Dialog dieser App offen ist, und wähle „In „App“ immer hier beginnen“. Verwalten kannst du sie unter „Einstellungen“ → „Erweitert“.

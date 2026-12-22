@@ -54,6 +54,7 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - **Favorit**: tambah, ganti nama, ubah urutan, dan hapus favorit; seret folder dari Finder; ekspor dan impor (termasuk alias) untuk memindahkannya ke Mac lain.
 - **Alias**: tambah, edit, dan hapus alias folder.
 - **Lanjutan**: kecepatan lompat (pilih Lambat jika dialog kadang tidak berpindah), klik jendela Finder untuk lompat, tambahkan folder tempat Anda menyimpan atau membuka file ke Terbaru, pulihkan papan klip setelah lompat, folder awal per aplikasi, hapus riwayat terbaru, tampilkan lagi folder terbaru yang dihapus, atur ulang semua pengaturan (favorit tetap disimpan), hapus instalan Hopsheet.
+- **Ekspor Semua Pengaturan** dan **Impor Semua Pengaturan** (di Lanjutan): bawa pintasan, opsi bar samping, folder awal, favorit, dan alias ke Mac lain. Folder terbaru tidak disertakan; izin dan buka saat masuk diatur di setiap Mac.
 
 ## Folder awal
 - Buat dialog suatu aplikasi selalu terbuka di folder pilihan Anda, misalnya folder unduhan Safari. Klik kanan folder di bar samping saat dialog aplikasi itu terbuka, lalu pilih Selalu Mulai di Sini di “Aplikasi”. Kelola di Pengaturan → Lanjutan.
