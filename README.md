@@ -14,11 +14,11 @@
 
 - **Search Folders** — type part of a folder name to find it in Finder windows, Recent, Favorites or anywhere Spotlight knows about, then press Return to jump there (press F in the shortcut menu). Give folders **aliases** (⌘E in the search window, or Settings → Aliases) and typing an alias lists that folder near the top (right after favorites).
 - **Sidebar that follows the dialog** — appears beside any Open/Save/Download dialog and moves with it.
-  - **Finder Windows** — every folder open in Finder
-  - **Recent** — folders you jumped to, saved to or opened from, plus Finder's recent folders
   - **Favorites** — folders you pin yourself (drop folders on the menu bar icon or the Favorites list in Settings; rename and reorder them)
+  - **Recent** — folders you jumped to, saved to or opened from, plus Finder's recent folders
+  - **Finder Windows** — every folder open in Finder
 - **Browse subfolders** by pointing at the **›** next to a folder.
-- **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the pointer; 1–9 pick a folder, ⌥ opens it in Finder instead. ⌃⌥1–⌃⌥6 jump straight to open Finder windows and ⌃⌥7–⌃⌥9 to the three most recent folders.
+- **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the pointer; 1–9 pick a folder, ⌥ opens it in Finder instead. ⌃⌥1–⌃⌥3 jump straight to your first three favorites, ⌃⌥4–⌃⌥6 to the three most recent folders and ⌃⌥7–⌃⌥9 to the three frontmost Finder windows.
 - **Start folder per app** — e.g. always start Safari's downloads in one folder.
 - **Click a Finder window** while a dialog is open to send the dialog there (optional).
 - **Finder toolbar button** — add the current folder to Favorites, copy its path, or jump to a recent or favorite folder.

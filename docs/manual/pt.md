@@ -4,9 +4,9 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 
 ## A barra lateral
 - Sempre que aparece uma caixa de diálogo Abrir, Guardar ou Descarregar, surge uma barra lateral ao lado que a acompanha quando se move.
-- **Janelas do Finder**: todas as pastas abertas neste momento no Finder.
-- **Recentes**: pastas para onde saltou, onde guardou ou a partir das quais abriu, mais as pastas recentes do Finder (opcional).
 - **Favoritos**: pastas que fixou por si.
+- **Recentes**: pastas para onde saltou, onde guardou ou a partir das quais abriu, mais as pastas recentes do Finder (opcional).
+- **Janelas do Finder**: todas as pastas abertas neste momento no Finder.
 - Clique numa pasta para levar a caixa de diálogo até lá.
 - Passe o cursor sobre o **›** ao lado de uma pasta para percorrer as subpastas, nível a nível, e clique numa para saltar para lá.
 - Clique com o botão direito numa pasta para explorar as subpastas, adicioná-la ou removê-la dos Favoritos, mudar o nome de um favorito, removê-la dos Recentes, fazer com que as caixas de diálogo desta app comecem sempre lá, mostrá-la no Finder ou copiar o caminho.
@@ -14,7 +14,7 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - **VoiceOver**: cada pasta na barra lateral é um botão que o VoiceOver lê e pode pressionar, com o menu e as subpastas como ações. Na busca de pastas, o resultado selecionado é lido em voz alta.
 
 ## O menu do atalho
-- Prima o atalho (⌃⌥F por omissão) para mostrar a mesma lista de pastas junto ao cursor, em qualquer app. Sem abrir o menu: ⌃⌥1–⌃⌥6 vão para as janelas do Finder, da frente para trás, e ⌃⌥7–⌃⌥9 para as três pastas mais recentes. Pode desativá-los nos Ajustes.
+- Prima o atalho (⌃⌥F por omissão) para mostrar a mesma lista de pastas junto ao cursor, em qualquer app. Sem abrir o menu: ⌃⌥1–⌃⌥3 vão para os três primeiros favoritos, ⌃⌥4–⌃⌥6 para as três pastas mais recentes e ⌃⌥7–⌃⌥9 para as três janelas do Finder mais à frente. Pode desativá-los nos Ajustes.
 - Prima 1–9 para escolher uma das primeiras nove pastas. Mantenha ⌥ premida (⌥1–⌥9) para a abrir antes no Finder.
 - Prima F para abrir Procurar pastas.
 - Se não houver nenhuma caixa de diálogo aberta, a pasta abre no Finder. Se já houver uma janela do Finder aberta, abre nela como novo separador; pode alterar isto nos Ajustes.

@@ -4,9 +4,9 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 
 ## The sidebar
 - Whenever an Open, Save or Download dialog appears, a sidebar shows up next to it and follows it when it moves.
-- **Finder Windows**: every folder open in Finder right now.
-- **Recent**: folders you jumped to, saved to or opened from, plus Finder's recent folders (optional).
 - **Favorites**: folders you pinned yourself.
+- **Recent**: folders you jumped to, saved to or opened from, plus Finder's recent folders (optional).
+- **Finder Windows**: every folder open in Finder right now.
 - Click a folder to send the dialog there.
 - Move the pointer over the **›** next to a folder to browse its subfolders, level by level, and click one to jump there.
 - Right-click a folder to browse its subfolders, add it to or remove it from Favorites, rename a favorite, remove it from Recent, always start this app's dialogs there, show it in Finder, or copy its path.
@@ -14,7 +14,7 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - **VoiceOver**: each folder in the sidebar is a button that VoiceOver reads and can press, with its menu and subfolders as actions. In Search Folders, the selected result is read aloud.
 
 ## The shortcut menu
-- Press the shortcut (⌃⌥F by default) to show the same folder list at the pointer, in any app. Without the menu: ⌃⌥1–⌃⌥6 jump to the Finder windows from front to back, ⌃⌥7–⌃⌥9 to the three most recent folders. You can turn them off in Settings.
+- Press the shortcut (⌃⌥F by default) to show the same folder list at the pointer, in any app. Without the menu: ⌃⌥1–⌃⌥3 jump to your first three favorites, ⌃⌥4–⌃⌥6 to the three most recent folders, ⌃⌥7–⌃⌥9 to the three frontmost Finder windows. You can turn them off in Settings.
 - Press 1–9 to pick one of the first nine folders. Hold ⌥ (⌥1–⌥9) to open it in Finder instead.
 - Press F to open Search Folders.
 - If no dialog is open, the folder opens in Finder. If a Finder window is already open, it opens as a new tab there; you can change this in Settings.

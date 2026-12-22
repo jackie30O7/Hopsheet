@@ -4,9 +4,9 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 
 ## Thanh bên
 - Mỗi khi hộp thoại Mở, Lưu hoặc Tải về xuất hiện, một thanh bên sẽ hiện ra cạnh nó và đi theo khi hộp thoại di chuyển.
-- **Cửa sổ Finder**: mọi thư mục đang mở trong Finder lúc này.
-- **Gần đây**: các thư mục bạn đã nhảy đến, đã lưu vào hoặc đã mở tệp từ đó, cùng các thư mục gần đây của Finder (tùy chọn).
 - **Mục ưa thích**: các thư mục bạn tự ghim.
+- **Gần đây**: các thư mục bạn đã nhảy đến, đã lưu vào hoặc đã mở tệp từ đó, cùng các thư mục gần đây của Finder (tùy chọn).
+- **Cửa sổ Finder**: mọi thư mục đang mở trong Finder lúc này.
 - Bấm vào một thư mục để đưa hộp thoại đến đó.
 - Di con trỏ lên dấu **›** cạnh thư mục để duyệt các thư mục con theo từng cấp, rồi bấm vào một thư mục để nhảy đến đó.
 - Bấm chuột phải vào thư mục để duyệt thư mục con, thêm vào hoặc xóa khỏi Mục ưa thích, đổi tên mục ưa thích, xóa khỏi Gần đây, cho hộp thoại của ứng dụng này luôn bắt đầu ở đó, hiển thị trong Finder, hoặc sao chép đường dẫn.
@@ -14,7 +14,7 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - **VoiceOver**: mỗi thư mục trong thanh bên là một nút mà VoiceOver đọc và nhấn được, kèm menu và thư mục con dưới dạng hành động. Khi tìm thư mục, kết quả đang chọn sẽ được đọc lên.
 
 ## Menu phím tắt
-- Nhấn phím tắt (mặc định ⌃⌥F) để hiện cùng danh sách thư mục ngay tại con trỏ, trong bất kỳ ứng dụng nào. Không cần mở menu: ⌃⌥1–⌃⌥6 chuyển đến các cửa sổ Finder từ trước ra sau, ⌃⌥7–⌃⌥9 đến ba thư mục gần đây nhất. Có thể tắt trong Cài đặt.
+- Nhấn phím tắt (mặc định ⌃⌥F) để hiện cùng danh sách thư mục ngay tại con trỏ, trong bất kỳ ứng dụng nào. Không cần mở menu: ⌃⌥1–⌃⌥3 chuyển đến ba mục ưa thích đầu tiên, ⌃⌥4–⌃⌥6 đến ba thư mục gần đây nhất, ⌃⌥7–⌃⌥9 đến ba cửa sổ Finder trước nhất. Có thể tắt trong Cài đặt.
 - Nhấn 1–9 để chọn một trong chín thư mục đầu tiên. Giữ ⌥ (⌥1–⌥9) để mở thư mục đó trong Finder.
 - Nhấn F để mở Tìm thư mục.
 - Nếu không có hộp thoại nào đang mở, thư mục sẽ mở trong Finder. Nếu đã có cửa sổ Finder đang mở, thư mục sẽ mở thành tab mới trong đó; có thể thay đổi trong Cài đặt.

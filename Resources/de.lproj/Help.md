@@ -4,9 +4,9 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 
 ## Die Seitenleiste
 - Sobald ein Öffnen-, Sichern- oder Download-Dialog erscheint, taucht daneben eine Seitenleiste auf und folgt ihm, wenn er bewegt wird.
-- **Finder-Fenster**: alle Ordner, die gerade im Finder geöffnet sind.
-- **Zuletzt benutzt**: Ordner, zu denen du gesprungen bist, in die du gesichert oder aus denen du geöffnet hast, dazu die zuletzt benutzten Ordner des Finder (optional).
 - **Favoriten**: Ordner, die du selbst angeheftet hast.
+- **Zuletzt benutzt**: Ordner, zu denen du gesprungen bist, in die du gesichert oder aus denen du geöffnet hast, dazu die zuletzt benutzten Ordner des Finder (optional).
+- **Finder-Fenster**: alle Ordner, die gerade im Finder geöffnet sind.
 - Klicke auf einen Ordner, um den Dialog dorthin zu bringen.
 - Bewege den Zeiger auf das **›** neben einem Ordner, um Ebene für Ebene durch seine Unterordner zu blättern, und klicke auf einen, um dorthin zu springen.
 - Klicke mit der rechten Maustaste auf einen Ordner, um seine Unterordner zu durchsuchen, ihn zu den Favoriten hinzuzufügen oder daraus zu entfernen, einen Favoriten umzubenennen, ihn aus „Zuletzt benutzt“ zu entfernen, die Dialoge dieser App immer dort beginnen zu lassen, ihn im Finder zu zeigen oder seinen Pfad zu kopieren.
@@ -14,7 +14,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - **VoiceOver**: Jeder Ordner in der Seitenleiste ist eine Taste, die VoiceOver vorliest und drücken kann; Menü und Unterordner stehen als Aktionen bereit. In der Ordnersuche wird das ausgewählte Ergebnis vorgelesen.
 
 ## Das Kurzbefehl-Menü
-- Drücke den Kurzbefehl (standardmäßig ⌃⌥F), um dieselbe Ordnerliste am Zeiger anzuzeigen – in jeder App. Auch ohne Menü: ⌃⌥1–⌃⌥6 springen zu den Finder-Fenstern von vorne nach hinten, ⌃⌥7–⌃⌥9 zu den drei zuletzt benutzten Ordnern. In den Einstellungen abschaltbar.
+- Drücke den Kurzbefehl (standardmäßig ⌃⌥F), um dieselbe Ordnerliste am Zeiger anzuzeigen – in jeder App. Auch ohne Menü: ⌃⌥1–⌃⌥3 springen zu den ersten drei Favoriten, ⌃⌥4–⌃⌥6 zu den drei zuletzt benutzten Ordnern, ⌃⌥7–⌃⌥9 zu den vordersten drei Finder-Fenstern. In den Einstellungen abschaltbar.
 - Drücke 1–9, um einen der ersten neun Ordner zu wählen. Halte ⌥ gedrückt (⌥1–⌥9), um ihn stattdessen im Finder zu öffnen.
 - Drücke F, um „Ordner suchen“ zu öffnen.
 - Ist kein Dialog offen, wird der Ordner im Finder geöffnet. Ist bereits ein Finder-Fenster offen, erscheint er dort als neuer Tab; das lässt sich in den Einstellungen ändern.

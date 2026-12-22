@@ -137,12 +137,13 @@ enum HotKeyStatus {
     static var failed: Set<UInt32> = []
 }
 
-/// 資料夾的固定快捷鍵：⌃⌥1–⌃⌥6 是 Finder 視窗（由前到後），⌃⌥7–⌃⌥9 是最近使用的前三個。
-/// 分開編號，Finder 視窗開幾個都不會影響最近使用的按鍵
+/// 資料夾的固定快捷鍵，順序和選單一樣，每區三個：
+/// ⌃⌥1–3 我的最愛、⌃⌥4–6 最近使用、⌃⌥7–9 Finder 視窗（由前到後）。
+/// 分開編號，某一區有幾個資料夾都不會影響其他區的按鍵
 @MainActor
 enum FolderShortcuts {
-    static let finderCount = 6
-    static let recentCount = 3
+    enum Section: Int { case favorites, recent, finder }
+    static let perSection = 3
     private static let codes = [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5,
                                 kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9]
     /// 註冊用的編號：101–109 對應 1–9
@@ -154,16 +155,21 @@ enum FolderShortcuts {
         Shortcut(keyCode: codes[digit - 1], modifiers: controlKey | optionKey, character: String(digit))
     }
 
-    /// 選單裡第 index 個 Finder 視窗／最近使用的資料夾對應的數字
-    static func finderDigit(_ index: Int) -> Int? { index < finderCount ? index + 1 : nil }
-    static func recentDigit(_ index: Int) -> Int? { index < recentCount ? finderCount + index + 1 : nil }
+    /// 某一區第 index 個資料夾對應的數字
+    static func digit(_ section: Section, _ index: Int) -> Int? {
+        index < perSection ? section.rawValue * perSection + index + 1 : nil
+    }
 
     /// 按下某個數字時要去的資料夾
     static func folder(digit: Int) -> String? {
-        let isFinder = digit <= finderCount
-        // Finder 很忙時不用舊的結果，免得跳錯
-        let list = isFinder ? Folders.finderWindows(allowStale: false).0 : Folders.recent()
-        let index = isFinder ? digit - 1 : digit - finderCount - 1
+        guard let section = Section(rawValue: (digit - 1) / perSection) else { return nil }
+        let list: [String]
+        switch section {
+        case .favorites: list = Store.favorites
+        case .recent: list = Folders.recent()
+        case .finder: list = Folders.finderWindows(allowStale: false).0   // Finder 很忙時不用舊的結果，免得跳錯
+        }
+        let index = (digit - 1) % perSection
         return list.indices.contains(index) ? list[index] : nil
     }
 }

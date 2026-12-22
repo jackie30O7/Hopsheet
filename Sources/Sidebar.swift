@@ -458,7 +458,7 @@ final class SidebarController: NSObject {
     }
 
     private func rebuildIfChanged() {
-        let data = [finderCache, recentCache, Store.favorites]
+        let data = [Store.favorites, recentCache, finderCache]   // 順序要和 rebuild 裡的標題一樣
         if data != lastData {
             lastData = data
             rebuild(data)
@@ -496,9 +496,9 @@ final class SidebarController: NSObject {
 
     private func rebuild(_ data: [[String]]) {
         for view in stack.arrangedSubviews { view.removeFromSuperview() }
-        let titles = [L("Finder Windows"), L("Recent"), L("Favorites")]
-        let emptyTexts = [L("(No open folders)"), L("(No history yet)"), L("(Right-click a folder to add)")]
-        let visible = [Store.showFinderSection, Store.showRecentSection, Store.showFavoritesSection]
+        let titles = [L("Favorites"), L("Recent"), L("Finder Windows")]
+        let emptyTexts = [L("(Right-click a folder to add)"), L("(No history yet)"), L("(No open folders)")]
+        let visible = [Store.showFavoritesSection, Store.showRecentSection, Store.showFinderSection]
         for (index, paths) in data.enumerated() where visible[index] {
             if let last = stack.arrangedSubviews.last { stack.setCustomSpacing(10, after: last) }
             stack.addArrangedSubview(header(titles[index]))

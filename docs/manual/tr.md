@@ -4,9 +4,9 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 
 ## Kenar çubuğu
 - Bir Aç, Kaydet veya İndir iletişim kutusu açıldığında yanında bir kenar çubuğu belirir ve kutu taşındığında onu takip eder.
-- **Finder Pencereleri**: şu anda Finder’da açık olan tüm klasörler.
-- **Son Kullanılanlar**: atladığınız, içine kaydettiğiniz veya içinden dosya açtığınız klasörler ile Finder’ın son kullanılan klasörleri (isteğe bağlı).
 - **Favoriler**: kendi sabitlediğiniz klasörler.
+- **Son Kullanılanlar**: atladığınız, içine kaydettiğiniz veya içinden dosya açtığınız klasörler ile Finder’ın son kullanılan klasörleri (isteğe bağlı).
+- **Finder Pencereleri**: şu anda Finder’da açık olan tüm klasörler.
 - İletişim kutusunu oraya götürmek için bir klasöre tıklayın.
 - Alt klasörlerine seviye seviye göz atmak için işaretçiyi klasörün yanındaki **›** üzerine getirin, oraya atlamak için birine tıklayın.
 - Bir klasöre sağ tıklayarak alt klasörlerine göz atabilir, onu Favoriler’e ekleyebilir veya çıkarabilir, bir favoriyi yeniden adlandırabilir, Son Kullanılanlar’dan kaldırabilir, bu uygulamanın iletişim kutularını her zaman orada başlatabilir, Finder’da gösterebilir ya da yolunu kopyalayabilirsiniz.
@@ -14,7 +14,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - **VoiceOver**: kenar çubuğundaki her klasör, VoiceOver’ın okuyup basabildiği bir düğmedir; menüsü ve alt klasörleri eylem olarak sunulur. Klasör aramasında seçili sonuç sesli okunur.
 
 ## Kısayol menüsü
-- Kısayola (varsayılan ⌃⌥F) basarak aynı klasör listesini herhangi bir uygulamada işaretçinin yanında gösterin. Menüyü açmadan: ⌃⌥1–⌃⌥6 önden arkaya Finder pencerelerine, ⌃⌥7–⌃⌥9 en son üç klasöre gider. Ayarlar’dan kapatılabilir.
+- Kısayola (varsayılan ⌃⌥F) basarak aynı klasör listesini herhangi bir uygulamada işaretçinin yanında gösterin. Menüyü açmadan: ⌃⌥1–⌃⌥3 ilk üç favoriye, ⌃⌥4–⌃⌥6 en son üç klasöre, ⌃⌥7–⌃⌥9 en öndeki üç Finder penceresine gider. Ayarlar’dan kapatılabilir.
 - İlk dokuz klasörden birini seçmek için 1–9’a basın. Bunun yerine Finder’da açmak için ⌥ tuşunu basılı tutun (⌥1–⌥9).
 - Klasör Ara’yı açmak için F’ye basın.
 - Açık bir iletişim kutusu yoksa klasör Finder’da açılır. Zaten açık bir Finder penceresi varsa orada yeni sekmede açılır; bunu Ayarlar’dan değiştirebilirsiniz.

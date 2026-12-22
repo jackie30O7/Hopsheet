@@ -4,9 +4,9 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 
 ## Ang sidebar
 - Tuwing may lumalabas na Open, Save o Download na dialog, may lalabas na sidebar sa tabi nito at sumusunod ito kapag ginalaw ang dialog.
-- **Mga Window ng Finder**: lahat ng folder na kasalukuyang bukas sa Finder.
-- **Kamakailan**: mga folder na pinuntahan mo, pinag-save-an mo o pinagbuksan mo, pati ang mga kamakailang folder ng Finder (opsyonal).
 - **Mga Paborito**: mga folder na ikaw mismo ang nag-pin.
+- **Kamakailan**: mga folder na pinuntahan mo, pinag-save-an mo o pinagbuksan mo, pati ang mga kamakailang folder ng Finder (opsyonal).
+- **Mga Window ng Finder**: lahat ng folder na kasalukuyang bukas sa Finder.
 - I-click ang isang folder para ipunta roon ang dialog.
 - Itapat ang pointer sa **›** sa tabi ng folder para silipin ang mga subfolder nito, isa-isang antas, at i-click ang isa para pumunta roon.
 - I-right-click ang folder para i-browse ang mga subfolder nito, idagdag o alisin ito sa Mga Paborito, palitan ang pangalan ng paborito, alisin ito sa Kamakailan, laging doon simulan ang mga dialog ng app na ito, ipakita ito sa Finder, o kopyahin ang path nito.
@@ -14,7 +14,7 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - **VoiceOver**: ang bawat folder sa sidebar ay button na nababasa at napipindot ng VoiceOver, kasama ang menu at mga subfolder nito bilang mga aksyon. Sa paghahanap ng folder, binabasa nang malakas ang napiling resulta.
 
 ## Ang shortcut menu
-- Pindutin ang shortcut (⌃⌥F bilang default) para ipakita ang parehong listahan ng folder sa tabi ng pointer, sa kahit anong app. Kahit walang menu: ang ⌃⌥1–⌃⌥6 ay papunta sa mga window ng Finder mula harap hanggang likod, at ang ⌃⌥7–⌃⌥9 sa tatlong pinakabagong folder. Puwedeng i-off sa Mga Setting.
+- Pindutin ang shortcut (⌃⌥F bilang default) para ipakita ang parehong listahan ng folder sa tabi ng pointer, sa kahit anong app. Kahit walang menu: ang ⌃⌥1–⌃⌥3 ay papunta sa unang tatlong paborito, ang ⌃⌥4–⌃⌥6 sa tatlong pinakabagong folder, at ang ⌃⌥7–⌃⌥9 sa tatlong pinakaharap na window ng Finder. Puwedeng i-off sa Mga Setting.
 - Pindutin ang 1–9 para pumili ng isa sa unang siyam na folder. Pindutin nang matagal ang ⌥ (⌥1–⌥9) para buksan ito sa Finder sa halip.
 - Pindutin ang F para buksan ang Maghanap ng Folder.
 - Kung walang bukas na dialog, sa Finder bubukas ang folder. Kung may bukas nang window ng Finder, bubukas ito roon bilang bagong tab; mababago ito sa Mga Setting.

@@ -4,9 +4,9 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 
 ## La barre latérale
 - Dès qu’une zone de dialogue Ouvrir, Enregistrer ou Télécharger apparaît, une barre latérale s’affiche à côté et la suit quand elle se déplace.
-- **Fenêtres du Finder** : tous les dossiers ouverts en ce moment dans le Finder.
-- **Récents** : les dossiers vers lesquels vous avez sauté, dans lesquels vous avez enregistré ou depuis lesquels vous avez ouvert, plus les dossiers récents du Finder (facultatif).
 - **Favoris** : les dossiers que vous avez épinglés vous-même.
+- **Récents** : les dossiers vers lesquels vous avez sauté, dans lesquels vous avez enregistré ou depuis lesquels vous avez ouvert, plus les dossiers récents du Finder (facultatif).
+- **Fenêtres du Finder** : tous les dossiers ouverts en ce moment dans le Finder.
 - Cliquez sur un dossier pour y envoyer la zone de dialogue.
 - Placez le pointeur sur le **›** à côté d’un dossier pour parcourir ses sous-dossiers niveau par niveau, puis cliquez sur l’un d’eux pour y aller.
 - Cliquez avec le bouton droit sur un dossier pour parcourir ses sous-dossiers, l’ajouter aux Favoris ou l’en retirer, renommer un favori, le retirer des Récents, faire toujours démarrer les zones de dialogue de cette app à cet endroit, l’afficher dans le Finder ou copier son chemin.
@@ -14,7 +14,7 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 - **VoiceOver** : chaque dossier de la barre latérale est un bouton que VoiceOver lit et peut activer, avec son menu et ses sous-dossiers comme actions. Dans la recherche de dossiers, le résultat sélectionné est lu à voix haute.
 
 ## Le menu du raccourci
-- Appuyez sur le raccourci (⌃⌥F par défaut) pour afficher la même liste de dossiers au niveau du pointeur, dans n’importe quelle app. Sans ouvrir le menu : ⌃⌥1–⌃⌥6 vont aux fenêtres du Finder, de l’avant vers l’arrière, et ⌃⌥7–⌃⌥9 aux trois dossiers les plus récents. Désactivables dans Réglages.
+- Appuyez sur le raccourci (⌃⌥F par défaut) pour afficher la même liste de dossiers au niveau du pointeur, dans n’importe quelle app. Sans ouvrir le menu : ⌃⌥1–⌃⌥3 vont à vos trois premiers favoris, ⌃⌥4–⌃⌥6 aux trois dossiers les plus récents et ⌃⌥7–⌃⌥9 aux trois fenêtres du Finder au premier plan. Désactivables dans Réglages.
 - Appuyez sur 1–9 pour choisir l’un des neuf premiers dossiers. Maintenez ⌥ (⌥1–⌥9) pour l’ouvrir plutôt dans le Finder.
 - Appuyez sur F pour ouvrir Rechercher des dossiers.
 - Si aucune zone de dialogue n’est ouverte, le dossier s’ouvre dans le Finder. Si une fenêtre du Finder est déjà ouverte, il s’y ouvre dans un nouvel onglet ; vous pouvez changer cela dans Réglages.

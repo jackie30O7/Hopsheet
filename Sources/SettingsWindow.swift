@@ -264,7 +264,7 @@ final class SettingsWindowController: NSObject {
         }
         let shortcut = row([recorder, reset])
 
-        let folderKeys = checkbox("\(L("Finder Windows")) ⌃⌥1–6 · \(L("Recent")) ⌃⌥7–9", Store.folderShortcuts) { on in
+        let folderKeys = checkbox("\(L("Favorites")) ⌃⌥1–3 · \(L("Recent")) ⌃⌥4–6 · \(L("Finder Windows")) ⌃⌥7–9", Store.folderShortcuts) { on in
             Store.folderShortcuts = on
             Store.changed()
         }
@@ -364,16 +364,16 @@ final class SettingsWindowController: NSObject {
         }
 
         let sections = NSStackView(views: [
-            checkbox(L("Finder Windows"), Store.showFinderSection) { on in
-                Store.showFinderSection = on
+            checkbox(L("Favorites"), Store.showFavoritesSection) { on in
+                Store.showFavoritesSection = on
                 Store.changed()
             },
             checkbox(L("Recent"), Store.showRecentSection) { on in
                 Store.showRecentSection = on
                 Store.changed()
             },
-            checkbox(L("Favorites"), Store.showFavoritesSection) { on in
-                Store.showFavoritesSection = on
+            checkbox(L("Finder Windows"), Store.showFinderSection) { on in
+                Store.showFinderSection = on
                 Store.changed()
             }
         ])

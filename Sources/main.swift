@@ -481,8 +481,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     /// showShortcuts：在前幾個資料夾後面顯示固定快捷鍵（跳出來的選單用自己的 1–9，不顯示）
     private func addFolderItems(to menu: NSMenu, showShortcuts: Bool = false) {
+        // 順序：我的最愛 → 最近使用 → Finder 視窗（已經開在 Finder 裡了，最不需要）
+        let digit: (FolderShortcuts.Section) -> (Int) -> Int? = { section in
+            { showShortcuts ? FolderShortcuts.digit(section, $0) : nil }
+        }
+        Store.repairFavorites()
+        addSection(L("Favorites"), Store.favorites, to: menu, keepEmpty: true, digit: digit(.favorites))
+        addSection(L("Recent"), Folders.recent(), to: menu, digit: digit(.recent))
         let (finder, errorText) = Folders.finderWindows()
         if let errorText = errorText {
+            menu.addItem(.separator())
             let err = NSMenuItem(title: "⚠️ " + String(format: L("Can't read Finder: %@"), errorText), action: nil, keyEquivalent: "")
             err.isEnabled = false
             menu.addItem(err)
@@ -492,19 +500,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 }
             })
         } else {
-            addSection(L("Finder Windows"), finder, to: menu, digit: { showShortcuts ? FolderShortcuts.finderDigit($0) : nil })
+            addSection(L("Finder Windows"), finder, to: menu, digit: digit(.finder))
         }
-        addSection(L("Recent"), Folders.recent(), to: menu, digit: { showShortcuts ? FolderShortcuts.recentDigit($0) : nil })
-        Store.repairFavorites()
-        addSection(L("Favorites"), Store.favorites, to: menu)
     }
 
-    private func addSection(_ title: String, _ paths: [String], to menu: NSMenu, digit: @MainActor (Int) -> Int? = { _ in nil }) {
-        guard !paths.isEmpty else { return }
-        if !menu.items.isEmpty { menu.addItem(.separator()) }
+    private func addSection(_ title: String, _ paths: [String], to menu: NSMenu, keepEmpty: Bool = false,
+                            digit: (Int) -> Int? = { _ in nil }) {
+        guard keepEmpty || !paths.isEmpty else { return }
+        if let last = menu.items.last, !last.isSeparatorItem { menu.addItem(.separator()) }
         let header = NSMenuItem(title: title, action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
+        if paths.isEmpty {
+            let none = NSMenuItem(title: L("(None)"), action: nil, keyEquivalent: "")
+            none.isEnabled = false
+            menu.addItem(none)
+        }
         for (index, path) in paths.enumerated() {
             let name = Store.displayName(for: path)
             let shortPath = (path as NSString).abbreviatingWithTildeInPath

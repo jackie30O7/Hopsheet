@@ -4,9 +4,9 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 
 ## La barra lateral
 - Cada vez que aparece un cuadro de diálogo de Abrir, Guardar o Descargar, se muestra una barra lateral a su lado que lo sigue cuando se mueve.
-- **Ventanas del Finder**: todas las carpetas abiertas ahora mismo en el Finder.
-- **Recientes**: carpetas a las que has saltado, en las que has guardado o desde las que has abierto, más las carpetas recientes del Finder (opcional).
 - **Favoritos**: carpetas que has fijado tú mismo.
+- **Recientes**: carpetas a las que has saltado, en las que has guardado o desde las que has abierto, más las carpetas recientes del Finder (opcional).
+- **Ventanas del Finder**: todas las carpetas abiertas ahora mismo en el Finder.
 - Haz clic en una carpeta para llevar el cuadro de diálogo allí.
 - Pasa el puntero sobre la **›** junto a una carpeta para explorar sus subcarpetas nivel a nivel, y haz clic en una para saltar allí.
 - Haz clic derecho en una carpeta para explorar sus subcarpetas, añadirla a Favoritos o quitarla, renombrar un favorito, quitarla de Recientes, hacer que los cuadros de diálogo de esta app empiecen siempre ahí, mostrarla en el Finder o copiar su ruta.
@@ -14,7 +14,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - **VoiceOver**: cada carpeta de la barra lateral es un botón que VoiceOver lee y puede pulsar, con su menú y sus subcarpetas como acciones. En la búsqueda de carpetas se lee en voz alta el resultado seleccionado.
 
 ## El menú de atajo
-- Pulsa el atajo (⌃⌥F por omisión) para mostrar la misma lista de carpetas junto al puntero, en cualquier app. Sin abrir el menú: ⌃⌥1–⌃⌥6 van a las ventanas del Finder de delante hacia atrás y ⌃⌥7–⌃⌥9 a las tres carpetas más recientes. Se pueden desactivar en Ajustes.
+- Pulsa el atajo (⌃⌥F por omisión) para mostrar la misma lista de carpetas junto al puntero, en cualquier app. Sin abrir el menú: ⌃⌥1–⌃⌥3 van a tus tres primeros favoritos, ⌃⌥4–⌃⌥6 a las tres carpetas más recientes y ⌃⌥7–⌃⌥9 a las tres ventanas del Finder de delante. Se pueden desactivar en Ajustes.
 - Pulsa 1–9 para elegir una de las nueve primeras carpetas. Mantén pulsada ⌥ (⌥1–⌥9) para abrirla en el Finder.
 - Pulsa F para abrir Buscar carpetas.
 - Si no hay ningún cuadro de diálogo abierto, la carpeta se abre en el Finder. Si ya hay una ventana del Finder abierta, se abre en ella como pestaña nueva; puedes cambiarlo en Ajustes.

@@ -4,9 +4,9 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 
 ## Bar samping
 - Setiap kali dialog Buka, Simpan, atau Unduh muncul, bar samping tampil di sebelahnya dan ikut bergerak saat dialog dipindahkan.
-- **Jendela Finder**: semua folder yang sedang terbuka di Finder.
-- **Terbaru**: folder yang pernah Anda tuju, tempat Anda menyimpan, atau tempat Anda membuka file, ditambah folder terbaru dari Finder (opsional).
 - **Favorit**: folder yang Anda sematkan sendiri.
+- **Terbaru**: folder yang pernah Anda tuju, tempat Anda menyimpan, atau tempat Anda membuka file, ditambah folder terbaru dari Finder (opsional).
+- **Jendela Finder**: semua folder yang sedang terbuka di Finder.
 - Klik folder untuk membawa dialog ke sana.
 - Arahkan penunjuk ke **›** di samping folder untuk menelusuri subfoldernya tingkat demi tingkat, lalu klik salah satunya untuk langsung ke sana.
 - Klik kanan folder untuk menelusuri subfoldernya, menambahkannya ke atau menghapusnya dari Favorit, mengganti nama favorit, menghapusnya dari Terbaru, membuat dialog aplikasi ini selalu dimulai di sana, menampilkannya di Finder, atau menyalin jalurnya.
@@ -14,7 +14,7 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - **VoiceOver**: setiap folder di bar samping adalah tombol yang dapat dibaca dan ditekan oleh VoiceOver, dengan menu dan subfoldernya sebagai tindakan. Saat mencari folder, hasil yang dipilih dibacakan.
 
 ## Menu pintasan
-- Tekan pintasan (bawaan ⌃⌥F) untuk menampilkan daftar folder yang sama di dekat penunjuk, di aplikasi apa pun. Tanpa membuka menu: ⌃⌥1–⌃⌥6 menuju jendela Finder dari depan ke belakang, ⌃⌥7–⌃⌥9 ke tiga folder terbaru. Bisa dimatikan di Pengaturan.
+- Tekan pintasan (bawaan ⌃⌥F) untuk menampilkan daftar folder yang sama di dekat penunjuk, di aplikasi apa pun. Tanpa membuka menu: ⌃⌥1–⌃⌥3 menuju tiga favorit pertama, ⌃⌥4–⌃⌥6 ke tiga folder terbaru, ⌃⌥7–⌃⌥9 ke tiga jendela Finder terdepan. Bisa dimatikan di Pengaturan.
 - Tekan 1–9 untuk memilih salah satu dari sembilan folder pertama. Tahan ⌥ (⌥1–⌥9) untuk membukanya di Finder.
 - Tekan F untuk membuka Cari Folder.
 - Jika tidak ada dialog yang terbuka, folder dibuka di Finder. Jika jendela Finder sudah terbuka, folder dibuka di sana sebagai tab baru; ini bisa diubah di Pengaturan.

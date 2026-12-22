@@ -410,9 +410,14 @@ MainActor.assumeIsolated {
     let parsed = FinderTabs.parse("12 file:///tmp/a%20b/\n13 \n14 file:///\n")
     check("Finder 標籤頁清單", parsed.map(\.id) == [12, 13, 14] && parsed.map(\.path) == ["/tmp/a b", nil, "/"])
     check("路徑裡的引號", FinderTabs.escaped("/a\"b\\c") == "/a\\\"b\\\\c")
-    check("固定快捷鍵：Finder 1–6，最近使用 7–9",
-          (0..<8).map { FolderShortcuts.finderDigit($0) } == [1, 2, 3, 4, 5, 6, nil, nil]
-          && (0..<4).map { FolderShortcuts.recentDigit($0) } == [7, 8, 9, nil])
+    check("固定快捷鍵：我的最愛 1–3，最近使用 4–6，Finder 7–9",
+          (0..<4).map { FolderShortcuts.digit(.favorites, $0) } == [1, 2, 3, nil]
+          && (0..<4).map { FolderShortcuts.digit(.recent, $0) } == [4, 5, 6, nil]
+          && (0..<4).map { FolderShortcuts.digit(.finder, $0) } == [7, 8, 9, nil])
+    let savedFavorites = Store.favorites
+    Store.favorites = ["/tmp", "/usr"]
+    check("⌃⌥1、⌃⌥2 是我的最愛的前兩個，⌃⌥3 沒有", (1...3).map { FolderShortcuts.folder(digit: $0) } == ["/tmp", "/usr", nil])
+    Store.favorites = savedFavorites
     check("固定快捷鍵的樣子是 ⌃⌥1–⌃⌥9", (1...9).allSatisfy { text(FolderShortcuts.shortcut(digit: $0)) == "⌃⌥\($0)" })
 }
 

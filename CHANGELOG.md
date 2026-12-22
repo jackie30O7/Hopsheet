@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.17.0
+
+- Changed: menus and the sidebar now list Favorites first, then Recent, then Finder Windows. Favorites stays visible in the menus even when it is empty.
+- Changed: the folder shortcuts follow the same order: ⌃⌥1–3 favorites, ⌃⌥4–6 recent folders, ⌃⌥7–9 Finder windows.
+
 ## 4.16.0
 
 - New: when a Finder window is already open, Hopsheet opens folders there as a new tab instead of a new window. Turn it off in Settings → Advanced.
@@ -172,6 +177,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.17.0
+
+- 變更：選單和側邊欄的順序改成我的最愛、最近使用、Finder 視窗。我的最愛沒有東西時，選單裡也會保留這一區。
+- 變更：資料夾快捷鍵照同樣的順序：⌃⌥1–3 我的最愛、⌃⌥4–6 最近使用、⌃⌥7–9 Finder 視窗。
 
 ## 4.16.0
 
