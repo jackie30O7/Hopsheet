@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "Zum Finder-Fenster springen";
 "Folder shortcuts:" = "Ordner-Kurzbefehle:";
 "Open folders in a new tab when a Finder window is open" = "Ordner in neuem Tab öffnen, wenn ein Finder-Fenster offen ist";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return: im Finder öffnen · Tab: hineinschauen · Esc: schließen";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: hineinschauen · ← oder Löschen: zurück · Return: im Finder öffnen · Esc: schließen";

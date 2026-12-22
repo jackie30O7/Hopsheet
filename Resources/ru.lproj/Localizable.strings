@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "Перейти к окну Finder";
 "Folder shortcuts:" = "Клавиши для папок:";
 "Open folders in a new tab when a Finder window is open" = "Открывать папки в новой вкладке, если открыто окно Finder";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return: открыть в Finder · Tab: заглянуть внутрь · Esc: закрыть";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: заглянуть внутрь · ← или Delete: назад · Return: открыть в Finder · Esc: закрыть";

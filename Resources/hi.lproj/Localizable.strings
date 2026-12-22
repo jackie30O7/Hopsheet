@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "Finder विंडो पर जाएँ";
 "Folder shortcuts:" = "फ़ोल्डर शॉर्टकट:";
 "Open folders in a new tab when a Finder window is open" = "Finder विंडो खुली होने पर फ़ोल्डर नए टैब में खोलें";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return: Finder में खोलें · Tab: अंदर देखें · Esc: बंद करें";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: अंदर देखें · ← या Delete: वापस · Return: Finder में खोलें · Esc: बंद करें";

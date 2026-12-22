@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "Ir para a janela do Finder";
 "Folder shortcuts:" = "Atalhos de pastas:";
 "Open folders in a new tab when a Finder window is open" = "Abrir pastas num novo separador se houver uma janela do Finder aberta";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return: abrir no Finder · Tab: ver o interior · Esc: fechar";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: ver o interior · ← ou Apagar: voltar · Return: abrir no Finder · Esc: fechar";

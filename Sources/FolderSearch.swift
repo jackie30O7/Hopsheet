@@ -35,9 +35,13 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     nonisolated private static let home = NSHomeDirectory()
     private static let frameName = "HopsheetSearchWindow"
 
-    override init() {
+    /// 打開搜尋時前面有沒有存檔／開啟視窗（決定 Return 的作用和下方的提示）
+    private let hasDialog: Bool
+
+    init(hasDialog: Bool) {
         panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 560, height: 380),
                         styleMask: [.titled, .closable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
+        self.hasDialog = hasDialog
         super.init()
         panel.title = L("Search Folders")
         panel.titlebarAppearsTransparent = true
@@ -321,7 +325,10 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         } else if results.isEmpty {
             status.stringValue = q.isEmpty ? L("Tip: separate words with spaces, or type doc/rep to look inside a folder.") : L("No folders found")
         } else {
-            status.stringValue = L("Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close")
+            // 沒有存檔視窗時，Return 本來就是在 Finder 打開，不用提 ⌥Return
+            status.stringValue = hasDialog
+                ? L("Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close")
+                : L("Return: open in Finder · Tab: look inside · Esc: close")
         }
     }
 
@@ -421,7 +428,9 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         } else if results.isEmpty {
             status.stringValue = "📂 " + place + " · " + L("No folders found")
         } else {
-            status.stringValue = "📂 " + place + " · " + L("Tab: look inside · ← or Delete: back · Return: jump · Esc: close")
+            status.stringValue = "📂 " + place + " · " + (hasDialog
+                ? L("Tab: look inside · ← or Delete: back · Return: jump · Esc: close")
+                : L("Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close"))
         }
     }
 

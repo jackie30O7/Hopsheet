@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "Jump to Finder Window";
 "Folder shortcuts:" = "Folder shortcuts:";
 "Open folders in a new tab when a Finder window is open" = "Open folders in a new tab when a Finder window is open";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return: open in Finder · Tab: look inside · Esc: close";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close";

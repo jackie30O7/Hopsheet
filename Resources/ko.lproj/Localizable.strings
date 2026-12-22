@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "Finder 윈도우로 이동";
 "Folder shortcuts:" = "폴더 단축키:";
 "Open folders in a new tab when a Finder window is open" = "Finder 윈도우가 열려 있으면 폴더를 새 탭에서 열기";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return: Finder에서 열기 · Tab: 안쪽 보기 · Esc: 닫기";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: 안쪽 보기 · ← 또는 Delete: 뒤로 · Return: Finder에서 열기 · Esc: 닫기";

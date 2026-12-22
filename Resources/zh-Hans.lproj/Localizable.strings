@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "跳到 Finder 窗口";
 "Folder shortcuts:" = "文件夹快捷键：";
 "Open folders in a new tab when a Finder window is open" = "已有 Finder 窗口时，用新标签页打开文件夹";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return：在访达中打开 · Tab：查看里面 · Esc：关闭";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab：查看里面 · ← 或 Delete：上一层 · Return：在访达中打开 · Esc：关闭";

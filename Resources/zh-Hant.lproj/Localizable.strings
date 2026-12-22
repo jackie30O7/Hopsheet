@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "跳到 Finder 視窗";
 "Folder shortcuts:" = "資料夾快捷鍵：";
 "Open folders in a new tab when a Finder window is open" = "已經有 Finder 視窗時，用新的標籤頁打開資料夾";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return：在 Finder 中打開 · Tab：看裡面 · Esc：關閉";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab：看裡面 · ← 或 Delete：上一層 · Return：在 Finder 中打開 · Esc：關閉";

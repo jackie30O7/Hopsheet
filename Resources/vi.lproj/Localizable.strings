@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "Chuyển đến cửa sổ Finder";
 "Folder shortcuts:" = "Phím tắt thư mục:";
 "Open folders in a new tab when a Finder window is open" = "Mở thư mục trong tab mới khi đang có cửa sổ Finder";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return: mở trong Finder · Tab: xem bên trong · Esc: đóng";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: xem bên trong · ← hoặc Delete: quay lại · Return: mở trong Finder · Esc: đóng";

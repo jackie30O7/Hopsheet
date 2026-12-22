@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.17.1
+
+- Changed: the hint in Search Folders mentions ⌥Return only when an Open/Save dialog is in front. Otherwise it says that Return opens the folder in Finder.
+
 ## 4.17.0
 
 - Changed: menus and the sidebar now list Favorites first, then Recent, then Finder Windows. Favorites stays visible in the menus even when it is empty.
@@ -177,6 +181,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.17.1
+
+- 變更：搜尋資料夾下方的提示，只有前面有開啟／存檔視窗時才提到 ⌥Return；沒有時直接寫 Return 會在 Finder 中打開。
 
 ## 4.17.0
 

@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "Finder penceresine git";
 "Folder shortcuts:" = "Klasör kısayolları:";
 "Open folders in a new tab when a Finder window is open" = "Finder penceresi açıksa klasörleri yeni sekmede aç";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return: Finder’da aç · Tab: içine bak · Esc: kapat";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: içine bak · ← veya Delete: geri · Return: Finder’da aç · Esc: kapat";

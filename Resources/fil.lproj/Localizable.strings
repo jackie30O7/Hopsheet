@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "Pumunta sa Finder window";
 "Folder shortcuts:" = "Mga shortcut ng folder:";
 "Open folders in a new tab when a Finder window is open" = "Buksan ang mga folder sa bagong tab kapag may bukas na Finder window";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return: buksan sa Finder · Tab: tingnan ang loob · Esc: isara";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: tingnan ang loob · ← o Delete: bumalik · Return: buksan sa Finder · Esc: isara";

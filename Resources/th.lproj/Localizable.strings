@@ -223,3 +223,5 @@
 "Jump to Finder Window" = "ข้ามไปหน้าต่าง Finder";
 "Folder shortcuts:" = "ปุ่มลัดโฟลเดอร์:";
 "Open folders in a new tab when a Finder window is open" = "เปิดโฟลเดอร์ในแถบใหม่เมื่อมีหน้าต่าง Finder เปิดอยู่";
+"Return: open in Finder · Tab: look inside · Esc: close" = "Return: เปิดใน Finder · Tab: ดูข้างใน · Esc: ปิด";
+"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: ดูข้างใน · ← หรือ Delete: ย้อนกลับ · Return: เปิดใน Finder · Esc: ปิด";
