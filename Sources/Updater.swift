@@ -55,7 +55,8 @@ enum Updater {
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
                     checking = false
-                    UserDefaults.standard.set(Date(), forKey: lastCheckKey)
+                    // 沒連上網路不算檢查過，之後會再試
+                    if release != nil { UserDefaults.standard.set(Date(), forKey: lastCheckKey) }
                     Store.changed()
                     finish(release: release, status: status, failed: error != nil, userInitiated: userInitiated)
                 }
@@ -153,11 +154,9 @@ enum Updater {
                     }
                     progressWindow?.showInstalling()
                     // 讓「正在安裝…」先畫出來，再做比較花時間的解壓縮
-                    DispatchQueue.main.async {
-                        MainActor.assumeIsolated {
-                            unpackAndSwap(moved, release)
-                            progressWindow?.close(); progressWindow = nil
-                        }
+                    whenNoPromptIsOpen {
+                        unpackAndSwap(moved, release)
+                        progressWindow?.close(); progressWindow = nil
                     }
                 }
             }
@@ -165,6 +164,19 @@ enum Updater {
         progressWindow = UpdateProgressWindow(version: release.version, progress: task.progress) { task.cancel() }
         progressWindow?.show()
         task.resume()
+    }
+
+    /// 有詢問視窗開著時（例如正在編輯別名），macOS 不讓 App 結束，換了新版也不會重新啟動。等它關掉再裝
+    private static func whenNoPromptIsOpen(_ install: @escaping @MainActor () -> Void) {
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+            MainActor.assumeIsolated {
+                if NSApp.modalWindow == nil, !NSApp.windows.contains(where: { $0.attachedSheet != nil }) {
+                    install()
+                } else {
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { MainActor.assumeIsolated { whenNoPromptIsOpen(install) } }
+                }
+            }
+        }
     }
 
     private static func unpackAndSwap(_ zip: URL, _ release: Release) {
@@ -181,6 +193,12 @@ enum Updater {
             guard ditto.terminationStatus == 0,
                   let newApp = try fm.contentsOfDirectory(at: work, includingPropertiesForKeys: nil)
                     .first(where: { $0.pathExtension == "app" }) else {
+                return installFailed(release, L("The downloaded file isn't a Hopsheet app."))
+            }
+            // 內容的版本要和 Release 寫的一樣，免得放錯檔案時裝到舊版
+            let newVersion = Bundle(url: newApp)?.infoDictionary?["CFBundleShortVersionString"] as? String
+            guard let newVersion, newVersion == release.version, isNewer(newVersion, than: currentVersion) else {
+                Log.app.error("Update rejected: its version does not match the release")
                 return installFailed(release, L("The downloaded file isn't a Hopsheet app."))
             }
             guard Bundle(url: newApp)?.bundleIdentifier == Bundle.main.bundleIdentifier,

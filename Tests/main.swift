@@ -402,7 +402,11 @@ MainActor.assumeIsolated {
         Shortcut.show(shortcut, on: item)
         return item
     }
-    @MainActor func text(_ shortcut: Shortcut?) -> String? { item(shortcut).badge?.stringValue }
+    // 標籤前後有看不見的方向字元（由右到左的語言用），比對時去掉
+    @MainActor func text(_ shortcut: Shortcut?) -> String? {
+        item(shortcut).badge?.stringValue?.trimmingCharacters(in: CharacterSet(charactersIn: "\u{2066}\u{2069}"))
+    }
+    check("由右到左的語言裡快捷鍵維持由左到右", item(.default).badge?.stringValue == leftToRight("⌃⌥F"))
     check("⌃⌥F", text(.default) == "⌃⌥F")
     check("沒設定時顯示「無」", text(nil) == L("None"))
     check("F5", text(Shortcut(keyCode: 96, modifiers: 0, character: nil)) == "F5")
@@ -420,6 +424,11 @@ MainActor.assumeIsolated {
     check("沒有我的最愛時，最近使用從 1 開始", FolderShortcuts.folder(slot: 1, shown: nil) == "/bin")
     check("側邊欄開著時照畫面上的順序", FolderShortcuts.folder(slot: 2, shown: ["/a", "/b"]) == "/b"
           && FolderShortcuts.folder(slot: 3, shown: ["/a", "/b"]) == nil)
+    let savedCounts = Store.useCounts
+    Store.useCounts = Dictionary(uniqueKeysWithValues: (1...300).map { ("/n\($0)", $0 == 1 ? 400 : 2) })
+    for i in 1...20 { Store.addHistory("/new\(i)") }
+    check("常用次數不會因為連續的新資料夾一直減半", Store.useCounts["/n1"] == 200 && Store.useCounts["/new20"] == 1)
+    Store.useCounts = savedCounts
     check("選單編號：側邊欄沒開時連續編號，第十一個沒有",
           FolderShortcuts.numbers(for: (1...11).map(String.init), shown: nil) == (1...10).map { $0 } + [nil])
     check("選單編號：側邊欄開著時和它一樣，隱藏的區域不編",
@@ -462,7 +471,7 @@ MainActor.assumeIsolated {
         "history", "hiddenRecent", "useCounts",                       // 個人的使用紀錄
         "favoriteBookmarks",                                          // 只在這台 Mac 有效，匯入時重新建立
         "updateLastCheck", "lastRunVersion", "setupShown", "migratedFromFolderJump", "finderToolbarAutoAdded",   // 內部狀態
-        "hotKey", "AppleLanguages",                                   // 舊版格式；由 language 產生
+        "hotKey", "AppleLanguages", "AppleTextDirection",                                   // 舊版格式；由 language 產生
         "NSToolbar Configuration Browser", "NSWindow Frame ",         // Finder 的工具列；視窗大小在下面另外測
     ]
     // 掃描原始碼裡的每一個儲存項目：以後新增設定忘了決定要不要匯出，這裡會失敗

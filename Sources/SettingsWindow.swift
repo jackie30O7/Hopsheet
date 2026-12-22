@@ -79,6 +79,7 @@ final class SettingsWindowController: NSObject {
     private var hiddenAppsList: NSStackView?
     private var startFoldersList: NSStackView?
     private var aliasesList: NSStackView?
+    private weak var updateNote: NSTextField?
 
     private let windowWidth: CGFloat = 540
     private let windowHeight: CGFloat = 720
@@ -90,7 +91,11 @@ final class SettingsWindowController: NSObject {
     }
 
     func show() {
-        if window == nil { build(origin: nil) }
+        // 關掉的期間設定可能從選單或精靈改過，重開時重建，顯示的才是現在的值
+        if window?.isVisible != true {
+            if let tabs = tabView, let item = tabs.selectedTabViewItem { selectedTab = tabs.indexOfTabViewItem(item) }
+            build(origin: window?.frame.origin)
+        }
         NSApp.activate(ignoringOtherApps: true)
         window?.makeKeyAndOrderFront(nil)
     }
@@ -101,6 +106,7 @@ final class SettingsWindowController: NSObject {
         reloadAliases()
         reloadHiddenApps()
         reloadStartFolders()
+        updateNote?.stringValue = Self.updateText()
     }
 
     // MARK: - 建立視窗
@@ -170,6 +176,18 @@ final class SettingsWindowController: NSObject {
         NSLayoutConstraint.activate(constraints)
         item.view = container
         return item
+    }
+
+    /// 目前版本和上次檢查更新的時間
+    private static func updateText() -> String {
+        let lastChecked: String
+        if let date = Updater.lastCheck {
+            lastChecked = String(format: L("Last checked: %@"),
+                                 DateFormatter.localizedString(from: date, dateStyle: .medium, timeStyle: .short))
+        } else {
+            lastChecked = L("Never checked")
+        }
+        return String(format: L("Version %@ · from GitHub"), Updater.currentVersion) + " · " + lastChecked
     }
 
     // MARK: - 一般
@@ -264,7 +282,7 @@ final class SettingsWindowController: NSObject {
         }
         let shortcut = row([recorder, reset])
 
-        let folderKeys = checkbox("⌘1–⌘9, ⌘0 (\(L("Favorites")) · \(L("Recent")) · \(L("Finder Windows")))", Store.folderShortcuts) { on in
+        let folderKeys = checkbox("\(leftToRight("⌘1–⌘9, ⌘0")) (\(L("Favorites")) · \(L("Recent")) · \(L("Finder Windows")))", Store.folderShortcuts) { on in
             Store.folderShortcuts = on
             Store.changed()
         }
@@ -305,14 +323,8 @@ final class SettingsWindowController: NSObject {
             Updater.autoCheck = on
         }
         let checkNow = button(L("Check Now")) { Updater.check(userInitiated: true) }
-        let lastChecked: String
-        if let date = Updater.lastCheck {
-            lastChecked = String(format: L("Last checked: %@"),
-                                 DateFormatter.localizedString(from: date, dateStyle: .medium, timeStyle: .short))
-        } else {
-            lastChecked = L("Never checked")
-        }
-        let updateNote = note(String(format: L("Version %@ · from GitHub"), Updater.currentVersion) + " · " + lastChecked)
+        let updateNote = note(Self.updateText())
+        self.updateNote = updateNote
 
         return grid([
             [label(L("Language:")), language],

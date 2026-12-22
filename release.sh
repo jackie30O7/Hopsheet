@@ -15,5 +15,6 @@ ZH="${2:-}"
 NOTES="$EN"
 [ -n "$ZH" ] && NOTES="$EN"$'\n\n---\n\n'"$ZH"
 bash build.sh --release
-gh release create "v$VERSION" Hopsheet.dmg Hopsheet.zip --title "Hopsheet $VERSION" --notes "$NOTES"
+# --target: the tag must point at the commit that was just built / 標籤要指向剛編譯的這個 commit
+gh release create "v$VERSION" --target "$(git rev-parse HEAD)" Hopsheet.dmg Hopsheet.zip --title "Hopsheet $VERSION" --notes "$NOTES"
 echo "Released v$VERSION"

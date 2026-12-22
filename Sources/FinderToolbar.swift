@@ -148,9 +148,13 @@ extension FinderToolbar {
         return plists.values.contains(where: isOurItem)
     }
 
-    /// 從 Finder 工具列拿掉 Hopsheet 的按鈕（解除安裝時用）。有拿掉就重新啟動 Finder
-    @discardableResult
-    static func removeFromFinderToolbar() -> Bool {
+    /// 從 Finder 工具列拿掉 Hopsheet 的按鈕（解除安裝時用）。有拿掉就重新啟動 Finder。
+    /// Finder 重新打開之後（或本來就沒有按鈕）才呼叫 done
+    static func removeFromFinderToolbar(done: @escaping @MainActor () -> Void) {
+        if !removeAndRestart(done: done) { done() }
+    }
+
+    private static func removeAndRestart(done: @escaping @MainActor () -> Void) -> Bool {
         guard var config = CFPreferencesCopyAppValue(toolbarKey, finderDomain) as? [String: Any],
               var ids = config["TB Item Identifiers"] as? [String],
               let oldPlists = config["TB Item Plists"] as? [String: Any] else { return false }
@@ -168,7 +172,7 @@ extension FinderToolbar {
         CFPreferencesSetAppValue(toolbarKey, config as CFDictionary, finderDomain)
         guard CFPreferencesAppSynchronize(finderDomain) else { return false }
         Log.app.notice("Removed the toolbar button from Finder's toolbar; restarting Finder")
-        restartFinder()
+        restartFinder(done: done)
         return true
     }
 
@@ -205,32 +209,35 @@ extension FinderToolbar {
         return true
     }
 
-    /// 溫和地重新啟動 Finder：先請它正常結束（讓它有機會存好狀態），3 秒內沒結束才強制結束，最後再打開
-    static func restartFinder() {
+    /// 重新啟動 Finder：請它正常結束，再重新打開。
+    /// 絕不強制結束：Finder 正在拷貝檔案時會拒絕結束，強制的話拷貝會中斷。這時就維持原狀，下次 Finder 啟動才生效
+    static func restartFinder(done: @escaping @MainActor () -> Void = {}) {
         guard let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first else {
-            launchFinder()
+            launchFinder(done: done)
             return
         }
         _ = finder.terminate()
-        let deadline = Date().addingTimeInterval(3)
-        func check() {
+        let deadline = Date().addingTimeInterval(20)
+        @MainActor func check() {
             if finder.isTerminated {
-                launchFinder()
+                launchFinder(done: done)
             } else if Date() >= deadline {
-                _ = finder.forceTerminate()   // 系統會自動把 Finder 重新打開
-                DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { launchFinder() }
+                Log.app.notice("Finder did not quit (it may be copying files); left running")
+                done()
             } else {
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { check() }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { MainActor.assumeIsolated { check() } }
             }
         }
         check()
     }
 
-    private static func launchFinder() {
+    private static func launchFinder(done: @escaping @MainActor () -> Void) {
         guard NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").isEmpty,
-              let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.finder") else { return }
+              let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: "com.apple.finder") else { done(); return }
         let config = NSWorkspace.OpenConfiguration()
         config.activates = false
-        NSWorkspace.shared.openApplication(at: url, configuration: config)
+        NSWorkspace.shared.openApplication(at: url, configuration: config) { _, _ in
+            DispatchQueue.main.async { MainActor.assumeIsolated { done() } }
+        }
     }
 }

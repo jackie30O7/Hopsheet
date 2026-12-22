@@ -23,7 +23,11 @@ enum Uninstaller {
 
     private static func run(deleteSettings: Bool) {
         Log.app.notice("Uninstalling (delete settings: \(deleteSettings))")
-        FinderToolbar.removeFromFinderToolbar()
+        // Finder 重新打開之後才能結束自己，不然沒有人會把 Finder 打開
+        FinderToolbar.removeFromFinderToolbar { finish(deleteSettings: deleteSettings) }
+    }
+
+    private static func finish(deleteSettings: Bool) {
         try? LoginItem.set(false)
 
         let fm = FileManager.default
@@ -44,10 +48,17 @@ enum Uninstaller {
                 task.waitUntilExit()
             }
         }
-        // 等 Finder 重新啟動的動作開始之後，再把自己丟到垃圾桶並結束
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) {
-            NSWorkspace.shared.recycle([Bundle.main.bundleURL]) { _, _ in
-                DispatchQueue.main.async { NSApp.terminate(nil) }
+        NSWorkspace.shared.recycle([Bundle.main.bundleURL]) { _, error in
+            DispatchQueue.main.async {
+                MainActor.assumeIsolated {
+                    if let error {
+                        // 丟不進垃圾桶（例如沒有權限）：說明原因，並在 Finder 顯示 App，讓使用者自己丟
+                        NSApp.activate(ignoringOtherApps: true)
+                        NSAlert(error: error).runModal()
+                        NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL])
+                    }
+                    NSApp.terminate(nil)
+                }
             }
         }
     }

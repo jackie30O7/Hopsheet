@@ -62,7 +62,11 @@ final class PermissionsWindowController: NSObject, NSWindowDelegate {
     private var actions: [ButtonAction] = []
 
     func show() {
-        if window == nil { build() }
+        // 重開時重建：關掉的期間可能換過語言
+        if window?.isVisible != true {
+            statusFields = []; buttons = []; actions = []
+            build()
+        }
         refresh()
         window?.center()
         NSApp.activate(ignoringOtherApps: true)

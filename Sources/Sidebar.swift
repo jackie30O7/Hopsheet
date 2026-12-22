@@ -56,6 +56,8 @@ final class RowView: NSView {
     }
     /// 右邊這麼寬的範圍算是「移到 › 上」
     private static let chevronZone: CGFloat = 26
+    /// 阿拉伯文等由右到左的版面，› 在左邊
+    private var rightToLeft: Bool { userInterfaceLayoutDirection == .rightToLeft }
 
     init(path: String, shortcut: String? = nil) {
         self.path = path
@@ -72,7 +74,7 @@ final class RowView: NSView {
         name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         toolTip = (path as NSString).abbreviatingWithTildeInPath
 
-        chevron.image = NSImage(systemSymbolName: "chevron.right", accessibilityDescription: L("Subfolders"))
+        chevron.image = NSImage(systemSymbolName: "chevron.forward", accessibilityDescription: L("Subfolders"))
         chevron.contentTintColor = .secondaryLabelColor
         chevron.isHidden = true
 
@@ -80,6 +82,7 @@ final class RowView: NSView {
         let keys = NSTextField(labelWithString: shortcut ?? "")
         keys.font = .monospacedDigitSystemFont(ofSize: 11, weight: .regular)
         keys.textColor = .secondaryLabelColor
+        keys.baseWritingDirection = .leftToRight   // 阿拉伯文等版面裡也是「⌘1」，不是「1⌘」
         keys.setContentCompressionResistancePriority(.required, for: .horizontal)
         keys.setContentHuggingPriority(.required, for: .horizontal)
 
@@ -159,7 +162,8 @@ final class RowView: NSView {
 
     override func mouseMoved(with event: NSEvent) {
         let point = convert(event.locationInWindow, from: nil)
-        let onChevron = hasSubfolders == true && point.x >= bounds.maxX - Self.chevronZone
+        let onChevron = hasSubfolders == true && (rightToLeft
+            ? point.x <= bounds.minX + Self.chevronZone : point.x >= bounds.maxX - Self.chevronZone)
         if onChevron {
             guard subfolderTimer == nil, !waitForLeave else { return }
             // 稍等一下再展開，游標只是路過時不會跳出來
@@ -182,7 +186,7 @@ final class RowView: NSView {
         // 側邊欄剛好收起來了（對話框關掉）就不要跳出選單
         guard window?.isVisible == true, let menu = subfolderMenuProvider?(path) else { return }
         // 從這一列的右上角往外展開，和一般選單的子選單一樣
-        menu.popUp(positioning: nil, at: NSPoint(x: bounds.maxX, y: isFlipped ? bounds.minY : bounds.maxY), in: self)
+        menu.popUp(positioning: nil, at: NSPoint(x: rightToLeft ? bounds.minX : bounds.maxX, y: isFlipped ? bounds.minY : bounds.maxY), in: self)
         waitForLeave = true
         // 選單關掉後，依游標現在的位置更新外觀
         if let window {

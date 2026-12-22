@@ -4,6 +4,17 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.2
+
+- Fixed: uninstalling could leave Finder closed. Finder is also never force-quit any more, so a running copy is not interrupted.
+- Fixed: in apps such as Firefox, choosing a second folder too soon could paste the wrong text and lose your clipboard. Something you copy during a jump is now kept.
+- Fixed: an update could be installed without restarting Hopsheet while a prompt was open; the downloaded version is now checked too.
+- Fixed: recording a second shortcut while the first was still waiting could save a shortcut you didn't mean to set.
+- Fixed: the ranking of often-used folders was lost once 300 folders had been used.
+- Fixed: Settings and the setup window could show old values when reopened, and a failed update check counted as checked.
+- Fixed: switching back to the system language took effect only after relaunching, and Arabic, Hebrew and Persian now get a right-to-left layout.
+- Fixed: the menu bar icon could stay a checkmark after dropping folders twice in a row.
+
 ## 4.19.1
 
 - Fixed: while another app had a Save dialog open, a folder shortcut pressed in a floating window (such as a note kept on top) could replace the text there.
@@ -216,6 +227,17 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.2
+
+- 修正：解除安裝後 Finder 可能沒有重新打開。現在也不會再強制結束 Finder，正在拷貝的檔案不會中斷。
+- 修正：在 Firefox 等 App 裡太快選第二個資料夾，可能貼錯文字並弄丟剪貼簿的內容。跳轉期間你自己拷貝的東西現在也會保留。
+- 修正：有詢問視窗開著時安裝更新，Hopsheet 可能沒有重新啟動。現在也會確認下載的版本正確。
+- 修正：第一個快捷鍵還在等待錄製時又錄第二個，可能存下不想要的快捷鍵。
+- 修正：用過 300 個資料夾之後，常用資料夾的排序會失準。
+- 修正：重新打開設定和設定精靈時可能顯示舊的值；檢查更新失敗也會被當成檢查過。
+- 修正：把語言改回系統預設要重新啟動才有效；阿拉伯文、希伯來文、波斯文現在會用由右到左的版面。
+- 修正：連續兩次把資料夾拖到選單列圖示時，圖示可能一直停在打勾。
 
 ## 4.19.1
 

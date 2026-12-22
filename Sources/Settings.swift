@@ -363,8 +363,9 @@ enum Store {
         var counts = useCounts
         counts[path, default: 0] += 1
         if counts.count > 300 {
-            // 只留最常用的 300 個，但這次跳的一定留著；其他的次數減半，新資料夾才有機會排上來
-            let others = counts.filter { $0.key != path }.sorted { $0.value > $1.value }.prefix(299)
+            // 超過 300 個時只留最常用的 200 個（一次多清一些，才不會每個新資料夾都讓次數減半）。
+            // 這次跳的一定留著；其他的次數減半，新資料夾才有機會排上來
+            let others = counts.filter { $0.key != path }.sorted { $0.value > $1.value }.prefix(199)
             counts = Dictionary(uniqueKeysWithValues: others.map { ($0.key, max(1, $0.value / 2)) })
             counts[path] = 1
         }
@@ -643,9 +644,16 @@ enum Localization {
            let selected = Bundle(path: path) {
             bundle = selected
             UserDefaults.standard.set([code], forKey: "AppleLanguages")
+            // 只有 AppleLanguages 的話文字會換，版面不會由右到左
+            UserDefaults.standard.set(["ar", "he", "fa"].contains(code), forKey: "AppleTextDirection")
         } else {
-            bundle = .main
             UserDefaults.standard.removeObject(forKey: "AppleLanguages")
+            UserDefaults.standard.removeObject(forKey: "AppleTextDirection")
+            // Bundle.main 選好的語言到結束前都不會變，所以自己依系統的語言順序再選一次
+            let system = UserDefaults.standard.stringArray(forKey: "AppleLanguages") ?? []
+            bundle = Bundle.preferredLocalizations(from: Bundle.main.localizations, forPreferences: system).first
+                .flatMap { Bundle.main.path(forResource: $0, ofType: "lproj") }
+                .flatMap(Bundle.init(path:)) ?? .main
         }
     }
 }

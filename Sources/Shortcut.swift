@@ -71,7 +71,7 @@ struct Shortcut: Equatable, Codable {
     /// 在選單項目後面標示快捷鍵；沒有設定就顯示「無」。
     /// 不設成 keyEquivalent：那會影響按住 ⌥ 才出現的替代項目，這些快捷鍵本來就在哪裡都能按
     @MainActor static func show(_ shortcut: Shortcut?, on item: NSMenuItem) {
-        item.badge = NSMenuItemBadge(string: shortcut?.label ?? L("None"))
+        item.badge = NSMenuItemBadge(string: shortcut.map { leftToRight($0.label) } ?? L("None"))
     }
 
     static func keyName(_ keyCode: Int, _ character: String?) -> String {
@@ -199,6 +199,9 @@ extension Notification.Name {
     static let hopsheetSuspendHotKey = Notification.Name("HopsheetSuspendHotKey")
 }
 
+/// 在由右到左的語言裡，讓快捷鍵維持由左到右（Unicode 的方向隔離字元，看不見）
+func leftToRight(_ text: String) -> String { "\u{2066}\(text)\u{2069}" }
+
 /// 設定裡的快捷鍵按鈕：按一下開始錄製，按下新的組合就存起來。Esc 取消，⌫ 關閉快捷鍵
 @MainActor
 final class ShortcutRecorder: NSButton {
@@ -228,14 +231,19 @@ final class ShortcutRecorder: NSButton {
     private var isRecording: Bool { monitor != nil }
 
     private func updateTitle() {
-        title = isRecording ? L("Press a shortcut…") : (shortcut?.label ?? L("Off"))
+        title = isRecording ? L("Press a shortcut…") : (shortcut.map { leftToRight($0.label) } ?? L("Off"))
     }
 
     @objc private func toggleRecording() {
         isRecording ? stop() : start()
     }
 
+    /// 正在錄製的按鈕；一次只能有一個，不然另一個會把下一個按鍵也錄走
+    private static weak var active: ShortcutRecorder?
+
     private func start() {
+        Self.active?.stop()
+        Self.active = self
         NotificationCenter.default.post(name: .hopsheetSuspendHotKey, object: true)
         monitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self else { return event }
@@ -248,6 +256,7 @@ final class ShortcutRecorder: NSButton {
     private func stop() {
         if let monitor { NSEvent.removeMonitor(monitor) }
         monitor = nil
+        if Self.active === self { Self.active = nil }
         NotificationCenter.default.post(name: .hopsheetSuspendHotKey, object: false)
         updateTitle()
     }

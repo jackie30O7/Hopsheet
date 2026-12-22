@@ -197,10 +197,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         Log.app.notice("Dropped \(folders.count) folder(s) on the menu bar icon, \(new.count) added to favorites")
         guard let button = statusItem.button else { return }
-        let original = button.image
         let symbol = new.isEmpty ? "star.fill" : "checkmark.circle.fill"
         button.image = NSImage(systemSymbolName: symbol, accessibilityDescription: L("Added to Favorites"))
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { button.image = original }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.2) { button.image = MenuBarIcon.make() }
     }
 
     func openPermissions() {

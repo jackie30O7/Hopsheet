@@ -166,8 +166,10 @@ _hs_check_pushed() {
         _hs_fail "Commit your changes first."
     fi
     git fetch -q origin 2>/dev/null || true
+    git rev-parse -q --verify '@{u}' >/dev/null 2>&1 || _hs_fail "This branch isn't on GitHub yet: git push -u origin HEAD"
+    [ "$(git rev-list --count 'HEAD..@{u}')" -eq 0 ] || _hs_fail "GitHub has newer commits. Run git pull first."
     local ahead
-    ahead=$(git rev-list --count '@{u}..HEAD' 2>/dev/null || echo 0)
+    ahead=$(git rev-list --count '@{u}..HEAD')
     [ "$ahead" -eq 0 ] && return
     local answer
     answer=$(_hs_ask "$ahead commit(s) aren't on GitHub yet. Push them now, so the release matches the code on GitHub?
