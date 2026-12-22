@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.16
+
+- Clicking a Finder window to jump there now checks whether the dialog is really still open, instead of guessing from timing.
+
 ## 4.19.15
 
 - Fixed: with dialogs open in two apps, switching between them no longer jumps back to the start folder and loses the folder you had chosen.
@@ -287,6 +291,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.16
+
+- 點 Finder 視窗跳轉時，改成直接確認存檔視窗是不是還開著，不再靠時間推測。
 
 ## 4.19.15
 

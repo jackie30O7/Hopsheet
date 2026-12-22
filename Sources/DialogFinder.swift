@@ -12,6 +12,7 @@ enum DialogFinder {
         let pid: pid_t
         let owner: String
         let rect: CGRect   // 螢幕座標（左上角為原點）
+        let number: CGWindowID
     }
 
     private static var serviceCache: [pid_t: Bool] = [:]
@@ -41,12 +42,13 @@ enum DialogFinder {
         for info in list {
             guard (info[kCGWindowLayer as String] as? Int) == 0,
                   let pid = info[kCGWindowOwnerPID as String] as? pid_t, pid != myPid,
+                  let number = info[kCGWindowNumber as String] as? CGWindowID,
                   let boundsDict = info[kCGWindowBounds as String] as? NSDictionary,
                   let rect = CGRect(dictionaryRepresentation: boundsDict as CFDictionary),
                   rect.width >= 120, rect.height >= 80,
                   (info[kCGWindowAlpha as String] as? Double ?? 1) > 0.01 else { continue }
             let owner = info[kCGWindowOwnerName as String] as? String ?? "?"
-            out.append(WindowInfo(pid: pid, owner: owner, rect: rect))
+            out.append(WindowInfo(pid: pid, owner: owner, rect: rect, number: number))
             if out.count >= max { break }
         }
         return out
@@ -86,6 +88,13 @@ enum DialogFinder {
     struct Dialog {
         let frame: NSRect   // Cocoa 座標
         let pid: pid_t?     // 對話框在哪個 App 的程序裡；在系統的程序裡時是 nil
+        let number: CGWindowID
+    }
+
+    /// 這個視窗還在螢幕上嗎（被別的視窗蓋住也算）
+    static func isOnScreen(_ number: CGWindowID) -> Bool {
+        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]]
+        return list?.contains { $0[kCGWindowNumber as String] as? CGWindowID == number } ?? false
     }
 
     /// 最前面的視窗是存檔／開啟視窗時，回傳它的位置（Cocoa 座標）
@@ -94,12 +103,12 @@ enum DialogFinder {
     static func currentDialog() -> Dialog? {
         guard let front = frontWindows(max: 1).first else { return nil }
         if isPanelService(pid: front.pid, owner: front.owner) {
-            return Dialog(frame: toCocoa(front.rect), pid: nil)
+            return Dialog(frame: toCocoa(front.rect), pid: nil, number: front.number)
         }
         // 舊版 macOS：對話框在 App 自己的程序裡，用輔助使用 API 檢查
-        if let frame = accessibilityDialogFrame(pid: front.pid) { return Dialog(frame: frame, pid: front.pid) }
+        if let frame = accessibilityDialogFrame(pid: front.pid) { return Dialog(frame: frame, pid: front.pid, number: front.number) }
         // Firefox、Thunderbird 等 Gecko 程式：對話框輔助使用 API 看不到
-        return geckoDialogFrame(front).map { Dialog(frame: $0, pid: front.pid) }
+        return geckoDialogFrame(front).map { Dialog(frame: $0, pid: front.pid, number: front.number) }
     }
 
     // MARK: Gecko（Firefox 系列）的對話框

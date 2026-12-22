@@ -292,7 +292,9 @@ final class SidebarController: NSObject {
     private var recentCache: [String] = []
     private var lastFinderRefresh = Date.distantPast
     /// 最近一次看到存檔／開啟視窗的 App 與時間（給「點 Finder 視窗就跳過去」用）
-    private var lastDialog: (pid: pid_t, time: Date)?
+    private var lastDialog: (pid: pid_t, time: Date, window: CGWindowID)?
+    /// 那個 App 還在前面、對話框卻不在最上面，是從什麼時候開始的
+    private var lastDialogMissingSince: Date?
     /// 目前開著的對話框屬於哪個 App，以及開啟前那個 App 前面的文件
     private var watchedDialog: (pid: pid_t, before: String?)?
     /// 同一個對話框只跳一次起始資料夾
@@ -419,11 +421,17 @@ final class SidebarController: NSObject {
                      || Store.folderShortcuts || !Store.appStartFolders.isEmpty)
             ? DialogFinder.currentDialog() : nil
         dialogOpen = found.map { DialogFinder.owns(front, $0) } ?? false
-        if dialogOpen, let front {
-            lastDialog = (front.processIdentifier, Date())
+        if dialogOpen, let front, let found {
+            lastDialog = (front.processIdentifier, Date(), found.number)
+            lastDialogMissingSince = nil
         } else if found == nil, let last = lastDialog, front?.processIdentifier == last.pid {
-            // 對話框已經關了（同一個 App 還在前面）：之後點 Finder 視窗不該再把它叫回來
-            lastDialog = nil
+            // 對話框可能關了：之後點 Finder 視窗不該再把它叫回來。但點 Finder 視窗的那一瞬間，
+            // Finder 的視窗會先到最上面、App 才切換，所以要持續一下子才算
+            if let since = lastDialogMissingSince {
+                if Date().timeIntervalSince(since) > 0.4 { lastDialog = nil }
+            } else {
+                lastDialogMissingSince = Date()
+            }
         }
         trackSaves(dialogOpen: found != nil, front: front)
         applyStartFolder(dialogOpen: dialogOpen, front: front)
@@ -456,6 +464,11 @@ final class SidebarController: NSObject {
               app.bundleIdentifier == "com.apple.finder" else { return }
         guard let last = lastDialog else {
             Log.finderClick.notice("Finder activated, but no dialog was seen recently")
+            return
+        }
+        guard DialogFinder.isOnScreen(last.window) else {
+            lastDialog = nil
+            Log.finderClick.notice("Finder activated, but the dialog is closed")
             return
         }
         let age = Date().timeIntervalSince(last.time)
