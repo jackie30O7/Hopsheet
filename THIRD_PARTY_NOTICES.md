@@ -1,7 +1,6 @@
-# Third-party notices / 第三方授權聲明
+# Third-party notices
 
 Hopsheet includes code adapted from the following projects.
-Hopsheet 部分程式碼改寫自以下專案。
 
 ## right-folder
 
@@ -64,8 +63,9 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Ideas only / 只參考想法（沒有使用程式碼）
+## Ideas and conventions
 
-- Number keys to pick a folder in the menu: idea from QuickSwitch
-  (https://github.com/JoyHak/QuickSwitch, GPL-3.0). Implemented independently; no code copied.
-- Marking temporary clipboard contents as transient follows the public convention at http://nspasteboard.org.
+No code from these projects is included.
+
+- [QuickSwitch](https://github.com/JoyHak/QuickSwitch) (GPL-3.0): selecting a folder in the menu with number keys. Implemented independently.
+- [nspasteboard.org](http://nspasteboard.org): convention for marking temporary clipboard contents as transient.

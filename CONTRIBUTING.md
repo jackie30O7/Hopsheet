@@ -1,57 +1,85 @@
-# Contributing to Hopsheet
+# Contributing
 
-Thanks for helping! Hopsheet is written by Claude Code and maintained by [Jackie30O7](https://github.com/jackie30O7) (see [AI_DISCLOSURE.md](AI_DISCLOSURE.md)).
+[繁體中文](#參與貢獻)
 
-*[繁體中文版在下方](#參與貢獻)*
+## Issues
 
-## Reporting bugs
-Use the [bug report form](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml) and paste the text from the menu-bar icon → **Diagnostics…** → **Copy** (open a Save dialog first). It contains no folder paths.
+- **Bugs:** use the [bug report form](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml). Open a Save dialog, choose **Diagnostics…** from the menu bar icon, click **Copy**, and paste the result. It contains no folder paths.
+- **Features:** use the [feature request form](https://github.com/jackie30O7/Hopsheet/issues/new?template=feature_request.yml).
+- **Security issues:** follow the [security policy](SECURITY.md). Do not open a public issue.
 
-## Suggesting features
-Use the [feature request form](https://github.com/jackie30O7/Hopsheet/issues/new?template=feature_request.yml). Say what you are trying to do, not only the button you want.
+## Pull requests
+
+1. Build with `bash build.sh` and run `bash Tests/run.sh`. Both check their prerequisites first and offer to install anything missing.
+2. Keep each pull request to one change, and describe how it was tested.
+3. Do not add third-party dependencies.
+4. Do not copy code from GPL-licensed or unlicensed projects. Code under a permissive license must be credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Contributions are licensed under the [MIT License](LICENSE). Participants are expected to follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Translations
-Each language lives in `Resources/<code>.lproj/`. Fix a line by changing the text on the right of `=`. To add a language, copy `Resources/en.lproj` to a new folder named after the language code, translate both `.strings` files and `Help.md` (the User Guide), and add the language to `Localization.languages` in `Sources/Settings.swift` so it appears in the language menu. `build.sh` includes the folder in the app and in `docs/manual/` automatically.
 
-## Code
-1. `bash build.sh` builds `Hopsheet.app`; `bash Tests/run.sh` runs the tests. Both check their prerequisites first and offer to install anything missing.
-2. Keep changes small and focused, with a short description of what you tested.
-3. Don't add dependencies. Don't copy code from GPL-licensed or unlicensed projects; code from permissive licenses (MIT, BSD, Apache) needs a credit in `THIRD_PARTY_NOTICES.md`.
-4. By contributing you agree your work is released under the [MIT License](LICENSE).
+Translations are in `Resources/<code>.lproj/`. To correct a string, edit the text to the right of `=`.
+
+To add a language:
+
+1. Copy `Resources/en.lproj` to a folder named after the language code.
+2. Translate both `.strings` files and `Help.md` (the User Guide).
+3. Add the language to `Localization.languages` in `Sources/Settings.swift`.
+
+`build.sh` adds the folder to the app and regenerates `docs/manual/`. Do not edit the files in `docs/manual/` directly.
 
 ## Code signing
-macOS ties permissions to the app's signature, so an ad-hoc build has to be granted permissions again after every rebuild. To avoid this, create a code-signing certificate named `Local Code Signing` in your login keychain (self-signed is fine). `build.sh` uses it automatically. To use another certificate, run `HOPSHEET_SIGN_IDENTITY="My Cert" bash build.sh`.
+
+macOS ties permissions to the code signature. An ad-hoc build must be granted permissions again after every rebuild. To avoid this, create a code signing certificate named `Local Code Signing` in the login keychain. A self-signed certificate is sufficient, and `build.sh` uses it automatically. To use another certificate:
+
+```bash
+HOPSHEET_SIGN_IDENTITY="My Cert" bash build.sh
+```
 
 ## Releases
-Maintainers publish with `bash release.sh "English notes" "Traditional Chinese notes"`. The script checks the signing certificate, the GitHub CLI login and that all commits are pushed.
 
-Please be kind; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Maintainers publish with `bash release.sh "English notes" "Traditional Chinese notes"`. The script checks the signing certificate, the GitHub CLI login and that all commits are pushed.
 
 ---
 
 # 參與貢獻
 
-感謝你的幫忙！Hopsheet 由 Claude Code 撰寫，由 [Jackie30O7](https://github.com/jackie30O7) 維護（見 [AI_DISCLOSURE.md](AI_DISCLOSURE.md)）。
-
 ## 回報問題
-請使用[回報表單](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml)，並貼上選單列圖示 → **診斷資訊…** → **複製** 的內容（先打開一個存檔視窗）。裡面不含資料夾路徑。
 
-## 建議新功能
-請使用[建議表單](https://github.com/jackie30O7/Hopsheet/issues/new?template=feature_request.yml)。請描述你想做到的事，而不只是想要的按鈕。
+- **錯誤**：使用[錯誤回報表單](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml)。請先打開儲存對話框，從選單列圖示選 **診斷資訊…**，按 **複製** 後貼上。內容不含資料夾路徑。
+- **功能**：使用[功能建議表單](https://github.com/jackie30O7/Hopsheet/issues/new?template=feature_request.yml)。
+- **安全性問題**：請依照[安全性政策](SECURITY.md#安全性政策)回報，不要建立公開的 issue。
+
+## Pull request
+
+1. 以 `bash build.sh` 編譯，並執行 `bash Tests/run.sh`。兩者都會先檢查必要工具，缺少時會引導安裝。
+2. 每個 pull request 只包含一項修改，並說明測試方式。
+3. 不加入第三方相依套件。
+4. 不複製 GPL 授權或未授權專案的程式碼。採用寬鬆授權的程式碼時，須在 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) 註明出處。
+
+貢獻內容採用 [MIT 授權](LICENSE)。參與者須遵守[行為準則](CODE_OF_CONDUCT.md#行為準則)。
 
 ## 翻譯
-每種語言放在 `Resources/<語言代碼>.lproj/`。要修正某一行，改 `=` 右邊的文字即可。要新增語言，把 `Resources/en.lproj` 複製成以語言代碼命名的新資料夾，翻譯裡面兩個 `.strings` 檔和 `Help.md`（使用說明），再把這個語言加到 `Sources/Settings.swift` 的 `Localization.languages`，語言選單裡才會出現。`build.sh` 會自動把這個資料夾放進 App 和 `docs/manual/`。
 
-## 程式碼
-1. `bash build.sh` 會編譯出 `Hopsheet.app`，`bash Tests/run.sh` 會執行測試。兩者都會先檢查需要的工具，缺少的話會引導安裝。
-2. 每次修改盡量小而集中，並簡短說明你測了什麼。
-3. 不要加入相依套件。不要複製 GPL 授權或沒有授權的專案程式碼；寬鬆授權（MIT、BSD、Apache）的程式碼要在 `THIRD_PARTY_NOTICES.md` 註明出處。
-4. 提交貢獻即表示你同意以 [MIT 授權](LICENSE)釋出。
+譯文位於 `Resources/<語言代碼>.lproj/`。若要修正字串，請修改 `=` 右側的文字。
+
+新增語言：
+
+1. 將 `Resources/en.lproj` 複製為以語言代碼命名的資料夾。
+2. 翻譯兩個 `.strings` 檔與 `Help.md`（使用說明）。
+3. 在 `Sources/Settings.swift` 的 `Localization.languages` 加入該語言。
+
+`build.sh` 會將資料夾加入 App，並重新產生 `docs/manual/`。請勿直接修改 `docs/manual/` 中的檔案。
 
 ## 程式碼簽名
-macOS 會依 App 的簽名記住權限，因此沒有固定簽名的版本每次重新編譯後都要重新授權。要避免這個情況，請在登入鑰匙圈建立名為 `Local Code Signing` 的程式碼簽名憑證（自簽即可），`build.sh` 會自動使用。要使用其他憑證，請執行 `HOPSHEET_SIGN_IDENTITY="我的憑證" bash build.sh`。
 
-## 發佈
-維護者使用 `bash release.sh "英文說明" "繁體中文說明"` 發佈。腳本會檢查簽名憑證、GitHub CLI 登入狀態，以及所有 commit 是否都已推送。
+macOS 的權限與程式碼簽名綁定，使用臨時簽名時，每次重新編譯後都必須重新授權。若要避免此情況，請在登入鑰匙圈建立名為 `Local Code Signing` 的程式碼簽名憑證，自簽憑證即可，`build.sh` 會自動使用。若要使用其他憑證：
 
-請友善待人，見 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
+```bash
+HOPSHEET_SIGN_IDENTITY="My Cert" bash build.sh
+```
+
+## 發布
+
+維護者使用 `bash release.sh "英文說明" "繁體中文說明"` 發布。腳本會檢查簽名憑證、GitHub CLI 登入狀態，以及所有 commit 是否已推送。

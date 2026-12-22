@@ -12,9 +12,9 @@ ORDER="en zh-Hant $(ls -d Resources/*.lproj | sed 's#Resources/##; s#\.lproj##' 
 {
     echo "# Hopsheet User Guide · 使用說明"
     echo
-    echo "The same guide that opens from the menu bar menu (User Guide…), in every language Hopsheet supports."
+    echo "This is the guide included in the app, available in 20 languages. To open it in the app, choose **User Guide…** from the menu bar icon."
     echo
-    echo "和選單列選單裡「使用說明…」相同的內容，提供 Hopsheet 支援的所有語言。"
+    echo "此為 App 內建的使用說明，提供 20 種語言。若要在 App 中開啟，請從選單列圖示選 **使用說明…**。"
     echo
 } > "$OUT/README.md"
 for lang in $ORDER; do

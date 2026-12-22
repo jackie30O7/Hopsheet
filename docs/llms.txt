@@ -4,7 +4,6 @@
 
 - Also provides folder search (Spotlight, aliases), global shortcuts, a start folder per application and a Finder toolbar button.
 - Works with applications that use the standard macOS dialogs, and with Firefox and Thunderbird. Runs on Apple silicon and Intel.
-- Covers the folder-switching part of what Default Folder X (commercial) does. It has no file previews, tagging or other file management.
 - Requires the Accessibility and Automation (Finder) permissions. Connects to the network only to check for and download updates from GitHub.
 - Self-signed and not notarized, so the first launch must be allowed in System Settings → Privacy & Security.
 - Written and maintained with Claude Code.

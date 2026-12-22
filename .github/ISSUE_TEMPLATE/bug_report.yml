@@ -1,18 +1,17 @@
 name: Bug report / 回報問題
-description: Something doesn't work as expected / 有地方不正常
+description: Report a problem with Hopsheet / 回報 Hopsheet 的問題
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting! / 感謝回報！
-        Before you start: open a Save dialog, then click the Hopsheet menu-bar icon → **Diagnostics…** → **Copy**.
+        Before you start, open a Save dialog, then click the Hopsheet menu-bar icon → **Diagnostics…** → **Copy**.
         開始前：先打開一個存檔視窗，再點 Hopsheet 選單列圖示 → **診斷資訊…** → **複製**。
   - type: textarea
     id: what
     attributes:
-      label: What happened? / 發生了什麼事？
-      description: What did you expect, and what happened instead? / 你預期會怎樣，實際上發生了什麼？
+      label: Description / 問題描述
+      description: Expected and actual behavior / 預期與實際的行為
     validations:
       required: true
   - type: textarea
@@ -28,7 +27,7 @@ body:
   - type: input
     id: app
     attributes:
-      label: Which app's dialog? / 在哪個 App 的對話框？
+      label: Application showing the dialog / 顯示對話框的 App
       placeholder: TextEdit, Safari, Firefox…
   - type: textarea
     id: diagnostics
@@ -41,5 +40,5 @@ body:
   - type: textarea
     id: extra
     attributes:
-      label: Anything else? / 其他補充
-      description: Screenshots help. Please hide personal information. / 有截圖更好，請遮掉個人資料。
+      label: Additional information / 補充資訊
+      description: Screenshots or other details. Remove personal information first. / 截圖或其他細節，請先移除個人資料。

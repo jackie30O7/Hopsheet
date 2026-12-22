@@ -1,8 +1,8 @@
 # Hopsheet User Guide · 使用說明
 
-The same guide that opens from the menu bar menu (User Guide…), in every language Hopsheet supports.
+This is the guide included in the app, available in 20 languages. To open it in the app, choose **User Guide…** from the menu bar icon.
 
-和選單列選單裡「使用說明…」相同的內容，提供 Hopsheet 支援的所有語言。
+此為 App 內建的使用說明，提供 20 種語言。若要在 App 中開啟，請從選單列圖示選 **使用說明…**。
 
 - [Hopsheet User Guide](en.md) — `en`
 - [Hopsheet 使用說明](zh-Hant.md) — `zh-Hant`
