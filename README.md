@@ -1,142 +1,89 @@
-<p align="center"><img src="Design/Hopsheet.png" width="128" alt="Hopsheet icon"></p>
-
 # Hopsheet
 
-**English** · [繁體中文](README.zh-TW.md)
+<img src="Design/Hopsheet.png" width="96" align="right" alt="Hopsheet icon">
 
-> **Built and maintained by [Claude Code](https://claude.com/claude-code)** (Anthropic's AI coding tool). All code, icons, translations and documentation were written by Claude Code; [Jackie30O7](https://github.com/jackie30O7) came up with the idea, directed the work and tested every version on a real Mac. See [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
+**English** | [繁體中文](README.zh-TW.md)
 
-**Jump to any folder in macOS Open and Save dialogs with one click.** Hopsheet is a free, open-source menu-bar app that adds a sidebar next to every Open, Save and Download dialog: click a Finder window, a recent folder or a favorite, and the dialog goes straight there — no more digging through folders. It is a free alternative to the folder-switching part of Default Folder X. *(Formerly FolderJump.)*
+Hopsheet is a menu bar utility for macOS that adds a folder switcher to Open and Save dialogs. It attaches a sidebar to the dialog with your favorites, recent folders and open Finder windows. Selecting a folder navigates the dialog to it.
 
-[Website](https://jackie30o7.github.io/Hopsheet/) · [Download](https://github.com/jackie30O7/Hopsheet/releases/latest) · [Report a bug](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml) · [Changelog](CHANGELOG.md)
+[Download](https://github.com/jackie30O7/Hopsheet/releases/latest) | [User Guide](docs/manual/README.md) | [Changelog](CHANGELOG.md) | [Issues](https://github.com/jackie30O7/Hopsheet/issues)
+
+> This project is written and maintained with [Claude Code](https://claude.com/claude-code). See [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
 
 ## Features
 
-- **Search Folders** — type part of a folder name to find it in Finder windows, Recent, Favorites or anywhere Spotlight knows about, then press Enter to jump there (press F in the shortcut menu). Give folders **aliases** (⌘E in the search window, or Settings → Aliases) and typing an alias lists that folder near the top (right after favorites).
-- **Sidebar that follows the dialog** — appears beside any Open/Save/Download dialog and moves with it.
-  - **Favorites** — folders you pin yourself (drop folders on the menu bar icon or the Favorites list in Settings; rename and reorder them)
-  - **Recent** — folders you jumped to, saved to or opened from, plus Finder's recent folders
-  - **Finder Windows** — every folder open in Finder
-- **Browse subfolders** by pointing at the **›** next to a folder.
-- **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the pointer; 1–9 pick a folder, ⌥ opens it in Finder instead. ⌘1–⌘9 and ⌘0 jump straight to the first ten folders: favorites, then recent folders, then Finder windows. ⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number.
-- **Opens folders as Finder tabs** — when a Finder window is already open, folders open there as a new tab (optional).
-- **Start folder per app** — e.g. always start Safari's downloads in one folder.
-- **Click a Finder window** while a dialog is open to send the dialog there (optional).
-- **Finder toolbar button** — add the current folder to Favorites, copy its path, or jump to a recent or favorite folder.
-- **Works with Firefox and Thunderbird** dialogs too.
-- **Setup window** on first launch that walks through each permission.
-- **Updates from GitHub Releases** — Check for Updates… in the menu, or an optional automatic check at most once a day (off by default).
-- **Move to another Mac** — export and import all settings, favorites and aliases in one file.
-- **VoiceOver support** — sidebar folders are buttons VoiceOver can read and press, and Search Folders reads the selected result.
-- **20 languages**, with right-to-left layout for Arabic, Hebrew and Persian.
-- **User Guide and Version History** in the menu bar menu: every feature explained in your language ([read it online](docs/manual/README.md)), and what changed in each version.
-- Plain Swift, no dependencies.
+- Sidebar attached to Open, Save and Download dialogs, with subfolder browsing
+- Folder search by name, path, abbreviation or user-defined alias, backed by Spotlight
+- Global shortcuts for the folder menu, folder search and individual folders
+- Default start folder per application
+- Finder toolbar button, and optional opening of folders in Finder tabs
+- Import and export of all settings
+- VoiceOver support
+- Localized in 20 languages, including right-to-left layouts
 
-## Who it's for
-
-Anyone on a Mac who saves, uploads or opens files in one folder after another — downloads, screenshots, project folders, reports — and is tired of clicking through folders in every Save dialog. If the folder you want is already open in Finder, Hopsheet gets the dialog there in one click.
-
-## Hopsheet compared
-
-| | Hopsheet | macOS built-in | Default Folder X |
-|---|---|---|---|
-| Price | Free, open source (MIT) | Included | Paid, commercial |
-| Jump the dialog to a folder open in Finder | ✅ one click | Drag the folder into the dialog | ✅ |
-| Recent folders and favorites next to every dialog | ✅ | Sidebar favorites only | ✅ |
-| Search folders by name, aliases, Spotlight | ✅ | ⌘⇧G needs the full path | ✅ |
-| Start folder per app | ✅ | — | ✅ |
-| File previews, tags and other file tools | — | — | ✅ |
-
-Hopsheet focuses on getting to the right folder fast. If you also need file previews, tagging and the other tools Default Folder X offers, that app is the better fit.
-
-## FAQ
-
-**How do I make the macOS Save dialog go to the folder I have open in Finder?**
-Install Hopsheet. A sidebar appears next to the Save dialog listing your open Finder windows; click one and the dialog jumps there. You can also press a shortcut, or click the Finder window itself.
-
-**Is there a free alternative to Default Folder X?**
-Hopsheet is a free, open-source alternative for its folder-switching features: Finder windows, recent folders, favorites, a folder search and start folders per app, in every Open and Save dialog.
-
-**How do I quickly switch folders in an Open or Save dialog on a Mac?**
-With Hopsheet: click a folder in its sidebar, press ⌃⌥F and pick one with 1–9, or press F and type part of the folder's name.
-
-**Which apps does it work with?**
-Apps that use the standard macOS Open and Save dialogs (Safari, Chrome, Mail, Preview, Pages, Xcode and most others), plus Firefox and Thunderbird.
-
-**Does it work on Apple silicon and Intel Macs?**
-Yes. One app runs natively on both, on macOS 14 Sonoma or later. Every change is built and tested on both kinds of Mac.
-
-**Is it safe? What does it access?**
-It needs Accessibility (to see the dialog and enter the folder) and Automation for Finder (to read which folders Finder shows). Everything stays on your Mac; it only contacts GitHub when you check for updates; automatic checks are off by default. The source code is public.
-
-**Does it work with Chinese, Japanese or other input methods and keyboards?**
-Yes. Shortcuts and menu keys work with any input method or keyboard layout, and the app and its guide are available in 20 languages.
+Hopsheet works with applications that use the standard macOS dialogs, and with Firefox and Thunderbird.
 
 ## Requirements
 
-macOS 14 Sonoma or later, Apple Silicon or Intel.
+- macOS 14 or later
+- Apple silicon or Intel
 
-## Install
+## Installation
 
-### Download
+1. Download `Hopsheet.dmg` from the [latest release](https://github.com/jackie30O7/Hopsheet/releases/latest) and drag Hopsheet to Applications.
+2. Open Hopsheet. The app is self-signed and not notarized, so macOS blocks the first launch. To allow it, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+3. Grant the permissions listed in the setup window.
 
-1. Download `Hopsheet.dmg` from [Releases](https://github.com/jackie30O7/Hopsheet/releases/latest), open it and drag `Hopsheet` onto the Applications shortcut. (`Hopsheet.zip` holds the same app; Hopsheet's own updater uses it.)
-2. Hopsheet is not notarized by Apple (it is signed with a self-signed certificate), so macOS blocks it the first time. Open it once, then go to **System Settings → Privacy & Security** and click **Open Anyway**.
-3. The setup window opens in the middle of the screen. Work through it from top to bottom.
+### Permissions
 
-### Build from source
+| Permission | Required | Purpose |
+|---|---|---|
+| Accessibility | Yes | Detect Open and Save dialogs and enter the folder path |
+| Automation (Finder) | Yes | Read the folders shown in Finder windows |
+
+The setup window also offers two optional items: the Finder toolbar button, which restarts Finder once, and opening Hopsheet at login. To reopen it, choose **Permissions…** from the menu bar icon.
+
+## Usage
+
+| Shortcut | Action |
+|---|---|
+| `⌃⌥F` | Show the folder menu at the pointer. Press `1`–`9` to select a folder, or `F` to search. |
+| `⌘1`–`⌘9`, `⌘0` | Go to one of the first ten folders while a dialog is open |
+| `⌃⌥1`–`⌃⌥9`, `⌃⌥0` | Same, from any application. Opens the folder in Finder if there is no dialog. |
+
+Folders are numbered in the order shown: favorites, recent folders, Finder windows. The `⌃⌥F` shortcut can be changed in Settings, where shortcuts for folder search and for the front Finder window can also be assigned.
+
+The [User Guide](docs/manual/README.md) covers every feature and is also available from the menu bar icon.
+
+## Building from source
 
 ```bash
 git clone https://github.com/jackie30O7/Hopsheet.git
 cd Hopsheet
-bash build.sh
+bash build.sh        # builds Hopsheet.app
+bash Tests/run.sh    # runs the tests
 ```
 
-You don't need to install anything first. `build.sh` checks for everything it needs (macOS 14+, Apple's Command Line Tools, Swift 5.9+). If something is missing, a window explains it and offers to install it, and the build continues by itself once it's ready. (If `git` itself isn't there yet, macOS offers the Command Line Tools as soon as you run `git clone`; or [download the source as a zip](https://github.com/jackie30O7/Hopsheet/archive/refs/heads/main.zip).)
-
-`bash Tests/run.sh` runs the automated tests. Maintainers publish a release with `bash release.sh "English notes" "繁體中文說明"`; it also checks the signing certificate, the GitHub CLI and its sign-in, and that every commit is pushed.
-
-## Permissions
-
-| # | Item | | Why |
-|---|---|---|---|
-| 1 | **Accessibility** | Required | To see Open/Save dialogs and type the folder path into them |
-| 2 | **Automation → Finder** | Required | To read which folders your Finder windows show |
-| 3 | **Finder toolbar button** | Optional | Adds the toolbar button; Finder restarts once, only when you click it |
-| 4 | **Open at login** | Optional | Starts Hopsheet in the menu bar when you log in |
-
-Reopen the setup window any time from the menu-bar icon → **Permissions…**.
-
-If you build Hopsheet yourself, macOS treats every new build as a new app unless it is signed with the same certificate. Put a code-signing certificate named `Local Code Signing` in your login keychain (a self-signed one is fine) and `build.sh` uses it, so permissions survive rebuilds. Use another name with `HOPSHEET_SIGN_IDENTITY="My Cert" bash build.sh`.
+Requires the Xcode Command Line Tools with Swift 5.9 or later. There are no third-party dependencies. See [CONTRIBUTING.md](CONTRIBUTING.md) for code signing.
 
 ## Privacy
 
-- Hopsheet keeps its settings, favorites and history on your Mac.
-- The only network requests are for updates: Hopsheet asks `api.github.com` for the latest Hopsheet release (at most once a day if automatic checking is on, or when you click **Check Now**), and only if you click **Install and Relaunch** does it download the new version from `github.com`. Nothing about you or your files is sent. Turn automatic checks off in **Settings… → General → Updates**.
-- Logs never contain folder paths.
+Settings, favorites and history are stored locally. Hopsheet connects to the network only to check for and download updates from GitHub. Automatic update checks are off by default.
 
-## Reporting bugs
+## Reporting issues
 
-1. Open a Save dialog, then click the menu-bar icon → **Diagnostics…** → **Copy**.
-2. Click the menu-bar icon → **Report a Bug…** (or [open an issue](https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml)) and paste it in.
+Open an [issue](https://github.com/jackie30O7/Hopsheet/issues/new/choose) and include the output of **Diagnostics…** from the menu bar icon, captured while a dialog is open. Report security issues as described in [SECURITY.md](SECURITY.md).
 
-Ideas are welcome too: [request a feature](https://github.com/jackie30O7/Hopsheet/issues/new?template=feature_request.yml). For security issues, see [SECURITY.md](SECURITY.md).
+## Uninstalling
 
-## Uninstall
-
-**Settings… → Advanced → Uninstall Hopsheet…** removes the Finder toolbar button, the login item and helper files (and, if you tick the box, your settings), then moves Hopsheet to the Trash.
+Use **Settings → Advanced → Uninstall Hopsheet…**. This removes the app, the Finder toolbar button, the login item and, optionally, your settings.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Translations were written by AI, so corrections from native speakers are especially welcome.
-
-## Disclaimer
-
-- Hopsheet is provided **"as is", without warranty of any kind**, as stated in the [MIT License](LICENSE). Use it at your own risk; the authors are not liable for any damage or data loss.
-- Hopsheet was written by an AI tool. It was tested by hand, but it may still contain bugs that nobody noticed. Read [AI_DISCLOSURE.md](AI_DISCLOSURE.md).
-- Hopsheet sends keystrokes to the app in front and restarts Finder when you add the toolbar button. Save your work and let Finder finish any copy first.
-- Hopsheet is an independent project. It is not affiliated with, endorsed or sponsored by Apple, Anthropic or St. Clair Software. macOS and Finder are trademarks of Apple Inc.; Claude and Claude Code are trademarks of Anthropic; Default Folder X is a product of St. Clair Software.
+See [CONTRIBUTING.md](CONTRIBUTING.md). Corrections to translations are welcome.
 
 ## License
 
-[MIT](LICENSE). Some code is adapted from MIT-licensed projects; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Released under the [MIT License](LICENSE), without warranty of any kind. Third-party code is credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+Hopsheet is not affiliated with Apple Inc. or Anthropic. macOS and Finder are trademarks of Apple Inc.

@@ -19,6 +19,12 @@ Each language lives in `Resources/<code>.lproj/`. Fix a line by changing the tex
 3. Don't add dependencies. Don't copy code from GPL-licensed or unlicensed projects; code from permissive licenses (MIT, BSD, Apache) needs a credit in `THIRD_PARTY_NOTICES.md`.
 4. By contributing you agree your work is released under the [MIT License](LICENSE).
 
+## Code signing
+macOS ties permissions to the app's signature, so an ad-hoc build has to be granted permissions again after every rebuild. To avoid this, create a code-signing certificate named `Local Code Signing` in your login keychain (self-signed is fine). `build.sh` uses it automatically. To use another certificate, run `HOPSHEET_SIGN_IDENTITY="My Cert" bash build.sh`.
+
+## Releases
+Maintainers publish with `bash release.sh "English notes" "Traditional Chinese notes"`. The script checks the signing certificate, the GitHub CLI login and that all commits are pushed.
+
 Please be kind; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 
 ---
@@ -41,5 +47,11 @@ Please be kind; see [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
 2. 每次修改盡量小而集中，並簡短說明你測了什麼。
 3. 不要加入相依套件。不要複製 GPL 授權或沒有授權的專案程式碼；寬鬆授權（MIT、BSD、Apache）的程式碼要在 `THIRD_PARTY_NOTICES.md` 註明出處。
 4. 提交貢獻即表示你同意以 [MIT 授權](LICENSE)釋出。
+
+## 程式碼簽名
+macOS 會依 App 的簽名記住權限，因此沒有固定簽名的版本每次重新編譯後都要重新授權。要避免這個情況，請在登入鑰匙圈建立名為 `Local Code Signing` 的程式碼簽名憑證（自簽即可），`build.sh` 會自動使用。要使用其他憑證，請執行 `HOPSHEET_SIGN_IDENTITY="我的憑證" bash build.sh`。
+
+## 發佈
+維護者使用 `bash release.sh "英文說明" "繁體中文說明"` 發佈。腳本會檢查簽名憑證、GitHub CLI 登入狀態，以及所有 commit 是否都已推送。
 
 請友善待人，見 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。

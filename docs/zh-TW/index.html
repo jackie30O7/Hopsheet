@@ -3,71 +3,94 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hopsheet — 在 macOS 開啟／儲存視窗一鍵跳到任何資料夾（免費的 Default Folder X 替代方案）</title>
-<meta name="description" content="Hopsheet 是免費開源的 Mac 選單列小工具，在每個開啟、儲存、下載視窗旁邊加上側邊欄：一鍵跳到 Finder 視窗、最近使用或我的最愛的資料夾，也能用名稱搜尋資料夾。Default Folder X 切換資料夾功能的免費替代方案。">
-<meta name="keywords" content="Mac 存檔視窗 資料夾, 開啟視窗, 跳到 Finder 資料夾, Default Folder X 替代, 免費, 開源, Mac 工具, 選單列 App, 最近使用資料夾, 我的最愛資料夾">
+<title>Hopsheet：macOS 開啟和儲存對話框的資料夾切換工具</title>
+<meta name="description" content="Hopsheet 是免費開源的 macOS 選單列工具，在開啟和儲存對話框旁列出我的最愛、最近使用的資料夾和 Finder 視窗。">
 <link rel="canonical" href="https://jackie30o7.github.io/Hopsheet/zh-TW/">
 <link rel="alternate" hreflang="en" href="https://jackie30o7.github.io/Hopsheet/">
 <link rel="alternate" hreflang="zh-Hant" href="https://jackie30o7.github.io/Hopsheet/zh-TW/">
 <link rel="alternate" hreflang="x-default" href="https://jackie30o7.github.io/Hopsheet/">
-<link rel="icon" href="https://jackie30o7.github.io/Hopsheet/icon.png">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hopsheet — 在 macOS 開啟／儲存視窗一鍵跳到任何資料夾（免費的 Default Folder X 替代方案）">
-<meta property="og:description" content="Hopsheet 是免費開源的 Mac 選單列小工具，在每個開啟、儲存、下載視窗旁邊加上側邊欄：一鍵跳到 Finder 視窗、最近使用或我的最愛的資料夾，也能用名稱搜尋資料夾。Default Folder X 切換資料夾功能的免費替代方案。">
+<meta property="og:title" content="Hopsheet">
+<meta property="og:description" content="macOS 開啟和儲存對話框的資料夾切換工具。">
 <meta property="og:url" content="https://jackie30o7.github.io/Hopsheet/zh-TW/">
 <meta property="og:image" content="https://jackie30o7.github.io/Hopsheet/icon.png">
-<meta name="twitter:card" content="summary">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Hopsheet", "applicationCategory": "UtilitiesApplication", "operatingSystem": "macOS 14 or later", "description": "Hopsheet 是免費開源的 Mac 選單列小工具，在每個開啟、儲存、下載視窗旁邊加上側邊欄：一鍵跳到 Finder 視窗、最近使用或我的最愛的資料夾，也能用名稱搜尋資料夾。Default Folder X 切換資料夾功能的免費替代方案。", "url": "https://jackie30o7.github.io/Hopsheet/zh-TW/", "downloadUrl": "https://github.com/jackie30O7/Hopsheet/releases/latest", "softwareVersion": "4.19.5", "license": "https://opensource.org/licenses/MIT", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "image": "https://jackie30o7.github.io/Hopsheet/icon.png", "author": {"@type": "Person", "name": "Jackie30O7", "url": "https://github.com/jackie30O7"}, "codeRepository": "https://github.com/jackie30O7/Hopsheet", "inLanguage": ["en", "zh-Hant", "zh-Hans", "ja", "ko", "th", "fil", "vi", "id", "de", "fr", "it", "es", "pt", "ru", "hi", "ar", "he", "fa", "tr"], "keywords": "Mac 存檔視窗 資料夾, 開啟視窗, 跳到 Finder 資料夾, Default Folder X 替代, 免費, 開源, Mac 工具, 選單列 App, 最近使用資料夾, 我的最愛資料夾"}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "怎麼讓 macOS 的存檔視窗直接跳到 Finder 開著的資料夾？", "acceptedAnswer": {"@type": "Answer", "text": "安裝 Hopsheet。存檔視窗旁邊會出現側邊欄，列出開著的 Finder 視窗，點一下對話框就跳過去。也可以按快捷鍵，或直接點那個 Finder 視窗。"}}, {"@type": "Question", "name": "有沒有免費的 Default Folder X 替代軟體？", "acceptedAnswer": {"@type": "Answer", "text": "Hopsheet 是它切換資料夾功能的免費開源替代方案：在每個開啟、儲存視窗提供 Finder 視窗、最近使用、我的最愛、資料夾搜尋和每個 App 的起始資料夾。"}}, {"@type": "Question", "name": "Mac 的開啟或存檔視窗怎麼快速切換資料夾？", "acceptedAnswer": {"@type": "Answer", "text": "用 Hopsheet：點側邊欄裡的資料夾、按 ⌃⌥F 再用 1–9 選，或按 F 輸入資料夾名稱的一部分。"}}, {"@type": "Question", "name": "Hopsheet 可以在哪些 App 使用？", "acceptedAnswer": {"@type": "Answer", "text": "使用 macOS 標準開啟／儲存視窗的 App（Safari、Chrome、郵件、預覽程式、Pages、Xcode 和大部分其他 App），以及 Firefox 和 Thunderbird。"}}, {"@type": "Question", "name": "Apple 晶片和 Intel 的 Mac 都能用嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以。同一個 App 在兩種 Mac 上都原生執行，需要 macOS 14 Sonoma 以上。"}}, {"@type": "Question", "name": "Hopsheet 安全嗎？會存取什麼？", "acceptedAnswer": {"@type": "Answer", "text": "需要「輔助使用」和「自動化 → Finder」權限。所有資料都留在你的 Mac 上，只有檢查更新時才會連到 GitHub，自動檢查預設關閉。原始碼完全公開。"}}, {"@type": "Question", "name": "真的免費嗎？", "acceptedAnswer": {"@type": "Answer", "text": "是的。Hopsheet 依 MIT 授權免費開源，沒有廣告、不需要帳號，也沒有 App 內購買。"}}]}]</script>
-<style>
-:root{color-scheme:light dark;--fg:#1d1d1f;--muted:#6e6e73;--bg:#fff;--card:#f5f5f7;--line:#d2d2d7;--accent:#0a66d8}
-@media (prefers-color-scheme:dark){:root{--fg:#f5f5f7;--muted:#a1a1a6;--bg:#111113;--card:#1c1c1f;--line:#38383d;--accent:#4c9bff}}
-*{box-sizing:border-box}body{margin:0;font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Hiragino Sans",sans-serif;color:var(--fg);background:var(--bg)}
-main{max-width:860px;margin:0 auto;padding:48px 22px 64px}header{text-align:center}header img{width:112px;height:112px}
-h1{font-size:44px;margin:12px 0 4px;letter-spacing:-.02em}.tag{font-size:22px;color:var(--muted);margin:0 0 24px}
-.btn{display:inline-block;background:var(--accent);color:#fff;padding:12px 26px;border-radius:999px;text-decoration:none;font-weight:600;margin:4px}
-.btn.alt{background:transparent;color:var(--accent);border:1px solid var(--line)}.small{color:var(--muted);font-size:14px}
-h2{font-size:28px;margin:48px 0 12px}ul{padding-left:20px}li{margin:6px 0}
-table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:left;vertical-align:top}th{color:var(--muted);font-weight:600}
-details{background:var(--card);border-radius:12px;padding:12px 16px;margin:10px 0}summary{cursor:pointer;font-weight:600}details p{margin:8px 0 0}
-footer{margin-top:56px;color:var(--muted);font-size:14px;text-align:center}a{color:var(--accent)}nav{text-align:right;font-size:14px}
-</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hopsheet",
+  "description": "macOS 選單列工具，為開啟和儲存對話框加上資料夾切換功能。",
+  "url": "https://jackie30o7.github.io/Hopsheet/zh-TW/",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "macOS 14 or later",
+  "softwareVersion": "4.19.5",
+  "downloadUrl": "https://github.com/jackie30O7/Hopsheet/releases/latest",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Jackie30O7", "url": "https://github.com/jackie30O7" }
+}
+</script>
 </head>
-<body><main>
-<nav><a href="https://jackie30o7.github.io/Hopsheet/" hreflang="en">English</a></nav>
-<header>
-<img src="https://jackie30o7.github.io/Hopsheet/icon.png" alt="Hopsheet icon" width="112" height="112">
+<body>
+<div class="page">
+<nav>
+<a href="https://github.com/jackie30O7/Hopsheet/releases/latest">下載</a>
+<a href="../manual/zh-Hant">使用說明</a>
+<a href="https://github.com/jackie30O7/Hopsheet/blob/main/CHANGELOG.md#更新紀錄">更新紀錄</a>
+<a href="https://github.com/jackie30O7/Hopsheet">GitHub</a>
+<a class="language" href="../" hreflang="en" lang="en">English</a>
+</nav>
+<main>
+<div class="intro">
+<img src="../icon.png" alt="" width="72" height="72">
+<div>
 <h1>Hopsheet</h1>
-<p class="tag">在 macOS 開啟、儲存視窗一鍵跳到任何資料夾。</p>
-<a class="btn" href="https://github.com/jackie30O7/Hopsheet/releases/latest">免費下載</a><a class="btn alt" href="https://github.com/jackie30O7/Hopsheet">GitHub</a>
-<p class="small">免費 · 開源（MIT）· macOS 14 以上 · Apple 晶片和 Intel · 20 種語言</p>
-</header>
-<p>每次存檔都要在視窗裡一層層點資料夾，很煩嗎？Hopsheet 把開著的 Finder 視窗、最近使用和我的最愛放在每個開啟、儲存、下載視窗旁邊，點一下對話框就跳過去。它是 Default Folder X 切換資料夾功能的免費替代方案。</p>
+<p>macOS 開啟和儲存對話框的資料夾切換工具</p>
+</div>
+</div>
+<p>Hopsheet 是選單列工具，會在開啟和儲存對話框旁顯示側邊欄，列出我的最愛、最近使用的資料夾和 Finder 視窗。點選後，對話框會切換到該資料夾。</p>
+<p>免費，以 MIT 授權開放原始碼。適用於使用 macOS 標準對話框的 App，以及 Firefox 和 Thunderbird。</p>
+
 <h2>功能</h2>
-<ul><li><strong>每個對話框旁邊的側邊欄</strong> ：Finder 視窗、最近使用、我的最愛，視窗移動時跟著走。</li>
-<li><strong>搜尋資料夾</strong> ：輸入名稱的一部分，從 Finder 視窗、最近使用、我的最愛和 Spotlight 裡找；還能替資料夾取簡短的別名。</li>
-<li><strong>快捷鍵</strong> ：⌃⌥F 在游標位置列出資料夾，按 1–9 直接選。對話框開著時，⌘1–⌘9 直接跳到我的最愛、最近使用和 Finder 視窗。</li>
-<li><strong>點一下 Finder 視窗</strong> 就讓開著的對話框跳過去（選用）。</li>
-<li><strong>每個 App 的起始資料夾</strong> ：例如讓 Safari 的下載一律從某個資料夾開始。</li>
-<li><strong>Finder 工具列按鈕</strong> ：把目前資料夾加入我的最愛、拷貝路徑，或跳到最近使用的資料夾。</li>
-<li><strong>到處都能用</strong> ：使用標準 macOS 對話框的 App，加上 Firefox 和 Thunderbird；任何輸入法和鍵盤配置都能用。</li>
-<li><strong>重視隱私</strong> ：不需要帳號、不追蹤，只有檢查更新時才會連到 GitHub。</li></ul>
-<h2>比較</h2>
-<table><thead><tr><th></th><th>Hopsheet</th><th>macOS 內建</th><th>Default Folder X</th></tr></thead><tbody><tr><td>價格</td><td>免費、開源</td><td>內建</td><td>付費</td></tr>
-<tr><td>跳到 Finder 開著的資料夾</td><td>點一下</td><td>把資料夾拖進去</td><td>可以</td></tr>
-<tr><td>每個對話框旁有最近使用和我的最愛</td><td>可以</td><td>只有側邊欄喜好項目</td><td>可以</td></tr>
-<tr><td>用名稱搜尋資料夾</td><td>可以，還有別名和 Spotlight</td><td>⌘⇧G 要輸入完整路徑</td><td>可以</td></tr>
-<tr><td>每個 App 的起始資料夾</td><td>可以</td><td>—</td><td>可以</td></tr>
-<tr><td>檔案預覽、標籤等其他檔案工具</td><td>—</td><td>—</td><td>可以</td></tr></tbody></table>
-<p class="small">Hopsheet 專注在快速到達正確的資料夾。如果你還需要 Default Folder X 的檔案預覽和標籤功能，它會比較適合。</p>
-<h2>常見問題</h2>
-<details><summary>怎麼讓 macOS 的存檔視窗直接跳到 Finder 開著的資料夾？</summary><p>安裝 Hopsheet。存檔視窗旁邊會出現側邊欄，列出開著的 Finder 視窗，點一下對話框就跳過去。也可以按快捷鍵，或直接點那個 Finder 視窗。</p></details>
-<details><summary>有沒有免費的 Default Folder X 替代軟體？</summary><p>Hopsheet 是它切換資料夾功能的免費開源替代方案：在每個開啟、儲存視窗提供 Finder 視窗、最近使用、我的最愛、資料夾搜尋和每個 App 的起始資料夾。</p></details>
-<details><summary>Mac 的開啟或存檔視窗怎麼快速切換資料夾？</summary><p>用 Hopsheet：點側邊欄裡的資料夾、按 ⌃⌥F 再用 1–9 選，或按 F 輸入資料夾名稱的一部分。</p></details>
-<details><summary>Hopsheet 可以在哪些 App 使用？</summary><p>使用 macOS 標準開啟／儲存視窗的 App（Safari、Chrome、郵件、預覽程式、Pages、Xcode 和大部分其他 App），以及 Firefox 和 Thunderbird。</p></details>
-<details><summary>Apple 晶片和 Intel 的 Mac 都能用嗎？</summary><p>可以。同一個 App 在兩種 Mac 上都原生執行，需要 macOS 14 Sonoma 以上。</p></details>
-<details><summary>Hopsheet 安全嗎？會存取什麼？</summary><p>需要「輔助使用」和「自動化 → Finder」權限。所有資料都留在你的 Mac 上，只有檢查更新時才會連到 GitHub，自動檢查預設關閉。原始碼完全公開。</p></details>
-<details><summary>真的免費嗎？</summary><p>是的。Hopsheet 依 MIT 授權免費開源，沒有廣告、不需要帳號，也沒有 App 內購買。</p></details>
-<h2>更多</h2>
-<ul><li><a href="../manual/zh-Hant">使用說明</a>（20 種語言：<a href="../manual/">所有語言</a>）</li><li><a href="https://github.com/jackie30O7/Hopsheet/blob/main/CHANGELOG.md#更新紀錄">版本更新紀錄</a></li><li><a href="https://github.com/jackie30O7/Hopsheet/issues/new?template=bug_report.yml">回報問題</a></li><li><a href="https://github.com/jackie30O7/Hopsheet/blob/main/AI_DISCLOSURE.md">由 Claude Code 建立並維護</a></li></ul>
-<footer>Hopsheet，作者 <a href="https://github.com/jackie30O7">Jackie30O7</a> · MIT 授權 · 與 Apple、St. Clair Software 無關。</footer>
-</main></body></html>
+<ul>
+<li>側邊欄列出我的最愛、最近使用和 Finder 視窗，可瀏覽子資料夾</li>
+<li>以名稱、路徑、縮寫或別名搜尋資料夾（使用 Spotlight）</li>
+<li>為每個 App 指定起始資料夾</li>
+<li>Finder 工具列按鈕</li>
+<li>匯入與匯出全部設定</li>
+<li>支援旁白（VoiceOver）和 20 種語言</li>
+</ul>
+
+<h2>安裝</h2>
+<p>需要 macOS 14 以上，支援 Apple 晶片和 Intel。</p>
+<ol>
+<li>從<a href="https://github.com/jackie30O7/Hopsheet/releases/latest">最新版本</a>下載 <code>Hopsheet.dmg</code>，將 Hopsheet 拖到「應用程式」。</li>
+<li>打開 Hopsheet。本 App 使用自簽憑證，未經 Apple 公證，第一次啟動需到<strong>系統設定 → 隱私權與安全性</strong>按<strong>仍要打開</strong>。</li>
+<li>在設定視窗授予「輔助使用」和「自動化（Finder）」權限。</li>
+</ol>
+
+<h2>快捷鍵</h2>
+<div class="table">
+<table>
+<thead><tr><th>快捷鍵</th><th>動作</th></tr></thead>
+<tbody>
+<tr><td><kbd>⌃⌥F</kbd></td><td>在游標位置顯示資料夾選單</td></tr>
+<tr><td><kbd>⌘1</kbd>–<kbd>⌘9</kbd>、<kbd>⌘0</kbd></td><td>對話框開啟時，切換到前十個資料夾之一</td></tr>
+<tr><td><kbd>⌃⌥1</kbd>–<kbd>⌃⌥9</kbd>、<kbd>⌃⌥0</kbd></td><td>同上，可在任何 App 使用。沒有對話框時，會在 Finder 打開該資料夾。</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>文件</h2>
+<ul>
+<li><a href="../manual/zh-Hant">使用說明</a>（<a href="../manual/">所有語言</a>）</li>
+<li><a href="https://github.com/jackie30O7/Hopsheet/blob/main/README.zh-TW.md#從原始碼編譯">從原始碼編譯</a></li>
+<li><a href="https://github.com/jackie30O7/Hopsheet/issues">Issues</a></li>
+</ul>
+</main>
+<footer>MIT 授權。使用 Claude Code 開發與維護（<a href="https://github.com/jackie30O7/Hopsheet/blob/main/AI_DISCLOSURE.md">AI 使用聲明</a>）。與 Apple Inc. 沒有關係。</footer>
+</div>
+</body>
+</html>
