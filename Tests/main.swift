@@ -598,5 +598,19 @@ MainActor.assumeIsolated {
     try? FileManager.default.removeItem(atPath: base)
 }
 
+MainActor.assumeIsolated {
+    func pane() -> NSView {
+        let view = NSView()
+        view.widthAnchor.constraint(equalToConstant: 300).isActive = true
+        view.heightAnchor.constraint(equalToConstant: 600).isActive = true
+        return view
+    }
+    let fits = pane(), tall = pane()
+    check("螢幕夠高時視窗內容不變", ScreenFit.wrap(fits, maxHeight: 600) === fits)
+    let scroll = ScreenFit.wrap(tall, maxHeight: 400) as? NSScrollView
+    scroll?.setFrameSize(NSSize(width: 340, height: 400)); scroll?.layoutSubtreeIfNeeded()
+    check("螢幕放不下時可以捲到底部", scroll?.documentView?.frame.height == 600 && scroll?.documentVisibleRect.minY == 0)
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

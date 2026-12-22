@@ -84,6 +84,7 @@ final class SettingsWindowController: NSObject {
 
     private let windowWidth: CGFloat = 540
     private let windowHeight: CGFloat = 720
+    private var maxPaneHeight: CGFloat = .greatestFiniteMagnitude
 
     override init() {
         super.init()
@@ -119,7 +120,11 @@ final class SettingsWindowController: NSObject {
     // MARK: - 建立視窗
 
     private func build(origin: NSPoint?) {
-        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: windowWidth, height: windowHeight),
+        let available = ScreenFit.availableHeight(for: self.window)
+        let height = min(windowHeight, available - 32)   // 32：標題列
+        // 最高的語言（德文、俄文）約 790。排版前量到的高度會偏低，所以用固定的門檻，不逐頁量
+        maxPaneHeight = available < 800 ? 0 : .greatestFiniteMagnitude
+        let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: windowWidth, height: height),
                               styleMask: [.titled, .closable],
                               backing: .buffered, defer: false)
         window.title = L("Hopsheet Settings")
@@ -128,7 +133,7 @@ final class SettingsWindowController: NSObject {
                                                name: NSWindow.willCloseNotification, object: window)
 
         // 先給大小：從 0 開始的話，扣掉分頁的邊框後寬度會變負的
-        let tabs = NSTabView(frame: NSRect(x: 0, y: 0, width: windowWidth, height: windowHeight))
+        let tabs = NSTabView(frame: NSRect(x: 0, y: 0, width: windowWidth, height: height))
         tabs.addTabViewItem(tab(L("General"), generalPane(), fill: false))
         tabs.addTabViewItem(tab(L("Sidebar"), sidebarPane(), fill: false))
         tabs.addTabViewItem(tab(L("Favorites"), favoritesPane(), fill: true))
@@ -183,7 +188,7 @@ final class SettingsWindowController: NSObject {
             ]
         }
         NSLayoutConstraint.activate(constraints)
-        item.view = container
+        item.view = fill ? container : ScreenFit.wrap(container, maxHeight: maxPaneHeight)
         return item
     }
 

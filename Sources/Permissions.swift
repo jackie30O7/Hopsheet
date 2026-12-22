@@ -208,7 +208,10 @@ final class PermissionsWindowController: NSObject, NSWindowDelegate {
             stack.bottomAnchor.constraint(equalTo: content.bottomAnchor),
             content.widthAnchor.constraint(equalToConstant: 620),
         ])
-        window.contentView = content
+        let limit = ScreenFit.availableHeight(for: self.window) - 32   // 32：標題列
+        let view = ScreenFit.wrap(content, maxHeight: limit)
+        window.contentView = view
+        if view !== content { window.setContentSize(NSSize(width: view.fittingSize.width, height: limit)) }
         self.window = window
     }
 

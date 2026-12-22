@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.6
+
+- Fixed: on small displays, the bottom of the Settings and Permissions windows could be out of reach. They now scroll when they don't fit.
+
 ## 4.19.5
 
 - Fixed: importing a file that had been edited by hand could add folders without a full path (such as `../..`). They are now skipped.
@@ -243,6 +247,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.6
+
+- 修正：螢幕較小時，設定和權限視窗的底部可能按不到。現在放不下時可以捲動。
 
 ## 4.19.5
 
