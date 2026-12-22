@@ -24,7 +24,7 @@
 - **Finder toolbar button** — add the current folder to Favorites, copy its path, or jump to a recent or favorite folder.
 - **Works with Firefox and Thunderbird** dialogs too.
 - **Setup window** on first launch that walks through each permission.
-- **Updates from GitHub Releases** — Check for Updates… in the menu, or an automatic check at most once a day.
+- **Updates from GitHub Releases** — Check for Updates… in the menu, or an optional automatic check at most once a day (off by default).
 - **Move to another Mac** — export and import all settings, favorites and aliases in one file.
 - **VoiceOver support** — sidebar folders are buttons VoiceOver can read and press, and Search Folders reads the selected result.
 - **20 languages**, with right-to-left layout for Arabic, Hebrew and Persian.
@@ -66,7 +66,7 @@ Apps that use the standard macOS Open and Save dialogs (Safari, Chrome, Mail, Pr
 Yes. One app runs natively on both, on macOS 14 Sonoma or later. Every change is built and tested on both kinds of Mac.
 
 **Is it safe? What does it access?**
-It needs Accessibility (to see the dialog and enter the folder) and Automation for Finder (to read which folders Finder shows). Everything stays on your Mac; it only contacts GitHub to check for updates, and you can turn that off. The source code is public.
+It needs Accessibility (to see the dialog and enter the folder) and Automation for Finder (to read which folders Finder shows). Everything stays on your Mac; it only contacts GitHub when you check for updates; automatic checks are off by default. The source code is public.
 
 **Does it work with Chinese, Japanese or other input methods and keyboards?**
 Yes. Shortcuts and menu keys work with any input method or keyboard layout, and the app and its guide are available in 20 languages.

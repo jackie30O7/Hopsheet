@@ -179,8 +179,6 @@
 "Copy and Report a Bug…" = "نسخ والإبلاغ عن خطأ…";
 "Downloading Hopsheet %@…" = "جارٍ تنزيل Hopsheet %@…";
 "Installing…" = "جارٍ التثبيت…";
-"Hopsheet is now version %@" = "أصبح Hopsheet الآن بالإصدار %@";
-"What's New" = "ما الجديد";
 "OK" = "حسنًا";
 "Search Folders" = "البحث عن مجلدات";
 "Search Folders…" = "البحث عن مجلدات…";
@@ -214,7 +212,6 @@
 "Hopsheet User Guide" = "دليل استخدام Hopsheet";
 "Version History…" = "سجل الإصدارات…";
 "Version History" = "سجل الإصدارات";
-"See what changed in this version." = "اطّلع على ما تغيّر في هذا الإصدار.";
 "Export All Settings…" = "تصدير كل الإعدادات…";
 "Import All Settings…" = "استيراد كل الإعدادات…";
 "Replace the settings on this Mac?" = "هل تريد استبدال إعدادات هذا الـ Mac؟";

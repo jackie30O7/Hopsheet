@@ -66,7 +66,7 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - Biểu tượng trên thanh menu → Quyền… mở lại trợ lý thiết lập bất cứ lúc nào.
 
 ## Cập nhật
-- Kiểm tra bản cập nhật… tìm phiên bản mới trên GitHub. Hopsheet cũng có thể tự kiểm tra, tối đa mỗi ngày một lần (Cài đặt → Chung). Bản cập nhật được tải về, kiểm tra chữ ký, thay thế ứng dụng rồi mở lại.
+- Kiểm tra bản cập nhật… tìm phiên bản mới trên GitHub. Hopsheet cũng có thể tự kiểm tra, tối đa mỗi ngày một lần (Cài đặt → Chung; mặc định tắt). Bản cập nhật được tải về, kiểm tra chữ ký, thay thế ứng dụng rồi mở lại.
 - Lịch sử phiên bản liệt kê các thay đổi của mọi phiên bản.
 
 ## Sự cố

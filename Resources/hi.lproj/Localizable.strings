@@ -179,8 +179,6 @@
 "Copy and Report a Bug…" = "कॉपी करें और बग रिपोर्ट करें…";
 "Downloading Hopsheet %@…" = "Hopsheet %@ डाउनलोड हो रहा है…";
 "Installing…" = "इंस्टॉल हो रहा है…";
-"Hopsheet is now version %@" = "Hopsheet अब संस्करण %@ पर है";
-"What's New" = "नया क्या है";
 "OK" = "ठीक है";
 "Search Folders" = "फ़ोल्डर खोजें";
 "Search Folders…" = "फ़ोल्डर खोजें…";
@@ -214,7 +212,6 @@
 "Hopsheet User Guide" = "Hopsheet उपयोगकर्ता गाइड";
 "Version History…" = "संस्करण इतिहास…";
 "Version History" = "संस्करण इतिहास";
-"See what changed in this version." = "देखें कि इस संस्करण में क्या बदला है।";
 "Export All Settings…" = "सभी सेटिंग्ज़ निर्यात करें…";
 "Import All Settings…" = "सभी सेटिंग्ज़ आयात करें…";
 "Replace the settings on this Mac?" = "इस Mac की सेटिंग्ज़ बदलें?";

@@ -66,7 +66,7 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - Menu bar icon → Permissions… opens the setup assistant again at any time.
 
 ## Updates
-- Check for Updates… looks for a new version on GitHub. Hopsheet can also check by itself, at most once a day (Settings → General). Updates download, check the signature, replace the app and relaunch.
+- Check for Updates… looks for a new version on GitHub. Hopsheet can also check by itself, at most once a day (Settings → General; off by default). Updates download, check the signature, replace the app and relaunch.
 - Version History lists the changes in every version.
 
 ## Problems

@@ -286,9 +286,9 @@ enum Store {
         set { defaults.set(newValue, forKey: "learnSavedFolders") }
     }
 
-    /// 自動檢查更新（Updater.autoCheck 用）
+    /// 自動檢查更新（Updater.autoCheck 用）。預設關閉：不主動連網，也不跳出更新提醒
     static var updateAutoCheck: Bool {
-        get { bool("updateAutoCheck", true) }
+        get { bool("updateAutoCheck", false) }
         set { defaults.set(newValue, forKey: "updateAutoCheck") }
     }
 
@@ -420,8 +420,9 @@ enum FavoritesFile {
         var restoreClipboard: Bool?
         var sidebarHiddenApps: [String]?
         var appStartFolders: [String: String]?
-        /// 自動檢查更新（4.13.2 起）
-        var updateAutoCheck: Bool?
+        /// 自動檢查更新（4.13.3 起）。4.13.2 曾用 updateAutoCheck 這個名稱，那時預設是開啟，
+        /// 所以不讀舊名稱，免得匯入舊檔案時把它打開
+        var checkUpdatesAutomatically: Bool?
         /// 搜尋資料夾、使用說明、版本更新紀錄視窗的位置和大小（macOS 存的格式，4.13.1 起）
         var windowFrames: [String: String]?
 
@@ -435,7 +436,7 @@ enum FavoritesFile {
                      clickFinderToJump: Store.clickFinderToJump, learnSavedFolders: Store.learnSavedFolders,
                      restoreClipboard: Store.restoreClipboard, sidebarHiddenApps: Store.sidebarHiddenApps,
                      appStartFolders: Store.appStartFolders,
-                     updateAutoCheck: Store.updateAutoCheck, windowFrames: Store.windowFrames)
+                     checkUpdatesAutomatically: Store.updateAutoCheck, windowFrames: Store.windowFrames)
         }
 
         /// 套用到這台 Mac。檔案可能被改過，超出範圍的值不採用。回傳找不到的起始資料夾
@@ -460,7 +461,7 @@ enum FavoritesFile {
             if let learnSavedFolders { Store.learnSavedFolders = learnSavedFolders }
             if let restoreClipboard { Store.restoreClipboard = restoreClipboard }
             if let sidebarHiddenApps { Store.sidebarHiddenApps = sidebarHiddenApps }
-            if let updateAutoCheck { Store.updateAutoCheck = updateAutoCheck }
+            if let checkUpdatesAutomatically { Store.updateAutoCheck = checkUpdatesAutomatically }
             if let windowFrames { Store.windowFrames = windowFrames }
             var missing = Set<String>()
             var folders = Store.appStartFolders

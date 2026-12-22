@@ -66,7 +66,7 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - Ikon bar menu → Izin… membuka lagi asisten penyiapan kapan saja.
 
 ## Pembaruan
-- Periksa Pembaruan… mencari versi baru di GitHub. Hopsheet juga bisa memeriksa sendiri, paling banyak sekali sehari (Pengaturan → Umum). Pembaruan diunduh, tanda tangannya diperiksa, aplikasi diganti, lalu dibuka ulang.
+- Periksa Pembaruan… mencari versi baru di GitHub. Hopsheet juga bisa memeriksa sendiri, paling banyak sekali sehari (Pengaturan → Umum; nonaktif secara default). Pembaruan diunduh, tanda tangannya diperiksa, aplikasi diganti, lalu dibuka ulang.
 - Riwayat Versi menampilkan perubahan di setiap versi.
 
 ## Masalah

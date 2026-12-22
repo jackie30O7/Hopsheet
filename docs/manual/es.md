@@ -66,7 +66,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - Icono de la barra de menús → Permisos… vuelve a abrir el asistente de configuración cuando quieras.
 
 ## Actualizaciones
-- Buscar actualizaciones… busca una nueva versión en GitHub. Hopsheet también puede comprobarlo por sí solo, como mucho una vez al día (Ajustes → General). Las actualizaciones se descargan, se verifica su firma, se reemplaza la app y se vuelve a abrir.
+- Buscar actualizaciones… busca una nueva versión en GitHub. Hopsheet también puede comprobarlo por sí solo, como mucho una vez al día (Ajustes → General; desactivado por omisión). Las actualizaciones se descargan, se verifica su firma, se reemplaza la app y se vuelve a abrir.
 - Historial de versiones muestra los cambios de cada versión.
 
 ## Problemas

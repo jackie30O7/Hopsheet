@@ -1,5 +1,5 @@
 // DocWindow.swift — 「使用說明」和「版本更新紀錄」視窗：把簡單的 Markdown 顯示成可捲動的文字
-// DocWindow.swift — the Help and What's New windows: simple Markdown shown as scrollable text
+// DocWindow.swift — the User Guide and Version History windows: simple Markdown shown as scrollable text
 
 import AppKit
 

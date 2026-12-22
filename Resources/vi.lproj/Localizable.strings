@@ -179,8 +179,6 @@
 "Copy and Report a Bug…" = "Sao chép và báo lỗi…";
 "Downloading Hopsheet %@…" = "Đang tải Hopsheet %@…";
 "Installing…" = "Đang cài đặt…";
-"Hopsheet is now version %@" = "Hopsheet đã lên phiên bản %@";
-"What's New" = "Có gì mới";
 "OK" = "OK";
 "Search Folders" = "Tìm thư mục";
 "Search Folders…" = "Tìm thư mục…";
@@ -214,7 +212,6 @@
 "Hopsheet User Guide" = "Hướng dẫn sử dụng Hopsheet";
 "Version History…" = "Lịch sử phiên bản…";
 "Version History" = "Lịch sử phiên bản";
-"See what changed in this version." = "Xem những thay đổi trong phiên bản này.";
 "Export All Settings…" = "Xuất tất cả cài đặt…";
 "Import All Settings…" = "Nhập tất cả cài đặt…";
 "Replace the settings on this Mac?" = "Thay thế cài đặt trên máy Mac này?";

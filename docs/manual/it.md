@@ -66,7 +66,7 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 - Icona nella barra dei menu → Autorizzazioni… riapre l’assistente di configurazione in qualsiasi momento.
 
 ## Aggiornamenti
-- Controlla aggiornamenti… cerca una nuova versione su GitHub. Hopsheet può anche controllare da solo, al massimo una volta al giorno (Impostazioni → Generali). Gli aggiornamenti vengono scaricati, la firma viene verificata, l’app viene sostituita e riaperta.
+- Controlla aggiornamenti… cerca una nuova versione su GitHub. Hopsheet può anche controllare da solo, al massimo una volta al giorno (Impostazioni → Generali; disattivato di default). Gli aggiornamenti vengono scaricati, la firma viene verificata, l’app viene sostituita e riaperta.
 - Cronologia versioni elenca le modifiche di ogni versione.
 
 ## Problemi

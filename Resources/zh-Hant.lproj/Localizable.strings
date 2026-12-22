@@ -179,8 +179,6 @@
 "Copy and Report a Bug…" = "複製並回報問題…";
 "Downloading Hopsheet %@…" = "正在下載 Hopsheet %@…";
 "Installing…" = "正在安裝…";
-"Hopsheet is now version %@" = "Hopsheet 已更新到 %@ 版";
-"What's New" = "新功能";
 "OK" = "好";
 "Search Folders" = "搜尋資料夾";
 "Search Folders…" = "搜尋資料夾…";
@@ -214,7 +212,6 @@
 "Hopsheet User Guide" = "Hopsheet 使用說明";
 "Version History…" = "版本更新紀錄…";
 "Version History" = "版本更新紀錄";
-"See what changed in this version." = "看看這一版改了什麼。";
 "Export All Settings…" = "匯出全部設定…";
 "Import All Settings…" = "匯入全部設定…";
 "Replace the settings on this Mac?" = "要取代這台 Mac 上的設定嗎？";

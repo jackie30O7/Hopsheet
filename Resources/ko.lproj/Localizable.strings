@@ -179,8 +179,6 @@
 "Copy and Report a Bug…" = "복사하고 문제 보고…";
 "Downloading Hopsheet %@…" = "Hopsheet %@ 다운로드 중…";
 "Installing…" = "설치 중…";
-"Hopsheet is now version %@" = "Hopsheet가 버전 %@(으)로 업데이트되었습니다";
-"What's New" = "새로운 기능";
 "OK" = "확인";
 "Search Folders" = "폴더 검색";
 "Search Folders…" = "폴더 검색…";
@@ -214,7 +212,6 @@
 "Hopsheet User Guide" = "Hopsheet 사용 설명서";
 "Version History…" = "버전 기록…";
 "Version History" = "버전 기록";
-"See what changed in this version." = "이번 버전에서 바뀐 점을 확인하세요.";
 "Export All Settings…" = "모든 설정 내보내기…";
 "Import All Settings…" = "모든 설정 가져오기…";
 "Replace the settings on this Mac?" = "이 Mac의 설정을 대치하시겠습니까?";

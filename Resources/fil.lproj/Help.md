@@ -66,7 +66,7 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - Icon sa menu bar → Mga Pahintulot… para buksan ulit ang setup assistant kahit kailan.
 
 ## Mga Update
-- Hinahanap ng Tingnan ang mga Update… ang bagong bersyon sa GitHub. Puwede ring kusang tumingin ang Hopsheet, hanggang isang beses kada araw (Mga Setting → Pangkalahatan). Dina-download ang update, sinusuri ang signature, pinapalitan ang app at muling inilulunsad.
+- Hinahanap ng Tingnan ang mga Update… ang bagong bersyon sa GitHub. Puwede ring kusang tumingin ang Hopsheet, hanggang isang beses kada araw (Mga Setting → Pangkalahatan; naka-off bilang default). Dina-download ang update, sinusuri ang signature, pinapalitan ang app at muling inilulunsad.
 - Nakalista sa Kasaysayan ng Bersyon ang mga pagbabago sa bawat bersyon.
 
 ## Mga Problema

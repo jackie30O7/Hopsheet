@@ -66,7 +66,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - Menü çubuğu simgesi → İzinler… kurulum yardımcısını istediğiniz zaman yeniden açar.
 
 ## Güncellemeler
-- Güncellemeleri Denetle… GitHub’da yeni bir sürüm arar. Hopsheet kendiliğinden de denetleyebilir, en fazla günde bir kez (Ayarlar → Genel). Güncellemeler indirilir, imzası denetlenir, uygulama değiştirilir ve yeniden başlatılır.
+- Güncellemeleri Denetle… GitHub’da yeni bir sürüm arar. Hopsheet kendiliğinden de denetleyebilir, en fazla günde bir kez (Ayarlar → Genel; varsayılan olarak kapalı). Güncellemeler indirilir, imzası denetlenir, uygulama değiştirilir ve yeniden başlatılır.
 - Sürüm Geçmişi her sürümdeki değişiklikleri listeler.
 
 ## Sorunlar

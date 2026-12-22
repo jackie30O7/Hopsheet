@@ -431,6 +431,7 @@ MainActor.assumeIsolated {
     let domain = { UserDefaults.standard.persistentDomain(forName: ProcessInfo.processInfo.processName) ?? [:] }
     let clear = { for key in domain().keys { UserDefaults.standard.removeObject(forKey: key) } }
     clear()
+    check("自動檢查更新預設關閉", !Updater.autoCheck)
     let mods = Shortcut.default.modifiers
     Store.language = "fr"
     Store.shortcut = Shortcut(keyCode: 40, modifiers: mods, character: "k")
@@ -440,7 +441,7 @@ MainActor.assumeIsolated {
     Store.showFinderSection = false; Store.showRecentSection = false; Store.showFavoritesSection = false
     Store.recentLimit = 13; Store.includeFinderRecent = false; Store.jumpSpeed = 0
     Store.clickFinderToJump = true; Store.learnSavedFolders = false; Store.restoreClipboard = false
-    Store.updateAutoCheck = false
+    Store.updateAutoCheck = true
     Store.sidebarHiddenApps = ["com.example.a", "com.example.b"]
     Store.appStartFolders = ["com.example.a": one]
     Store.favorites = [two, one]

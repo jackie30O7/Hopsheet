@@ -25,7 +25,7 @@ Permissions: Accessibility (required), Automation → Finder (required). No acco
 - Platform: macOS 14 Sonoma or later; one universal app for Apple silicon and Intel.
 - Works in apps that use the standard macOS Open/Save dialogs, plus Firefox and Thunderbird.
 - Languages: 20, with a User Guide in each.
-- Permissions: Accessibility, Automation → Finder. Network: only GitHub, for update checks (can be turned off).
+- Permissions: Accessibility, Automation → Finder. Network: only GitHub, for update checks (automatic checks are off by default).
 - Install: download Hopsheet.dmg from the latest GitHub release. Not notarized; first launch needs System Settings → Privacy & Security → Open Anyway.
 
 ## Links
@@ -66,7 +66,7 @@ Permissions: Accessibility (required), Automation → Finder (required). No acco
 - 平台：macOS 14 Sonoma 以上；同一個 App 支援 Apple 晶片和 Intel。
 - 可用於使用 macOS 標準開啟／儲存視窗的 App，以及 Firefox 和 Thunderbird。
 - 語言：20 種，每種都有使用說明。
-- 權限：輔助使用、自動化 → Finder。網路：只連到 GitHub 檢查更新（可以關掉）。
+- 權限：輔助使用、自動化 → Finder。網路：只有檢查更新時連到 GitHub（自動檢查預設關閉）。
 - 安裝：從 GitHub 最新版下載 Hopsheet.dmg。沒有經過 Apple 公證，第一次打開要到「系統設定 → 隱私權與安全性」按「仍要打開」。
 
 ## 連結

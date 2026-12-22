@@ -179,8 +179,6 @@
 "Copy and Report a Bug…" = "Kopyala ve Hata Bildir…";
 "Downloading Hopsheet %@…" = "Hopsheet %@ indiriliyor…";
 "Installing…" = "Yükleniyor…";
-"Hopsheet is now version %@" = "Hopsheet artık %@ sürümünde";
-"What's New" = "Yenilikler";
 "OK" = "Tamam";
 "Search Folders" = "Klasör Ara";
 "Search Folders…" = "Klasör Ara…";
@@ -214,7 +212,6 @@
 "Hopsheet User Guide" = "Hopsheet Kullanım Kılavuzu";
 "Version History…" = "Sürüm Geçmişi…";
 "Version History" = "Sürüm Geçmişi";
-"See what changed in this version." = "Bu sürümde nelerin değiştiğine göz atın.";
 "Export All Settings…" = "Tüm Ayarları Dışa Aktar…";
 "Import All Settings…" = "Tüm Ayarları İçe Aktar…";
 "Replace the settings on this Mac?" = "Bu Mac’teki ayarlar değiştirilsin mi?";

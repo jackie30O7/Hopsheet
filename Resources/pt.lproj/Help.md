@@ -66,7 +66,7 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - Ícone na barra de menus → Permissões… volta a abrir o assistente de configuração a qualquer momento.
 
 ## Atualizações
-- Procurar atualizações… procura uma nova versão no GitHub. O Hopsheet também pode verificar sozinho, no máximo uma vez por dia (Ajustes → Geral). As atualizações são descarregadas, a assinatura é verificada, a app é substituída e reaberta.
+- Procurar atualizações… procura uma nova versão no GitHub. O Hopsheet também pode verificar sozinho, no máximo uma vez por dia (Ajustes → Geral; desativado por predefinição). As atualizações são descarregadas, a assinatura é verificada, a app é substituída e reaberta.
 - Histórico de versões lista as alterações de cada versão.
 
 ## Problemas

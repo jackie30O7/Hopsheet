@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.13.3
+
+- Changed: the automatic update check is now off by default. Turn it on in Settings → General if you want it; Check for Updates… in the menu always works.
+- Changed: no more pop-up after an update. Version History… in the menu shows what changed.
+
 ## 4.13.2
 
 - Fixed: exporting and importing all settings now also covers the automatic update check, and restores the names and order of favorites you already have.
@@ -144,6 +149,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.13.3
+
+- 變更：自動檢查更新改成預設關閉。需要的話可以到「設定 → 一般」開啟；選單裡的「檢查更新…」隨時都能用。
+- 變更：更新後不再跳出提示視窗。想看改了什麼，可以打開選單裡的「版本更新紀錄…」。
 
 ## 4.13.2
 

@@ -10,7 +10,7 @@ enum Updater {
     private static let lastCheckKey = "updateLastCheck"
     private static var checking = false
 
-    /// 自動檢查更新（預設開啟，每天最多一次）
+    /// 自動檢查更新（預設關閉；開啟後每天最多一次）
     static var autoCheck: Bool {
         get { Store.updateAutoCheck }
         set { Store.updateAutoCheck = newValue }
@@ -340,27 +340,5 @@ final class UpdateProgressWindow: NSObject {
     @objc private func cancel() {
         cancelButton.isEnabled = false
         onCancel()
-    }
-}
-
-// MARK: - 更新完成後的「這一版改了什麼」
-
-@MainActor
-enum WhatsNew {
-    private static let key = "lastRunVersion"
-
-    /// 啟動時呼叫：如果這次執行的版本和上次不同（而且不是第一次打開），就告訴使用者已更新
-    static func showIfUpdated() {
-        let current = Updater.currentVersion
-        let last = UserDefaults.standard.string(forKey: key)
-        UserDefaults.standard.set(current, forKey: key)
-        guard let last, last != current, Updater.isNewer(current, than: last) else { return }
-        NSApp.activate(ignoringOtherApps: true)
-        let alert = NSAlert()
-        alert.messageText = String(format: L("Hopsheet is now version %@"), current)
-        alert.informativeText = L("See what changed in this version.")
-        alert.addButton(withTitle: L("What's New"))
-        alert.addButton(withTitle: L("OK"))
-        if alert.runModal() == .alertFirstButtonReturn { DocWindow.showChangelog() }
     }
 }

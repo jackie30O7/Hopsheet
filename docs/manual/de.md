@@ -66,7 +66,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - Menüleistensymbol → „Berechtigungen …“ öffnet den Einrichtungsassistenten jederzeit erneut.
 
 ## Updates
-- „Nach Updates suchen …“ sucht auf GitHub nach einer neuen Version. Hopsheet kann auch selbst prüfen, höchstens einmal am Tag („Einstellungen“ → „Allgemein“). Updates werden geladen, ihre Signatur wird geprüft, die App ersetzt und neu gestartet.
+- „Nach Updates suchen …“ sucht auf GitHub nach einer neuen Version. Hopsheet kann auch selbst prüfen, höchstens einmal am Tag („Einstellungen“ → „Allgemein“; standardmäßig aus). Updates werden geladen, ihre Signatur wird geprüft, die App ersetzt und neu gestartet.
 - „Versionsverlauf“ listet die Änderungen jeder Version auf.
 
 ## Probleme
