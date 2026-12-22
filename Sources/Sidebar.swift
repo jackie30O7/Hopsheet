@@ -224,6 +224,11 @@ final class SidebarController: NSObject {
     private let stack = NSStackView()
     private var timer: Timer?
     private var pollInterval: TimeInterval = 0
+    /// 前面有沒有存檔／開啟視窗；改變時通知（⌘1–⌘9 只在有的時候註冊）
+    private(set) var dialogOpen = false {
+        didSet { if dialogOpen != oldValue { onDialogChange?() } }
+    }
+    var onDialogChange: (() -> Void)?
     private let watcher = FrontAppWatcher()
     /// 側邊欄顯示時每 0.2 秒檢查，好跟著對話框移動；沒顯示時靠事件通知，再加每 0.5 秒的保險檢查
     private static let visibleInterval: TimeInterval = 0.2
@@ -351,8 +356,9 @@ final class SidebarController: NSObject {
         let hiddenHere = front?.bundleIdentifier.map { Store.sidebarHiddenApps.contains($0) } ?? false
         let wantSidebar = Store.showSidebar && anySection && !hiddenHere
         let found = (wantSidebar || Store.clickFinderToJump || Store.learnSavedFolders
-                     || !Store.appStartFolders.isEmpty)
+                     || Store.folderShortcuts || !Store.appStartFolders.isEmpty)
             ? DialogFinder.currentDialogFrame() : nil
+        dialogOpen = found != nil
         if found != nil, let front, front.bundleIdentifier != "com.apple.finder",
            front.processIdentifier != ProcessInfo.processInfo.processIdentifier {
             lastDialog = (front.processIdentifier, Date())

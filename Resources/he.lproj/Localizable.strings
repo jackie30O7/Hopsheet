@@ -226,3 +226,4 @@
 "Tab or →: next level" = "Tab או →: הרמה הבאה";
 "Delete or ←: previous level" = "Delete או ←: הרמה הקודמת";
 "Esc: close" = "Esc: סגירה";
+"⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "⌘ עם ספרה פועל כשתיבת דו־שיח של פתיחה או שמירה נמצאת מלפנים. בכל מקום אחר יש להשתמש ב-⌃⌥ עם אותה ספרה.";

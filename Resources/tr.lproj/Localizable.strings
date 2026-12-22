@@ -226,3 +226,4 @@
 "Tab or →: next level" = "Tab veya →: sonraki düzey";
 "Delete or ←: previous level" = "Delete veya ←: önceki düzey";
 "Esc: close" = "Esc: kapat";
+"⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "⌘ ve rakam, önde bir Aç veya Kaydet iletişim kutusu varken çalışır. Başka yerlerde aynı rakamla ⌃⌥ kullanın.";

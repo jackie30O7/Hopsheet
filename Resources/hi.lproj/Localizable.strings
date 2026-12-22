@@ -226,3 +226,4 @@
 "Tab or →: next level" = "Tab या →: अगला स्तर";
 "Delete or ←: previous level" = "Delete या ←: पिछला स्तर";
 "Esc: close" = "Esc: बंद करें";
+"⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "⌘ और अंक तब काम करता है जब खोलें या सहेजें संवाद सबसे आगे हो। बाकी जगह ⌃⌥ और वही अंक इस्तेमाल करें।";

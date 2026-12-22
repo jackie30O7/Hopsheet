@@ -226,3 +226,4 @@
 "Tab or →: next level" = "Tab または →：次の階層";
 "Delete or ←: previous level" = "Delete または ←：前の階層";
 "Esc: close" = "Esc：閉じる";
+"⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "⌘ と数字は、「開く」「保存」ダイアログが手前にあるときに使えます。それ以外では ⌃⌥ と同じ数字を使います。";

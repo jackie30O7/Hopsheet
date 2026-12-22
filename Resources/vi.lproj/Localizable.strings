@@ -226,3 +226,4 @@
 "Tab or →: next level" = "Tab hoặc →: cấp tiếp theo";
 "Delete or ←: previous level" = "Delete hoặc ←: cấp trước";
 "Esc: close" = "Esc: đóng";
+"⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "⌘ và số hoạt động khi hộp thoại Mở hoặc Lưu ở phía trước. Ở nơi khác, dùng ⌃⌥ và cùng số đó.";

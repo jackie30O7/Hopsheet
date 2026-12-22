@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.18.0
+
+- Changed: folder shortcuts are now ⌘1–⌘9 (favorites 1–3, recent 4–6, Finder windows 7–9). They work while an Open or Save dialog is in front, or while the menu bar menu is open, so other apps keep their own ⌘ number keys. ⌃⌥ and the same number still works anywhere.
+
 ## 4.17.2
 
 - New: right-click a result in Search Folders to remove it from Recent.
@@ -186,6 +190,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.18.0
+
+- 變更：資料夾快捷鍵改成 ⌘1–⌘9（1–3 我的最愛、4–6 最近使用、7–9 Finder 視窗）。開啟或存檔視窗在前面、或選單列選單開著時有效，不會搶走其他 App 自己的 ⌘ 數字鍵。⌃⌥ 加同一個數字仍然到處都能用。
 
 ## 4.17.2
 

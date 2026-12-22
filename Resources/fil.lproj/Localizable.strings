@@ -226,3 +226,4 @@
 "Tab or →: next level" = "Tab o →: susunod na antas";
 "Delete or ←: previous level" = "Delete o ←: nakaraang antas";
 "Esc: close" = "Esc: isara";
+"⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "Gumagana ang ⌘ at numero kapag nasa harap ang Open o Save na dialog. Sa ibang lugar, gamitin ang ⌃⌥ at ang parehong numero.";

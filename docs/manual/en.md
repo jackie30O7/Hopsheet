@@ -14,7 +14,7 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - **VoiceOver**: each folder in the sidebar is a button that VoiceOver reads and can press, with its menu and subfolders as actions. In Search Folders, the selected result is read aloud.
 
 ## The shortcut menu
-- Press the shortcut (⌃⌥F by default) to show the same folder list at the pointer, in any app. Without the menu: ⌃⌥1–⌃⌥3 jump to your first three favorites, ⌃⌥4–⌃⌥6 to the three most recent folders, ⌃⌥7–⌃⌥9 to the three frontmost Finder windows. You can turn them off in Settings.
+- Press the shortcut (⌃⌥F by default) to show the same folder list at the pointer, in any app. Without the menu: ⌘1–⌘3 jump to your first three favorites, ⌘4–⌘6 to the three most recent folders, ⌘7–⌘9 to the three frontmost Finder windows. You can turn them off in Settings. ⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number.
 - Press 1–9 to pick one of the first nine folders. Hold ⌥ (⌥1–⌥9) to open it in Finder instead.
 - Press F to open Search Folders.
 - If no dialog is open, the folder opens in Finder. If a Finder window is already open, it opens as a new tab there; you can change this in Settings.

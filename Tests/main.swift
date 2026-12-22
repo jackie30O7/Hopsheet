@@ -416,9 +416,17 @@ MainActor.assumeIsolated {
           && (0..<4).map { FolderShortcuts.digit(.finder, $0) } == [7, 8, 9, nil])
     let savedFavorites = Store.favorites
     Store.favorites = ["/tmp", "/usr"]
-    check("⌃⌥1、⌃⌥2 是我的最愛的前兩個，⌃⌥3 沒有", (1...3).map { FolderShortcuts.folder(digit: $0) } == ["/tmp", "/usr", nil])
+    check("⌘1、⌘2 是我的最愛的前兩個，⌘3 沒有", (1...3).map { FolderShortcuts.folder(digit: $0) } == ["/tmp", "/usr", nil])
     Store.favorites = savedFavorites
-    check("固定快捷鍵的樣子是 ⌃⌥1–⌃⌥9", (1...9).allSatisfy { text(FolderShortcuts.shortcut(digit: $0)) == "⌃⌥\($0)" })
+    check("固定快捷鍵的樣子是 ⌘1–⌘9 和 ⌃⌥1–⌃⌥9", (1...9).allSatisfy {
+        text(FolderShortcuts.shortcut(digit: $0, inDialog: true)) == "⌘\($0)"
+        && text(FolderShortcuts.shortcut(digit: $0, inDialog: false)) == "⌃⌥\($0)"
+    })
+    let savedSearch = Store.searchShortcut
+    Store.searchShortcut = FolderShortcuts.shortcut(digit: 2, inDialog: true)
+    check("自己設定的快捷鍵優先", !FolderShortcuts.isFree(digit: 2, inDialog: true)
+          && FolderShortcuts.isFree(digit: 2, inDialog: false) && FolderShortcuts.isFree(digit: 3, inDialog: true))
+    Store.searchShortcut = savedSearch
 }
 
 // 全部設定有沒有漏：把每一項都設成非預設值，匯出、清空、匯入，再逐項比對儲存的內容

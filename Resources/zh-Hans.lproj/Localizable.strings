@@ -226,3 +226,4 @@
 "Tab or →: next level" = "Tab 或 →：下一层";
 "Delete or ←: previous level" = "Delete 或 ←：上一层";
 "Esc: close" = "Esc：关闭";
+"⌘ and a number works while an Open or Save dialog is in front. Anywhere else, use ⌃⌥ and the same number." = "⌘ 加数字在打开或存储对话框位于最前面时有效。其他时候请用 ⌃⌥ 加同一个数字。";

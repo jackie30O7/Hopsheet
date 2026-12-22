@@ -138,7 +138,9 @@ enum HotKeyStatus {
 }
 
 /// 資料夾的固定快捷鍵，順序和選單一樣，每區三個：
-/// ⌃⌥1–3 我的最愛、⌃⌥4–6 最近使用、⌃⌥7–9 Finder 視窗（由前到後）。
+/// ⌘1–3 我的最愛、⌘4–6 最近使用、⌘7–9 Finder 視窗（由前到後）。
+/// 很多 App 自己會用 ⌘ 加數字（瀏覽器切換分頁、Finder 切換顯示方式），所以只在存檔／開啟視窗在前面時才註冊；
+/// 其他時候用 ⌃⌥ 加同一個數字。
 /// 分開編號，某一區有幾個資料夾都不會影響其他區的按鍵
 @MainActor
 enum FolderShortcuts {
@@ -146,13 +148,19 @@ enum FolderShortcuts {
     static let perSection = 3
     private static let codes = [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5,
                                 kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9]
-    /// 註冊用的編號：101–109 對應 1–9
-    static let firstID: UInt32 = 101
-    /// 目前真的有作用的數字（關閉、或和自己設定的快捷鍵相同時就沒有）
-    static var active: Set<Int> = []
+    /// 註冊用的編號：101–109 是 ⌃⌥1–9，111–119 是 ⌘1–9
+    static let anywhereID: UInt32 = 100
+    static let dialogID: UInt32 = 110
 
-    static func shortcut(digit: Int) -> Shortcut {
-        Shortcut(keyCode: codes[digit - 1], modifiers: controlKey | optionKey, character: String(digit))
+    static func shortcut(digit: Int, inDialog: Bool) -> Shortcut {
+        Shortcut(keyCode: codes[digit - 1], modifiers: inDialog ? cmdKey : controlKey | optionKey, character: String(digit))
+    }
+
+    /// 自己設定的快捷鍵優先：組合相同的數字就不用
+    static func isFree(digit: Int, inDialog: Bool) -> Bool {
+        let shortcut = shortcut(digit: digit, inDialog: inDialog)
+        return ![Store.shortcut, Store.finderShortcut, Store.searchShortcut].compactMap { $0 }
+            .contains { $0.modifiers == shortcut.modifiers && $0.currentKeyCode == shortcut.currentKeyCode }
     }
 
     /// 某一區第 index 個資料夾對應的數字
