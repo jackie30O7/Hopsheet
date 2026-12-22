@@ -643,5 +643,19 @@ MainActor.assumeIsolated {
     check("讀得慢的結果之後會補上，讀得快的不會重複通知", lateValue == 2)
 }
 
+do {
+    let slow = SlowRead<String>(patience: 0.05) { path in
+        if path.contains("asleep") { Thread.sleep(forTimeInterval: 0.5) }
+        return "讀到 " + path
+    }
+    check("讀得快的磁碟直接有結果", slow.value(for: "/Volumes/awake/a") == "讀到 /Volumes/awake/a")
+    let start = Date()
+    let missing = (1...10).allSatisfy { slow.value(for: "/Volumes/asleep/\($0)") == nil }
+    check("睡著的硬碟有 10 個資料夾也只等一次", missing && Date().timeIntervalSince(start) < 0.3)
+    check("不影響其他磁碟", slow.value(for: "/Volumes/awake/b") == "讀到 /Volumes/awake/b")
+    Thread.sleep(forTimeInterval: 0.8)
+    check("硬碟醒來後會補上結果", slow.value(for: "/Volumes/asleep/1") == "讀到 /Volumes/asleep/1")
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

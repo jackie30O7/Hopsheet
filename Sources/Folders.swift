@@ -35,12 +35,22 @@ enum Folders {
 
     /// 圖示和名稱：網路磁碟上的不去讀磁碟，用一般的資料夾圖示和路徑的最後一段
     static func icon(for path: String) -> NSImage {
-        isOnNetworkVolume(path) ? NSWorkspace.shared.icon(for: .folder) : NSWorkspace.shared.icon(forFile: path)
+        if isOnNetworkVolume(path) { return NSWorkspace.shared.icon(for: .folder) }
+        guard PathCheck.isSlowPath(path) else { return NSWorkspace.shared.icon(forFile: path) }
+        // 呼叫的人會改圖示大小，所以給複本，不要改到存著的那一份
+        let icon = slowIcons.value(for: path)?.copy() as? NSImage
+        return icon ?? NSWorkspace.shared.icon(for: .folder)
     }
 
     nonisolated static func displayName(for path: String) -> String {
-        isOnNetworkVolume(path) ? (path as NSString).lastPathComponent : FileManager.default.displayName(atPath: path)
+        if isOnNetworkVolume(path) { return (path as NSString).lastPathComponent }
+        guard PathCheck.isSlowPath(path) else { return FileManager.default.displayName(atPath: path) }
+        return slowNames.value(for: path) ?? (path as NSString).lastPathComponent
     }
+
+    // 外接硬碟睡著時，讀名稱和圖示要等它醒來
+    nonisolated private static let slowNames = SlowRead<String> { FileManager.default.displayName(atPath: $0) }
+    nonisolated private static let slowIcons = SlowRead<NSImage> { NSWorkspace.shared.icon(forFile: $0) }
 
     /// Finder 每個視窗目前顯示的資料夾，由前到後。
     /// 先用輔助使用 API 讀視窗的「文件」屬性（快、不需要「自動化」權限）；
@@ -339,6 +349,53 @@ enum PathCheck {
     static func exists(_ path: String) -> Bool {
         guard isSlowPath(path) else { return FileManager.default.fileExists(atPath: path) }
         return isFolder(path)
+    }
+}
+
+/// 讀外接硬碟上的資料，但最多只等一下子。讀過的先用上次的結果，過一陣子在背景更新；
+/// 某個磁碟沒回應時，在它回應之前都不再等它，側邊欄有好幾列時才不會一列一列地等
+final class SlowRead<T>: @unchecked Sendable {
+    private let lock = NSLock()
+    private let read: @Sendable (String) -> T
+    private let patience: Double
+    private var cache: [String: (value: T, time: Date)] = [:]
+    private var pending = Set<String>()
+    private var stuck = Set<String>()
+
+    init(patience: Double = 0.1, _ read: @escaping @Sendable (String) -> T) {
+        self.patience = patience
+        self.read = read
+    }
+
+    /// nil：還沒讀到
+    func value(for path: String) -> T? {
+        let volume = path.split(separator: "/").prefix(2).joined(separator: "/")
+        lock.lock()
+        let hit = cache[path]
+        let fresh = hit.map { Date().timeIntervalSince($0.time) < 30 } ?? false
+        guard !fresh, !stuck.contains(volume), pending.insert(path).inserted else {
+            lock.unlock()
+            return hit?.value
+        }
+        lock.unlock()
+
+        let done = DispatchSemaphore(value: 0)
+        DispatchQueue.global(qos: .userInitiated).async { [self] in
+            let value = read(path)
+            lock.lock()
+            if cache.count > 500 { cache.removeAll() }
+            cache[path] = (value, Date())
+            pending.remove(path)
+            stuck.remove(volume)
+            lock.unlock()
+            done.signal()
+        }
+        if let hit { return hit.value }
+        _ = done.wait(timeout: .now() + patience)
+        lock.lock()
+        defer { lock.unlock() }
+        if cache[path] == nil { stuck.insert(volume) }
+        return cache[path]?.value
     }
 }
 

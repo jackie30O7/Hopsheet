@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.11
+
+- Fixed: the sidebar and menus could freeze while reading folder names and icons from a sleeping external drive.
+
 ## 4.19.10
 
 - Fixed: pointing at a folder on a sleeping drive, or one not yet downloaded from iCloud, could freeze Hopsheet until it was read.
@@ -265,6 +269,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.11
+
+- 修正：外接硬碟睡著時，側邊欄和選單可能因為讀取資料夾名稱和圖示而卡住。
 
 ## 4.19.10
 
