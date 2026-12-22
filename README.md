@@ -18,7 +18,7 @@
   - **Recent** — folders you jumped to, saved to or opened from, plus Finder's recent folders
   - **Favorites** — folders you pin yourself (drop folders on the menu bar icon or the Favorites list in Settings; rename and reorder them)
 - **Browse subfolders** by pointing at the **›** next to a folder.
-- **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the pointer; 1–9 pick a folder, ⌥ opens it in Finder instead.
+- **Keyboard shortcut** (default ⌃⌥F) pops up the same list at the pointer; 1–9 pick a folder, ⌥ opens it in Finder instead. ⌃⌥1–⌃⌥6 jump straight to open Finder windows and ⌃⌥7–⌃⌥9 to the three most recent folders.
 - **Start folder per app** — e.g. always start Safari's downloads in one folder.
 - **Click a Finder window** while a dialog is open to send the dialog there (optional).
 - **Finder toolbar button** — add the current folder to Favorites, copy its path, or jump to a recent or favorite folder.

@@ -14,7 +14,7 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 - **VoiceOver** : chaque dossier de la barre latérale est un bouton que VoiceOver lit et peut activer, avec son menu et ses sous-dossiers comme actions. Dans la recherche de dossiers, le résultat sélectionné est lu à voix haute.
 
 ## Le menu du raccourci
-- Appuyez sur le raccourci (⌃⌥F par défaut) pour afficher la même liste de dossiers au niveau du pointeur, dans n’importe quelle app.
+- Appuyez sur le raccourci (⌃⌥F par défaut) pour afficher la même liste de dossiers au niveau du pointeur, dans n’importe quelle app. Sans ouvrir le menu : ⌃⌥1–⌃⌥6 vont aux fenêtres du Finder, de l’avant vers l’arrière, et ⌃⌥7–⌃⌥9 aux trois dossiers les plus récents. Désactivables dans Réglages.
 - Appuyez sur 1–9 pour choisir l’un des neuf premiers dossiers. Maintenez ⌥ (⌥1–⌥9) pour l’ouvrir plutôt dans le Finder.
 - Appuyez sur F pour ouvrir Rechercher des dossiers.
 - Si aucune zone de dialogue n’est ouverte, le dossier s’ouvre dans le Finder.

@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.15.0
+
+- New: fixed shortcuts for folders. ⌃⌥1–⌃⌥6 jump to the open Finder windows from front to back, ⌃⌥7–⌃⌥9 to the three most recent folders. They are shown in the menu bar menu and can be turned off in Settings → General.
+
 ## 4.14.0
 
 - New: the menu bar menu shows the shortcut next to Search Folders, Jump to Finder Window and Show Folder Menu, or None if you have not set one. The last two are new menu items.
@@ -160,6 +164,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.15.0
+
+- 新增：資料夾的固定快捷鍵。⌃⌥1–⌃⌥6 跳到開著的 Finder 視窗（由前到後），⌃⌥7–⌃⌥9 跳到最近使用的前三個資料夾。選單列選單裡會顯示，也可以在「設定 → 一般」關閉。
 
 ## 4.14.0
 

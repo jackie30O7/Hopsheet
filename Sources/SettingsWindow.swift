@@ -264,6 +264,11 @@ final class SettingsWindowController: NSObject {
         }
         let shortcut = row([recorder, reset])
 
+        let folderKeys = checkbox("\(L("Finder Windows")) ⌃⌥1–6 · \(L("Recent")) ⌃⌥7–9", Store.folderShortcuts) { on in
+            Store.folderShortcuts = on
+            Store.changed()
+        }
+
         // Finder 工具列按鈕：一鍵加入（會重新啟動 Finder），或打開放小 App 的資料夾自己按住 ⌘ 拖
         let toolbarNote = note("")
         let describeToolbar = {
@@ -316,6 +321,8 @@ final class SettingsWindowController: NSObject {
             [empty(), spacer()],
             [label(L("Keyboard shortcut:")), shortcut],
             [empty(), shortcutNote],
+            [empty(), spacer()],
+            [label(L("Folder shortcuts:")), folderKeys],
             [empty(), spacer()],
             [label(L("Jump to Finder window:")), finderRecorder],
             [empty(), finderNote],

@@ -14,7 +14,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - **VoiceOver**: cada carpeta de la barra lateral es un botón que VoiceOver lee y puede pulsar, con su menú y sus subcarpetas como acciones. En la búsqueda de carpetas se lee en voz alta el resultado seleccionado.
 
 ## El menú de atajo
-- Pulsa el atajo (⌃⌥F por omisión) para mostrar la misma lista de carpetas junto al puntero, en cualquier app.
+- Pulsa el atajo (⌃⌥F por omisión) para mostrar la misma lista de carpetas junto al puntero, en cualquier app. Sin abrir el menú: ⌃⌥1–⌃⌥6 van a las ventanas del Finder de delante hacia atrás y ⌃⌥7–⌃⌥9 a las tres carpetas más recientes. Se pueden desactivar en Ajustes.
 - Pulsa 1–9 para elegir una de las nueve primeras carpetas. Mantén pulsada ⌥ (⌥1–⌥9) para abrirla en el Finder.
 - Pulsa F para abrir Buscar carpetas.
 - Si no hay ningún cuadro de diálogo abierto, la carpeta se abre en el Finder.

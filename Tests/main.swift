@@ -408,6 +408,13 @@ MainActor.assumeIsolated {
     let f5 = item(Shortcut(keyCode: 96, modifiers: 0, character: nil))
     check("F5", f5.keyEquivalent.unicodeScalars.first?.value == 0xF708 && f5.keyEquivalentModifierMask.isEmpty)
     check("⌃空白鍵", item(Shortcut(keyCode: 49, modifiers: 4096, character: nil)).keyEquivalent == " ")
+    check("固定快捷鍵：Finder 1–6，最近使用 7–9",
+          (0..<8).map { FolderShortcuts.finderDigit($0) } == [1, 2, 3, 4, 5, 6, nil, nil]
+          && (0..<4).map { FolderShortcuts.recentDigit($0) } == [7, 8, 9, nil])
+    check("固定快捷鍵的樣子是 ⌃⌥1–⌃⌥9", (1...9).allSatisfy {
+        let shown = item(FolderShortcuts.shortcut(digit: $0))
+        return shown.keyEquivalent == String($0) && shown.keyEquivalentModifierMask == [.control, .option]
+    })
     check("沒有名稱的按鍵也看得到", item(Shortcut(keyCode: 127, modifiers: 4096, character: nil)).badge != nil)
 }
 
@@ -418,7 +425,7 @@ MainActor.assumeIsolated {
     let exported: Set<String> = [
         "language", "shortcut", "finderShortcut", "searchShortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
         "showFinderSection", "showRecentSection", "showFavoritesSection", "recentLimit", "includeFinderRecent",
-        "jumpSpeed", "clickFinderToJump", "learnSavedFolders", "restoreClipboard", "sidebarHiddenApps",
+        "jumpSpeed", "clickFinderToJump", "learnSavedFolders", "restoreClipboard", "sidebarHiddenApps", "folderShortcuts",
         "appStartFolders", "updateAutoCheck", "favorites", "favoriteNames", "folderAliases",
     ]
     // 刻意不匯出的項目
@@ -457,7 +464,7 @@ MainActor.assumeIsolated {
     Store.showFinderSection = false; Store.showRecentSection = false; Store.showFavoritesSection = false
     Store.recentLimit = 13; Store.includeFinderRecent = false; Store.jumpSpeed = 0
     Store.clickFinderToJump = true; Store.learnSavedFolders = false; Store.restoreClipboard = false
-    Store.updateAutoCheck = true
+    Store.updateAutoCheck = true; Store.folderShortcuts = false
     Store.sidebarHiddenApps = ["com.example.a", "com.example.b"]
     Store.appStartFolders = ["com.example.a": one]
     Store.favorites = [two, one]

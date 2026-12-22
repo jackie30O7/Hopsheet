@@ -27,6 +27,8 @@ enum HotKey {
             switch id {
             case HotKeyStatus.finderID: delegate.jumpToFrontFinderWindow()
             case HotKeyStatus.searchID: delegate.showSearchFromShortcut()
+            case FolderShortcuts.firstID..<FolderShortcuts.firstID + 9:
+                delegate.goToFolder(digit: Int(id - FolderShortcuts.firstID) + 1)
             default: delegate.showPopupMenu()
             }
         }
@@ -209,10 +211,32 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         hotKeyRefs.forEach { UnregisterEventHotKey($0) }
         hotKeyRefs = []
         HotKeyStatus.failed = []
+        FolderShortcuts.active = []
         guard !hotKeySuspended else { return }
         register(Store.shortcut, id: HotKeyStatus.menuID)
         register(Store.finderShortcut, id: HotKeyStatus.finderID)
         register(Store.searchShortcut, id: HotKeyStatus.searchID)
+        guard Store.folderShortcuts else { return }
+        // 自己設定的快捷鍵優先：組合相同的數字就不註冊
+        let own = [Store.shortcut, Store.finderShortcut, Store.searchShortcut].compactMap { $0 }
+        for digit in 1...9 {
+            let shortcut = FolderShortcuts.shortcut(digit: digit)
+            guard !own.contains(where: { $0.modifiers == shortcut.modifiers && $0.currentKeyCode == shortcut.currentKeyCode })
+            else { continue }
+            let id = FolderShortcuts.firstID + UInt32(digit - 1)
+            register(shortcut, id: id)
+            if HotKeyStatus.failed.remove(id) == nil { FolderShortcuts.active.insert(digit) }
+        }
+    }
+
+    /// 固定快捷鍵：直接跳到那個資料夾；前面沒有存檔視窗時在 Finder 打開（和點選單一樣）
+    func goToFolder(digit: Int) {
+        guard let path = FolderShortcuts.folder(digit: digit) else {
+            Log.jump.notice("Folder shortcut \(digit): no folder")
+            NSSound.beep()
+            return
+        }
+        Jumper.go(to: path)
     }
 
     /// 第三組快捷鍵：直接打開「搜尋資料夾」，不必先叫出選單再按 F。再按一次就關掉
@@ -367,7 +391,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(item)
         }
         menu.addItem(.separator())
-        addFolderItems(to: menu)
+        addFolderItems(to: menu, showShortcuts: true)
         menu.addItem(.separator())
 
         let toggle = ClosureMenuItem(title: L("Show Sidebar Next to Save Dialogs")) {
@@ -455,7 +479,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     // MARK: 選單裡的資料夾清單
 
-    private func addFolderItems(to menu: NSMenu) {
+    /// showShortcuts：在前幾個資料夾後面顯示固定快捷鍵（跳出來的選單用自己的 1–9，不顯示）
+    private func addFolderItems(to menu: NSMenu, showShortcuts: Bool = false) {
         let (finder, errorText) = Folders.finderWindows()
         if let errorText = errorText {
             let err = NSMenuItem(title: "⚠️ " + String(format: L("Can't read Finder: %@"), errorText), action: nil, keyEquivalent: "")
@@ -467,20 +492,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 }
             })
         } else {
-            addSection(L("Finder Windows"), finder, to: menu)
+            addSection(L("Finder Windows"), finder, to: menu, digit: { showShortcuts ? FolderShortcuts.finderDigit($0) : nil })
         }
-        addSection(L("Recent"), Folders.recent(), to: menu)
+        addSection(L("Recent"), Folders.recent(), to: menu, digit: { showShortcuts ? FolderShortcuts.recentDigit($0) : nil })
         Store.repairFavorites()
         addSection(L("Favorites"), Store.favorites, to: menu)
     }
 
-    private func addSection(_ title: String, _ paths: [String], to menu: NSMenu) {
+    private func addSection(_ title: String, _ paths: [String], to menu: NSMenu, digit: @MainActor (Int) -> Int? = { _ in nil }) {
         guard !paths.isEmpty else { return }
         if !menu.items.isEmpty { menu.addItem(.separator()) }
         let header = NSMenuItem(title: title, action: nil, keyEquivalent: "")
         header.isEnabled = false
         menu.addItem(header)
-        for path in paths {
+        for (index, path) in paths.enumerated() {
             let name = Store.displayName(for: path)
             let shortPath = (path as NSString).abbreviatingWithTildeInPath
             let item = NSMenuItem(title: name, action: #selector(pick(_:)), keyEquivalent: "")
@@ -502,6 +527,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                                        action: #selector(openInFinder(_:)), keyEquivalent: "")
             alternate.target = self
             alternate.representedObject = path
+            if let number = digit(index), FolderShortcuts.active.contains(number) {
+                Shortcut.show(FolderShortcuts.shortcut(digit: number), on: item)
+                alternate.keyEquivalent = item.keyEquivalent   // 要一樣，按住 ⌥ 才會換成這一項
+            }
             alternate.image = icon
             alternate.isAlternate = true
             alternate.keyEquivalentModifierMask = .option
@@ -529,6 +558,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                         + ", Finder shortcut " + (Store.finderShortcut?.label ?? "off")
                         + ", search shortcut " + (Store.searchShortcut?.label ?? "off")
                         + (HotKeyStatus.failed.isEmpty ? "" : " ⚠️ registration failed"))
+        settings.append("• folder shortcuts " + (Store.folderShortcuts ? "on (\(FolderShortcuts.active.count) of 9 active)" : "off"))
         settings.append("• sidebar \(Store.showSidebar ? "on" : "off"), hidden in \(Store.sidebarHiddenApps.count) apps"
                         + ", start folders \(Store.appStartFolders.count)")
         settings.append("• click Finder \(Store.clickFinderToJump ? "on" : "off")"

@@ -14,7 +14,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - **VoiceOver**: kenar çubuğundaki her klasör, VoiceOver’ın okuyup basabildiği bir düğmedir; menüsü ve alt klasörleri eylem olarak sunulur. Klasör aramasında seçili sonuç sesli okunur.
 
 ## Kısayol menüsü
-- Kısayola (varsayılan ⌃⌥F) basarak aynı klasör listesini herhangi bir uygulamada işaretçinin yanında gösterin.
+- Kısayola (varsayılan ⌃⌥F) basarak aynı klasör listesini herhangi bir uygulamada işaretçinin yanında gösterin. Menüyü açmadan: ⌃⌥1–⌃⌥6 önden arkaya Finder pencerelerine, ⌃⌥7–⌃⌥9 en son üç klasöre gider. Ayarlar’dan kapatılabilir.
 - İlk dokuz klasörden birini seçmek için 1–9’a basın. Bunun yerine Finder’da açmak için ⌥ tuşunu basılı tutun (⌥1–⌥9).
 - Klasör Ara’yı açmak için F’ye basın.
 - Açık bir iletişim kutusu yoksa klasör Finder’da açılır.

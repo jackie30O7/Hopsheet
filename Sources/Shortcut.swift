@@ -170,6 +170,37 @@ enum HotKeyStatus {
     static var failed: Set<UInt32> = []
 }
 
+/// 資料夾的固定快捷鍵：⌃⌥1–⌃⌥6 是 Finder 視窗（由前到後），⌃⌥7–⌃⌥9 是最近使用的前三個。
+/// 分開編號，Finder 視窗開幾個都不會影響最近使用的按鍵
+@MainActor
+enum FolderShortcuts {
+    static let finderCount = 6
+    static let recentCount = 3
+    private static let codes = [kVK_ANSI_1, kVK_ANSI_2, kVK_ANSI_3, kVK_ANSI_4, kVK_ANSI_5,
+                                kVK_ANSI_6, kVK_ANSI_7, kVK_ANSI_8, kVK_ANSI_9]
+    /// 註冊用的編號：101–109 對應 1–9
+    static let firstID: UInt32 = 101
+    /// 目前真的有作用的數字（關閉、或和自己設定的快捷鍵相同時就沒有）
+    static var active: Set<Int> = []
+
+    static func shortcut(digit: Int) -> Shortcut {
+        Shortcut(keyCode: codes[digit - 1], modifiers: controlKey | optionKey, character: String(digit))
+    }
+
+    /// 選單裡第 index 個 Finder 視窗／最近使用的資料夾對應的數字
+    static func finderDigit(_ index: Int) -> Int? { index < finderCount ? index + 1 : nil }
+    static func recentDigit(_ index: Int) -> Int? { index < recentCount ? finderCount + index + 1 : nil }
+
+    /// 按下某個數字時要去的資料夾
+    static func folder(digit: Int) -> String? {
+        let isFinder = digit <= finderCount
+        // Finder 很忙時不用舊的結果，免得跳錯
+        let list = isFinder ? Folders.finderWindows(allowStale: false).0 : Folders.recent()
+        let index = isFinder ? digit - 1 : digit - finderCount - 1
+        return list.indices.contains(index) ? list[index] : nil
+    }
+}
+
 extension Notification.Name {
     /// 錄製快捷鍵時暫停全域快捷鍵（不然按下舊的組合會跳出選單）；object 是 Bool（true = 暫停）
     static let hopsheetSuspendHotKey = Notification.Name("HopsheetSuspendHotKey")

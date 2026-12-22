@@ -14,7 +14,7 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - **VoiceOver**: ang bawat folder sa sidebar ay button na nababasa at napipindot ng VoiceOver, kasama ang menu at mga subfolder nito bilang mga aksyon. Sa paghahanap ng folder, binabasa nang malakas ang napiling resulta.
 
 ## Ang shortcut menu
-- Pindutin ang shortcut (⌃⌥F bilang default) para ipakita ang parehong listahan ng folder sa tabi ng pointer, sa kahit anong app.
+- Pindutin ang shortcut (⌃⌥F bilang default) para ipakita ang parehong listahan ng folder sa tabi ng pointer, sa kahit anong app. Kahit walang menu: ang ⌃⌥1–⌃⌥6 ay papunta sa mga window ng Finder mula harap hanggang likod, at ang ⌃⌥7–⌃⌥9 sa tatlong pinakabagong folder. Puwedeng i-off sa Mga Setting.
 - Pindutin ang 1–9 para pumili ng isa sa unang siyam na folder. Pindutin nang matagal ang ⌥ (⌥1–⌥9) para buksan ito sa Finder sa halip.
 - Pindutin ang F para buksan ang Maghanap ng Folder.
 - Kung walang bukas na dialog, sa Finder bubukas ang folder.

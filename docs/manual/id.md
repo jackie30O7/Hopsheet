@@ -14,7 +14,7 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - **VoiceOver**: setiap folder di bar samping adalah tombol yang dapat dibaca dan ditekan oleh VoiceOver, dengan menu dan subfoldernya sebagai tindakan. Saat mencari folder, hasil yang dipilih dibacakan.
 
 ## Menu pintasan
-- Tekan pintasan (bawaan ⌃⌥F) untuk menampilkan daftar folder yang sama di dekat penunjuk, di aplikasi apa pun.
+- Tekan pintasan (bawaan ⌃⌥F) untuk menampilkan daftar folder yang sama di dekat penunjuk, di aplikasi apa pun. Tanpa membuka menu: ⌃⌥1–⌃⌥6 menuju jendela Finder dari depan ke belakang, ⌃⌥7–⌃⌥9 ke tiga folder terbaru. Bisa dimatikan di Pengaturan.
 - Tekan 1–9 untuk memilih salah satu dari sembilan folder pertama. Tahan ⌥ (⌥1–⌥9) untuk membukanya di Finder.
 - Tekan F untuk membuka Cari Folder.
 - Jika tidak ada dialog yang terbuka, folder dibuka di Finder.
