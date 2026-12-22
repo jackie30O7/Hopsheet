@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.7
+
+- Fixed: uninstalling left two cache folders behind.
+- Fixed: a damaged settings file could crash Hopsheet when jumping to a folder.
+
 ## 4.19.6
 
 - Fixed: on small displays, the bottom of the Settings and Permissions windows could be out of reach. They now scroll when they don't fit.
@@ -247,6 +252,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.7
+
+- 修正：解除安裝後會留下兩個快取資料夾。
+- 修正：設定檔損壞時，跳到資料夾可能讓 Hopsheet 當掉。
 
 ## 4.19.6
 

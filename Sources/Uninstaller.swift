@@ -35,6 +35,13 @@ enum Uninstaller {
         for folder in ["Hopsheet", "FolderJump"] {
             try? fm.removeItem(at: support.appendingPathComponent(folder))
         }
+        // 檢查更新時系統自動產生的網路快取
+        if let id = Bundle.main.bundleIdentifier {
+            let library = fm.urls(for: .libraryDirectory, in: .userDomainMask)[0]
+            for item in ["Caches/\(id)", "HTTPStorages/\(id)", "HTTPStorages/\(id).binarycookies"] {
+                try? fm.removeItem(at: library.appendingPathComponent(item))
+            }
+        }
         if deleteSettings, let domain = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: domain)
             // 舊名稱 FolderJump 留下的那份也要刪，不然重新安裝時又會搬回來

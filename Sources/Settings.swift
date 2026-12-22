@@ -352,7 +352,10 @@ enum Store {
 
     /// 每個資料夾跳過幾次（搜尋資料夾用來把常用的排前面）
     static var useCounts: [String: Int] {
-        get { (defaults.dictionary(forKey: "useCounts") ?? [:]).compactMapValues { $0 as? Int } }
+        get {
+            // 限制範圍：資料損壞成極大的數字時，加總才不會溢位當掉
+            (defaults.dictionary(forKey: "useCounts") ?? [:]).compactMapValues { ($0 as? Int).map { min(max($0, 0), 1_000_000) } }
+        }
         set { defaults.set(newValue, forKey: "useCounts") }
     }
 

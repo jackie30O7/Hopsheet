@@ -612,5 +612,13 @@ MainActor.assumeIsolated {
     check("螢幕放不下時可以捲到底部", scroll?.documentView?.frame.height == 600 && scroll?.documentVisibleRect.minY == 0)
 }
 
+MainActor.assumeIsolated {
+    let folder = NSTemporaryDirectory(), before = Store.history
+    Store.useCounts = [folder: Int.max, "/": -5]
+    Store.addHistory(folder)
+    check("使用次數損壞成極大的數字也不會當掉", Store.useCounts[folder] == 1_000_000 && Store.useCounts["/"] == 0)
+    Store.useCounts = [:]; Store.history = before
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)
