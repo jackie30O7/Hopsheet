@@ -222,3 +222,4 @@
 "Show Folder Menu" = "הצגת תפריט התיקיות";
 "Jump to Finder Window" = "מעבר לחלון Finder";
 "Folder shortcuts:" = "קיצורי תיקיות:";
+"Open folders in a new tab when a Finder window is open" = "פתיחת תיקיות בכרטיסייה חדשה כשחלון Finder פתוח";

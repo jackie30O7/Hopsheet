@@ -222,3 +222,4 @@
 "Show Folder Menu" = "叫出資料夾選單";
 "Jump to Finder Window" = "跳到 Finder 視窗";
 "Folder shortcuts:" = "資料夾快捷鍵：";
+"Open folders in a new tab when a Finder window is open" = "已經有 Finder 視窗時，用新的標籤頁打開資料夾";

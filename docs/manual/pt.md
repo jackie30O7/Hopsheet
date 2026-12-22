@@ -17,7 +17,7 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - Prima o atalho (⌃⌥F por omissão) para mostrar a mesma lista de pastas junto ao cursor, em qualquer app. Sem abrir o menu: ⌃⌥1–⌃⌥6 vão para as janelas do Finder, da frente para trás, e ⌃⌥7–⌃⌥9 para as três pastas mais recentes. Pode desativá-los nos Ajustes.
 - Prima 1–9 para escolher uma das primeiras nove pastas. Mantenha ⌥ premida (⌥1–⌥9) para a abrir antes no Finder.
 - Prima F para abrir Procurar pastas.
-- Se não houver nenhuma caixa de diálogo aberta, a pasta abre no Finder.
+- Se não houver nenhuma caixa de diálogo aberta, a pasta abre no Finder. Se já houver uma janela do Finder aberta, abre nela como novo separador; pode alterar isto nos Ajustes.
 
 ## Procurar pastas
 - Prima F no menu do atalho, escolha Procurar pastas… na barra de menus ou defina um atalho próprio em Ajustes → Geral.

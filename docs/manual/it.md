@@ -17,7 +17,7 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 - Premi la scorciatoia (⌃⌥F di default) per mostrare lo stesso elenco di cartelle vicino al puntatore, in qualsiasi app. Senza aprire il menu: ⌃⌥1–⌃⌥6 vanno alle finestre del Finder dalla prima all’ultima, ⌃⌥7–⌃⌥9 alle tre cartelle più recenti. Si possono disattivare nelle Impostazioni.
 - Premi 1–9 per scegliere una delle prime nove cartelle. Tieni premuto ⌥ (⌥1–⌥9) per aprirla invece nel Finder.
 - Premi F per aprire Cerca cartelle.
-- Se non c’è nessuna finestra di dialogo aperta, la cartella si apre nel Finder.
+- Se non c’è nessuna finestra di dialogo aperta, la cartella si apre nel Finder. Se c’è già una finestra del Finder aperta, si apre lì in un nuovo pannello; puoi cambiarlo nelle Impostazioni.
 
 ## Cerca cartelle
 - Premi F nel menu della scorciatoia, scegli Cerca cartelle… dalla barra dei menu oppure assegnale una scorciatoia propria in Impostazioni → Generali.

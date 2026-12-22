@@ -332,7 +332,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 return
             }
             if openInFinder || !hadDialog {
-                NSWorkspace.shared.open(URL(fileURLWithPath: path))
+                FinderTabs.open(path)
                 return
             }
             app?.activate(options: [])
@@ -539,7 +539,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func openInFinder(_ sender: NSMenuItem) {
         guard let path = sender.representedObject as? String else { return }
-        NSWorkspace.shared.open(URL(fileURLWithPath: path))
+        FinderTabs.open(path)
     }
 
     @objc private func pick(_ sender: NSMenuItem) {

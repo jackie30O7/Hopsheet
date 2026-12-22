@@ -222,3 +222,4 @@
 "Show Folder Menu" = "إظهار قائمة المجلدات";
 "Jump to Finder Window" = "الانتقال إلى نافذة Finder";
 "Folder shortcuts:" = "اختصارات المجلدات:";
+"Open folders in a new tab when a Finder window is open" = "فتح المجلدات في لسان جديد إذا كانت هناك نافذة Finder مفتوحة";

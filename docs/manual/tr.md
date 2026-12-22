@@ -17,7 +17,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - Kısayola (varsayılan ⌃⌥F) basarak aynı klasör listesini herhangi bir uygulamada işaretçinin yanında gösterin. Menüyü açmadan: ⌃⌥1–⌃⌥6 önden arkaya Finder pencerelerine, ⌃⌥7–⌃⌥9 en son üç klasöre gider. Ayarlar’dan kapatılabilir.
 - İlk dokuz klasörden birini seçmek için 1–9’a basın. Bunun yerine Finder’da açmak için ⌥ tuşunu basılı tutun (⌥1–⌥9).
 - Klasör Ara’yı açmak için F’ye basın.
-- Açık bir iletişim kutusu yoksa klasör Finder’da açılır.
+- Açık bir iletişim kutusu yoksa klasör Finder’da açılır. Zaten açık bir Finder penceresi varsa orada yeni sekmede açılır; bunu Ayarlar’dan değiştirebilirsiniz.
 
 ## Klasör Ara
 - Kısayol menüsünde F’ye basın, menü çubuğundan Klasör Ara… öğesini seçin ya da Ayarlar → Genel’de ona özel bir kısayol atayın.

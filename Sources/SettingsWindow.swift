@@ -791,6 +791,11 @@ final class SettingsWindowController: NSObject {
             Store.changed()
         }
 
+        let tabs = checkbox(L("Open folders in a new tab when a Finder window is open"), Store.openInTabs) { on in
+            Store.openInTabs = on
+            Store.changed()
+        }
+
         let clear = button(L("Clear Recent History")) {
             Store.history = []
             Store.useCounts = [:]   // 搜尋資料夾的「常用」排序也一起清掉
@@ -819,6 +824,7 @@ final class SettingsWindowController: NSObject {
             [empty(), clipboard],
             [empty(), clickFinder],
             [empty(), learn],
+            [empty(), tabs],
             [empty(), spacer()],
             [empty(), clear],
             [empty(), unhide],

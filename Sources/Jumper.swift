@@ -281,7 +281,7 @@ enum Jumper {
                 if DialogFinder.currentDialogFrame() != nil || app.bundleIdentifier == "com.apple.finder" {
                     legacyGo(to: path)
                 } else {
-                    NSWorkspace.shared.open(URL(fileURLWithPath: path, isDirectory: true))
+                    FinderTabs.open(path)
                 }
             case .failed:
                 Log.jump.notice("Jump failed: Go to Folder field not found or path not accepted")

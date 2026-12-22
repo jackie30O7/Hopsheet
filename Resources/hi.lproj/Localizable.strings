@@ -222,3 +222,4 @@
 "Show Folder Menu" = "फ़ोल्डर मेनू दिखाएँ";
 "Jump to Finder Window" = "Finder विंडो पर जाएँ";
 "Folder shortcuts:" = "फ़ोल्डर शॉर्टकट:";
+"Open folders in a new tab when a Finder window is open" = "Finder विंडो खुली होने पर फ़ोल्डर नए टैब में खोलें";

@@ -222,3 +222,4 @@
 "Show Folder Menu" = "폴더 메뉴 보기";
 "Jump to Finder Window" = "Finder 윈도우로 이동";
 "Folder shortcuts:" = "폴더 단축키:";
+"Open folders in a new tab when a Finder window is open" = "Finder 윈도우가 열려 있으면 폴더를 새 탭에서 열기";

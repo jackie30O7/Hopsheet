@@ -222,3 +222,4 @@
 "Show Folder Menu" = "フォルダメニューを表示";
 "Jump to Finder Window" = "Finder ウインドウへ移動";
 "Folder shortcuts:" = "フォルダのショートカット：";
+"Open folders in a new tab when a Finder window is open" = "Finder ウインドウが開いているときはフォルダを新規タブで開く";

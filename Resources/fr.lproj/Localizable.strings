@@ -222,3 +222,4 @@
 "Show Folder Menu" = "Afficher le menu des dossiers";
 "Jump to Finder Window" = "Aller à la fenêtre du Finder";
 "Folder shortcuts:" = "Raccourcis des dossiers :";
+"Open folders in a new tab when a Finder window is open" = "Ouvrir les dossiers dans un nouvel onglet si une fenêtre du Finder est ouverte";

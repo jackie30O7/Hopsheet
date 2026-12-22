@@ -222,3 +222,4 @@
 "Show Folder Menu" = "แสดงเมนูโฟลเดอร์";
 "Jump to Finder Window" = "ข้ามไปหน้าต่าง Finder";
 "Folder shortcuts:" = "ปุ่มลัดโฟลเดอร์:";
+"Open folders in a new tab when a Finder window is open" = "เปิดโฟลเดอร์ในแถบใหม่เมื่อมีหน้าต่าง Finder เปิดอยู่";

@@ -222,3 +222,4 @@
 "Show Folder Menu" = "Ipakita ang Menu ng Folder";
 "Jump to Finder Window" = "Pumunta sa Finder window";
 "Folder shortcuts:" = "Mga shortcut ng folder:";
+"Open folders in a new tab when a Finder window is open" = "Buksan ang mga folder sa bagong tab kapag may bukas na Finder window";

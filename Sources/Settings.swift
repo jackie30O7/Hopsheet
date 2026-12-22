@@ -298,6 +298,12 @@ enum Store {
         set { defaults.set(newValue, forKey: "folderShortcuts") }
     }
 
+    /// 在 Finder 打開資料夾時，已經有視窗就開成新的標籤頁
+    static var openInTabs: Bool {
+        get { bool("openInTabs", true) }
+        set { defaults.set(newValue, forKey: "openInTabs") }
+    }
+
     static var restoreClipboard: Bool {
         get { bool("restoreClipboard", true) }
         set { defaults.set(newValue, forKey: "restoreClipboard") }
@@ -336,7 +342,7 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "searchShortcut", "learnSavedFolders", "appStartFolders", "useCounts", "updateAutoCheck", "folderShortcuts"]
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "searchShortcut", "learnSavedFolders", "appStartFolders", "useCounts", "updateAutoCheck", "folderShortcuts", "openInTabs"]
             + windowFrameNames.map({ "NSWindow Frame " + $0 }) {
             defaults.removeObject(forKey: key)
         }
@@ -418,6 +424,7 @@ enum FavoritesFile {
         var finderShortcut: Shortcut?
         var searchShortcut: Shortcut?
         var folderShortcuts: Bool?
+        var openInTabs: Bool?
         var showSidebar: Bool?
         var sidebarPosition: Int?
         var sidebarWidth: Int?
@@ -440,7 +447,8 @@ enum FavoritesFile {
 
         static func current() -> Settings {
             Settings(language: Store.language, shortcut: Store.shortcut, finderShortcut: Store.finderShortcut,
-                     searchShortcut: Store.searchShortcut, folderShortcuts: Store.folderShortcuts, showSidebar: Store.showSidebar,
+                     searchShortcut: Store.searchShortcut, folderShortcuts: Store.folderShortcuts,
+                     openInTabs: Store.openInTabs, showSidebar: Store.showSidebar,
                      sidebarPosition: Store.sidebarPosition, sidebarWidth: Store.sidebarWidth,
                      showFinderSection: Store.showFinderSection, showRecentSection: Store.showRecentSection,
                      showFavoritesSection: Store.showFavoritesSection, recentLimit: Store.recentLimit,
@@ -461,6 +469,7 @@ enum FavoritesFile {
             if finderShortcut?.isUsable ?? true { Store.finderShortcut = finderShortcut }
             if searchShortcut?.isUsable ?? true { Store.searchShortcut = searchShortcut }
             if let folderShortcuts { Store.folderShortcuts = folderShortcuts }
+            if let openInTabs { Store.openInTabs = openInTabs }
             if let showSidebar { Store.showSidebar = showSidebar }
             if let sidebarPosition, (0...2).contains(sidebarPosition) { Store.sidebarPosition = sidebarPosition }
             if let sidebarWidth { Store.sidebarWidth = min(max(sidebarWidth, 180), 360) }

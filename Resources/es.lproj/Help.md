@@ -17,7 +17,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - Pulsa el atajo (⌃⌥F por omisión) para mostrar la misma lista de carpetas junto al puntero, en cualquier app. Sin abrir el menú: ⌃⌥1–⌃⌥6 van a las ventanas del Finder de delante hacia atrás y ⌃⌥7–⌃⌥9 a las tres carpetas más recientes. Se pueden desactivar en Ajustes.
 - Pulsa 1–9 para elegir una de las nueve primeras carpetas. Mantén pulsada ⌥ (⌥1–⌥9) para abrirla en el Finder.
 - Pulsa F para abrir Buscar carpetas.
-- Si no hay ningún cuadro de diálogo abierto, la carpeta se abre en el Finder.
+- Si no hay ningún cuadro de diálogo abierto, la carpeta se abre en el Finder. Si ya hay una ventana del Finder abierta, se abre en ella como pestaña nueva; puedes cambiarlo en Ajustes.
 
 ## Buscar carpetas
 - Pulsa F en el menú de atajo, elige Buscar carpetas… en la barra de menús o asígnale su propio atajo en Ajustes → General.

@@ -222,3 +222,4 @@
 "Show Folder Menu" = "نمایش منوی پوشه‌ها";
 "Jump to Finder Window" = "پرش به پنجرهٔ Finder";
 "Folder shortcuts:" = "میان‌برهای پوشه:";
+"Open folders in a new tab when a Finder window is open" = "باز کردن پوشه‌ها در زبانهٔ جدید وقتی پنجرهٔ Finder باز است";

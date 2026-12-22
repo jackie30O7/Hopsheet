@@ -17,7 +17,7 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - Tekan pintasan (bawaan ⌃⌥F) untuk menampilkan daftar folder yang sama di dekat penunjuk, di aplikasi apa pun. Tanpa membuka menu: ⌃⌥1–⌃⌥6 menuju jendela Finder dari depan ke belakang, ⌃⌥7–⌃⌥9 ke tiga folder terbaru. Bisa dimatikan di Pengaturan.
 - Tekan 1–9 untuk memilih salah satu dari sembilan folder pertama. Tahan ⌥ (⌥1–⌥9) untuk membukanya di Finder.
 - Tekan F untuk membuka Cari Folder.
-- Jika tidak ada dialog yang terbuka, folder dibuka di Finder.
+- Jika tidak ada dialog yang terbuka, folder dibuka di Finder. Jika jendela Finder sudah terbuka, folder dibuka di sana sebagai tab baru; ini bisa diubah di Pengaturan.
 
 ## Cari Folder
 - Tekan F di menu pintasan, pilih Cari Folder… dari bar menu, atau atur pintasan tersendiri di Pengaturan → Umum.

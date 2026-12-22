@@ -407,6 +407,9 @@ MainActor.assumeIsolated {
     check("沒設定時顯示「無」", text(nil) == L("None"))
     check("F5", text(Shortcut(keyCode: 96, modifiers: 0, character: nil)) == "F5")
     check("只是標示，不影響按住 ⌥ 的替代項目", item(.default).keyEquivalent.isEmpty)
+    let parsed = FinderTabs.parse("12 file:///tmp/a%20b/\n13 \n14 file:///\n")
+    check("Finder 標籤頁清單", parsed.map(\.id) == [12, 13, 14] && parsed.map(\.path) == ["/tmp/a b", nil, "/"])
+    check("路徑裡的引號", FinderTabs.escaped("/a\"b\\c") == "/a\\\"b\\\\c")
     check("固定快捷鍵：Finder 1–6，最近使用 7–9",
           (0..<8).map { FolderShortcuts.finderDigit($0) } == [1, 2, 3, 4, 5, 6, nil, nil]
           && (0..<4).map { FolderShortcuts.recentDigit($0) } == [7, 8, 9, nil])
@@ -420,7 +423,7 @@ MainActor.assumeIsolated {
     let exported: Set<String> = [
         "language", "shortcut", "finderShortcut", "searchShortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
         "showFinderSection", "showRecentSection", "showFavoritesSection", "recentLimit", "includeFinderRecent",
-        "jumpSpeed", "clickFinderToJump", "learnSavedFolders", "restoreClipboard", "sidebarHiddenApps", "folderShortcuts",
+        "jumpSpeed", "clickFinderToJump", "learnSavedFolders", "restoreClipboard", "sidebarHiddenApps", "folderShortcuts", "openInTabs",
         "appStartFolders", "updateAutoCheck", "favorites", "favoriteNames", "folderAliases",
     ]
     // 刻意不匯出的項目
@@ -459,7 +462,7 @@ MainActor.assumeIsolated {
     Store.showFinderSection = false; Store.showRecentSection = false; Store.showFavoritesSection = false
     Store.recentLimit = 13; Store.includeFinderRecent = false; Store.jumpSpeed = 0
     Store.clickFinderToJump = true; Store.learnSavedFolders = false; Store.restoreClipboard = false
-    Store.updateAutoCheck = true; Store.folderShortcuts = false
+    Store.updateAutoCheck = true; Store.folderShortcuts = false; Store.openInTabs = false
     Store.sidebarHiddenApps = ["com.example.a", "com.example.b"]
     Store.appStartFolders = ["com.example.a": one]
     Store.favorites = [two, one]

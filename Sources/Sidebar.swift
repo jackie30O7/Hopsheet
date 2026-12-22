@@ -643,7 +643,7 @@ final class SidebarController: NSObject {
         }
         menu.addItem(.separator())
         menu.addItem(ClosureMenuItem(title: L("Show in Finder")) {
-            NSWorkspace.shared.open(URL(fileURLWithPath: path))
+            FinderTabs.open(path)
         })
         menu.addItem(ClosureMenuItem(title: L("Copy Path")) {
             NSPasteboard.general.clearContents()

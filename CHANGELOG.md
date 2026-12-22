@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.16.0
+
+- New: when a Finder window is already open, Hopsheet opens folders there as a new tab instead of a new window. Turn it off in Settings → Advanced.
+
 ## 4.15.1
 
 - Fixed: the menu bar menu showed "Open in Finder" for the folders with shortcuts even without holding ⌥.
@@ -168,6 +172,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.16.0
+
+- 新增：已經有 Finder 視窗時，Hopsheet 會在那個視窗裡用新的標籤頁打開資料夾，不再另開視窗。可以在「設定 → 進階」關閉。
 
 ## 4.15.1
 

@@ -17,7 +17,7 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - Nhấn phím tắt (mặc định ⌃⌥F) để hiện cùng danh sách thư mục ngay tại con trỏ, trong bất kỳ ứng dụng nào. Không cần mở menu: ⌃⌥1–⌃⌥6 chuyển đến các cửa sổ Finder từ trước ra sau, ⌃⌥7–⌃⌥9 đến ba thư mục gần đây nhất. Có thể tắt trong Cài đặt.
 - Nhấn 1–9 để chọn một trong chín thư mục đầu tiên. Giữ ⌥ (⌥1–⌥9) để mở thư mục đó trong Finder.
 - Nhấn F để mở Tìm thư mục.
-- Nếu không có hộp thoại nào đang mở, thư mục sẽ mở trong Finder.
+- Nếu không có hộp thoại nào đang mở, thư mục sẽ mở trong Finder. Nếu đã có cửa sổ Finder đang mở, thư mục sẽ mở thành tab mới trong đó; có thể thay đổi trong Cài đặt.
 
 ## Tìm thư mục
 - Nhấn F trong menu phím tắt, chọn Tìm thư mục… từ thanh menu, hoặc đặt phím tắt riêng trong Cài đặt → Chung.

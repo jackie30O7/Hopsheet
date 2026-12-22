@@ -222,3 +222,4 @@
 "Show Folder Menu" = "Показать меню папок";
 "Jump to Finder Window" = "Перейти к окну Finder";
 "Folder shortcuts:" = "Клавиши для папок:";
+"Open folders in a new tab when a Finder window is open" = "Открывать папки в новой вкладке, если открыто окно Finder";

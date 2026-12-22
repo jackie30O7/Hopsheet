@@ -222,3 +222,4 @@
 "Show Folder Menu" = "Klasör Menüsünü Göster";
 "Jump to Finder Window" = "Finder penceresine git";
 "Folder shortcuts:" = "Klasör kısayolları:";
+"Open folders in a new tab when a Finder window is open" = "Finder penceresi açıksa klasörleri yeni sekmede aç";

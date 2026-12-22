@@ -17,7 +17,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - Drücke den Kurzbefehl (standardmäßig ⌃⌥F), um dieselbe Ordnerliste am Zeiger anzuzeigen – in jeder App. Auch ohne Menü: ⌃⌥1–⌃⌥6 springen zu den Finder-Fenstern von vorne nach hinten, ⌃⌥7–⌃⌥9 zu den drei zuletzt benutzten Ordnern. In den Einstellungen abschaltbar.
 - Drücke 1–9, um einen der ersten neun Ordner zu wählen. Halte ⌥ gedrückt (⌥1–⌥9), um ihn stattdessen im Finder zu öffnen.
 - Drücke F, um „Ordner suchen“ zu öffnen.
-- Ist kein Dialog offen, wird der Ordner im Finder geöffnet.
+- Ist kein Dialog offen, wird der Ordner im Finder geöffnet. Ist bereits ein Finder-Fenster offen, erscheint er dort als neuer Tab; das lässt sich in den Einstellungen ändern.
 
 ## Ordner suchen
 - Drücke F im Kurzbefehl-Menü, wähle „Ordner suchen …“ in der Menüleiste oder lege unter „Einstellungen“ → „Allgemein“ einen eigenen Kurzbefehl dafür fest.

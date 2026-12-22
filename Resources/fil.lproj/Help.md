@@ -17,7 +17,7 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - Pindutin ang shortcut (⌃⌥F bilang default) para ipakita ang parehong listahan ng folder sa tabi ng pointer, sa kahit anong app. Kahit walang menu: ang ⌃⌥1–⌃⌥6 ay papunta sa mga window ng Finder mula harap hanggang likod, at ang ⌃⌥7–⌃⌥9 sa tatlong pinakabagong folder. Puwedeng i-off sa Mga Setting.
 - Pindutin ang 1–9 para pumili ng isa sa unang siyam na folder. Pindutin nang matagal ang ⌥ (⌥1–⌥9) para buksan ito sa Finder sa halip.
 - Pindutin ang F para buksan ang Maghanap ng Folder.
-- Kung walang bukas na dialog, sa Finder bubukas ang folder.
+- Kung walang bukas na dialog, sa Finder bubukas ang folder. Kung may bukas nang window ng Finder, bubukas ito roon bilang bagong tab; mababago ito sa Mga Setting.
 
 ## Maghanap ng Folder
 - Pindutin ang F sa shortcut menu, piliin ang Maghanap ng Folder… mula sa menu bar, o magtakda ng sarili nitong shortcut sa Mga Setting → Pangkalahatan.
