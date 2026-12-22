@@ -122,7 +122,7 @@ enum DialogFinder {
 
     private static func geckoDialogFrame(_ front: WindowInfo) -> NSRect? {
         guard front.rect.width >= 300, front.rect.height >= 150,
-              isGecko(pid: front.pid), AXIsProcessTrusted() else { return nil }
+              isGecko(pid: front.pid), AXIsProcessTrusted(), AX.shouldAsk(front.pid) else { return nil }
         let app = AXUIElementCreateApplication(front.pid)
         AXUIElementSetMessagingTimeout(app, 0.1)
         guard let windows: [AXUIElement] = attribute(app, kAXWindowsAttribute) else { return nil }
@@ -142,11 +142,14 @@ enum DialogFinder {
         return serverCount > windows.count ? toCocoa(front.rect) : nil
     }
 
-    private static func accessibilityDialogFrame(pid: pid_t) -> NSRect? {
-        guard AXIsProcessTrusted() else { return nil }
+    static func accessibilityDialogFrame(pid: pid_t) -> NSRect? {
+        guard AXIsProcessTrusted(), AX.shouldAsk(pid) else { return nil }
         let app = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(app, 0.1)
-        guard let window: AXUIElement = attribute(app, kAXFocusedWindowAttribute) else { return nil }
+        var focused: CFTypeRef?
+        guard AX.note(AXUIElementCopyAttributeValue(app, kAXFocusedWindowAttribute as CFString, &focused), from: pid),
+              let focused, CFGetTypeID(focused) == AXUIElementGetTypeID() else { return nil }
+        let window = focused as! AXUIElement
         var candidates = [window]
         if let children: [AXUIElement] = attribute(window, kAXChildrenAttribute) {
             candidates += children.filter { (attribute($0, kAXRoleAttribute) as String?) == "AXSheet" }

@@ -669,5 +669,12 @@ do {
     check("留下較新的；一樣新就留先打開的", SingleInstance.shouldYield(copies[0], to: copies[1]) && SingleInstance.shouldYield(copies[2], to: copies[1]))
 }
 
+MainActor.assumeIsolated {
+    check("App 有回應就照常詢問", AX.note(.success, from: 1) && AX.note(.noValue, from: 1) && AX.shouldAsk(1))
+    check("App 沒有回應時先不再問，也不影響其他 App", !AX.note(.cannotComplete, from: 1) && !AX.shouldAsk(1) && AX.shouldAsk(2))
+    Thread.sleep(forTimeInterval: 1.05)
+    check("過一秒再問", AX.shouldAsk(1))
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

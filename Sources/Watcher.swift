@@ -64,7 +64,7 @@ final class FrontAppWatcher {
         let pid = app.processIdentifier
         if pid == watchedPID, observer != nil { return }
         unwatch()
-        guard pid != getpid(), AXIsProcessTrusted() else { return }
+        guard pid != getpid(), AXIsProcessTrusted(), AX.shouldAsk(pid) else { return }
 
         var created: AXObserver?
         let callback: AXObserverCallback = { _, _, _, refcon in
@@ -76,7 +76,8 @@ final class FrontAppWatcher {
         let element = AX.app(pid)
         let refcon = Unmanaged.passUnretained(self).toOpaque()
         for name in Self.notifications {
-            AXObserverAddNotification(created, element, name as CFString, refcon)
+            // App 沒有回應：先不監看，等它恢復後由 ensureWatching 補上
+            guard AX.note(AXObserverAddNotification(created, element, name as CFString, refcon), from: pid) else { return }
         }
         CFRunLoopAddSource(CFRunLoopGetMain(), AXObserverGetRunLoopSource(created), .commonModes)
         observer = created

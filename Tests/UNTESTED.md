@@ -4,7 +4,7 @@ Features that have not been tried under real conditions yet. The code has been r
 
 **Help wanted:** these items need hardware, apps or setups the maintainer does not have. If you can try one, please submit a [test report](https://github.com/jackie30O7/Hopsheet/issues/new?template=test_report.yml), whether it worked or not. One item is enough, and no programming is needed.
 
-Last updated for version 4.19.12. *[繁體中文版在下方](#還沒測試的功能)*
+Last updated for version 4.19.13. *[繁體中文版在下方](#還沒測試的功能)*
 
 ## Needs another Mac or other hardware
 
@@ -48,7 +48,7 @@ Last updated for version 4.19.12. *[繁體中文版在下方](#還沒測試的�
 
 **徵求協助測試：** 這些項目需要維護者沒有的設備、App 或環境。如果你能測其中一項，不論成功或失敗，都歡迎填寫[測試回報](https://github.com/jackie30O7/Hopsheet/issues/new?template=test_report.yml)。只測一項也可以，不需要會寫程式。
 
-對應版本：4.19.12
+對應版本：4.19.13
 
 ## 需要另一台 Mac 或其他設備
 

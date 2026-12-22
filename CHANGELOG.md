@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.13
+
+- Fixed: when the app in front stopped responding, Hopsheet's menu and shortcuts could freeze for seconds at a time.
+
 ## 4.19.12
 
 - Fixed: opening a second copy of Hopsheet, for example from the disk image, no longer shows two sidebars and two menu bar icons. The newer copy keeps running.
@@ -274,6 +278,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.13
+
+- 修正：最前面的 App 沒有回應時，Hopsheet 的選單和快捷鍵可能跟著卡住好幾秒。
 
 ## 4.19.12
 

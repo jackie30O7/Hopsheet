@@ -87,6 +87,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        AX.limitWaiting()
         Migration.run()        // 舊名 FolderJump 的設定搬過來（只做一次）
         Localization.apply()   // 套用設定中選的語言
         FinderToolbar.installHelper()

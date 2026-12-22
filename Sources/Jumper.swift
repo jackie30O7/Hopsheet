@@ -19,6 +19,33 @@ enum AX {
     /// 等待其他 App 回應的上限；App 當掉時不會拖住 Hopsheet
     static let timeout: Float = 0.3
 
+    /// 啟動時呼叫一次。沒有個別設定上限的元素（例如視窗裡的子視窗）也套用，不然會用系統預設的 1.5 秒以上
+    static func limitWaiting() {
+        AXUIElementSetMessagingTimeout(AXUIElementCreateSystemWide(), timeout)
+    }
+
+    // MARK: 沒有回應的 App
+    // 定時檢查每 0.5 秒就會問一次最前面的 App；它當掉時每次都要等到逾時，選單和快捷鍵會跟著卡。
+    // 所以逾時一次後，隔 1 秒再問
+
+    private static var askAgainAt: [pid_t: TimeInterval] = [:]
+
+    static func shouldAsk(_ pid: pid_t) -> Bool {
+        guard let time = askAgainAt[pid] else { return true }
+        guard ProcessInfo.processInfo.systemUptime >= time else { return false }
+        askAgainAt[pid] = nil
+        return true
+    }
+
+    /// 記下問這個 App 的結果；回傳 false 代表它沒有回應
+    @discardableResult
+    static func note(_ error: AXError, from pid: pid_t) -> Bool {
+        guard error == .cannotComplete else { return true }
+        if askAgainAt.count > 100 { askAgainAt.removeAll() }
+        askAgainAt[pid] = ProcessInfo.processInfo.systemUptime + 1
+        return false
+    }
+
     static func app(_ pid: pid_t) -> AXUIElement {
         let element = AXUIElementCreateApplication(pid)
         AXUIElementSetMessagingTimeout(element, timeout)
