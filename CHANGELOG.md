@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.11.3
+
+- Improved: when a dialog doesn't accept the path directly, Hopsheet now inserts it without using the keyboard before falling back to typing, so input methods can't get in the way.
+
 ## 4.11.2
 
 - Fixed: menus, Search Folders and the Finder toolbar menu could freeze for several seconds while Finder was busy (for example copying to a network drive). Hopsheet now waits at most a moment, uses the Finder windows it read last, and picks up the new answer when Finder replies.
@@ -122,6 +126,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.11.3
+
+- 改進：對話框不接受直接填入路徑時，現在會先用不經過鍵盤的方式插入，不行才模擬打字，避免受到輸入法影響。
 
 ## 4.11.2
 

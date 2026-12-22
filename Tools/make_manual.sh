@@ -26,4 +26,8 @@ for lang in $ORDER; do
 done
 
 # 網站也放一份 llms.txt，讓 AI 從網站根目錄就讀得到
-cp "$(dirname "$0")/../llms.txt" "$(dirname "$0")/../docs/llms.txt"
+cp llms.txt docs/llms.txt
+
+# 網站結構化資料裡的版本號跟著 build.sh 的 VERSION
+VERSION=$(sed -n 's/^VERSION="\(.*\)"/\1/p' build.sh)
+sed -i '' "s/\"softwareVersion\": \"[^\"]*\"/\"softwareVersion\": \"$VERSION\"/" docs/index.html docs/zh-TW/index.html

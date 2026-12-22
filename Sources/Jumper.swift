@@ -59,6 +59,11 @@ enum AX {
         AXUIElementSetAttributeValue(element, kAXValueAttribute as CFString, text as CFString) == .success
     }
 
+    /// 在游標處插入文字（取代選取的文字），不經過鍵盤事件
+    static func insertText(_ text: String, in element: AXUIElement) -> Bool {
+        AXUIElementSetAttributeValue(element, kAXSelectedTextAttribute as CFString, text as CFString) == .success
+    }
+
     /// 由下往上列出祖先元素（不含自己）
     static func ancestors(of element: AXUIElement, limit: Int = 24) -> [AXUIElement] {
         var out: [AXUIElement] = []
@@ -326,10 +331,17 @@ enum Jumper {
             let text = path == "/" ? "/" : path + "/"
             guard stillThere() else { return .failed }
             if !(AX.setValue(text, in: field) && holds(AX.string(field, kAXValueAttribute), path)) {
-                // 有些欄位只認打進去的字：先清空，再以文字輸入
+                // 有些欄位不接受直接設定：先清空，再在游標處插入文字。
+                // 這樣不經過鍵盤，開著注音、日文等輸入法也不會被攔截
                 guard stillThere() else { return .failed }
                 _ = AX.setValue("", in: field)
-                Keys.type(text)
+                if !(AX.insertText(text, in: field) && holds(AX.string(field, kAXValueAttribute), path)) {
+                    // 還是不行才模擬打字
+                    Log.jump.notice("Field ignored direct entry; typing the path")
+                    guard stillThere() else { return .failed }
+                    _ = AX.setValue("", in: field)
+                    Keys.type(text)
+                }
             }
 
             try? await Task.sleep(for: .milliseconds(Int(100 * factor)))
