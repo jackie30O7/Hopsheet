@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.18.2
+
+- New: the sidebar shows ⌘1–⌘9 next to the folders, so you can see which key goes where.
+
 ## 4.18.1
 
 - Fixed: ⌥Enter in Search Folders did nothing; it now opens the folder in Finder.
@@ -199,6 +203,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.18.2
+
+- 新增：側邊欄會在資料夾後面顯示 ⌘1–⌘9，看得到該按哪個鍵。
 
 ## 4.18.1
 

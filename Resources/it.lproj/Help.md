@@ -14,7 +14,7 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 - **VoiceOver**: ogni cartella nella barra laterale è un pulsante che VoiceOver legge e può premere, con menu e sottocartelle disponibili come azioni. Nella ricerca delle cartelle viene letto il risultato selezionato.
 
 ## Il menu della scorciatoia
-- Premi la scorciatoia (⌃⌥F di default) per mostrare lo stesso elenco di cartelle vicino al puntatore, in qualsiasi app. Senza aprire il menu: ⌘1–⌘3 vanno ai primi tre preferiti, ⌘4–⌘6 alle tre cartelle più recenti, ⌘7–⌘9 alle tre finestre del Finder in primo piano. Si possono disattivare nelle Impostazioni. ⌘ e un numero funziona quando una finestra di dialogo Apri o Salva è in primo piano. Altrove usa ⌃⌥ e lo stesso numero.
+- Premi la scorciatoia (⌃⌥F di default) per mostrare lo stesso elenco di cartelle vicino al puntatore, in qualsiasi app. Senza aprire il menu: ⌘1–⌘3 vanno ai primi tre preferiti, ⌘4–⌘6 alle tre cartelle più recenti, ⌘7–⌘9 alle tre finestre del Finder in primo piano. Si possono disattivare nelle Impostazioni. ⌘ e un numero funziona quando una finestra di dialogo Apri o Salva è in primo piano. Altrove usa ⌃⌥ e lo stesso numero. La barra laterale mostra questi tasti accanto alle cartelle.
 - Premi 1–9 per scegliere una delle prime nove cartelle. Tieni premuto ⌥ (⌥1–⌥9) per aprirla invece nel Finder.
 - Premi F per aprire Cerca cartelle.
 - Se non c’è nessuna finestra di dialogo aperta, la cartella si apre nel Finder. Se c’è già una finestra del Finder aperta, si apre lì in un nuovo pannello; puoi cambiarlo nelle Impostazioni.

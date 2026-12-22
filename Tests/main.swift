@@ -432,6 +432,10 @@ MainActor.assumeIsolated {
     Store.searchShortcut = FolderShortcuts.shortcut(digit: 2, inDialog: true)
     check("自己設定的快捷鍵優先", !FolderShortcuts.isFree(digit: 2, inDialog: true)
           && FolderShortcuts.isFree(digit: 2, inDialog: false) && FolderShortcuts.isFree(digit: 3, inDialog: true))
+    check("側邊欄的快捷鍵提示", FolderShortcuts.dialogLabel(digit: 2) == nil && FolderShortcuts.dialogLabel(digit: 3) == "⌘3")
+    Store.folderShortcuts = false
+    check("關閉後側邊欄不顯示", FolderShortcuts.dialogLabel(digit: 3) == nil)
+    Store.folderShortcuts = true
     Store.searchShortcut = savedSearch
 }
 

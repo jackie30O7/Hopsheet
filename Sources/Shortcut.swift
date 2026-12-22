@@ -163,6 +163,12 @@ enum FolderShortcuts {
             .contains { $0.modifiers == shortcut.modifiers && $0.currentKeyCode == shortcut.currentKeyCode }
     }
 
+    /// 顯示在側邊欄的提示，例如「⌘1」；關閉、或和自己設定的快捷鍵相同時沒有
+    static func dialogLabel(digit: Int) -> String? {
+        guard Store.folderShortcuts, isFree(digit: digit, inDialog: true) else { return nil }
+        return shortcut(digit: digit, inDialog: true).label
+    }
+
     /// 某一區第 index 個資料夾對應的數字
     static func digit(_ section: Section, _ index: Int) -> Int? {
         index < perSection ? section.rawValue * perSection + index + 1 : nil

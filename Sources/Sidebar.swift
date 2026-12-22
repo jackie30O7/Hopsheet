@@ -26,6 +26,8 @@ final class ClosureMenuItem: NSMenuItem {
 
 final class RowView: NSView {
     let path: String
+    /// 這一列的快捷鍵，例如「⌘1」；沒有就是 nil
+    let shortcut: String?
     var onClick: ((String) -> Void)?
     var menuProvider: ((String) -> NSMenu)?
     /// 游標移到右邊的 › 時跳出的子資料夾選單
@@ -55,8 +57,9 @@ final class RowView: NSView {
     /// 右邊這麼寬的範圍算是「移到 › 上」
     private static let chevronZone: CGFloat = 26
 
-    init(path: String) {
+    init(path: String, shortcut: String? = nil) {
         self.path = path
+        self.shortcut = shortcut
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
 
@@ -73,7 +76,14 @@ final class RowView: NSView {
         chevron.contentTintColor = .secondaryLabelColor
         chevron.isHidden = true
 
-        for view in [icon, name, chevron] as [NSView] {
+        // 快捷鍵提示：名稱太長時截短名稱，不截快捷鍵
+        let keys = NSTextField(labelWithString: shortcut ?? "")
+        keys.font = .monospacedDigitSystemFont(ofSize: 11, weight: .regular)
+        keys.textColor = .secondaryLabelColor
+        keys.setContentCompressionResistancePriority(.required, for: .horizontal)
+        keys.setContentHuggingPriority(.required, for: .horizontal)
+
+        for view in [icon, name, keys, chevron] as [NSView] {
             view.translatesAutoresizingMaskIntoConstraints = false
             addSubview(view)
         }
@@ -84,7 +94,9 @@ final class RowView: NSView {
             icon.widthAnchor.constraint(equalToConstant: 16),
             icon.heightAnchor.constraint(equalToConstant: 16),
             name.leadingAnchor.constraint(equalTo: icon.trailingAnchor, constant: 6),
-            name.trailingAnchor.constraint(lessThanOrEqualTo: chevron.leadingAnchor, constant: -4),
+            name.trailingAnchor.constraint(lessThanOrEqualTo: keys.leadingAnchor, constant: -4),
+            keys.trailingAnchor.constraint(equalTo: chevron.leadingAnchor, constant: -4),
+            keys.centerYAnchor.constraint(equalTo: centerYAnchor),
             name.centerYAnchor.constraint(equalTo: centerYAnchor),
             chevron.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -6),
             chevron.centerYAnchor.constraint(equalTo: centerYAnchor),
@@ -101,7 +113,9 @@ final class RowView: NSView {
     override func isAccessibilityElement() -> Bool { true }
     override func accessibilityRole() -> NSAccessibility.Role? { .button }
     override func accessibilityLabel() -> String? { Store.displayName(for: path) }
-    override func accessibilityHelp() -> String? { (path as NSString).abbreviatingWithTildeInPath }
+    override func accessibilityHelp() -> String? {
+        [shortcut, (path as NSString).abbreviatingWithTildeInPath].compactMap { $0 }.joined(separator: ", ")
+    }
     override func accessibilityChildren() -> [Any]? { [] }
 
     override func accessibilityPerformPress() -> Bool {
@@ -523,8 +537,10 @@ final class SidebarController: NSObject {
             if paths.isEmpty {
                 stack.addArrangedSubview(note(emptyTexts[index]))
             }
-            for path in paths {
-                let row = RowView(path: path)
+            for (position, path) in paths.enumerated() {
+                // 區域的順序和 FolderShortcuts.Section 一樣
+                let digit = FolderShortcuts.Section(rawValue: index).flatMap { FolderShortcuts.digit($0, position) }
+                let row = RowView(path: path, shortcut: digit.flatMap(FolderShortcuts.dialogLabel))
                 row.onClick = { [weak self] path in
                     Jumper.go(to: path)
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }
