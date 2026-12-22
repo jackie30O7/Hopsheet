@@ -203,8 +203,6 @@
 "This folder" = "โฟลเดอร์นี้";
 "Search in “%@”" = "ค้นหาใน “%@”";
 "No subfolders" = "ไม่มีโฟลเดอร์ย่อย";
-"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: ไปที่โฟลเดอร์ · Tab: ดูข้างใน · ⌥Return: เปิดใน Finder · Esc: ปิด";
-"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: ดูข้างใน · ← หรือ Delete: ย้อนกลับ · Return: ไปที่โฟลเดอร์ · Esc: ปิด";
 "Copied “%@”" = "คัดลอก “%@” แล้ว";
 
 "User Guide…" = "คู่มือการใช้งาน…";
@@ -223,5 +221,8 @@
 "Jump to Finder Window" = "ข้ามไปหน้าต่าง Finder";
 "Folder shortcuts:" = "ปุ่มลัดโฟลเดอร์:";
 "Open folders in a new tab when a Finder window is open" = "เปิดโฟลเดอร์ในแถบใหม่เมื่อมีหน้าต่าง Finder เปิดอยู่";
-"Return: open in Finder · Tab: look inside · Esc: close" = "Return: เปิดใน Finder · Tab: ดูข้างใน · Esc: ปิด";
-"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: ดูข้างใน · ← หรือ Delete: ย้อนกลับ · Return: เปิดใน Finder · Esc: ปิด";
+"Enter: jump" = "Enter: ไปที่โฟลเดอร์";
+"Enter: open in Finder" = "Enter: เปิดใน Finder";
+"Tab or →: next level" = "Tab หรือ →: ชั้นถัดไป";
+"Delete or ←: previous level" = "Delete หรือ ←: ชั้นก่อนหน้า";
+"Esc: close" = "Esc: ปิด";

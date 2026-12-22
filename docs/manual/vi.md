@@ -24,10 +24,10 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - Gõ một phần tên thư mục. Hopsheet sẽ tìm trong cửa sổ Finder, Gần đây, Mục ưa thích và Spotlight.
 - Có thể gõ nhiều từ theo bất kỳ thứ tự nào (`proj 2026`). Dùng `/` để chỉ thư mục cha (`doc/rep`). Chữ viết tắt cũng khớp (`dcm` tìm ra Documents).
 - Kết quả được sắp xếp: mục ưa thích (♥) → thư mục có bí danh → dùng nhiều nhất → còn lại.
-- ↑ ↓ chọn kết quả. Return (hoặc bấm đúp) nhảy đến đó. ⌥Return mở trong Finder. ⌘1–⌘9 chọn thẳng một kết quả.
+- ↑ ↓ chọn kết quả. Enter (hoặc bấm đúp) nhảy đến đó. ⌥Enter mở trong Finder. ⌘1–⌘9 chọn thẳng một kết quả.
 - Tab hoặc → xem bên trong thư mục đang chọn; gõ tiếp để lọc thư mục con. Hàng đầu tiên, Thư mục này, nhảy đến thư mục bạn đang ở. ←, Delete (khi ô trống) hoặc ⇧Tab lùi lại một cấp.
 - ⌘C sao chép đường dẫn của thư mục đang chọn. ⌘E sửa bí danh của nó.
-- Bấm chuột phải vào kết quả để sửa hoặc xóa bí danh, thêm vào hoặc xóa khỏi Mục ưa thích, sao chép đường dẫn hoặc mở trong Finder.
+- Bấm chuột phải vào kết quả để sửa hoặc xóa bí danh, thêm vào hoặc xóa khỏi Mục ưa thích, sao chép đường dẫn hoặc mở trong Finder. Ở đó cũng có thể xóa thư mục khỏi danh sách gần đây.
 - Bấm ra ngoài cửa sổ hoặc nhấn Esc để đóng. Kéo các cạnh để đổi kích thước; kích thước và vị trí sẽ được ghi nhớ.
 
 ## Bí danh

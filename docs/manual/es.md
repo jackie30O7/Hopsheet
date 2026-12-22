@@ -24,10 +24,10 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - Escribe parte del nombre de una carpeta. Hopsheet busca en las ventanas del Finder, Recientes, Favoritos y Spotlight.
 - Puedes escribir varias palabras en cualquier orden (`proj 2026`). Usa `/` para indicar una carpeta superior (`doc/rep`). Las abreviaturas también funcionan (`dcm` encuentra Documents).
 - Los resultados se ordenan así: favoritos (♥) → carpetas con alias → las más usadas → todo lo demás.
-- ↑ ↓ eligen un resultado. Return (o un doble clic) salta allí. ⌥Return lo abre en el Finder. ⌘1–⌘9 eligen un resultado directamente.
+- ↑ ↓ eligen un resultado. Intro (o un doble clic) salta allí. ⌥Intro lo abre en el Finder. ⌘1–⌘9 eligen un resultado directamente.
 - Tab o → entra en la carpeta seleccionada; sigue escribiendo para filtrar sus subcarpetas. La primera fila, Esta carpeta, salta a la carpeta en la que estás. ←, Delete (con el campo vacío) o ⇧Tab vuelve un nivel atrás.
 - ⌘C copia la ruta de la carpeta seleccionada. ⌘E edita sus alias.
-- Haz clic derecho en un resultado para editar o borrar sus alias, añadirlo a Favoritos o quitarlo, copiar su ruta o abrirlo en el Finder.
+- Haz clic derecho en un resultado para editar o borrar sus alias, añadirlo a Favoritos o quitarlo, copiar su ruta o abrirlo en el Finder. Ahí también puedes quitar una carpeta de Recientes.
 - Haz clic fuera de la ventana o pulsa Esc para cerrarla. Arrastra sus bordes para cambiar el tamaño; el tamaño y la posición se recuerdan.
 
 ## Alias

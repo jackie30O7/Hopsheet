@@ -24,10 +24,10 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - Type part of a folder's name. Hopsheet looks in Finder windows, Recent, Favorites and Spotlight.
 - Several words work in any order (`proj 2026`). Use `/` to name a parent folder (`doc/rep`). Abbreviations also match (`dcm` finds Documents).
 - Results are sorted: favorites (♥) → folders with aliases → most used → everything else.
-- ↑ ↓ choose a result. Return (or a double-click) jumps there. ⌥Return opens it in Finder. ⌘1–⌘9 pick a result directly.
+- ↑ ↓ choose a result. Enter (or a double-click) jumps there. ⌥Enter opens it in Finder. ⌘1–⌘9 pick a result directly.
 - Tab or → looks inside the selected folder; keep typing to filter its subfolders. The first row, This folder, jumps to the folder you are in. ←, Delete (in an empty box) or ⇧Tab goes back one level.
 - ⌘C copies the selected folder's path. ⌘E edits its aliases.
-- Right-click a result to edit or clear its aliases, add it to or remove it from Favorites, copy its path or open it in Finder.
+- Right-click a result to edit or clear its aliases, add it to or remove it from Favorites, copy its path or open it in Finder. You can also remove a folder from Recent there.
 - Click outside the window or press Esc to close it. Drag its edges to resize; the size and position are remembered.
 
 ## Aliases

@@ -203,8 +203,6 @@
 "This folder" = "此資料夾";
 "Search in “%@”" = "在「%@」裡搜尋";
 "No subfolders" = "沒有子資料夾";
-"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return：跳過去 · Tab：看裡面 · ⌥Return：在 Finder 中打開 · Esc：關閉";
-"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab：看裡面 · ← 或 Delete：上一層 · Return：跳過去 · Esc：關閉";
 "Copied “%@”" = "已拷貝「%@」";
 
 "User Guide…" = "使用說明…";
@@ -223,5 +221,8 @@
 "Jump to Finder Window" = "跳到 Finder 視窗";
 "Folder shortcuts:" = "資料夾快捷鍵：";
 "Open folders in a new tab when a Finder window is open" = "已經有 Finder 視窗時，用新的標籤頁打開資料夾";
-"Return: open in Finder · Tab: look inside · Esc: close" = "Return：在 Finder 中打開 · Tab：看裡面 · Esc：關閉";
-"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab：看裡面 · ← 或 Delete：上一層 · Return：在 Finder 中打開 · Esc：關閉";
+"Enter: jump" = "Enter：跳過去";
+"Enter: open in Finder" = "Enter：在 Finder 中打開";
+"Tab or →: next level" = "Tab 或 →：下一層";
+"Delete or ←: previous level" = "Delete 或 ←：上一層";
+"Esc: close" = "Esc：關閉";

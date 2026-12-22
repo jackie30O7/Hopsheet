@@ -203,8 +203,6 @@
 "This folder" = "Эта папка";
 "Search in “%@”" = "Искать в «%@»";
 "No subfolders" = "Нет вложенных папок";
-"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: перейти · Tab: заглянуть внутрь · ⌥Return: открыть в Finder · Esc: закрыть";
-"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: заглянуть внутрь · ← или Delete: назад · Return: перейти · Esc: закрыть";
 "Copied “%@”" = "Скопировано: «%@»";
 
 "User Guide…" = "Руководство пользователя…";
@@ -223,5 +221,8 @@
 "Jump to Finder Window" = "Перейти к окну Finder";
 "Folder shortcuts:" = "Клавиши для папок:";
 "Open folders in a new tab when a Finder window is open" = "Открывать папки в новой вкладке, если открыто окно Finder";
-"Return: open in Finder · Tab: look inside · Esc: close" = "Return: открыть в Finder · Tab: заглянуть внутрь · Esc: закрыть";
-"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: заглянуть внутрь · ← или Delete: назад · Return: открыть в Finder · Esc: закрыть";
+"Enter: jump" = "Enter: перейти";
+"Enter: open in Finder" = "Enter: открыть в Finder";
+"Tab or →: next level" = "Tab или →: следующий уровень";
+"Delete or ←: previous level" = "Delete или ←: предыдущий уровень";
+"Esc: close" = "Esc: закрыть";

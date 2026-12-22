@@ -1,7 +1,7 @@
 // FolderSearch.swift — 搜尋資料夾：輸入名稱的一部分，從 Finder 視窗、最近使用、我的最愛和 Spotlight 找出資料夾。
-// ↑↓ 選擇，Return 跳過去（沒有存檔視窗時在 Finder 打開），⌥Return 在 Finder 打開，Esc 關閉。
+// ↑↓ 選擇，Enter 跳過去（沒有存檔視窗時在 Finder 打開），⌥Enter 在 Finder 打開，Esc 關閉。
 // FolderSearch.swift — type part of a folder name to find it among Finder windows, Recent, Favorites
-// and Spotlight. ↑↓ select, Return jumps (or opens in Finder when no dialog is up), ⌥Return opens in Finder.
+// and Spotlight. ↑↓ select, Enter jumps (or opens in Finder when no dialog is up), ⌥Enter opens in Finder.
 import AppKit
 
 @MainActor
@@ -17,7 +17,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     private let field = NSSearchField()
     private let table = NSTableView()
     private let status = NSTextField(labelWithString: "")
-    private var local: [Result] = []          // 打開時讀一次的 Finder 視窗、最近使用、我的最愛
+    private var local: [Result] = []          // Finder 視窗、最近使用、我的最愛、有別名的
+    private var finderFolders: [String] = []  // 打開時讀一次
     private var results: [Result] = []
     private var query: NSMetadataQuery?
     private var pending: DispatchWorkItem?
@@ -35,7 +36,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     nonisolated private static let home = NSHomeDirectory()
     private static let frameName = "HopsheetSearchWindow"
 
-    /// 打開搜尋時前面有沒有存檔／開啟視窗（決定 Return 的作用和下方的提示）
+    /// 打開搜尋時前面有沒有存檔／開啟視窗（決定 Enter 的作用和下方的提示）
     private let hasDialog: Bool
 
     init(hasDialog: Bool) {
@@ -82,7 +83,12 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
 
         status.font = .systemFont(ofSize: 11)
         status.textColor = .secondaryLabelColor
-        status.lineBreakMode = .byTruncatingTail
+        // 視窗窄的時候換成兩行，再放不下才截掉；文字再長也不會把視窗撐寬
+        status.lineBreakMode = .byWordWrapping
+        status.maximumNumberOfLines = 2
+        status.cell?.wraps = true
+        status.cell?.truncatesLastVisibleLine = true
+        status.setContentCompressionResistancePriority(.init(1), for: .horizontal)
         status.translatesAutoresizingMaskIntoConstraints = false
 
         let content = panel.contentView!
@@ -102,14 +108,9 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     }
 
     func show() {
-        let (finder, _) = Folders.finderWindows()
+        finderFolders = Folders.finderWindows().0
         Store.repairFavorites()
-        var seen = Set<String>()
-        local = []
-        let aliased = Store.folderAliases.keys.filter { PathCheck.exists($0) }.sorted()
-        for (paths, source) in [(finder, L("Finder Windows")), (Folders.recent(), L("Recent")), (Store.favorites, L("Favorites")), (aliased, L("Aliases"))] {
-            for p in paths where seen.insert(p).inserted { local.append(Result(path: p, source: source)) }
-        }
+        loadLocal()
         update(spotlight: [])
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self, event.window === self.panel, self.panel.attachedSheet == nil,
@@ -148,6 +149,15 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         if !restored || !NSScreen.screens.contains(where: { $0.visibleFrame.intersects(panel.frame) }) { panel.center() }
         panel.makeKeyAndOrderFront(nil)
         panel.makeFirstResponder(field)
+    }
+
+    private func loadLocal() {
+        var seen = Set<String>()
+        local = []
+        let aliased = Store.folderAliases.keys.filter { PathCheck.exists($0) }.sorted()
+        for (paths, source) in [(finderFolders, L("Finder Windows")), (Folders.recent(), L("Recent")), (Store.favorites, L("Favorites")), (aliased, L("Aliases"))] {
+            for p in paths where seen.insert(p).inserted { local.append(Result(path: p, source: source)) }
+        }
     }
 
     // MARK: 搜尋
@@ -325,11 +335,15 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         } else if results.isEmpty {
             status.stringValue = q.isEmpty ? L("Tip: separate words with spaces, or type doc/rep to look inside a folder.") : L("No folders found")
         } else {
-            // 沒有存檔視窗時，Return 本來就是在 Finder 打開，不用提 ⌥Return
-            status.stringValue = hasDialog
-                ? L("Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close")
-                : L("Return: open in Finder · Tab: look inside · Esc: close")
+            status.stringValue = Self.keyHint(hasDialog: hasDialog)
         }
+    }
+
+    /// 視窗下方的按鍵說明。沒有存檔視窗時，Enter 本來就是在 Finder 打開，不用提 ⌥Enter
+    static func keyHint(hasDialog: Bool) -> String {
+        let open = L("Enter: open in Finder")
+        return ((hasDialog ? [L("Enter: jump"), "⌥" + open] : [open])
+                + [L("Tab or →: next level"), L("Delete or ←: previous level"), L("Esc: close")]).joined(separator: " · ")
     }
 
     // MARK: 鑽進資料夾
@@ -428,9 +442,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         } else if results.isEmpty {
             status.stringValue = "📂 " + place + " · " + L("No folders found")
         } else {
-            status.stringValue = "📂 " + place + " · " + (hasDialog
-                ? L("Tab: look inside · ← or Delete: back · Return: jump · Esc: close")
-                : L("Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close"))
+            // 按鍵說明放前面，路徑太長時被截掉的是路徑
+            status.stringValue = Self.keyHint(hasDialog: hasDialog) + " · 📂 " + place
         }
     }
 
@@ -588,6 +601,13 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             Store.changed()
             self?.refresh(keeping: path)
         })
+        if Folders.recent().contains(path) {
+            menu.addItem(ClosureMenuItem(title: L("Remove from Recent")) { [weak self] in
+                Store.removeFromRecent(path)
+                self?.loadLocal()
+                self?.refresh(keeping: path)
+            })
+        }
         menu.addItem(ClosureMenuItem(title: L("Copy Path")) { [weak self] in self?.copyPath(row: row) })
         menu.addItem(ClosureMenuItem(title: L("Open in Finder")) { [weak self] in self?.finish(path, true) })
     }

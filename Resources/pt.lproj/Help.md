@@ -24,10 +24,10 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - Escreva parte do nome de uma pasta. O Hopsheet procura nas janelas do Finder, nos Recentes, nos Favoritos e no Spotlight.
 - Várias palavras funcionam em qualquer ordem (`proj 2026`). Use `/` para indicar uma pasta superior (`doc/rep`). As abreviaturas também funcionam (`dcm` encontra Documents).
 - Os resultados são ordenados assim: favoritos (♥) → pastas com alcunhas → mais usadas → tudo o resto.
-- ↑ ↓ escolhem um resultado. Return (ou um duplo clique) salta para lá. ⌥Return abre-o no Finder. ⌘1–⌘9 escolhem um resultado diretamente.
+- ↑ ↓ escolhem um resultado. Enter (ou um duplo clique) salta para lá. ⌥Enter abre-o no Finder. ⌘1–⌘9 escolhem um resultado diretamente.
 - Tab ou → entra na pasta selecionada; continue a escrever para filtrar as subpastas. A primeira linha, Esta pasta, salta para a pasta onde está. ←, Delete (com o campo vazio) ou ⇧Tab recua um nível.
 - ⌘C copia o caminho da pasta selecionada. ⌘E edita as alcunhas.
-- Clique com o botão direito num resultado para editar ou limpar as alcunhas, adicioná-lo ou removê-lo dos Favoritos, copiar o caminho ou abri-lo no Finder.
+- Clique com o botão direito num resultado para editar ou limpar as alcunhas, adicioná-lo ou removê-lo dos Favoritos, copiar o caminho ou abri-lo no Finder. Aí também pode remover uma pasta dos recentes.
 - Clique fora da janela ou prima Esc para a fechar. Arraste os rebordos para mudar o tamanho; o tamanho e a posição ficam memorizados.
 
 ## Alcunhas

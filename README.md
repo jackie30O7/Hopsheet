@@ -12,7 +12,7 @@
 
 ## Features
 
-- **Search Folders** — type part of a folder name to find it in Finder windows, Recent, Favorites or anywhere Spotlight knows about, then press Return to jump there (press F in the shortcut menu). Give folders **aliases** (⌘E in the search window, or Settings → Aliases) and typing an alias lists that folder near the top (right after favorites).
+- **Search Folders** — type part of a folder name to find it in Finder windows, Recent, Favorites or anywhere Spotlight knows about, then press Enter to jump there (press F in the shortcut menu). Give folders **aliases** (⌘E in the search window, or Settings → Aliases) and typing an alias lists that folder near the top (right after favorites).
 - **Sidebar that follows the dialog** — appears beside any Open/Save/Download dialog and moves with it.
   - **Favorites** — folders you pin yourself (drop folders on the menu bar icon or the Favorites list in Settings; rename and reorder them)
   - **Recent** — folders you jumped to, saved to or opened from, plus Finder's recent folders

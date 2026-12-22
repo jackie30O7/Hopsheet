@@ -24,10 +24,10 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - I-type ang bahagi ng pangalan ng folder. Hahanap ang Hopsheet sa mga window ng Finder, Kamakailan, Mga Paborito at Spotlight.
 - Puwede ang maraming salita kahit anong pagkakasunod (`proj 2026`). Gamitin ang `/` para tukuyin ang parent folder (`doc/rep`). Tumutugma rin ang mga pinaikling salita (`dcm` ay nakakahanap ng Documents).
 - Ganito ang ayos ng mga resulta: mga paborito (♥) → mga folder na may alias → pinakamadalas gamitin → lahat ng iba pa.
-- ↑ ↓ para pumili ng resulta. Return (o double-click) para pumunta roon. ⌥Return para buksan ito sa Finder. ⌘1–⌘9 para direktang pumili ng resulta.
+- ↑ ↓ para pumili ng resulta. Enter (o double-click) para pumunta roon. ⌥Enter para buksan ito sa Finder. ⌘1–⌘9 para direktang pumili ng resulta.
 - Tab o → para silipin ang loob ng napiling folder; ituloy ang pag-type para salain ang mga subfolder nito. Ang unang row, Ang folder na ito, ay pumupunta sa folder na kinaroroonan mo. ←, Delete (kapag walang laman ang kahon) o ⇧Tab para bumalik ng isang antas.
 - ⌘C para kopyahin ang path ng napiling folder. ⌘E para i-edit ang mga alias nito.
-- I-right-click ang resulta para i-edit o burahin ang mga alias nito, idagdag o alisin ito sa Mga Paborito, kopyahin ang path nito o buksan ito sa Finder.
+- I-right-click ang resulta para i-edit o burahin ang mga alias nito, idagdag o alisin ito sa Mga Paborito, kopyahin ang path nito o buksan ito sa Finder. Puwede ring alisin doon ang folder sa mga kamakailan.
 - Mag-click sa labas ng window o pindutin ang Esc para isara ito. I-drag ang mga gilid para baguhin ang laki; matatandaan ang laki at puwesto nito.
 
 ## Mga Alias

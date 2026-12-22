@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.17.2
+
+- New: right-click a result in Search Folders to remove it from Recent.
+- Changed: the key hint in Search Folders now lists every key (Enter, Tab or → for the next level, Delete or ← for the previous level) and wraps onto two lines in a narrow window.
+
 ## 4.17.1
 
 - Changed: the hint in Search Folders mentions ⌥Return only when an Open/Save dialog is in front. Otherwise it says that Return opens the folder in Finder.
@@ -181,6 +186,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.17.2
+
+- 新增：在搜尋資料夾的結果上按右鍵，可以從最近使用中移除。
+- 變更：搜尋資料夾下方的提示列出所有按鍵（Enter、Tab 或 → 到下一層、Delete 或 ← 回上一層），視窗窄時會換成兩行。
 
 ## 4.17.1
 

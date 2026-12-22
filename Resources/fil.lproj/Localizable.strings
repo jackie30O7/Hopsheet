@@ -203,8 +203,6 @@
 "This folder" = "Ang folder na ito";
 "Search in “%@”" = "Maghanap sa “%@”";
 "No subfolders" = "Walang subfolder";
-"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: pumunta · Tab: tingnan ang loob · ⌥Return: buksan sa Finder · Esc: isara";
-"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: tingnan ang loob · ← o Delete: bumalik · Return: pumunta · Esc: isara";
 "Copied “%@”" = "Nakopya ang “%@”";
 
 "User Guide…" = "Gabay sa Paggamit…";
@@ -223,5 +221,8 @@
 "Jump to Finder Window" = "Pumunta sa Finder window";
 "Folder shortcuts:" = "Mga shortcut ng folder:";
 "Open folders in a new tab when a Finder window is open" = "Buksan ang mga folder sa bagong tab kapag may bukas na Finder window";
-"Return: open in Finder · Tab: look inside · Esc: close" = "Return: buksan sa Finder · Tab: tingnan ang loob · Esc: isara";
-"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: tingnan ang loob · ← o Delete: bumalik · Return: buksan sa Finder · Esc: isara";
+"Enter: jump" = "Enter: pumunta";
+"Enter: open in Finder" = "Enter: buksan sa Finder";
+"Tab or →: next level" = "Tab o →: susunod na antas";
+"Delete or ←: previous level" = "Delete o ←: nakaraang antas";
+"Esc: close" = "Esc: isara";

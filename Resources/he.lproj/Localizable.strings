@@ -203,8 +203,6 @@
 "This folder" = "התיקייה הזו";
 "Search in “%@”" = "חיפוש בתוך “%@”";
 "No subfolders" = "אין תיקיות משנה";
-"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: מעבר · Tab: הצצה פנימה · ⌥Return: פתיחה ב־Finder · Esc: סגירה";
-"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: הצצה פנימה · ← או Delete: חזרה · Return: מעבר · Esc: סגירה";
 "Copied “%@”" = "“%@” הועתק";
 
 "User Guide…" = "מדריך למשתמש…";
@@ -223,5 +221,8 @@
 "Jump to Finder Window" = "מעבר לחלון Finder";
 "Folder shortcuts:" = "קיצורי תיקיות:";
 "Open folders in a new tab when a Finder window is open" = "פתיחת תיקיות בכרטיסייה חדשה כשחלון Finder פתוח";
-"Return: open in Finder · Tab: look inside · Esc: close" = "Return: פתיחה ב־Finder · Tab: הצצה פנימה · Esc: סגירה";
-"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: הצצה פנימה · ← או Delete: חזרה · Return: פתיחה ב־Finder · Esc: סגירה";
+"Enter: jump" = "Enter: מעבר";
+"Enter: open in Finder" = "Enter: פתיחה ב־Finder";
+"Tab or →: next level" = "Tab או →: הרמה הבאה";
+"Delete or ←: previous level" = "Delete או ←: הרמה הקודמת";
+"Esc: close" = "Esc: סגירה";

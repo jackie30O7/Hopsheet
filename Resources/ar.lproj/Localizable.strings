@@ -203,8 +203,6 @@
 "This folder" = "هذا المجلد";
 "Search in “%@”" = "البحث في “%@”";
 "No subfolders" = "لا توجد مجلدات فرعية";
-"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: انتقال · Tab: عرض المحتوى · ⌥Return: فتح في Finder · Esc: إغلاق";
-"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: عرض المحتوى · ← أو Delete: رجوع · Return: انتقال · Esc: إغلاق";
 "Copied “%@”" = "تم نسخ “%@”";
 
 "User Guide…" = "دليل الاستخدام…";
@@ -223,5 +221,8 @@
 "Jump to Finder Window" = "الانتقال إلى نافذة Finder";
 "Folder shortcuts:" = "اختصارات المجلدات:";
 "Open folders in a new tab when a Finder window is open" = "فتح المجلدات في لسان جديد إذا كانت هناك نافذة Finder مفتوحة";
-"Return: open in Finder · Tab: look inside · Esc: close" = "Return: فتح في Finder · Tab: عرض المحتوى · Esc: إغلاق";
-"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: عرض المحتوى · ← أو Delete: رجوع · Return: فتح في Finder · Esc: إغلاق";
+"Enter: jump" = "Enter: انتقال";
+"Enter: open in Finder" = "Enter: فتح في Finder";
+"Tab or →: next level" = "Tab أو →: المستوى التالي";
+"Delete or ←: previous level" = "Delete أو ←: المستوى السابق";
+"Esc: close" = "Esc: إغلاق";

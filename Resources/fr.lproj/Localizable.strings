@@ -203,8 +203,6 @@
 "This folder" = "Ce dossier";
 "Search in “%@”" = "Rechercher dans « %@ »";
 "No subfolders" = "Aucun sous-dossier";
-"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Retour : y aller · Tab : voir l’intérieur · ⌥Retour : ouvrir dans le Finder · Échap : fermer";
-"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab : voir l’intérieur · ← ou Suppr : revenir · Retour : y aller · Échap : fermer";
 "Copied “%@”" = "« %@ » copié";
 
 "User Guide…" = "Guide d’utilisation…";
@@ -223,5 +221,8 @@
 "Jump to Finder Window" = "Aller à la fenêtre du Finder";
 "Folder shortcuts:" = "Raccourcis des dossiers :";
 "Open folders in a new tab when a Finder window is open" = "Ouvrir les dossiers dans un nouvel onglet si une fenêtre du Finder est ouverte";
-"Return: open in Finder · Tab: look inside · Esc: close" = "Retour : ouvrir dans le Finder · Tab : voir l’intérieur · Échap : fermer";
-"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab : voir l’intérieur · ← ou Suppr : revenir · Retour : ouvrir dans le Finder · Échap : fermer";
+"Enter: jump" = "Entrée : y aller";
+"Enter: open in Finder" = "Entrée : ouvrir dans le Finder";
+"Tab or →: next level" = "Tab ou → : niveau suivant";
+"Delete or ←: previous level" = "Suppr ou ← : niveau précédent";
+"Esc: close" = "Échap : fermer";

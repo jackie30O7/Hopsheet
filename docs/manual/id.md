@@ -24,10 +24,10 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - Ketik sebagian nama folder. Hopsheet mencari di jendela Finder, Terbaru, Favorit, dan Spotlight.
 - Beberapa kata bisa diketik dalam urutan apa pun (`proj 2026`). Gunakan `/` untuk menyebut folder induk (`doc/rep`). Singkatan juga cocok (`dcm` menemukan Documents).
 - Hasil diurutkan: favorit (♥) → folder beralias → paling sering dipakai → sisanya.
-- ↑ ↓ memilih hasil. Return (atau klik dua kali) langsung ke sana. ⌥Return membukanya di Finder. ⌘1–⌘9 memilih hasil secara langsung.
+- ↑ ↓ memilih hasil. Enter (atau klik dua kali) langsung ke sana. ⌥Enter membukanya di Finder. ⌘1–⌘9 memilih hasil secara langsung.
 - Tab atau → melihat isi folder yang dipilih; lanjutkan mengetik untuk menyaring subfoldernya. Baris pertama, Folder ini, membawa Anda ke folder tempat Anda berada. ←, Delete (saat kotak kosong), atau ⇧Tab kembali satu tingkat.
 - ⌘C menyalin jalur folder yang dipilih. ⌘E mengedit aliasnya.
-- Klik kanan hasil untuk mengedit atau menghapus aliasnya, menambahkannya ke atau menghapusnya dari Favorit, menyalin jalurnya, atau membukanya di Finder.
+- Klik kanan hasil untuk mengedit atau menghapus aliasnya, menambahkannya ke atau menghapusnya dari Favorit, menyalin jalurnya, atau membukanya di Finder. Di sana folder juga bisa dihapus dari daftar terbaru.
 - Klik di luar jendela atau tekan Esc untuk menutupnya. Seret tepinya untuk mengubah ukuran; ukuran dan posisinya akan diingat.
 
 ## Alias

@@ -203,8 +203,6 @@
 "This folder" = "Thư mục này";
 "Search in “%@”" = "Tìm trong “%@”";
 "No subfolders" = "Không có thư mục con";
-"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: chuyển đến · Tab: xem bên trong · ⌥Return: mở trong Finder · Esc: đóng";
-"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: xem bên trong · ← hoặc Delete: quay lại · Return: chuyển đến · Esc: đóng";
 "Copied “%@”" = "Đã sao chép “%@”";
 
 "User Guide…" = "Hướng dẫn sử dụng…";
@@ -223,5 +221,8 @@
 "Jump to Finder Window" = "Chuyển đến cửa sổ Finder";
 "Folder shortcuts:" = "Phím tắt thư mục:";
 "Open folders in a new tab when a Finder window is open" = "Mở thư mục trong tab mới khi đang có cửa sổ Finder";
-"Return: open in Finder · Tab: look inside · Esc: close" = "Return: mở trong Finder · Tab: xem bên trong · Esc: đóng";
-"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: xem bên trong · ← hoặc Delete: quay lại · Return: mở trong Finder · Esc: đóng";
+"Enter: jump" = "Enter: chuyển đến";
+"Enter: open in Finder" = "Enter: mở trong Finder";
+"Tab or →: next level" = "Tab hoặc →: cấp tiếp theo";
+"Delete or ←: previous level" = "Delete hoặc ←: cấp trước";
+"Esc: close" = "Esc: đóng";

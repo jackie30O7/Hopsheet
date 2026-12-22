@@ -24,10 +24,10 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 - Digita parte del nome di una cartella. Hopsheet cerca nelle finestre del Finder, nei Recenti, nei Preferiti e in Spotlight.
 - Più parole funzionano in qualsiasi ordine (`proj 2026`). Usa `/` per indicare una cartella superiore (`doc/rep`). Funzionano anche le abbreviazioni (`dcm` trova Documents).
 - I risultati sono ordinati così: preferiti (♥) → cartelle con alias → più usate → tutto il resto.
-- ↑ ↓ scelgono un risultato. Return (o un doppio clic) ci salta. ⌥Return lo apre nel Finder. ⌘1–⌘9 scelgono direttamente un risultato.
+- ↑ ↓ scelgono un risultato. Invio (o un doppio clic) ci salta. ⌥Invio lo apre nel Finder. ⌘1–⌘9 scelgono direttamente un risultato.
 - Tab o → guarda dentro la cartella selezionata; continua a digitare per filtrarne le sottocartelle. La prima riga, Questa cartella, salta alla cartella in cui ti trovi. ←, Delete (con il campo vuoto) o ⇧Tab torna indietro di un livello.
 - ⌘C copia il percorso della cartella selezionata. ⌘E ne modifica gli alias.
-- Fai clic destro su un risultato per modificarne o cancellarne gli alias, aggiungerlo ai Preferiti o rimuoverlo, copiarne il percorso o aprirlo nel Finder.
+- Fai clic destro su un risultato per modificarne o cancellarne gli alias, aggiungerlo ai Preferiti o rimuoverlo, copiarne il percorso o aprirlo nel Finder. Da lì puoi anche rimuovere una cartella dalle recenti.
 - Fai clic fuori dalla finestra o premi Esc per chiuderla. Trascina i bordi per ridimensionarla; dimensioni e posizione vengono ricordate.
 
 ## Alias

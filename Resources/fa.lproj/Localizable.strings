@@ -203,8 +203,6 @@
 "This folder" = "این پوشه";
 "Search in “%@”" = "جستجو در «%@»";
 "No subfolders" = "زیرپوشه‌ای ندارد";
-"Return: jump · Tab: look inside · ⌥Return: open in Finder · Esc: close" = "Return: رفتن · Tab: دیدن داخل · ⌥Return: باز کردن در Finder · Esc: بستن";
-"Tab: look inside · ← or Delete: back · Return: jump · Esc: close" = "Tab: دیدن داخل · ← یا Delete: بازگشت · Return: رفتن · Esc: بستن";
 "Copied “%@”" = "«%@» کپی شد";
 
 "User Guide…" = "راهنمای استفاده…";
@@ -223,5 +221,8 @@
 "Jump to Finder Window" = "پرش به پنجرهٔ Finder";
 "Folder shortcuts:" = "میان‌برهای پوشه:";
 "Open folders in a new tab when a Finder window is open" = "باز کردن پوشه‌ها در زبانهٔ جدید وقتی پنجرهٔ Finder باز است";
-"Return: open in Finder · Tab: look inside · Esc: close" = "Return: باز کردن در Finder · Tab: دیدن داخل · Esc: بستن";
-"Tab: look inside · ← or Delete: back · Return: open in Finder · Esc: close" = "Tab: دیدن داخل · ← یا Delete: بازگشت · Return: باز کردن در Finder · Esc: بستن";
+"Enter: jump" = "Enter: رفتن";
+"Enter: open in Finder" = "Enter: باز کردن در Finder";
+"Tab or →: next level" = "Tab یا →: سطح بعدی";
+"Delete or ←: previous level" = "Delete یا ←: سطح قبلی";
+"Esc: close" = "Esc: بستن";
