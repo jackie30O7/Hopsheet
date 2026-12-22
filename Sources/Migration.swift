@@ -36,5 +36,6 @@ enum Migration {
         let contents = oldHelper.appendingPathComponent("Contents")
         try? fm.removeItem(at: contents)
         try? fm.copyItem(at: FinderToolbar.bundledHelper.appendingPathComponent("Contents"), to: contents)
+        FinderToolbar.removeQuarantine(from: oldHelper)
     }
 }

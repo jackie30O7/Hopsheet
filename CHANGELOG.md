@@ -4,6 +4,14 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.4
+
+- Fixed: pointing at a folder on a network drive that had disconnected could freeze Hopsheet. Subfolders on network drives are now read in the background.
+- Fixed: opening Settings while Search Folders was open could show two Settings windows.
+- Fixed: Version History appeared in English on Chinese systems when the language was System Default.
+- Fixed: with several displays, the sidebar could appear on a different display than the dialog.
+- Fixed: deleting your settings while uninstalling left an old copy from FolderJump, which came back after reinstalling.
+
 ## 4.19.3
 
 - Fixed: in a downloaded copy, macOS could block the Finder toolbar button. Hopsheet now removes the "downloaded from the internet" mark from the small toolbar app it installs, and from nothing else.
@@ -231,6 +239,14 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.4
+
+- 修正：游標移到已斷線網路磁碟上的資料夾時，Hopsheet 可能卡住。網路磁碟的子資料夾現在在背景讀取。
+- 修正：搜尋資料夾開著時再打開設定，可能出現兩個設定視窗。
+- 修正：語言是「系統預設」時，中文系統的版本更新紀錄會顯示成英文。
+- 修正：使用多個螢幕時，側邊欄可能出現在另一個螢幕。
+- 修正：解除安裝時選擇刪除設定，會留下舊名稱 FolderJump 的那一份，重新安裝後又跑回來。
 
 ## 4.19.3
 

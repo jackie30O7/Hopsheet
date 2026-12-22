@@ -30,7 +30,30 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
         MainActor.assumeIsolated { rebuild() }
     }
 
+    /// 正在背景讀取網路磁碟（斷線時可能很久才有答案，不要重複讀）
+    private var loading = false
+
     private func rebuild() {
+        // 網路磁碟斷線時讀取會卡很久，所以在背景讀，讀到之前先顯示「…」
+        guard Self.isLocal(folder) else {
+            guard !loading else { return }
+            loading = true
+            removeAllItems()
+            let wait = NSMenuItem(title: "…", action: nil, keyEquivalent: "")
+            wait.isEnabled = false
+            addItem(wait)
+            Task { [weak self, folder] in
+                let children = await Task.detached(priority: .userInitiated) { Self.subfolders(of: folder) }.value
+                self?.loading = false
+                self?.fill(children, local: false)
+            }
+            return
+        }
+        fill(Self.subfolders(of: folder), local: true)
+    }
+
+    /// local = false：網路磁碟，不逐一檢查每個子資料夾還有沒有下一層，一律可以再展開
+    private func fill(_ children: [String], local: Bool) {
         removeAllItems()
         if includeSelf {
             let here = ClosureMenuItem(title: String(format: L("Jump to “%@”"), Store.displayName(for: folder))) {
@@ -40,9 +63,6 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
             addItem(here)
             addItem(.separator())
         }
-        let children = Self.subfolders(of: folder)
-        // 網路磁碟：不逐一檢查每個子資料夾還有沒有下一層，一律可以再展開
-        let local = Self.isLocal(folder)
         if children.isEmpty {
             let none = NSMenuItem(title: L("No Subfolders"), action: nil, keyEquivalent: "")
             none.isEnabled = false
@@ -50,7 +70,7 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
             return
         }
         for child in children.prefix(Self.limit) {
-            let name = FileManager.default.displayName(atPath: child)
+            let name = Folders.displayName(for: child)
             let item: NSMenuItem
             if !local || Self.hasSubfolders(child) {
                 item = NSMenuItem(title: name, action: nil, keyEquivalent: "")
@@ -77,7 +97,7 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
     }
 
     /// 直接在這個資料夾裡的子資料夾（不含隱藏的、App 這類套件），依 Finder 的方式排序
-    static func subfolders(of folder: String) -> [String] {
+    nonisolated static func subfolders(of folder: String) -> [String] {
         let url = URL(fileURLWithPath: folder)
         let keys: [URLResourceKey] = [.isDirectoryKey, .isPackageKey]
         guard let items = try? FileManager.default.contentsOfDirectory(
@@ -91,9 +111,7 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
     }
 
     static func isLocal(_ path: String) -> Bool {
-        var info = statfs()
-        guard statfs(path, &info) == 0 else { return false }
-        return (info.f_flags & UInt32(MNT_LOCAL)) != 0
+        !Folders.isOnNetworkVolume(path)   // 不問伺服器，斷線時也不會卡住
     }
 
     static func hasSubfolders(_ folder: String) -> Bool {

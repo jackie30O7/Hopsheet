@@ -436,6 +436,11 @@ MainActor.assumeIsolated {
     FinderToolbar.removeQuarantine(from: helper)
     check("工具列小 App 拿掉下載標記，其他檔案不動", before && !marked(helper) && !marked(inner) && marked(beside))
     try? FileManager.default.removeItem(at: box)
+    let screens = [NSRect(x: 0, y: 0, width: 1000, height: 800), NSRect(x: 0, y: 800, width: 1000, height: 800)]
+    check("對話框跨兩個螢幕時用佔最多的那個",
+          SidebarController.screenIndex(for: NSRect(x: 100, y: 790, width: 500, height: 400), in: screens) == 1
+          && SidebarController.screenIndex(for: NSRect(x: 100, y: 100, width: 500, height: 400), in: screens) == 0
+          && SidebarController.screenIndex(for: NSRect(x: 5000, y: 0, width: 10, height: 10), in: screens) == nil)
     let savedCounts = Store.useCounts
     Store.useCounts = Dictionary(uniqueKeysWithValues: (1...300).map { ("/n\($0)", $0 == 1 ? 400 : 2) })
     for i in 1...20 { Store.addHistory("/new\(i)") }

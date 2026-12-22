@@ -502,8 +502,19 @@ final class SidebarController: NSObject {
         }
     }
 
+    /// 對話框跨在兩個螢幕上時，用佔最多的那一個
+    static func screenIndex(for dialog: NSRect, in screens: [NSRect]) -> Int? {
+        let areas = screens.map { frame -> CGFloat in
+            let common = frame.intersection(dialog)
+            return common.isEmpty ? 0 : common.width * common.height
+        }
+        guard let largest = areas.max(), largest > 0 else { return nil }
+        return areas.firstIndex(of: largest)
+    }
+
     private func place(nextTo dialog: NSRect) {
-        let screen = NSScreen.screens.first { $0.frame.intersects(dialog) } ?? NSScreen.main
+        let screen = Self.screenIndex(for: dialog, in: NSScreen.screens.map(\.frame)).map { NSScreen.screens[$0] }
+            ?? NSScreen.main
         let visible = screen?.visibleFrame ?? dialog
         let height = min(max(dialog.height, 260), visible.height)
 

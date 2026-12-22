@@ -55,6 +55,7 @@ final class PermissionsWindowController: NSObject, NSWindowDelegate {
     }
 
     private var window: NSWindow?
+    private var closed = false
     private var timer: Timer?
     private var steps: [Step] = []
     private var statusFields: [NSTextField] = []
@@ -63,7 +64,8 @@ final class PermissionsWindowController: NSObject, NSWindowDelegate {
 
     func show() {
         // 重開時重建：關掉的期間可能換過語言
-        if window?.isVisible != true {
+        if window == nil || closed {
+            closed = false
             statusFields = []; buttons = []; actions = []
             build()
         }
@@ -79,6 +81,7 @@ final class PermissionsWindowController: NSObject, NSWindowDelegate {
     }
 
     func windowWillClose(_ notification: Notification) {
+        closed = true
         timer?.invalidate()
         timer = nil
     }

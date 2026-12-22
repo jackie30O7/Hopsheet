@@ -37,6 +37,8 @@ enum Uninstaller {
         }
         if deleteSettings, let domain = Bundle.main.bundleIdentifier {
             UserDefaults.standard.removePersistentDomain(forName: domain)
+            // 舊名稱 FolderJump 留下的那份也要刪，不然重新安裝時又會搬回來
+            UserDefaults.standard.removePersistentDomain(forName: Migration.oldDomain as String)
         }
         // 系統隱私權清單裡的項目（輔助使用、自動化）也盡量清掉；做不到就算了
         if let id = Bundle.main.bundleIdentifier {

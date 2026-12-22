@@ -11,8 +11,10 @@ enum DocWindow {
     static var languageCode: String {
         let code = Store.language
         if !code.isEmpty { return code }
-        return Localization.bundle.preferredLocalizations.first
-            ?? Bundle.main.preferredLocalizations.first ?? "en"
+        // 選好的語言是一個 xx.lproj 資料夾，名稱就是語言代碼
+        let chosen = Localization.bundle.bundleURL
+        if chosen.pathExtension == "lproj" { return chosen.deletingPathExtension().lastPathComponent }
+        return Bundle.main.preferredLocalizations.first ?? "en"
     }
 
     /// 使用說明：用介面語言的 Help.md，找不到就用英文

@@ -73,6 +73,7 @@ enum AliasEditor {
 @MainActor
 final class SettingsWindowController: NSObject {
     private var window: NSWindow?
+    private var closed = false
     private var tabView: NSTabView?
     private var selectedTab = 0
     private var favoritesList: NSStackView?
@@ -92,7 +93,9 @@ final class SettingsWindowController: NSObject {
 
     func show() {
         // 關掉的期間設定可能從選單或精靈改過，重開時重建，顯示的才是現在的值
-        if window?.isVisible != true {
+        // （被搜尋視窗暫時藏起來的不算關掉，要用同一個，不然會有兩個設定視窗）
+        if window == nil || closed {
+            closed = false
             if let tabs = tabView, let item = tabs.selectedTabViewItem { selectedTab = tabs.indexOfTabViewItem(item) }
             build(origin: window?.frame.origin)
         }
@@ -109,6 +112,10 @@ final class SettingsWindowController: NSObject {
         updateNote?.stringValue = Self.updateText()
     }
 
+    @objc private func windowClosed(_ note: Notification) {
+        if note.object as? NSWindow === window { closed = true }
+    }
+
     // MARK: - 建立視窗
 
     private func build(origin: NSPoint?) {
@@ -117,6 +124,8 @@ final class SettingsWindowController: NSObject {
                               backing: .buffered, defer: false)
         window.title = L("Hopsheet Settings")
         window.isReleasedWhenClosed = false
+        NotificationCenter.default.addObserver(self, selector: #selector(windowClosed(_:)),
+                                               name: NSWindow.willCloseNotification, object: window)
 
         // 先給大小：從 0 開始的話，扣掉分頁的邊框後寬度會變負的
         let tabs = NSTabView(frame: NSRect(x: 0, y: 0, width: windowWidth, height: windowHeight))
