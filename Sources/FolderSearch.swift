@@ -55,6 +55,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         panel.delegate = self
         panel.minSize = NSSize(width: 420, height: 260)
 
+        if Localization.isRightToLeft { status.baseWritingDirection = .rightToLeft }
         field.placeholderString = L("Type part of a folder name")
         field.font = .systemFont(ofSize: 18)
         field.delegate = self
@@ -344,8 +345,9 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     /// 視窗下方的按鍵說明。沒有存檔視窗時，Enter 本來就是在 Finder 打開，不用提 ⌥Enter
     static func keyHint(hasDialog: Bool) -> String {
         let open = L("Enter: open in Finder")
-        return ((hasDialog ? [L("Enter: jump"), "⌥" + open] : [open])
+        let hint = ((hasDialog ? [L("Enter: jump"), "⌥" + open] : [open])
                 + [L("Tab or →: next level"), L("Delete or ←: previous level"), L("Esc: close")]).joined(separator: " · ")
+        return Localization.isRightToLeft ? Localization.isolateShortcuts(hint) : hint
     }
 
     // MARK: 鑽進資料夾
@@ -436,7 +438,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             table.scrollRowToVisible(first)
         }
         announceSelection()
-        let place = (base as NSString).abbreviatingWithTildeInPath
+        let place = leftToRight((base as NSString).abbreviatingWithTildeInPath)
         if !childrenLoaded {
             status.stringValue = "📂 " + place + " · " + L("Searching…")
         } else if children.isEmpty {
@@ -576,7 +578,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         Log.jump.notice("Search: copied the selected folder's path")
         NSPasteboard.general.clearContents()
         NSPasteboard.general.setString(path, forType: .string)
-        status.stringValue = String(format: L("Copied “%@”"), (path as NSString).abbreviatingWithTildeInPath)
+        status.stringValue = String(format: L("Copied “%@”"), leftToRight((path as NSString).abbreviatingWithTildeInPath))
     }
 
     // MARK: 別名
@@ -662,30 +664,47 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         path.textColor = .secondaryLabelColor
         path.lineBreakMode = .byTruncatingMiddle
         let aliases = Store.aliases(for: r.path)
-        // 右邊：♥（我的最愛）→ 🏷 別名 → 來源
-        let source = NSTextField(labelWithString: "")
+        // 右邊：♥（我的最愛）→ 🏷 別名 → 來源 → ⌘ 數字。別名很長時只截短別名，其他的都看得到
+        let tags = NSTextField(labelWithString: ""), source = NSTextField(labelWithString: "")
         let small = NSFont.systemFont(ofSize: 10)
         let info = NSMutableAttributedString()
         if Store.favorites.contains(r.path) {
             info.append(NSAttributedString(string: "♥ ", attributes: [.foregroundColor: NSColor.systemPink, .font: NSFont.systemFont(ofSize: 12, weight: .bold)]))
         }
-        let rest = [aliases.isEmpty ? "" : "🏷 " + aliases.joined(separator: ", "), r.source, row < 9 ? "⌘\(row + 1)" : ""]
-            .filter { !$0.isEmpty }.joined(separator: "  ·  ")
-        info.append(NSAttributedString(string: rest, attributes: [.foregroundColor: NSColor.tertiaryLabelColor, .font: small]))
-        source.attributedStringValue = info
+        if !aliases.isEmpty {
+            info.append(NSAttributedString(string: "🏷 " + aliases.joined(separator: ", "),
+                                           attributes: [.foregroundColor: NSColor.tertiaryLabelColor, .font: small]))
+        }
+        let truncating = NSMutableParagraphStyle()
+        truncating.lineBreakMode = .byTruncatingTail
+        info.addAttribute(.paragraphStyle, value: truncating, range: NSRange(location: 0, length: info.length))
+        tags.attributedStringValue = info
+        tags.setAccessibilityElement(false)
+        source.stringValue = (aliases.isEmpty ? "" : "·  ")
+            + [r.source, row < 9 ? leftToRight("⌘\(row + 1)") : ""].filter { !$0.isEmpty }.joined(separator: "  ·  ")
+        source.font = small
+        source.textColor = .tertiaryLabelColor
+        if Localization.isRightToLeft { source.baseWritingDirection = .rightToLeft }
         // 旁白不唸 ♥、🏷 這些符號，改唸文字
         source.setAccessibilityLabel(Self.spokenInfo(isFavorite: Store.favorites.contains(r.path), aliases: aliases, source: r.source))
         icon.setAccessibilityElement(false)
-        source.alignment = .right
         source.setContentCompressionResistancePriority(.required, for: .horizontal)
-        for v in [icon, name, path, source] { v.translatesAutoresizingMaskIntoConstraints = false; cell.addSubview(v) }
+        source.setContentHuggingPriority(.required, for: .horizontal)
+        // 空間不夠時：別名最多佔四成，剩下的給名稱
+        name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        tags.setContentCompressionResistancePriority(.defaultHigh, for: .horizontal)
+        tags.setContentHuggingPriority(.required, for: .horizontal)
+        for v in [icon, name, path, tags, source] { v.translatesAutoresizingMaskIntoConstraints = false; cell.addSubview(v) }
         NSLayoutConstraint.activate([
             icon.leadingAnchor.constraint(equalTo: cell.leadingAnchor, constant: 8),
             icon.centerYAnchor.constraint(equalTo: cell.centerYAnchor),
             icon.widthAnchor.constraint(equalToConstant: 28), icon.heightAnchor.constraint(equalToConstant: 28),
             name.leadingAnchor.constraint(equalTo: icon.trailingAnchor, constant: 8),
             name.topAnchor.constraint(equalTo: cell.topAnchor, constant: 3),
-            name.trailingAnchor.constraint(lessThanOrEqualTo: source.leadingAnchor, constant: -8),
+            name.trailingAnchor.constraint(lessThanOrEqualTo: tags.leadingAnchor, constant: -8),
+            tags.trailingAnchor.constraint(equalTo: source.leadingAnchor, constant: aliases.isEmpty ? 0 : -4),
+            tags.widthAnchor.constraint(lessThanOrEqualTo: cell.widthAnchor, multiplier: 0.4),
+            tags.firstBaselineAnchor.constraint(equalTo: source.firstBaselineAnchor),
             path.leadingAnchor.constraint(equalTo: name.leadingAnchor),
             path.topAnchor.constraint(equalTo: name.bottomAnchor, constant: 1),
             path.trailingAnchor.constraint(equalTo: cell.trailingAnchor, constant: -8),

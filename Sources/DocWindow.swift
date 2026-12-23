@@ -102,7 +102,8 @@ enum DocWindow {
             return style
         }
         for raw in markdown.components(separatedBy: "\n") {
-            let line = raw.trimmingCharacters(in: .whitespaces)
+            var line = raw.trimmingCharacters(in: .whitespaces)
+            if rtl { line = Localization.isolateShortcuts(line) }
             if line.isEmpty { continue }
             if line.hasPrefix("# ") {
                 out.append(inline(String(line.dropFirst(2)), font: .systemFont(ofSize: 22, weight: .bold),

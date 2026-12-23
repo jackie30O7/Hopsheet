@@ -642,6 +642,17 @@ enum Localization {
 
     private(set) static var bundle: Bundle = .main
 
+    /// 目前選的是由右到左的語言（阿拉伯文、希伯來文、波斯文）
+    static var isRightToLeft: Bool { isRightToLeft(bundle.bundleURL.deletingPathExtension().lastPathComponent) }
+    static func isRightToLeft(_ code: String) -> Bool { ["ar", "he", "fa"].contains(code) }
+
+    /// 由右到左的句子裡，把「⌃⌥F」「⌘1–⌘9」這類快捷鍵固定成由左到右，不然會顯示成「1⌘」
+    static func isolateShortcuts(_ text: String) -> String {
+        guard text.contains(where: { "⌃⌥⇧⌘".contains($0) }) else { return text }
+        return text.replacingOccurrences(of: "[⌃⌥⇧⌘]+[A-Za-z0-9]*(?:–[⌃⌥⇧⌘]*[A-Za-z0-9]+)?",
+                                         with: "\u{2066}$0\u{2069}", options: .regularExpression)
+    }
+
     /// 依照設定選擇翻譯檔。
     /// 同時寫入 AppleLanguages，讓下次啟動時連系統元件（例如由右到左的版面）也用同一種語言。
     static func apply() {
@@ -652,7 +663,7 @@ enum Localization {
             bundle = selected
             UserDefaults.standard.set([code], forKey: "AppleLanguages")
             // 只有 AppleLanguages 的話文字會換，版面不會由右到左
-            UserDefaults.standard.set(["ar", "he", "fa"].contains(code), forKey: "AppleTextDirection")
+            UserDefaults.standard.set(isRightToLeft(code), forKey: "AppleTextDirection")
         } else {
             UserDefaults.standard.removeObject(forKey: "AppleLanguages")
             UserDefaults.standard.removeObject(forKey: "AppleTextDirection")
@@ -667,7 +678,8 @@ enum Localization {
 
 /// 取得介面文字。英文原文就是索引鍵，所以找不到翻譯時會顯示英文。
 func L(_ key: String) -> String {
-    Localization.bundle.localizedString(forKey: key, value: key, table: nil)
+    let text = Localization.bundle.localizedString(forKey: key, value: key, table: nil)
+    return Localization.isRightToLeft ? Localization.isolateShortcuts(text) : text
 }
 
 // MARK: - 快捷鍵選項

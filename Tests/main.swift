@@ -698,5 +698,12 @@ do {
     check("起始資料夾：關掉後的下一個對話框再跳", t.isNewDialog(pid: 1, open: true, now: 22))
 }
 
+do {
+    check("由右到左的句子：快捷鍵固定由左到右",
+          Localization.isolateShortcuts("a ⌃⌥F b ⌘1–⌘9 ⌘, c") == "a \u{2066}⌃⌥F\u{2069} b \u{2066}⌘1–⌘9\u{2069} \u{2066}⌘\u{2069}, c")
+    check("沒有快捷鍵的句子不變", Localization.isolateShortcuts("Finder → 1–9") == "Finder → 1–9")
+    check("哪些語言由右到左", Localization.isRightToLeft("ar") && Localization.isRightToLeft("fa") && !Localization.isRightToLeft("zh-Hant"))
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

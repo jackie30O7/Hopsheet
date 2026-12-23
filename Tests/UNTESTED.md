@@ -4,7 +4,7 @@ Features that have not been tried under real conditions yet. The code has been r
 
 **Help wanted:** these items need hardware, apps or setups the maintainer does not have. If you can try one, please submit a [test report](https://github.com/jackie30O7/Hopsheet/issues/new?template=test_report.yml), whether it worked or not. One item is enough, and no programming is needed.
 
-Last updated for version 4.19.16. *[繁體中文版在下方](#還沒測試的功能)*
+Last updated for version 4.19.17. *[繁體中文版在下方](#還沒測試的功能)*
 
 ## Needs another Mac or other hardware
 
@@ -33,7 +33,7 @@ Last updated for version 4.19.16. *[繁體中文版在下方](#還沒測試的�
 |---|---|---|---|
 | Clicking two folders quickly in Firefox | Open a Save dialog in Firefox and click two folders in a row | It goes to the first one; the clipboard is unchanged | Simulated key presses |
 | French, Belgian and Czech keyboards | Switch the keyboard layout and use ⌘1 to ⌘0 | The hints show digits and the keys work | Key lookup only |
-| Right-to-left languages | Switch to Arabic, Hebrew or Persian and relaunch | Windows and the sidebar are mirrored correctly | Layout checks only |
+| Right-to-left languages | Switch to Arabic, Hebrew or Persian and relaunch | Windows and the sidebar are mirrored correctly | Every window checked in Arabic from rendered images; menus and everyday use not checked |
 
 ## Known limitations
 
@@ -48,7 +48,7 @@ Last updated for version 4.19.16. *[繁體中文版在下方](#還沒測試的�
 
 **徵求協助測試：** 這些項目需要維護者沒有的設備、App 或環境。如果你能測其中一項，不論成功或失敗，都歡迎填寫[測試回報](https://github.com/jackie30O7/Hopsheet/issues/new?template=test_report.yml)。只測一項也可以，不需要會寫程式。
 
-對應版本：4.19.16
+對應版本：4.19.17
 
 ## 需要另一台 Mac 或其他設備
 
@@ -77,7 +77,7 @@ Last updated for version 4.19.16. *[繁體中文版在下方](#還沒測試的�
 |---|---|---|---|
 | 在 Firefox 快速連點兩個資料夾 | 在 Firefox 打開存檔視窗，連續點兩個資料夾 | 跳到第一個，剪貼簿內容不變 | 模擬按鍵 |
 | 法文、比利時文、捷克文鍵盤 | 切換鍵盤配置，使用 ⌘1 到 ⌘0 | 提示顯示數字，按鍵有效 | 只測過按鍵對應 |
-| 由右到左的語言 | 切換成阿拉伯文、希伯來文或波斯文並重新啟動 | 視窗和側邊欄左右相反，排版正確 | 只檢查過排版 |
+| 由右到左的語言 | 切換成阿拉伯文、希伯來文或波斯文並重新啟動 | 視窗和側邊欄左右相反，排版正確 | 用產生的畫面看過阿拉伯文的每個視窗；選單和平常使用還沒看過 |
 
 ## 已知限制
 

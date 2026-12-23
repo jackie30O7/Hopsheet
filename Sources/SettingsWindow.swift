@@ -458,7 +458,7 @@ final class SettingsWindowController: NSObject {
             return
         }
         for (bundleID, path) in map.sorted(by: { Store.appName(for: $0.key) < Store.appName(for: $1.key) }) {
-            let text = label(Store.appName(for: bundleID) + " → " + (path as NSString).abbreviatingWithTildeInPath)
+            let text = label(Store.appName(for: bundleID) + " → " + leftToRight((path as NSString).abbreviatingWithTildeInPath))
             text.lineBreakMode = .byTruncatingMiddle
             text.toolTip = path
             text.widthAnchor.constraint(lessThanOrEqualToConstant: 300).isActive = true
@@ -620,7 +620,7 @@ final class SettingsWindowController: NSObject {
             tags.textColor = .controlAccentColor
             tags.lineBreakMode = .byTruncatingTail
             let exists = PathCheck.exists(path)
-            let location = NSTextField(labelWithString: (path as NSString).abbreviatingWithTildeInPath + (exists ? "" : "  ⚠️ " + L("Folder not found")))
+            let location = NSTextField(labelWithString: leftToRight((path as NSString).abbreviatingWithTildeInPath) + (exists ? "" : "  ⚠️ " + L("Folder not found")))
             location.font = .systemFont(ofSize: 11)
             location.textColor = .secondaryLabelColor
             location.lineBreakMode = .byTruncatingMiddle

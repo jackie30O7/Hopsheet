@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.17
+
+- Fixed: in Search Folders, long or numerous aliases covered the folder name, its source and the ⌘ number. Only the aliases are shortened now.
+- Fixed: in Arabic, Hebrew and Persian, shortcuts and the key hints in Search Folders and the User Guide appeared in the wrong order.
+
 ## 4.19.16
 
 - Clicking a Finder window to jump there now checks whether the dialog is really still open, instead of guessing from timing.
@@ -291,6 +296,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.17
+
+- 修正：搜尋資料夾時，別名太長或太多會蓋掉資料夾名稱、來源和 ⌘ 數字。現在只會截短別名。
+- 修正：阿拉伯文、希伯來文和波斯文的搜尋視窗與使用說明裡，快捷鍵和按鍵說明的順序顛倒。
 
 ## 4.19.16
 
