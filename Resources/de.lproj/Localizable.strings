@@ -16,14 +16,12 @@
 "Close" = "Schließen";
 "Copy" = "Kopieren";
 "Could not change the login item: %@" = "Anmeldeobjekt konnte nicht geändert werden: %@";
-"Could not parse: %@" = "Konnte nicht verarbeitet werden: %@";
 "Detection: " = "Erkennung: ";
 "Diagnostics…" = "Diagnose …";
 "Fast" = "Schnell";
 "Favorites" = "Favoriten";
 "Favorites are kept." = "Favoriten bleiben erhalten.";
 "Finder Windows" = "Finder-Fenster";
-"Finder windows: %@, error: %@" = "Finder-Fenster: %@, Fehler: %@";
 "Hopsheet Diagnostics" = "Hopsheet-Diagnose";
 "Hopsheet Settings" = "Hopsheet-Einstellungen";
 "Hopsheet version: %@" = "Hopsheet-Version: %@";

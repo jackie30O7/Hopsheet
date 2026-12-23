@@ -114,7 +114,8 @@ enum Folders {
                   let document = AX.string(window, kAXDocumentAttribute),
                   let url = URL(string: document), url.isFileURL else { continue }
             let path = url.path
-            if isFolder(path), seen.insert(path).inserted { paths.append(path) }
+            // 網路磁碟斷線時，直接檢查會卡住畫面
+            if PathCheck.isFolder(path), seen.insert(path).inserted { paths.append(path) }
         }
         let normalWindows = windows.filter { AX.role($0) == "AXWindow" }
         if paths.isEmpty, !normalWindows.isEmpty,
@@ -149,7 +150,7 @@ enum Folders {
             Log.finderClick.notice("AX: focused window has no AXDocument")
             return nil
         }
-        guard let url = URL(string: document), url.isFileURL, isFolder(url.path) else {
+        guard let url = URL(string: document), url.isFileURL, PathCheck.isFolder(url.path) else {
             Log.finderClick.notice("AX: AXDocument is not a folder URL")
             return nil
         }
@@ -180,7 +181,7 @@ enum Folders {
             return nil
         }
         let lines = (output.text ?? "").split(separator: "\n").map(String.init)
-        guard lines.count == 2, let url = URL(string: lines[0]), url.isFileURL, isFolder(url.path) else {
+        guard lines.count == 2, let path = folderPath(lines[0]), PathCheck.isFolder(path) else {
             Log.finderClick.notice("AppleScript: Finder front window is not a folder")
             return nil
         }
@@ -190,7 +191,7 @@ enum Folders {
             return nil
         }
         let frame = CGRect(x: numbers[0], y: numbers[1], width: numbers[2] - numbers[0], height: numbers[3] - numbers[1])
-        return (url.path, frame)
+        return (path, frame)
     }
 
     /// 用 AppleScript 問 Finder 目前每個視窗的路徑（每個視窗取目前顯示的分頁）
@@ -214,32 +215,46 @@ enum Folders {
     return (n as text) & linefeed & (out as text)
     """
 
-    private static func parseFinderWindows(_ output: FinderScript.Output) -> ([String], String?) {
+    static func parseFinderWindows(_ output: FinderScript.Output) -> ([String], String?) {
         if output.errorNumber != 0 {
             let num = output.errorNumber
             if num == -1743 { return ([], L("No permission to control Finder (-1743)")) }
             let msg = output.errorMessage ?? L("Unknown error")
             return ([], "\(msg) (\(num))")
         }
-        let lines = (output.text ?? "").split(separator: "\n").map(String.init)
-        let windowCount = lines.first ?? "?"
         var seen = Set<String>()
-        var paths: [String] = []
-        var errors: [String] = []
-        for line in lines.dropFirst() {
-            if line.hasPrefix("ERR:") {
-                errors.append(String(line.dropFirst(4)))
-            } else if let url = URL(string: line), url.isFileURL {
-                let path = url.path
-                if seen.insert(path).inserted { paths.append(path) }
-            } else if !line.isEmpty {
-                errors.append(String(format: L("Could not parse: %@"), line))
-            }
-        }
-        if paths.isEmpty && !errors.isEmpty {
-            return ([], String(format: L("Finder windows: %@, error: %@"), windowCount, errors[0]))
-        }
+        let paths = finderWindowLines(output).compactMap(folderPath).filter { seen.insert($0).inserted }
         return (paths, nil)
+    }
+
+    /// 每個 Finder 視窗一行，由前到後（第一行是視窗數，去掉）
+    private static func finderWindowLines(_ output: FinderScript.Output) -> [String] {
+        (output.text ?? "").split(separator: "\n").dropFirst().map(String.init)
+    }
+
+    /// 「最近項目」、AirDrop、搜尋結果、網路這些視窗沒有對應的資料夾：不是錯誤，略過就好
+    private static func folderPath(_ line: String) -> String? {
+        guard !line.hasPrefix("ERR:"), let url = URL(string: line), url.isFileURL,
+              !["cannedsearch", "savedsearch"].contains(url.pathExtension.lowercased()) else { return nil }
+        return url.path
+    }
+
+    /// 最前面那個 Finder 視窗的資料夾。它沒有對應的資料夾時回傳 nil，
+    /// 不可以拿後面視窗的來用，否則會跳到或存到使用者沒在看的資料夾
+    static func finderFrontFolder() -> String? {
+        if !finderWindowsViaAccessibility().isEmpty {
+            guard let finder = NSRunningApplication.runningApplications(withBundleIdentifier: "com.apple.finder").first,
+                  let windows = AX.attribute(AX.app(finder.processIdentifier), kAXWindowsAttribute) as? [AXUIElement],
+                  let front = windows.first(where: { AX.role($0) == "AXWindow" }) else { return nil }
+            return AX.string(front, kAXDocumentAttribute).flatMap(folderPath)
+        }
+        guard let output = FinderScript.run(finderWindowsScript, waitAtMost: 1.0) else { return nil }
+        return frontFolder(in: output)
+    }
+
+    static func frontFolder(in output: FinderScript.Output) -> String? {
+        guard output.errorNumber == 0 else { return nil }
+        return finderWindowLines(output).first.flatMap(folderPath)
     }
 
     /// Finder「前往 → 最近使用的檔案夾」的清單
@@ -288,7 +303,7 @@ enum Folders {
         let home = NSHomeDirectory()
         let skipped = ["/private/var/", "/var/", "/tmp/", "/private/tmp/",
                        home + "/Library/Caches/", home + "/Library/Containers/", home + "/.Trash"]
-        guard isFolder(folder), !skipped.contains(where: { (folder + "/").hasPrefix($0) }) else { return nil }
+        guard PathCheck.isFolder(folder), !skipped.contains(where: { (folder + "/").hasPrefix($0) }) else { return nil }
         return folder
     }
 

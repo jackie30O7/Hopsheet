@@ -80,7 +80,7 @@ enum FinderToolbar {
     /// Finder 工具列選單的內容
     static func menu(target: AnyObject) -> NSMenu {
         let menu = NSMenu()
-        let current = Folders.finderWindows(allowStale: false).0.first
+        let current = Folders.finderFrontFolder()
         if let current {
             let header = NSMenuItem(title: menuText(Store.displayName(for: current)), action: nil, keyEquivalent: "")
             let icon = Folders.icon(for: current)

@@ -16,14 +16,12 @@
 "Close" = "Close";
 "Copy" = "Copy";
 "Could not change the login item: %@" = "Could not change the login item: %@";
-"Could not parse: %@" = "Could not parse: %@";
 "Detection: " = "Detection: ";
 "Diagnostics…" = "Diagnostics…";
 "Fast" = "Fast";
 "Favorites" = "Favorites";
 "Favorites are kept." = "Favorites are kept.";
 "Finder Windows" = "Finder Windows";
-"Finder windows: %@, error: %@" = "Finder windows: %@, error: %@";
 "Hopsheet Diagnostics" = "Hopsheet Diagnostics";
 "Hopsheet Settings" = "Hopsheet Settings";
 "Hopsheet version: %@" = "Hopsheet version: %@";

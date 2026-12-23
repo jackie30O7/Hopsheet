@@ -330,8 +330,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             NSSound.beep()
             return
         }
-        guard let path = Folders.finderWindows(allowStale: false).0.first else {
-            Log.jump.notice("Finder shortcut: no Finder window")
+        guard let path = Folders.finderFrontFolder() else {
+            Log.jump.notice("Finder shortcut: no Finder window, or it shows no folder")
             NSSound.beep()
             return
         }

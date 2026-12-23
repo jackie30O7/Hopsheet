@@ -16,14 +16,12 @@
 "Close" = "बंद करें";
 "Copy" = "कॉपी करें";
 "Could not change the login item: %@" = "लॉगिन आइटम नहीं बदला जा सका: %@";
-"Could not parse: %@" = "पार्स नहीं किया जा सका: %@";
 "Detection: " = "पहचान का परिणाम: ";
 "Diagnostics…" = "डायग्नॉस्टिक्स…";
 "Fast" = "तेज़";
 "Favorites" = "पसंदीदा";
 "Favorites are kept." = "पसंदीदा बने रहेंगे।";
 "Finder Windows" = "Finder विंडो";
-"Finder windows: %@, error: %@" = "Finder विंडो: %@, त्रुटि: %@";
 "Hopsheet Diagnostics" = "Hopsheet डायग्नॉस्टिक्स";
 "Hopsheet Settings" = "Hopsheet सेटिंग्ज़";
 "Hopsheet version: %@" = "Hopsheet संस्करण: %@";

@@ -16,14 +16,12 @@
 "Close" = "关闭";
 "Copy" = "拷贝";
 "Could not change the login item: %@" = "无法更改登录项：%@";
-"Could not parse: %@" = "无法解析：%@";
 "Detection: " = "检测结果：";
 "Diagnostics…" = "诊断信息…";
 "Fast" = "快";
 "Favorites" = "个人收藏";
 "Favorites are kept." = "个人收藏会保留。";
 "Finder Windows" = "Finder 窗口";
-"Finder windows: %@, error: %@" = "Finder 窗口数 %@，错误：%@";
 "Hopsheet Diagnostics" = "Hopsheet 诊断信息";
 "Hopsheet Settings" = "Hopsheet 设置";
 "Hopsheet version: %@" = "Hopsheet 版本：%@";

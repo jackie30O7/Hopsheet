@@ -391,6 +391,7 @@ final class SettingsWindowController: NSObject {
         width.widthAnchor.constraint(equalToConstant: 200).isActive = true
         bind(width) { control in
             let value = Int((control.doubleValue / 10).rounded()) * 10
+            guard value != Store.sidebarWidth else { return }   // 拖動時會一直呼叫，沒變就不用重排
             Store.sidebarWidth = value
             widthValue.stringValue = "\(value) pt"
             Store.changed()

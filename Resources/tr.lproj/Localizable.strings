@@ -16,14 +16,12 @@
 "Close" = "Kapat";
 "Copy" = "Kopyala";
 "Could not change the login item: %@" = "Giriş öğesi değiştirilemedi: %@";
-"Could not parse: %@" = "Ayrıştırılamadı: %@";
 "Detection: " = "Algılama sonucu: ";
 "Diagnostics…" = "Tanılama…";
 "Fast" = "Hızlı";
 "Favorites" = "Favoriler";
 "Favorites are kept." = "Favoriler korunur.";
 "Finder Windows" = "Finder Pencereleri";
-"Finder windows: %@, error: %@" = "Finder pencereleri: %@, hata: %@";
 "Hopsheet Diagnostics" = "Hopsheet Tanılama";
 "Hopsheet Settings" = "Hopsheet Ayarları";
 "Hopsheet version: %@" = "Hopsheet sürümü: %@";

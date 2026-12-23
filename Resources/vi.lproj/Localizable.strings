@@ -16,14 +16,12 @@
 "Close" = "Đóng";
 "Copy" = "Sao chép";
 "Could not change the login item: %@" = "Không thể thay đổi mục đăng nhập: %@";
-"Could not parse: %@" = "Không thể phân tích: %@";
 "Detection: " = "Kết quả phát hiện: ";
 "Diagnostics…" = "Chẩn đoán…";
 "Fast" = "Nhanh";
 "Favorites" = "Mục ưa thích";
 "Favorites are kept." = "Mục ưa thích sẽ được giữ lại.";
 "Finder Windows" = "Cửa sổ Finder";
-"Finder windows: %@, error: %@" = "Số cửa sổ Finder: %@, lỗi: %@";
 "Hopsheet Diagnostics" = "Chẩn đoán Hopsheet";
 "Hopsheet Settings" = "Cài đặt Hopsheet";
 "Hopsheet version: %@" = "Phiên bản Hopsheet: %@";

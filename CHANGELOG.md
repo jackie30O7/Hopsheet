@@ -4,6 +4,12 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.23.4
+
+- Fixed: when the frontmost Finder window shows no folder (Recents, AirDrop, search results), the "Jump to Finder window" shortcut and the Finder toolbar button used the folder of the window behind it.
+- Fixed: the menu reported "Can't read Finder" when such windows were the only ones open.
+- Fixed: a disconnected network drive could briefly freeze Hopsheet while it read Finder windows or learned a saved folder.
+
 ## 4.23.3
 
 - Fixed: on a Mac that has been on for a long time, an Open/Save dialog could go unnoticed, or an ordinary window could be taken for one.
@@ -345,6 +351,12 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.23.4
+
+- 修正：最前面的 Finder 視窗沒有對應的資料夾時（最近項目、AirDrop、搜尋結果），「跳到 Finder 視窗」快捷鍵和 Finder 工具列按鈕會用到後面那個視窗的資料夾。
+- 修正：只開著這類視窗時，選單會顯示「讀不到 Finder」。
+- 修正：讀取 Finder 視窗或記住存檔的資料夾時，斷線的網路磁碟可能讓 Hopsheet 卡一下。
 
 ## 4.23.3
 

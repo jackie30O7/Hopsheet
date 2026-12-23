@@ -16,14 +16,12 @@
 "Close" = "닫기";
 "Copy" = "복사";
 "Could not change the login item: %@" = "로그인 항목을 변경할 수 없음: %@";
-"Could not parse: %@" = "구문 분석할 수 없음: %@";
 "Detection: " = "감지 결과: ";
 "Diagnostics…" = "진단…";
 "Fast" = "빠르게";
 "Favorites" = "즐겨찾기";
 "Favorites are kept." = "즐겨찾기는 유지됩니다.";
 "Finder Windows" = "Finder 윈도우";
-"Finder windows: %@, error: %@" = "Finder 윈도우 수: %@, 오류: %@";
 "Hopsheet Diagnostics" = "Hopsheet 진단";
 "Hopsheet Settings" = "Hopsheet 설정";
 "Hopsheet version: %@" = "Hopsheet 버전: %@";

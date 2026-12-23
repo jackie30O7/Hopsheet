@@ -16,14 +16,12 @@
 "Close" = "סגירה";
 "Copy" = "העתקה";
 "Could not change the login item: %@" = "לא ניתן לשנות את פריט ההתחברות: %@";
-"Could not parse: %@" = "לא ניתן לנתח: %@";
 "Detection: " = "תוצאת הזיהוי: ";
 "Diagnostics…" = "אבחון…";
 "Fast" = "מהירה";
 "Favorites" = "מועדפים";
 "Favorites are kept." = "המועדפים יישמרו.";
 "Finder Windows" = "חלונות Finder";
-"Finder windows: %@, error: %@" = "חלונות Finder: %@, שגיאה: %@";
 "Hopsheet Diagnostics" = "אבחון Hopsheet";
 "Hopsheet Settings" = "הגדרות Hopsheet";
 "Hopsheet version: %@" = "גרסת Hopsheet: %@";

@@ -16,14 +16,12 @@
 "Close" = "閉じる";
 "Copy" = "コピー";
 "Could not change the login item: %@" = "ログイン項目を変更できませんでした：%@";
-"Could not parse: %@" = "解析できません：%@";
 "Detection: " = "検出結果：";
 "Diagnostics…" = "診断情報…";
 "Fast" = "速い";
 "Favorites" = "よく使う項目";
 "Favorites are kept." = "よく使う項目は保持されます。";
 "Finder Windows" = "Finder ウインドウ";
-"Finder windows: %@, error: %@" = "Finder ウインドウ数 %@、エラー：%@";
 "Hopsheet Diagnostics" = "Hopsheet 診断情報";
 "Hopsheet Settings" = "Hopsheet 設定";
 "Hopsheet version: %@" = "Hopsheet バージョン：%@";

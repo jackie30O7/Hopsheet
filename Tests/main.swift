@@ -81,6 +81,18 @@ MainActor.assumeIsolated {
     Store.addHistory(b)
     check("再跳過去就會回來", Folders.recent().first == b && !Store.hiddenRecent.contains(b))
 
+    print("Finder 視窗")
+    func finder(_ lines: String...) -> FinderScript.Output {
+        FinderScript.Output(text: ([String(lines.count)] + lines).joined(separator: "\n"), errorNumber: 0, errorMessage: nil)
+    }
+    let recents = "ERR:Can’t get target of Finder window 1.", folderA = "file:///tmp/A%20B/", folderC = "file:///tmp/C/"
+    check("只有「最近項目」的視窗：沒有資料夾，也不是錯誤", Folders.parseFinderWindows(finder(recents)) == ([], nil))
+    check("略過沒有資料夾的視窗、去掉重複的", Folders.parseFinderWindows(finder(recents, folderA, folderA, folderC)).0 == ["/tmp/A B", "/tmp/C"])
+    check("最前面的視窗沒有資料夾時，不拿後面的來用", Folders.frontFolder(in: finder(recents, folderA)) == nil)
+    check("最前面的視窗有資料夾就用它", Folders.frontFolder(in: finder(folderA, recents)) == "/tmp/A B")
+    check("搜尋結果不算資料夾", Folders.frontFolder(in: finder("file:///tmp/x.savedSearch")) == nil)
+    check("沒有權限時照樣說明", Folders.parseFinderWindows(.init(text: nil, errorNumber: -1743, errorMessage: nil)).1 != nil)
+
     print("最近使用：記住存檔的資料夾")
     check("預設開啟", Store.learnSavedFolders)
     let docs = NSHomeDirectory() + "/Documents"

@@ -16,14 +16,12 @@
 "Close" = "ปิด";
 "Copy" = "คัดลอก";
 "Could not change the login item: %@" = "ไม่สามารถเปลี่ยนรายการเข้าสู่ระบบได้: %@";
-"Could not parse: %@" = "ไม่สามารถแยกวิเคราะห์ได้: %@";
 "Detection: " = "ผลการตรวจหา: ";
 "Diagnostics…" = "ข้อมูลวินิจฉัย…";
 "Fast" = "เร็ว";
 "Favorites" = "รายการโปรด";
 "Favorites are kept." = "รายการโปรดจะยังคงอยู่";
 "Finder Windows" = "หน้าต่าง Finder";
-"Finder windows: %@, error: %@" = "จำนวนหน้าต่าง Finder: %@, ข้อผิดพลาด: %@";
 "Hopsheet Diagnostics" = "ข้อมูลวินิจฉัย Hopsheet";
 "Hopsheet Settings" = "การตั้งค่า Hopsheet";
 "Hopsheet version: %@" = "Hopsheet เวอร์ชัน: %@";

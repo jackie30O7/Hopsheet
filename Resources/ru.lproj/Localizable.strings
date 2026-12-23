@@ -16,14 +16,12 @@
 "Close" = "Закрыть";
 "Copy" = "Скопировать";
 "Could not change the login item: %@" = "Не удалось изменить объект входа: %@";
-"Could not parse: %@" = "Не удалось разобрать: %@";
 "Detection: " = "Результат обнаружения: ";
 "Diagnostics…" = "Диагностика…";
 "Fast" = "Быстро";
 "Favorites" = "Избранное";
 "Favorites are kept." = "Избранное сохранится.";
 "Finder Windows" = "Окна Finder";
-"Finder windows: %@, error: %@" = "Окон Finder: %@, ошибка: %@";
 "Hopsheet Diagnostics" = "Диагностика Hopsheet";
 "Hopsheet Settings" = "Настройки Hopsheet";
 "Hopsheet version: %@" = "Версия Hopsheet: %@";

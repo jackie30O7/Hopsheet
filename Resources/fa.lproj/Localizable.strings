@@ -16,14 +16,12 @@
 "Close" = "بستن";
 "Copy" = "کپی";
 "Could not change the login item: %@" = "تغییر مورد ورود ممکن نیست: %@";
-"Could not parse: %@" = "تجزیه ممکن نیست: %@";
 "Detection: " = "نتیجهٔ تشخیص: ";
 "Diagnostics…" = "عیب‌یابی…";
 "Fast" = "سریع";
 "Favorites" = "علاقه‌مندی‌ها";
 "Favorites are kept." = "علاقه‌مندی‌ها حفظ می‌شوند.";
 "Finder Windows" = "پنجره‌های Finder";
-"Finder windows: %@, error: %@" = "تعداد پنجره‌های Finder: %@، خطا: %@";
 "Hopsheet Diagnostics" = "عیب‌یابی Hopsheet";
 "Hopsheet Settings" = "تنظیمات Hopsheet";
 "Hopsheet version: %@" = "نسخهٔ Hopsheet: %@";

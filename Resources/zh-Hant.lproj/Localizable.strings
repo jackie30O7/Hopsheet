@@ -16,14 +16,12 @@
 "Close" = "關閉";
 "Copy" = "複製";
 "Could not change the login item: %@" = "無法變更登入項目：%@";
-"Could not parse: %@" = "無法解析：%@";
 "Detection: " = "偵測結果：";
 "Diagnostics…" = "診斷資訊…";
 "Fast" = "快";
 "Favorites" = "我的最愛";
 "Favorites are kept." = "我的最愛會保留。";
 "Finder Windows" = "Finder 視窗";
-"Finder windows: %@, error: %@" = "Finder 視窗數 %@，錯誤：%@";
 "Hopsheet Diagnostics" = "Hopsheet 診斷資訊";
 "Hopsheet Settings" = "Hopsheet 設定";
 "Hopsheet version: %@" = "Hopsheet 版本：%@";

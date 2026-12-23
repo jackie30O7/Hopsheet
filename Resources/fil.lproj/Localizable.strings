@@ -16,14 +16,12 @@
 "Close" = "Isara";
 "Copy" = "Kopyahin";
 "Could not change the login item: %@" = "Hindi mabago ang login item: %@";
-"Could not parse: %@" = "Hindi ma-parse: %@";
 "Detection: " = "Resulta ng pagtukoy: ";
 "Diagnostics…" = "Diagnostics…";
 "Fast" = "Mabilis";
 "Favorites" = "Mga Paborito";
 "Favorites are kept." = "Mananatili ang mga paborito.";
 "Finder Windows" = "Mga Window ng Finder";
-"Finder windows: %@, error: %@" = "Mga window ng Finder: %@, error: %@";
 "Hopsheet Diagnostics" = "Diagnostics ng Hopsheet";
 "Hopsheet Settings" = "Mga Setting ng Hopsheet";
 "Hopsheet version: %@" = "Bersyon ng Hopsheet: %@";

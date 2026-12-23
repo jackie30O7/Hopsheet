@@ -16,14 +16,12 @@
 "Close" = "Tutup";
 "Copy" = "Salin";
 "Could not change the login item: %@" = "Tidak dapat mengubah item masuk: %@";
-"Could not parse: %@" = "Tidak dapat mengurai: %@";
 "Detection: " = "Hasil deteksi: ";
 "Diagnostics…" = "Diagnostik…";
 "Fast" = "Cepat";
 "Favorites" = "Favorit";
 "Favorites are kept." = "Favorit tetap disimpan.";
 "Finder Windows" = "Jendela Finder";
-"Finder windows: %@, error: %@" = "Jumlah jendela Finder: %@, kesalahan: %@";
 "Hopsheet Diagnostics" = "Diagnostik Hopsheet";
 "Hopsheet Settings" = "Pengaturan Hopsheet";
 "Hopsheet version: %@" = "Versi Hopsheet: %@";
