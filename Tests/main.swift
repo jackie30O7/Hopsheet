@@ -833,5 +833,24 @@ MainActor.assumeIsolated {
     check("按標題會切換", toggled == 1)
 }
 
+MainActor.assumeIsolated {
+    // 同一個 pid 之後給了別的程式：不可以沿用之前的判斷
+    let pid = ProcessInfo.processInfo.processIdentifier
+    check("存檔視窗的程序：一般 App 不算", !DialogFinder.isPanelService(pid: pid, owner: "TextEdit"))
+    check("pid 換成存檔視窗的程序時認得出來", DialogFinder.isPanelService(pid: pid, owner: "Open and Save Panel Service"))
+    check("pid 再換回一般 App 時不會認錯", !DialogFinder.isPanelService(pid: pid, owner: "TextEdit"))
+
+    // 跳出詢問視窗時，設定視窗先收起來，之後放回去
+    let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 200, height: 100), styleMask: [.titled], backing: .buffered, defer: false)
+    window.isReleasedWhenClosed = false
+    window.alphaValue = 0
+    window.orderBack(nil)
+    let parked = WindowParking.park()
+    check("詢問視窗出現時，開著的視窗先收起來", parked.contains(window) && !window.isVisible)
+    WindowParking.putBack(parked, behind: nil)
+    check("之後放回去", window.isVisible)
+    window.orderOut(nil)
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

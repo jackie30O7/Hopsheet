@@ -23,6 +23,7 @@ enum FavoriteRenamer {
     static func prompt(for path: String) {
         let previous = NSWorkspace.shared.frontmostApplication
         let returnFocus = previous?.processIdentifier != ProcessInfo.processInfo.processIdentifier
+        let parked = returnFocus ? WindowParking.park() : []
         NSApp.activate(ignoringOtherApps: true)
 
         let alert = NSAlert()
@@ -38,7 +39,10 @@ enum FavoriteRenamer {
         if alert.runModal() == .alertFirstButtonReturn {
             Store.setCustomName(field.stringValue, for: path)
         }
-        if returnFocus { previous?.activate(options: []) }
+        if returnFocus {
+            previous?.activate(options: [])
+            WindowParking.putBack(parked, behind: previous)
+        }
     }
 }
 

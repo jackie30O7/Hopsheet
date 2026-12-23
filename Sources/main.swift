@@ -373,13 +373,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let app = targetApp
         let hadDialog = dialogBeforeMenu
         search?.onFinish = nil
-        let parked = NSApp.windows.filter { $0.isVisible && !($0 is NSPanel) }
-        parked.forEach { $0.orderOut(nil) }
+        let parked = WindowParking.park()
         NSApp.activate(ignoringOtherApps: true)
         let controller = FolderSearchController(hasDialog: hadDialog, app: app?.bundleIdentifier)
         controller.onFinish = { [weak self, weak controller] path, openInFinder in
             self?.search = nil
-            if !parked.isEmpty { self?.putBack(parked, behind: app) }
+            WindowParking.putBack(parked, behind: app)
             guard let path else {
                 // 按 Esc 才回到原本的 App；點了外面就讓使用者點的那個地方保持在前面
                 if controller?.closedByClickingAway != true { app?.activate(options: []) }
@@ -400,28 +399,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     /// 所以先把它們暫時收起來，選單關掉後再放回原本那個 App 的視窗後面
     private func present(_ menu: NSMenu, returnTo app: NSRunningApplication?, parkAll: Bool = false) {
         let wasActive = NSApp.isActive
-        let parked = (wasActive && !parkAll) ? [] : NSApp.windows.filter { $0.isVisible && !($0 is NSPanel) }
-        parked.forEach { $0.orderOut(nil) }
+        let parked = (wasActive && !parkAll) ? [] : WindowParking.park()
         NSApp.activate(ignoringOtherApps: true)
         let picked = menu.popUp(positioning: nil, at: NSEvent.mouseLocation, in: nil)
         if !picked { app?.activate(options: []) }  // 取消就把焦點還回去
-        if !parked.isEmpty { putBack(parked, behind: app) }
-    }
-
-    private func putBack(_ windows: [NSWindow], behind app: NSRunningApplication?) {
-        let list = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID)
-            as? [[String: Any]] ?? []
-        let front = list.first {
-            ($0[kCGWindowOwnerPID as String] as? pid_t) == app?.processIdentifier
-                && ($0[kCGWindowLayer as String] as? Int) == 0
-        }?[kCGWindowNumber as String] as? Int
-        for window in windows.reversed() {
-            if let front {
-                window.order(.below, relativeTo: front)
-            } else {
-                window.orderBack(nil)
-            }
-        }
+        WindowParking.putBack(parked, behind: app)
     }
 
     // 點選單列圖示：每次打開都重新整理

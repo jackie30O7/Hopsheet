@@ -55,10 +55,13 @@ enum NewFolder {
     /// 詢問名稱。建好之後回到原本的 App，讓它的對話框跳到新資料夾
     static func prompt(in parent: String) {
         let previous = NSWorkspace.shared.frontmostApplication
+        let fromOtherApp = previous?.processIdentifier != ProcessInfo.processInfo.processIdentifier
+        let parked = fromOtherApp ? WindowParking.park() : []
         NSApp.activate(ignoringOtherApps: true)
         let (alert, field) = makeAlert(for: parent)
         let created = alert.runModal() == .alertFirstButtonReturn ? createOrExplain(field.stringValue, in: parent) : nil
-        guard let previous, previous.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
+        defer { WindowParking.putBack(parked, behind: previous) }
+        guard let previous, fromOtherApp else { return }
         previous.activate(options: [])
         AXUIElementSetAttributeValue(AX.app(previous.processIdentifier), kAXFrontmostAttribute as CFString, kCFBooleanTrue)
         guard let created else { return }

@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.23.3
+
+- Fixed: on a Mac that has been on for a long time, an Open/Save dialog could go unnoticed, or an ordinary window could be taken for one.
+- Fixed: with Settings open, renaming a favorite or creating a folder from the sidebar also brought the Settings window to the front.
+
 ## 4.23.2
 
 - Fixed: closing a dialog right after a jump could leave the sidebar on screen for up to a second.
@@ -340,6 +345,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.23.3
+
+- 修正：Mac 開機很久沒重開時，可能認不出存檔／開啟視窗，或把一般視窗誤認成存檔視窗。
+- 修正：設定視窗開著時，從側邊欄替我的最愛改名或新增資料夾，設定視窗會一起跳到前面。
 
 ## 4.23.2
 

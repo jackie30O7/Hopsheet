@@ -15,8 +15,6 @@ enum DialogFinder {
         let number: CGWindowID
     }
 
-    private static var serviceCache: [pid_t: Bool] = [:]
-
     static func processPath(_ pid: pid_t) -> String {
         var buffer = [CChar](repeating: 0, count: 4096)
         let length = proc_pidpath(pid, &buffer, UInt32(buffer.count))
@@ -25,12 +23,10 @@ enum DialogFinder {
 
     /// 新版 macOS 的存檔視窗跑在系統的 openAndSavePanelService 程序裡
     static func isPanelService(pid: pid_t, owner: String) -> Bool {
-        if let cached = serviceCache[pid] { return cached }
+        // 不要用 pid 記住結果：程序結束後，系統會把同一個 pid 給別的程式，就會認錯。
+        // 讀路徑不到 1 微秒，每次重讀就好
         let key = (processPath(pid) + " " + owner).lowercased()
-        let result = key.contains("openandsavepanel") || key.contains("open and save panel")
-        if serviceCache.count > 300 { serviceCache.removeAll() }
-        serviceCache[pid] = result
-        return result
+        return key.contains("openandsavepanel") || key.contains("open and save panel")
     }
 
     /// 由前到後列出一般層級的視窗（排除 Hopsheet 自己與太小的視窗）
@@ -118,16 +114,18 @@ enum DialogFinder {
     // 視窗伺服器看得到的視窗比輔助使用 API 列出的多，多出來的那個就是看不到的對話框。
     // Hopsheet 另外限制只對 Gecko 程式、而且最前面的視窗必須是輔助使用 API 列不出來的那一個，避免誤判。
 
-    private static var geckoCache: [pid_t: Bool] = [:]
+    /// 執行檔的路徑 → 是不是 Gecko 程式（不用 pid，理由同上）
+    private static var geckoCache: [String: Bool] = [:]
 
     static func isGecko(pid: pid_t) -> Bool {
-        if let cached = geckoCache[pid] { return cached }
+        let path = processPath(pid)
+        if let cached = geckoCache[path] { return cached }
         var result = false
         if let bundle = NSRunningApplication(processIdentifier: pid)?.bundleURL {
             result = FileManager.default.fileExists(atPath: bundle.appendingPathComponent("Contents/MacOS/XUL").path)
         }
         if geckoCache.count > 100 { geckoCache.removeAll() }
-        geckoCache[pid] = result
+        if !path.isEmpty { geckoCache[path] = result }
         return result
     }
 
