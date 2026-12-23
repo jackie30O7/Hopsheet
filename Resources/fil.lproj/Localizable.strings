@@ -76,6 +76,9 @@
 "Move Up" = "Ilipat Pataas";
 "Move Down" = "Ilipat Pababa";
 "Rename…" = "Palitan ang Pangalan…";
+"New Folder Inside…" = "Bagong Folder sa Loob…";
+"New Folder in “%@”" = "Bagong Folder sa “%@”";
+"Create" = "Gumawa";
 "Rename Favorite" = "Palitan ang Pangalan ng Paborito";
 "Leave empty to use the folder's name." = "Iwanang blangko para gamitin ang pangalan ng folder.";
 "Rename" = "Palitan";

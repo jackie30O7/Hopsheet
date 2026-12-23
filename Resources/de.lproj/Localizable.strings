@@ -76,6 +76,9 @@
 "Move Up" = "Nach oben";
 "Move Down" = "Nach unten";
 "Rename…" = "Umbenennen …";
+"New Folder Inside…" = "Neuer Ordner darin …";
+"New Folder in “%@”" = "Neuer Ordner in „%@“";
+"Create" = "Erstellen";
 "Rename Favorite" = "Favorit umbenennen";
 "Leave empty to use the folder's name." = "Leer lassen, um den Ordnernamen zu verwenden.";
 "Rename" = "Umbenennen";

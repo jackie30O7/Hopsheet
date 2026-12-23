@@ -76,6 +76,9 @@
 "Move Up" = "انتقال به بالا";
 "Move Down" = "انتقال به پایین";
 "Rename…" = "تغییر نام…";
+"New Folder Inside…" = "پوشهٔ جدید در داخل…";
+"New Folder in “%@”" = "پوشهٔ جدید در «%@»";
+"Create" = "ایجاد";
 "Rename Favorite" = "تغییر نام علاقه‌مندی";
 "Leave empty to use the folder's name." = "برای استفاده از نام پوشه خالی بگذارید.";
 "Rename" = "تغییر نام";

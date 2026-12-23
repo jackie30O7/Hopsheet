@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.20.0
+
+- Added: drag favorites up or down in the sidebar to reorder them. The ⌘ numbers follow the new order. With VoiceOver, use the Move Up and Move Down actions.
+- Added: right-click a folder in the sidebar and choose New Folder Inside… to create a folder there and jump to it.
+
 ## 4.19.20
 
 - Fixed: next to a wide dialog, or one near the edge of the screen, the sidebar could cover the Save button. It now switches sides when only the other side has room, and leaves the row of buttons free when neither side does.
@@ -308,6 +313,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.20.0
+
+- 新增：在側邊欄上下拖曳我的最愛就能調整順序，⌘ 數字會跟著變。使用旁白時，可以用「上移」和「下移」動作。
+- 新增：在側邊欄的資料夾上按右鍵，選「在裡面新增資料夾…」，會在那裡建立資料夾並直接跳過去。
 
 ## 4.19.20
 

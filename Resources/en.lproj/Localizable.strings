@@ -76,6 +76,9 @@
 "Move Up" = "Move Up";
 "Move Down" = "Move Down";
 "Rename…" = "Rename…";
+"New Folder Inside…" = "New Folder Inside…";
+"New Folder in “%@”" = "New Folder in “%@”";
+"Create" = "Create";
 "Rename Favorite" = "Rename Favorite";
 "Leave empty to use the folder's name." = "Leave empty to use the folder's name.";
 "Rename" = "Rename";

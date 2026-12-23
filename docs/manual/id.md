@@ -10,6 +10,8 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - Klik folder untuk membawa dialog ke sana.
 - Arahkan penunjuk ke **›** di samping folder untuk menelusuri subfoldernya tingkat demi tingkat, lalu klik salah satunya untuk langsung ke sana.
 - Klik kanan folder untuk menelusuri subfoldernya, menambahkannya ke atau menghapusnya dari Favorit, mengganti nama favorit, menghapusnya dari Terbaru, membuat dialog aplikasi ini selalu dimulai di sana, menampilkannya di Finder, atau menyalin jalurnya.
+- Klik kanan → **Folder Baru di Dalamnya…** untuk membuat folder di sana dan membawa dialog ke folder itu.
+- Seret favorit ke atas atau ke bawah untuk mengubah urutannya. Nomor ⌘ mengikuti urutan baru.
 - Untuk menambahkan folder ke Favorit dengan menyeret, jatuhkan ke ikon bar menu atau ke daftar di Pengaturan → Favorit.
 - **VoiceOver**: setiap folder di bar samping adalah tombol yang dapat dibaca dan ditekan oleh VoiceOver, dengan menu dan subfoldernya sebagai tindakan. Saat mencari folder, hasil yang dipilih dibacakan.
 

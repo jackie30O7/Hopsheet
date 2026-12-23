@@ -76,6 +76,9 @@
 "Move Up" = "העברה למעלה";
 "Move Down" = "העברה למטה";
 "Rename…" = "שינוי שם…";
+"New Folder Inside…" = "תיקייה חדשה בפנים…";
+"New Folder in “%@”" = "תיקייה חדשה ב-“%@”";
+"Create" = "צור";
 "Rename Favorite" = "שינוי שם מועדף";
 "Leave empty to use the folder's name." = "השאירו ריק כדי להשתמש בשם התיקייה.";
 "Rename" = "שינוי שם";

@@ -76,6 +76,9 @@
 "Move Up" = "上移";
 "Move Down" = "下移";
 "Rename…" = "重新命名…";
+"New Folder Inside…" = "在裡面新增資料夾…";
+"New Folder in “%@”" = "在「%@」裡新增資料夾";
+"Create" = "建立";
 "Rename Favorite" = "重新命名我的最愛";
 "Leave empty to use the folder's name." = "留空就使用資料夾本身的名稱。";
 "Rename" = "重新命名";

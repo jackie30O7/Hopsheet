@@ -76,6 +76,9 @@
 "Move Up" = "เลื่อนขึ้น";
 "Move Down" = "เลื่อนลง";
 "Rename…" = "เปลี่ยนชื่อ…";
+"New Folder Inside…" = "สร้างโฟลเดอร์ใหม่ข้างใน…";
+"New Folder in “%@”" = "โฟลเดอร์ใหม่ใน “%@”";
+"Create" = "สร้าง";
 "Rename Favorite" = "เปลี่ยนชื่อรายการโปรด";
 "Leave empty to use the folder's name." = "เว้นว่างไว้เพื่อใช้ชื่อโฟลเดอร์";
 "Rename" = "เปลี่ยนชื่อ";

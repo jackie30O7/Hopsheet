@@ -76,6 +76,9 @@
 "Move Up" = "Monter";
 "Move Down" = "Descendre";
 "Rename…" = "Renommer…";
+"New Folder Inside…" = "Nouveau dossier à l’intérieur…";
+"New Folder in “%@”" = "Nouveau dossier dans « %@ »";
+"Create" = "Créer";
 "Rename Favorite" = "Renommer le favori";
 "Leave empty to use the folder's name." = "Laissez vide pour utiliser le nom du dossier.";
 "Rename" = "Renommer";

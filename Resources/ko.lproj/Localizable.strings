@@ -76,6 +76,9 @@
 "Move Up" = "위로 이동";
 "Move Down" = "아래로 이동";
 "Rename…" = "이름 변경…";
+"New Folder Inside…" = "이 안에 새 폴더…";
+"New Folder in “%@”" = "‘%@’에 새 폴더";
+"Create" = "생성";
 "Rename Favorite" = "즐겨찾기 이름 변경";
 "Leave empty to use the folder's name." = "비워 두면 폴더 이름을 사용합니다.";
 "Rename" = "이름 변경";

@@ -76,6 +76,9 @@
 "Move Up" = "Di chuyển lên";
 "Move Down" = "Di chuyển xuống";
 "Rename…" = "Đổi tên…";
+"New Folder Inside…" = "Thư mục mới bên trong…";
+"New Folder in “%@”" = "Thư mục mới trong “%@”";
+"Create" = "Tạo";
 "Rename Favorite" = "Đổi tên mục ưa thích";
 "Leave empty to use the folder's name." = "Để trống để dùng tên thư mục.";
 "Rename" = "Đổi tên";

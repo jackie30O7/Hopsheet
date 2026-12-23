@@ -76,6 +76,9 @@
 "Move Up" = "ऊपर ले जाएँ";
 "Move Down" = "नीचे ले जाएँ";
 "Rename…" = "नाम बदलें…";
+"New Folder Inside…" = "इसके अंदर नया फ़ोल्डर…";
+"New Folder in “%@”" = "“%@” में नया फ़ोल्डर";
+"Create" = "बनाएँ";
 "Rename Favorite" = "पसंदीदा का नाम बदलें";
 "Leave empty to use the folder's name." = "फ़ोल्डर का नाम इस्तेमाल करने के लिए खाली छोड़ें।";
 "Rename" = "नाम बदलें";

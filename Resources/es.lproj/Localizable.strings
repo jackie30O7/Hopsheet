@@ -76,6 +76,9 @@
 "Move Up" = "Subir";
 "Move Down" = "Bajar";
 "Rename…" = "Cambiar nombre…";
+"New Folder Inside…" = "Nueva carpeta dentro…";
+"New Folder in “%@”" = "Nueva carpeta en “%@”";
+"Create" = "Crear";
 "Rename Favorite" = "Cambiar nombre del favorito";
 "Leave empty to use the folder's name." = "Déjalo vacío para usar el nombre de la carpeta.";
 "Rename" = "Cambiar nombre";

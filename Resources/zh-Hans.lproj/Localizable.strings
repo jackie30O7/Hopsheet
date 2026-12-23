@@ -76,6 +76,9 @@
 "Move Up" = "上移";
 "Move Down" = "下移";
 "Rename…" = "重命名…";
+"New Folder Inside…" = "在里面新建文件夹…";
+"New Folder in “%@”" = "在“%@”里新建文件夹";
+"Create" = "创建";
 "Rename Favorite" = "重命名个人收藏";
 "Leave empty to use the folder's name." = "留空则使用文件夹本身的名称。";
 "Rename" = "重命名";

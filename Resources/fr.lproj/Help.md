@@ -10,6 +10,8 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 - Cliquez sur un dossier pour y envoyer la zone de dialogue.
 - Placez le pointeur sur le **›** à côté d’un dossier pour parcourir ses sous-dossiers niveau par niveau, puis cliquez sur l’un d’eux pour y aller.
 - Cliquez avec le bouton droit sur un dossier pour parcourir ses sous-dossiers, l’ajouter aux Favoris ou l’en retirer, renommer un favori, le retirer des Récents, faire toujours démarrer les zones de dialogue de cette app à cet endroit, l’afficher dans le Finder ou copier son chemin.
+- Clic droit → **Nouveau dossier à l’intérieur…** crée un dossier à cet endroit et y envoie la zone de dialogue.
+- Faites glisser un favori vers le haut ou le bas pour changer sa place. Les numéros ⌘ suivent le nouvel ordre.
 - Pour ajouter des dossiers aux Favoris en les faisant glisser, déposez-les sur l’icône de la barre des menus ou sur la liste dans Réglages → Favoris.
 - **VoiceOver** : chaque dossier de la barre latérale est un bouton que VoiceOver lit et peut activer, avec son menu et ses sous-dossiers comme actions. Dans la recherche de dossiers, le résultat sélectionné est lu à voix haute.
 

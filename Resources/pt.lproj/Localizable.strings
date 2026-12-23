@@ -76,6 +76,9 @@
 "Move Up" = "Mover para cima";
 "Move Down" = "Mover para baixo";
 "Rename…" = "Renomear…";
+"New Folder Inside…" = "Nova pasta aqui dentro…";
+"New Folder in “%@”" = "Nova pasta em “%@”";
+"Create" = "Criar";
 "Rename Favorite" = "Renomear favorito";
 "Leave empty to use the folder's name." = "Deixe vazio para usar o nome da pasta.";
 "Rename" = "Renomear";

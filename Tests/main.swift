@@ -732,5 +732,28 @@ MainActor.assumeIsolated {
     })
 }
 
+do {
+    let l = ["a", "b", "c"]
+    check("排序：往下、往上、移到最後", Store.reordered(l, moving: "a", toGap: 2) == ["b", "a", "c"]
+          && Store.reordered(l, moving: "c", toGap: 0) == ["c", "a", "b"] && Store.reordered(l, moving: "a", toGap: 3) == ["b", "c", "a"])
+    check("排序：放回原處或不在清單裡就不變", Store.reordered(l, moving: "b", toGap: 1) == l && Store.reordered(l, moving: "b", toGap: 2) == l
+          && Store.reordered(l, moving: "x", toGap: 0) == l && Store.reordered(l, moving: "a", toGap: 99) == ["b", "c", "a"])
+    check("排序：游標過一半才算下一格", SidebarController.gap(at: 5, centers: [12, 36]) == 0 && SidebarController.gap(at: 13, centers: [12, 36]) == 1
+          && SidebarController.gap(at: 99, centers: [12, 36]) == 2)
+
+    let parent = work.appendingPathComponent("新增資料夾測試").path
+    try! fm.createDirectory(atPath: parent, withIntermediateDirectories: true)
+    let made = try! NewFolder.create(named: "  2026/報告 ", in: parent)
+    var isDir: ObjCBool = false
+    check("新增資料夾：去掉頭尾空白，/ 照 Finder 的方式處理",
+          made == parent + "/2026:報告" && fm.fileExists(atPath: made!, isDirectory: &isDir) && isDir.boolValue)
+    check("新增資料夾：空白、. 和 .. 不建立",
+          ["", "   ", ".", ".."].allSatisfy { (try? NewFolder.create(named: $0, in: parent)) == .some(nil) })
+    try! Data("x".utf8).write(to: URL(fileURLWithPath: parent + "/已有"))
+    check("新增資料夾：同名時報錯，不動原本的檔案",
+          (try? NewFolder.create(named: "已有", in: parent)) == nil && fm.contents(atPath: parent + "/已有") == Data("x".utf8))
+    check("新增資料夾：上層不見了就報錯", (try? NewFolder.create(named: "a", in: parent + "/沒有這個")) == nil)
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

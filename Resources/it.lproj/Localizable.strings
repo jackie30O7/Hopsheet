@@ -76,6 +76,9 @@
 "Move Up" = "Sposta su";
 "Move Down" = "Sposta giù";
 "Rename…" = "Rinomina…";
+"New Folder Inside…" = "Nuova cartella all’interno…";
+"New Folder in “%@”" = "Nuova cartella in “%@”";
+"Create" = "Crea";
 "Rename Favorite" = "Rinomina preferito";
 "Leave empty to use the folder's name." = "Lascia vuoto per usare il nome della cartella.";
 "Rename" = "Rinomina";

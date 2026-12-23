@@ -397,6 +397,15 @@ enum Store {
         changed()
     }
 
+    /// 把 path 移到「第 gap 個空隙」：0 是最前面，count 是最後面。位置沒變時回傳原本的清單
+    static func reordered(_ list: [String], moving path: String, toGap gap: Int) -> [String] {
+        guard let from = list.firstIndex(of: path) else { return list }
+        var result = list
+        result.remove(at: from)
+        result.insert(path, at: min(max(gap > from ? gap - 1 : gap, 0), result.count))
+        return result
+    }
+
     static func toggleFavorite(_ path: String) {
         var list = favorites
         if list.contains(path) {

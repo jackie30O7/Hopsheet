@@ -32,6 +32,12 @@ final class RowView: NSView {
     var menuProvider: ((String) -> NSMenu)?
     /// 游標移到右邊的 › 時跳出的子資料夾選單
     var subfolderMenuProvider: ((String) -> NSMenu)?
+    /// 可以上下拖曳排序的列（我的最愛）才有：拖曳中每次移動呼叫一次，放開時 ended = true
+    var onDrag: ((RowView, NSPoint, _ ended: Bool) -> Void)?
+    /// 給旁白用的上移（-1）、下移（1）
+    var onMove: ((Int) -> Void)?
+    private var pressedAt: NSPoint?
+    private var dragging = false { didSet { alphaValue = dragging ? 0.4 : 1 } }
     private var hovering = false {
         didSet {
             needsDisplay = true
@@ -145,11 +151,18 @@ final class RowView: NSView {
     }
 
     override func accessibilityCustomActions() -> [NSAccessibilityCustomAction]? {
-        guard subfolderMenuProvider != nil else { return nil }
-        return [NSAccessibilityCustomAction(name: L("Subfolders")) { [weak self] in
-            DispatchQueue.main.async { self?.showSubfolders() }
-            return true
-        }]
+        var actions: [NSAccessibilityCustomAction] = []
+        if subfolderMenuProvider != nil {
+            actions.append(NSAccessibilityCustomAction(name: L("Subfolders")) { [weak self] in
+                DispatchQueue.main.async { self?.showSubfolders() }
+                return true
+            })
+        }
+        if let onMove {
+            actions.append(NSAccessibilityCustomAction(name: L("Move Up")) { DispatchQueue.main.async { onMove(-1) }; return true })
+            actions.append(NSAccessibilityCustomAction(name: L("Move Down")) { DispatchQueue.main.async { onMove(1) }; return true })
+        }
+        return actions.isEmpty ? nil : actions
     }
 
     // 整列都當成可點的區域，第一下點擊就有效（視窗不必先被啟用）
@@ -201,9 +214,30 @@ final class RowView: NSView {
             hovering = bounds.contains(point)
         }
     }
-    override func mouseDown(with event: NSEvent) {}
+    override func mouseDown(with event: NSEvent) {
+        pressedAt = event.locationInWindow
+        dragging = false
+    }
+
+    override func mouseDragged(with event: NSEvent) {
+        guard let onDrag, let pressedAt else { return }
+        // 移動一小段才算拖曳，點的時候手稍微晃到還是算點
+        if !dragging, abs(event.locationInWindow.y - pressedAt.y) < 6 { return }
+        if !dragging {
+            dragging = true
+            hovering = false
+        }
+        autoscroll(with: event)
+        onDrag(self, event.locationInWindow, false)
+    }
 
     override func mouseUp(with event: NSEvent) {
+        pressedAt = nil
+        if dragging {
+            dragging = false
+            onDrag?(self, event.locationInWindow, true)
+            return
+        }
         if bounds.contains(convert(event.locationInWindow, from: nil)) {
             onClick?(path)
         }
@@ -277,6 +311,11 @@ final class SidebarController: NSObject {
     private var shownFolders: [String] = []
     /// 側邊欄開著時，畫面上由上到下的資料夾；沒開著是 nil
     var visibleFolders: [String]? { panel.isVisible ? shownFolders : nil }
+    /// 我的最愛那一區的列；拖曳排序時用來算要放到哪裡
+    private var favoriteRows: [RowView] = []
+    /// 正在拖曳排序：先不要重建清單，不然拖著的那一列會消失
+    private var reordering = false
+    private let insertionLine = NSView()
     /// 前面有沒有存檔／開啟視窗；改變時通知（⌘1–⌘9 只在有的時候註冊）
     private(set) var dialogOpen = false {
         didSet { if dialogOpen != oldValue { onDialogChange?() } }
@@ -440,6 +479,7 @@ final class SidebarController: NSObject {
             if panel.isVisible {
                 panel.orderOut(nil)
                 resetRowHover()
+                endReordering()
             }
             setPollInterval(found != nil ? Self.visibleInterval : Self.idleInterval)
             return
@@ -537,6 +577,7 @@ final class SidebarController: NSObject {
     }
 
     private func rebuildIfChanged() {
+        guard !reordering else { return }
         let data = [Store.favorites, recentCache, finderCache]   // 順序要和 rebuild 裡的標題一樣
         if data != lastData {
             lastData = data
@@ -596,6 +637,7 @@ final class SidebarController: NSObject {
 
     private func rebuild(_ data: [[String]]) {
         for view in stack.arrangedSubviews { view.removeFromSuperview() }
+        favoriteRows = []
         let titles = [L("Favorites"), L("Recent"), L("Finder Windows")]
         let emptyTexts = [L("(Right-click a folder to add)"), L("(No history yet)"), L("(No open folders)")]
         let visible = [Store.showFavoritesSection, Store.showRecentSection, Store.showFinderSection]
@@ -621,10 +663,62 @@ final class SidebarController: NSObject {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }
                     }
                 }
+                if index == 0 {
+                    favoriteRows.append(row)
+                    row.onDrag = { [weak self] row, point, ended in self?.dragFavorite(row, to: point, ended: ended) }
+                    row.onMove = { [weak self] in self?.moveFavorite(path, by: $0) }
+                }
                 stack.addArrangedSubview(row)
                 row.widthAnchor.constraint(equalTo: stack.widthAnchor, constant: -16).isActive = true
             }
         }
+    }
+
+    // MARK: 拖曳排序我的最愛
+
+    /// 游標在第幾個空隙：過了某一列的一半就算在它下面。centers 是每一列中心的位置，由上到下遞增
+    nonisolated static func gap(at y: CGFloat, centers: [CGFloat]) -> Int {
+        centers.filter { $0 < y }.count
+    }
+
+    private func dragFavorite(_ row: RowView, to point: NSPoint, ended: Bool) {
+        guard let document = stack.superview, favoriteRows.contains(row), panel.isVisible else { endReordering(); return }
+        let frames = favoriteRows.map { document.convert($0.bounds, from: $0) }
+        let gap = Self.gap(at: document.convert(point, from: nil).y, centers: frames.map(\.midY))
+        guard !ended else {
+            endReordering()
+            let paths = favoriteRows.map(\.path), new = Store.reordered(paths, moving: row.path, toGap: gap)
+            // 拖曳的時候清單在別處被改過就不動，免得把剛加的蓋掉
+            if new != paths, Store.favorites == paths {
+                Store.favorites = new
+                Store.changed()   // 側邊欄隨後重建，⌘ 數字跟著重排
+            } else {
+                rebuildIfChanged()   // 補上拖曳時略過的更新
+            }
+            return
+        }
+        reordering = true
+        if insertionLine.superview == nil {
+            insertionLine.wantsLayer = true
+            insertionLine.layer?.cornerRadius = 1
+            document.addSubview(insertionLine)
+        }
+        insertionLine.layer?.backgroundColor = NSColor.controlAccentColor.cgColor
+        let y = gap < frames.count ? frames[gap].minY - 2 : (frames.last?.maxY ?? 0)
+        insertionLine.frame = NSRect(x: 10, y: y, width: max(document.bounds.width - 20, 0), height: 2)
+        insertionLine.isHidden = false
+    }
+
+    private func endReordering() {
+        reordering = false
+        insertionLine.isHidden = true
+    }
+
+    private func moveFavorite(_ path: String, by offset: Int) {
+        let list = Store.favorites
+        guard let from = list.firstIndex(of: path), list.indices.contains(from + offset) else { NSSound.beep(); return }
+        Store.favorites = Store.reordered(list, moving: path, toGap: offset > 0 ? from + 2 : from - 1)
+        Store.changed()
     }
 
     private func header(_ text: String) -> NSView {
@@ -708,6 +802,9 @@ final class SidebarController: NSObject {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }
         }
         menu.addItem(browse)
+        menu.addItem(ClosureMenuItem(title: L("New Folder Inside…")) {
+            DispatchQueue.main.async { NewFolder.prompt(in: path) }   // 等選單關閉後再跳出視窗
+        })
         menu.addItem(.separator())
         let isFavorite = Store.favorites.contains(path)
         menu.addItem(ClosureMenuItem(title: isFavorite ? L("Remove from Favorites") : L("Add to Favorites")) {

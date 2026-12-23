@@ -10,6 +10,8 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - İletişim kutusunu oraya götürmek için bir klasöre tıklayın.
 - Alt klasörlerine seviye seviye göz atmak için işaretçiyi klasörün yanındaki **›** üzerine getirin, oraya atlamak için birine tıklayın.
 - Bir klasöre sağ tıklayarak alt klasörlerine göz atabilir, onu Favoriler’e ekleyebilir veya çıkarabilir, bir favoriyi yeniden adlandırabilir, Son Kullanılanlar’dan kaldırabilir, bu uygulamanın iletişim kutularını her zaman orada başlatabilir, Finder’da gösterebilir ya da yolunu kopyalayabilirsiniz.
+- Sağ tıklayıp **İçinde Yeni Klasör…** seçeneği orada bir klasör oluşturur ve iletişim kutusunu oraya götürür.
+- Bir favorinin yerini değiştirmek için onu yukarı veya aşağı sürükleyin. ⌘ numaraları yeni sırayı izler.
 - Klasörleri sürükleyerek Favoriler’e eklemek için menü çubuğu simgesinin üzerine ya da Ayarlar → Favoriler’deki listenin üzerine bırakın.
 - **VoiceOver**: kenar çubuğundaki her klasör, VoiceOver’ın okuyup basabildiği bir düğmedir; menüsü ve alt klasörleri eylem olarak sunulur. Klasör aramasında seçili sonuç sesli okunur.
 

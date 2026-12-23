@@ -76,6 +76,9 @@
 "Move Up" = "نقل لأعلى";
 "Move Down" = "نقل لأسفل";
 "Rename…" = "إعادة تسمية…";
+"New Folder Inside…" = "مجلد جديد بداخله…";
+"New Folder in “%@”" = "مجلد جديد في “%@”";
+"Create" = "إنشاء";
 "Rename Favorite" = "إعادة تسمية المفضلة";
 "Leave empty to use the folder's name." = "اتركه فارغًا لاستخدام اسم المجلد.";
 "Rename" = "إعادة تسمية";

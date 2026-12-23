@@ -76,6 +76,9 @@
 "Move Up" = "上へ移動";
 "Move Down" = "下へ移動";
 "Rename…" = "名前を変更…";
+"New Folder Inside…" = "この中に新規フォルダ…";
+"New Folder in “%@”" = "“%@”に新規フォルダ";
+"Create" = "作成";
 "Rename Favorite" = "よく使う項目の名前を変更";
 "Leave empty to use the folder's name." = "空欄にするとフォルダ名を使います。";
 "Rename" = "名前を変更";

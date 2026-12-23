@@ -76,6 +76,9 @@
 "Move Up" = "Yukarı Taşı";
 "Move Down" = "Aşağı Taşı";
 "Rename…" = "Yeniden Adlandır…";
+"New Folder Inside…" = "İçinde Yeni Klasör…";
+"New Folder in “%@”" = "“%@” içinde yeni klasör";
+"Create" = "Oluştur";
 "Rename Favorite" = "Favoriyi Yeniden Adlandır";
 "Leave empty to use the folder's name." = "Klasör adını kullanmak için boş bırakın.";
 "Rename" = "Yeniden Adlandır";

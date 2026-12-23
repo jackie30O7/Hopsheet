@@ -76,6 +76,9 @@
 "Move Up" = "Pindahkan ke Atas";
 "Move Down" = "Pindahkan ke Bawah";
 "Rename…" = "Ubah Nama…";
+"New Folder Inside…" = "Folder Baru di Dalamnya…";
+"New Folder in “%@”" = "Folder Baru di “%@”";
+"Create" = "Buat";
 "Rename Favorite" = "Ubah Nama Favorit";
 "Leave empty to use the folder's name." = "Biarkan kosong untuk memakai nama folder.";
 "Rename" = "Ubah Nama";
