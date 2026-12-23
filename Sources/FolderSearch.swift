@@ -38,11 +38,14 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
 
     /// 打開搜尋時前面有沒有存檔／開啟視窗（決定 Enter 的作用和下方的提示）
     private let hasDialog: Bool
+    /// 從哪個 App 叫出來的（bundle ID）。這時最前面已經是 Hopsheet，要先記下來
+    private let app: String?
 
-    init(hasDialog: Bool) {
+    init(hasDialog: Bool, app: String? = nil) {
         panel = NSPanel(contentRect: NSRect(x: 0, y: 0, width: 560, height: 380),
                         styleMask: [.titled, .closable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
         self.hasDialog = hasDialog
+        self.app = app
         super.init()
         panel.title = L("Search Folders")
         panel.titlebarAppearsTransparent = true
@@ -124,6 +127,9 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             case "e":
                 self.editAliases(row: self.table.selectedRow)
                 return nil
+            case "n":
+                if !event.isARepeat { self.newFolder(row: self.table.selectedRow) }
+                return nil
             case "d":
                 // 按住不放時只算第一下，不然會一直加入又移出
                 if !event.isARepeat { self.toggleFavorite(row: self.table.selectedRow) }
@@ -160,7 +166,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         var seen = Set<String>()
         local = []
         let aliased = Store.folderAliases.keys.filter { PathCheck.exists($0) }.sorted()
-        for (paths, source) in [(finderFolders, L("Finder Windows")), (Folders.recent(), L("Recent")), (Store.favorites, L("Favorites")), (aliased, L("Aliases"))] {
+        for (paths, source) in [(finderFolders, L("Finder Windows")), (Folders.recent(for: app), L("Recent")), (Store.favorites, L("Favorites")), (aliased, L("Aliases"))] {
             for p in paths where seen.insert(p).inserted { local.append(Result(path: p, source: source)) }
         }
     }
@@ -609,17 +615,36 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         }
         favorite.keyEquivalent = "d"
         menu.addItem(favorite)
-        if Folders.recent().contains(path) {
+        if Folders.recent(for: app).contains(path) {
             menu.addItem(ClosureMenuItem(title: L("Remove from Recent")) { [weak self] in
                 Store.removeFromRecent(path)
                 self?.loadLocal()
                 self?.refresh(keeping: path)
             })
         }
+        let new = ClosureMenuItem(title: L("New Folder Inside…")) { [weak self] in self?.newFolder(row: row) }
+        new.keyEquivalent = "n"
+        menu.addItem(new)
         let copy = ClosureMenuItem(title: L("Copy Path")) { [weak self] in self?.copyPath(row: row) }
         copy.keyEquivalent = "c"
         menu.addItem(copy)
         menu.addItem(ClosureMenuItem(title: L("Open in Finder")) { [weak self] in self?.finish(path, true) })
+    }
+
+    /// ⌘N 或右鍵：在選取的資料夾裡新增資料夾，建好就跳過去（沒有對話框時在 Finder 打開）
+    private func newFolder(row: Int) {
+        guard row >= 0, row < results.count else { NSSound.beep(); return }
+        NewFolder.prompt(in: results[row].path, sheetFor: panel) { [weak self] created in
+            guard let self, !self.finished else { return }
+            if let created {
+                self.finish(created, false)
+            } else if !NSApp.isActive {   // sheet 開著時使用者點了別的 App
+                self.closedByClickingAway = true
+                self.finish(nil, false)
+            } else {
+                self.panel.makeFirstResponder(self.field)
+            }
+        }
     }
 
     /// ⌘D 或右鍵：加入我的最愛，已經在裡面就移出

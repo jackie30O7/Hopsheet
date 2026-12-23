@@ -262,6 +262,14 @@ enum Store {
         set { defaults.set(newValue, forKey: "showFavoritesSection") }
     }
 
+    /// 側邊欄裡收合起來的區塊
+    enum Section: String, CaseIterable { case favorites, recent, finder }
+
+    static var collapsedSections: Set<Section> {
+        get { Set((defaults.stringArray(forKey: "collapsedSections") ?? []).compactMap(Section.init(rawValue:))) }
+        set { defaults.set(newValue.map(\.rawValue).sorted(), forKey: "collapsedSections") }
+    }
+
     static var recentLimit: Int {
         get { min(max(int("recentLimit", 8), 3), 20) }
         set { defaults.set(newValue, forKey: "recentLimit") }
@@ -357,7 +365,7 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "searchShortcut", "learnSavedFolders", "appStartFolders", "useCounts", "updateAutoCheck", "folderShortcuts", "openInTabs", "recentPerApp"]
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "searchShortcut", "learnSavedFolders", "appStartFolders", "useCounts", "updateAutoCheck", "folderShortcuts", "openInTabs", "recentPerApp", "collapsedSections"]
             + windowFrameNames.map({ "NSWindow Frame " + $0 }) {
             defaults.removeObject(forKey: key)
         }
@@ -494,6 +502,7 @@ enum FavoritesFile {
         var includeFinderRecent: Bool?
         /// 4.22 起
         var recentPerApp: Bool?
+        var collapsedSections: [String]?
         var jumpSpeed: Int?
         var clickFinderToJump: Bool?
         var learnSavedFolders: Bool?
@@ -513,7 +522,8 @@ enum FavoritesFile {
                      sidebarPosition: Store.sidebarPosition, sidebarWidth: Store.sidebarWidth,
                      showFinderSection: Store.showFinderSection, showRecentSection: Store.showRecentSection,
                      showFavoritesSection: Store.showFavoritesSection, recentLimit: Store.recentLimit,
-                     includeFinderRecent: Store.includeFinderRecent, recentPerApp: Store.recentPerApp, jumpSpeed: Store.jumpSpeed,
+                     includeFinderRecent: Store.includeFinderRecent, recentPerApp: Store.recentPerApp,
+                     collapsedSections: Store.collapsedSections.map(\.rawValue).sorted(), jumpSpeed: Store.jumpSpeed,
                      clickFinderToJump: Store.clickFinderToJump, learnSavedFolders: Store.learnSavedFolders,
                      restoreClipboard: Store.restoreClipboard, sidebarHiddenApps: Store.sidebarHiddenApps,
                      appStartFolders: Store.appStartFolders,
@@ -540,6 +550,7 @@ enum FavoritesFile {
             if let recentLimit { Store.recentLimit = min(max(recentLimit, 3), 20) }
             if let includeFinderRecent { Store.includeFinderRecent = includeFinderRecent }
             if let recentPerApp { Store.recentPerApp = recentPerApp }
+            if let collapsedSections { Store.collapsedSections = Set(collapsedSections.compactMap(Store.Section.init(rawValue:))) }
             if let jumpSpeed, (0...2).contains(jumpSpeed) { Store.jumpSpeed = jumpSpeed }
             if let clickFinderToJump { Store.clickFinderToJump = clickFinderToJump }
             if let learnSavedFolders { Store.learnSavedFolders = learnSavedFolders }

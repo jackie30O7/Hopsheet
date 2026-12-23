@@ -289,6 +289,15 @@ enum Jumper {
               app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
         // 資料夾不在了（刪掉、硬碟沒接上）：不要對對話框送出一串按鍵。外接硬碟還沒檢查完時先當作在
         guard PathCheck.exists(path) else {
+            // 外接硬碟的結果是先前記下的，可能剛剛才重新建立：再確認一次，真的不在才放棄
+            if PathCheck.isSlowPath(path) {
+                PathCheck.ifFolder(path) {
+                    PathCheck.markPresent(path)
+                    guard NSWorkspace.shared.frontmostApplication?.processIdentifier == app.processIdentifier else { return }
+                    go(to: path)
+                } otherwise: { NSSound.beep() }
+                return
+            }
             Log.jump.notice("The folder is missing; nothing typed")
             NSSound.beep()
             return

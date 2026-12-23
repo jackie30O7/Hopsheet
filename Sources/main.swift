@@ -376,7 +376,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let parked = NSApp.windows.filter { $0.isVisible && !($0 is NSPanel) }
         parked.forEach { $0.orderOut(nil) }
         NSApp.activate(ignoringOtherApps: true)
-        let controller = FolderSearchController(hasDialog: hadDialog)
+        let controller = FolderSearchController(hasDialog: hadDialog, app: app?.bundleIdentifier)
         controller.onFinish = { [weak self, weak controller] path, openInFinder in
             self?.search = nil
             if !parked.isEmpty { self?.putBack(parked, behind: app) }

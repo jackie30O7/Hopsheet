@@ -9,6 +9,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - **Finder-Fenster**: alle Ordner, die gerade im Finder geöffnet sind.
 - Aktiviere **Ordner der aktuellen App zuerst anzeigen** unter „Einstellungen“ → „Seitenleiste“, um die in dieser App benutzten Ordner ganz oben unter „Zuletzt benutzt“ zu sehen. Favoriten, die nicht gefunden werden, etwa auf einem nicht verbundenen Laufwerk, erscheinen abgeblendet.
 - Klicke auf einen Ordner, um den Dialog dorthin zu bringen.
+- Klicke auf den Titel eines Abschnitts, um ihn einzuklappen, und noch einmal, um ihn auszuklappen. Ordner in einem eingeklappten Abschnitt haben keine ⌘-Nummer.
 - Bewege den Zeiger auf das **›** neben einem Ordner, um Ebene für Ebene durch seine Unterordner zu blättern, und klicke auf einen, um dorthin zu springen.
 - Klicke mit der rechten Maustaste auf einen Ordner, um seine Unterordner zu durchsuchen, ihn zu den Favoriten hinzuzufügen oder daraus zu entfernen, einen Favoriten umzubenennen, ihn aus „Zuletzt benutzt“ zu entfernen, die Dialoge dieser App immer dort beginnen zu lassen, ihn im Finder zu zeigen oder seinen Pfad zu kopieren.
 - Rechtsklick → **Neuer Ordner darin …** erstellt dort einen Ordner und bringt den Dialog dorthin.
@@ -30,7 +31,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - Die Ergebnisse sind sortiert: Favoriten (♥) → Ordner mit Aliassen → am häufigsten benutzt → alles andere.
 - ↑ ↓ wählen ein Ergebnis. Enter (oder ein Doppelklick) springt dorthin. ⌥Enter öffnet es im Finder. ⌘1–⌘9 wählen ein Ergebnis direkt.
 - Tab oder → schaut in den ausgewählten Ordner; tippe weiter, um seine Unterordner zu filtern. Die erste Zeile, „Dieser Ordner“, springt zu dem Ordner, in dem du gerade bist. ←, Delete (bei leerem Feld) oder ⇧Tab geht eine Ebene zurück.
-- ⌘C kopiert den Pfad des ausgewählten Ordners. ⌘E bearbeitet seine Aliasse. ⌘D fügt ihn zu den Favoriten hinzu oder entfernt ihn daraus.
+- ⌘C kopiert den Pfad des ausgewählten Ordners. ⌘E bearbeitet seine Aliasse. ⌘D fügt ihn zu den Favoriten hinzu oder entfernt ihn daraus. ⌘N erstellt darin einen Ordner und springt dorthin.
 - Klicke mit der rechten Maustaste auf ein Ergebnis, um seine Aliasse zu bearbeiten oder zu löschen, es zu den Favoriten hinzuzufügen oder daraus zu entfernen, seinen Pfad zu kopieren oder es im Finder zu öffnen. Dort lässt sich ein Ordner auch aus den zuletzt benutzten entfernen.
 - Klicke außerhalb des Fensters oder drücke Esc, um es zu schließen. Ziehe an den Rändern, um die Größe zu ändern; Größe und Position werden gemerkt.
 

@@ -9,6 +9,7 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - **Mga Window ng Finder**: lahat ng folder na kasalukuyang bukas sa Finder.
 - I-on ang **Unahin ang mga folder na ginamit sa kasalukuyang app** sa Mga Setting → Sidebar para makita sa itaas ng Kamakailan ang mga folder na ginamit mo sa app na iyon. Malabo ang mga paboritong hindi mahanap, halimbawa kapag hindi nakakonekta ang drive.
 - I-click ang isang folder para ipunta roon ang dialog.
+- I-click ang pamagat ng isang seksyon para itiklop ito, at muli para buksan. Walang numerong ⌘ ang mga folder sa nakatiklop na seksyon.
 - Itapat ang pointer sa **›** sa tabi ng folder para silipin ang mga subfolder nito, isa-isang antas, at i-click ang isa para pumunta roon.
 - I-right-click ang folder para i-browse ang mga subfolder nito, idagdag o alisin ito sa Mga Paborito, palitan ang pangalan ng paborito, alisin ito sa Kamakailan, laging doon simulan ang mga dialog ng app na ito, ipakita ito sa Finder, o kopyahin ang path nito.
 - I-right-click → **Bagong Folder sa Loob…** para gumawa ng folder doon at dalhin doon ang dialog.
@@ -30,7 +31,7 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - Ganito ang ayos ng mga resulta: mga paborito (♥) → mga folder na may alias → pinakamadalas gamitin → lahat ng iba pa.
 - ↑ ↓ para pumili ng resulta. Enter (o double-click) para pumunta roon. ⌥Enter para buksan ito sa Finder. ⌘1–⌘9 para direktang pumili ng resulta.
 - Tab o → para silipin ang loob ng napiling folder; ituloy ang pag-type para salain ang mga subfolder nito. Ang unang row, Ang folder na ito, ay pumupunta sa folder na kinaroroonan mo. ←, Delete (kapag walang laman ang kahon) o ⇧Tab para bumalik ng isang antas.
-- ⌘C para kopyahin ang path ng napiling folder. ⌘E para i-edit ang mga alias nito. ⌘D para idagdag ito sa Mga Paborito, o alisin kung naroon na.
+- ⌘C para kopyahin ang path ng napiling folder. ⌘E para i-edit ang mga alias nito. ⌘D para idagdag ito sa Mga Paborito, o alisin kung naroon na. ⌘N para gumawa ng folder sa loob nito at pumunta roon.
 - I-right-click ang resulta para i-edit o burahin ang mga alias nito, idagdag o alisin ito sa Mga Paborito, kopyahin ang path nito o buksan ito sa Finder. Puwede ring alisin doon ang folder sa mga kamakailan.
 - Mag-click sa labas ng window o pindutin ang Esc para isara ito. I-drag ang mga gilid para baguhin ang laki; matatandaan ang laki at puwesto nito.
 

@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.23.0
+
+- Added: click a section's title in the sidebar to collapse or expand it. The ⌘ numbers skip collapsed sections.
+- Added: in Search Folders, ⌘N creates a folder inside the selected one and goes there.
+
 ## 4.22.0
 
 - Added: Recent can list the folders used in the current app first. Turn it on in Settings → Sidebar.
@@ -323,6 +328,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.23.0
+
+- 新增：點側邊欄區塊的標題可以收合或展開，⌘ 數字會跳過收合的區塊。
+- 新增：搜尋資料夾時按 ⌘N，在選取的資料夾裡新增資料夾並跳過去。
 
 ## 4.22.0
 

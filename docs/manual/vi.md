@@ -9,6 +9,7 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - **Cửa sổ Finder**: mọi thư mục đang mở trong Finder lúc này.
 - Bật **Hiện các thư mục đã dùng trong ứng dụng hiện tại trước** trong Cài đặt → Thanh bên để thấy các thư mục bạn đã dùng trong ứng dụng đó ở đầu mục Gần đây. Mục ưa thích không tìm thấy, chẳng hạn trên ổ đĩa chưa kết nối, sẽ mờ đi.
 - Bấm vào một thư mục để đưa hộp thoại đến đó.
+- Bấm vào tiêu đề của một phần để thu gọn, bấm lần nữa để mở rộng. Thư mục trong phần đã thu gọn không có số ⌘.
 - Di con trỏ lên dấu **›** cạnh thư mục để duyệt các thư mục con theo từng cấp, rồi bấm vào một thư mục để nhảy đến đó.
 - Bấm chuột phải vào thư mục để duyệt thư mục con, thêm vào hoặc xóa khỏi Mục ưa thích, đổi tên mục ưa thích, xóa khỏi Gần đây, cho hộp thoại của ứng dụng này luôn bắt đầu ở đó, hiển thị trong Finder, hoặc sao chép đường dẫn.
 - Bấm chuột phải → **Thư mục mới bên trong…** để tạo thư mục ở đó và đưa hộp thoại đến thư mục ấy.
@@ -30,7 +31,7 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - Kết quả được sắp xếp: mục ưa thích (♥) → thư mục có bí danh → dùng nhiều nhất → còn lại.
 - ↑ ↓ chọn kết quả. Enter (hoặc bấm đúp) nhảy đến đó. ⌥Enter mở trong Finder. ⌘1–⌘9 chọn thẳng một kết quả.
 - Tab hoặc → xem bên trong thư mục đang chọn; gõ tiếp để lọc thư mục con. Hàng đầu tiên, Thư mục này, nhảy đến thư mục bạn đang ở. ←, Delete (khi ô trống) hoặc ⇧Tab lùi lại một cấp.
-- ⌘C sao chép đường dẫn của thư mục đang chọn. ⌘E sửa bí danh của nó. ⌘D thêm nó vào Mục ưa thích, hoặc xóa nếu đã có.
+- ⌘C sao chép đường dẫn của thư mục đang chọn. ⌘E sửa bí danh của nó. ⌘D thêm nó vào Mục ưa thích, hoặc xóa nếu đã có. ⌘N tạo một thư mục bên trong và đi đến đó.
 - Bấm chuột phải vào kết quả để sửa hoặc xóa bí danh, thêm vào hoặc xóa khỏi Mục ưa thích, sao chép đường dẫn hoặc mở trong Finder. Ở đó cũng có thể xóa thư mục khỏi danh sách gần đây.
 - Bấm ra ngoài cửa sổ hoặc nhấn Esc để đóng. Kéo các cạnh để đổi kích thước; kích thước và vị trí sẽ được ghi nhớ.
 

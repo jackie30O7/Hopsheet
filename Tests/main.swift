@@ -494,7 +494,7 @@ MainActor.assumeIsolated {
     let exported: Set<String> = [
         "language", "shortcut", "finderShortcut", "searchShortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
         "showFinderSection", "showRecentSection", "showFavoritesSection", "recentLimit", "includeFinderRecent",
-        "jumpSpeed", "clickFinderToJump", "learnSavedFolders", "restoreClipboard", "sidebarHiddenApps", "folderShortcuts", "openInTabs", "recentPerApp",
+        "jumpSpeed", "clickFinderToJump", "learnSavedFolders", "restoreClipboard", "sidebarHiddenApps", "folderShortcuts", "openInTabs", "recentPerApp", "collapsedSections",
         "appStartFolders", "updateAutoCheck", "favorites", "favoriteNames", "folderAliases",
     ]
     // 刻意不匯出的項目
@@ -531,7 +531,7 @@ MainActor.assumeIsolated {
     Store.searchShortcut = Shortcut(keyCode: 49, modifiers: mods, character: nil)
     Store.showSidebar = false; Store.sidebarPosition = 1; Store.sidebarWidth = 321
     Store.showFinderSection = false; Store.showRecentSection = false; Store.showFavoritesSection = false
-    Store.recentLimit = 13; Store.includeFinderRecent = false; Store.recentPerApp = true; Store.jumpSpeed = 0
+    Store.recentLimit = 13; Store.includeFinderRecent = false; Store.recentPerApp = true; Store.collapsedSections = [.recent, .finder]; Store.jumpSpeed = 0
     Store.clickFinderToJump = true; Store.learnSavedFolders = false; Store.restoreClipboard = false
     Store.updateAutoCheck = true; Store.folderShortcuts = false; Store.openInTabs = false
     Store.sidebarHiddenApps = ["com.example.a", "com.example.b"]
@@ -794,7 +794,43 @@ MainActor.assumeIsolated {
     for _ in 0..<50 where found { RunLoop.main.run(until: Date() + 0.05); found = PathCheck.exists(drive) }
     PathCheck.volumesChanged()
     check("硬碟接上或拔掉後，馬上重新檢查，不用上次的結果", !found && PathCheck.exists(drive))
+    var missingDrive = true
+    for _ in 0..<50 where missingDrive { RunLoop.main.run(until: Date() + 0.05); missingDrive = PathCheck.exists(drive) }
+    PathCheck.markPresent(drive)
+    check("外接硬碟上剛建立的資料夾，馬上就算存在", !missingDrive && PathCheck.exists(drive))
+    PathCheck.volumesChanged()
+
+    // 拖曳：還在同一列裡放開都算點，移出那一列才算拖曳
+    let holder = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 200, height: 100), styleMask: [], backing: .buffered, defer: true)
+    let dragRow = RowView(path: "/Applications"); dragRow.translatesAutoresizingMaskIntoConstraints = true
+    dragRow.frame = NSRect(x: 0, y: 40, width: 200, height: 24); holder.contentView!.addSubview(dragRow)
+    var clicks = 0, drags = 0, ends = 0
+    dragRow.onClick = { _ in clicks += 1 }
+    dragRow.onDrag = { _, _, ended in if ended { ends += 1 } else { drags += 1 } }
+    func send(_ type: NSEvent.EventType, _ y: CGFloat) {
+        let e = NSEvent.mouseEvent(with: type, location: NSPoint(x: 50, y: y), modifierFlags: [], timestamp: 0, windowNumber: holder.windowNumber,
+                                   context: nil, eventNumber: 0, clickCount: 1, pressure: 1)!
+        switch type { case .leftMouseDown: dragRow.mouseDown(with: e); case .leftMouseUp: dragRow.mouseUp(with: e); default: dragRow.mouseDragged(with: e) }
+    }
+    send(.leftMouseDown, 43); send(.leftMouseDragged, 61); send(.leftMouseUp, 61)
+    check("在同一列裡晃動還是算點", clicks == 1 && drags == 0 && ends == 0)
+    send(.leftMouseDown, 50); send(.leftMouseDragged, 90); send(.leftMouseDragged, 50); send(.leftMouseUp, 50)
+    check("拖出去再拖回來放開，不算點", clicks == 1 && drags == 2 && ends == 1)
     check("找不到的我的最愛會標示出來", gone.toolTip?.contains(L("Folder not found")) == true && gone.accessibilityHelp()?.contains(L("Folder not found")) == true)
+}
+
+MainActor.assumeIsolated {
+    Store.collapsedSections = [.recent]
+    check("收合的區塊會記住，也可以再展開", Store.collapsedSections == [.recent])
+    UserDefaults.standard.set(["finder", "沒有這一區"], forKey: "collapsedSections")
+    check("收合的區塊：不認得的略過", Store.collapsedSections == [.finder])
+    Store.collapsedSections = []
+    var toggled = 0
+    let open = SectionHeader(title: "Recent", collapsedCount: nil) { toggled += 1 }, shut = SectionHeader(title: "Recent", collapsedCount: 3) {}
+    check("旁白：標題唸得出展開或收合，也可以按", open.accessibilityRole() == .disclosureTriangle && open.accessibilityValue() as? Int == 1
+          && shut.accessibilityValue() as? Int == 0 && open.accessibilityPerformPress())
+    RunLoop.main.run(until: Date() + 0.05)
+    check("按標題會切換", toggled == 1)
 }
 
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")

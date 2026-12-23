@@ -340,6 +340,11 @@ enum PathCheck {
         return cache[path]?.exists ?? true
     }
 
+    /// 確定這個資料夾在（剛建立、或剛重新檢查過）
+    static func markPresent(_ path: String) {
+        if isSlowPath(path) { cache[path] = (true, Date()) }
+    }
+
     /// 有磁碟接上或拔掉：之前的結果不能用了
     static func volumesChanged() { cache.removeAll() }
 

@@ -36,7 +36,6 @@ final class RowView: NSView {
     var onDrag: ((RowView, NSPoint, _ ended: Bool) -> Void)?
     /// 給旁白用的上移（-1）、下移（1）
     var onMove: ((Int) -> Void)?
-    private var pressedAt: NSPoint?
     private var dragging = false { didSet { alphaValue = dragging ? 0.4 : 1 } }
     private var hovering = false {
         didSet {
@@ -82,7 +81,8 @@ final class RowView: NSView {
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
 
-        let image = Folders.icon(for: path)
+        // 找不到時系統會給文件的圖示，改用一般的資料夾圖示
+        let image = isMissing ? NSWorkspace.shared.icon(for: .folder) : Folders.icon(for: path)
         image.size = NSSize(width: 16, height: 16)
         let icon = NSImageView(image: image)
         let name = NSTextField(labelWithString: Store.displayName(for: path))
@@ -225,14 +225,14 @@ final class RowView: NSView {
         }
     }
     override func mouseDown(with event: NSEvent) {
-        pressedAt = event.locationInWindow
         dragging = false
     }
 
     override func mouseDragged(with event: NSEvent) {
-        guard let onDrag, let pressedAt else { return }
-        // 移動一小段才算拖曳，點的時候手稍微晃到還是算點
-        if !dragging, abs(event.locationInWindow.y - pressedAt.y) < 6 { return }
+        guard let onDrag else { return }
+        // 上下移出這一列才算拖曳；還在這一列裡就放開，不管手怎麼晃都算點
+        let y = convert(event.locationInWindow, from: nil).y
+        if !dragging, y >= bounds.minY, y <= bounds.maxY { return }
         if !dragging {
             dragging = true
             hovering = false
@@ -242,7 +242,6 @@ final class RowView: NSView {
     }
 
     override func mouseUp(with event: NSEvent) {
-        pressedAt = nil
         if dragging {
             dragging = false
             onDrag?(self, event.locationInWindow, true)
@@ -269,6 +268,60 @@ final class RowView: NSView {
             NSColor.labelColor.setStroke()
             NSBezierPath(roundedRect: bounds.insetBy(dx: 0.5, dy: 0.5), xRadius: 5, yRadius: 5).stroke()
         }
+    }
+}
+
+/// 區塊的標題。點一下收合或展開；收合時後面顯示有幾個
+final class SectionHeader: NSView {
+    private let title: String
+    private let isCollapsed: Bool
+    private let onToggle: () -> Void
+
+    init(title: String, collapsedCount: Int?, onToggle: @escaping () -> Void) {
+        self.title = title
+        isCollapsed = collapsedCount != nil
+        self.onToggle = onToggle
+        super.init(frame: .zero)
+        translatesAutoresizingMaskIntoConstraints = false
+        let label = NSTextField(labelWithString: title + (collapsedCount.map { " (\($0))" } ?? ""))
+        label.font = .systemFont(ofSize: 11, weight: .semibold)
+        label.textColor = .secondaryLabelColor
+        label.lineBreakMode = .byTruncatingTail
+        label.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
+        let symbol = NSImage(systemSymbolName: isCollapsed ? "chevron.forward" : "chevron.down", accessibilityDescription: nil)?
+            .withSymbolConfiguration(.init(pointSize: 8, weight: .semibold))
+        let chevron = NSImageView(image: symbol ?? NSImage())
+        chevron.contentTintColor = .tertiaryLabelColor
+        for view in [label, chevron] as [NSView] {
+            view.translatesAutoresizingMaskIntoConstraints = false
+            addSubview(view)
+        }
+        NSLayoutConstraint.activate([
+            label.topAnchor.constraint(equalTo: topAnchor), label.bottomAnchor.constraint(equalTo: bottomAnchor),
+            label.leadingAnchor.constraint(equalTo: leadingAnchor),
+            label.trailingAnchor.constraint(lessThanOrEqualTo: chevron.leadingAnchor, constant: -4),
+            chevron.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -6),
+            chevron.centerYAnchor.constraint(equalTo: centerYAnchor), chevron.widthAnchor.constraint(equalToConstant: 10),
+        ])
+    }
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    override func hitTest(_ point: NSPoint) -> NSView? { frame.contains(point) ? self : nil }
+    override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
+    override func mouseDown(with event: NSEvent) {}
+    override func mouseUp(with event: NSEvent) {
+        if bounds.contains(convert(event.locationInWindow, from: nil)) { onToggle() }
+    }
+
+    // 旁白：唸成可以展開的標題
+    override func isAccessibilityElement() -> Bool { true }
+    override func accessibilityRole() -> NSAccessibility.Role? { .disclosureTriangle }
+    override func accessibilityLabel() -> String? { title }
+    override func accessibilityValue() -> Any? { isCollapsed ? 0 : 1 }
+    override func accessibilityChildren() -> [Any]? { [] }
+    override func accessibilityPerformPress() -> Bool {
+        DispatchQueue.main.async { [onToggle] in onToggle() }
+        return true
     }
 }
 
@@ -325,6 +378,8 @@ final class SidebarController: NSObject {
     private var favoriteRows: [RowView] = []
     /// 正在拖曳排序：先不要重建清單，不然拖著的那一列會消失
     private var reordering = false
+    /// 拖曳中卻發現滑鼠已經放開，是從什麼時候開始的
+    private var releasedSince: TimeInterval?
     private let insertionLine = NSView()
     /// 前面有沒有存檔／開啟視窗；改變時通知（⌘1–⌘9 只在有的時候註冊）
     private(set) var dialogOpen = false {
@@ -499,6 +554,22 @@ final class SidebarController: NSObject {
         trackSaves(dialogOpen: found != nil, front: front)
         applyStartFolder(dialogOpen: dialogOpen, front: front)
         // 點了桌面或 Hopsheet 的視窗時，跳轉送不到對話框，所以先收起來；點回對話框就會再出現
+        // 放開滑鼠的事件可能被選單吃掉（拖到一半按右鍵或快捷鍵）：已經沒按著就結束拖曳，不然清單不會再更新
+        // 隔一段時間再確認一次，免得搶在正常的放開事件前面，讓這次排序沒生效
+        if reordering, NSEvent.pressedMouseButtons & 1 == 0 {
+            let now = ProcessInfo.processInfo.systemUptime
+            if let since = releasedSince {
+                if now - since > 0.3 {
+                    endReordering()
+                    lastData = []
+                    rebuildIfChanged()
+                }
+            } else {
+                releasedSince = now
+            }
+        } else {
+            releasedSince = nil
+        }
         guard wantSidebar, dialogOpen, let dialog = found?.frame else {
             if panel.isVisible {
                 panel.orderOut(nil)
@@ -667,11 +738,20 @@ final class SidebarController: NSObject {
         let titles = [L("Favorites"), L("Recent"), L("Finder Windows")]
         let emptyTexts = [L("(Right-click a folder to add)"), L("(No history yet)"), L("(No open folders)")]
         let visible = [Store.showFavoritesSection, Store.showRecentSection, Store.showFinderSection]
-        shownFolders = zip(data, visible).flatMap { $1 ? $0 : [] }
+        let sections = Store.Section.allCases, collapsed = Store.collapsedSections   // 順序和 titles 一樣
+        // 收合起來的不編號：⌘ 數字永遠對應看得到的資料夾
+        shownFolders = data.indices.flatMap { visible[$0] && !collapsed.contains(sections[$0]) ? data[$0] : [] }
         var slot = 0   // 快捷鍵照畫面由上到下連續編號
         for (index, paths) in data.enumerated() where visible[index] {
             if let last = stack.arrangedSubviews.last { stack.setCustomSpacing(10, after: last) }
-            stack.addArrangedSubview(header(titles[index]))
+            let section = sections[index], isCollapsed = collapsed.contains(section)
+            let header = SectionHeader(title: titles[index], collapsedCount: isCollapsed ? paths.count : nil) {
+                Store.collapsedSections.formSymmetricDifference([section])
+                Store.changed()   // 稍後才重建，不會在點擊途中把這個標題移除
+            }
+            stack.addArrangedSubview(header)
+            header.widthAnchor.constraint(equalTo: stack.widthAnchor, constant: -16).isActive = true
+            if isCollapsed { continue }
             if paths.isEmpty {
                 stack.addArrangedSubview(note(emptyTexts[index]))
             }
@@ -710,6 +790,17 @@ final class SidebarController: NSObject {
     private func dragFavorite(_ row: RowView, to point: NSPoint, ended: Bool) {
         guard let document = stack.superview, favoriteRows.contains(row), panel.isVisible else { endReordering(); return }
         let gap = favoriteGap(at: point, in: document)
+        // 拖到側邊欄外面就是不想改了：藏起藍線，放開也不動順序
+        guard panel.contentView?.bounds.contains(point) == true else {
+            insertionLine.isHidden = true
+            if ended {
+                endReordering()
+                rebuildIfChanged()
+            } else {
+                reordering = true
+            }
+            return
+        }
         guard !ended else {
             endReordering()
             let paths = favoriteRows.map(\.path), new = Store.reordered(paths, moving: row.path, toGap: gap)
@@ -777,13 +868,6 @@ final class SidebarController: NSObject {
         guard let from = list.firstIndex(of: path), list.indices.contains(from + offset) else { NSSound.beep(); return }
         Store.favorites = Store.reordered(list, moving: path, toGap: offset > 0 ? from + 2 : from - 1)
         Store.changed()
-    }
-
-    private func header(_ text: String) -> NSView {
-        let label = NSTextField(labelWithString: text)
-        label.font = .systemFont(ofSize: 11, weight: .semibold)
-        label.textColor = .secondaryLabelColor
-        return label
     }
 
     private func note(_ text: String) -> NSView {

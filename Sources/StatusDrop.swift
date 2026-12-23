@@ -9,7 +9,13 @@ enum FolderDrop {
     static func folders(from info: NSDraggingInfo) -> [String] {
         let urls = info.draggingPasteboard.readObjects(
             forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL] ?? []
-        return urls.map(\.path).filter { Folders.isFolder($0) && !NSWorkspace.shared.isFilePackage(atPath: $0) }
+        // 在背景檢查、最多等一下子：從睡著的硬碟或斷線的伺服器拖東西經過時，不會卡住
+        return SubfolderMenu.readInBackground(waitAtMost: 0.3) {
+            urls.prefix(200).filter {
+                let values = try? $0.resourceValues(forKeys: [.isDirectoryKey, .isPackageKey])
+                return values?.isDirectory == true && values?.isPackage != true
+            }.map(\.path)
+        } late: { _ in } ?? []
     }
 
     static func highlight(_ rect: NSRect) {

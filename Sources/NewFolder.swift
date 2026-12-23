@@ -19,10 +19,7 @@ enum NewFolder {
         return path
     }
 
-    /// 詢問名稱。建好之後回到原本的 App，讓它的對話框跳到新資料夾
-    static func prompt(in parent: String) {
-        let previous = NSWorkspace.shared.frontmostApplication
-        NSApp.activate(ignoringOtherApps: true)
+    private static func makeAlert(for parent: String) -> (NSAlert, NSTextField) {
         let alert = NSAlert()
         alert.messageText = String(format: L("New Folder in “%@”"), menuText(Store.displayName(for: parent)))
         let field = NSTextField(frame: NSRect(x: 0, y: 0, width: 280, height: 24))
@@ -30,15 +27,37 @@ enum NewFolder {
         alert.addButton(withTitle: L("Create"))
         alert.addButton(withTitle: L("Cancel"))
         alert.window.initialFirstResponder = field
-        var created: String?
-        if alert.runModal() == .alertFirstButtonReturn {
-            do {
-                created = try create(named: field.stringValue, in: parent)
-                if created == nil { NSSound.beep() }
-            } catch {
-                NSAlert(error: error).runModal()
-            }
+        return (alert, field)
+    }
+
+    /// 建不起來就說明原因，回傳 nil
+    private static func createOrExplain(_ name: String, in parent: String) -> String? {
+        do {
+            let path = try create(named: name, in: parent)
+            if let path { PathCheck.markPresent(path) } else { NSSound.beep() }
+            return path
+        } catch {
+            NSAlert(error: error).runModal()
+            return nil
         }
+    }
+
+    /// 在 window 上詢問名稱（搜尋資料夾用）。取消或失敗時 done 收到 nil
+    static func prompt(in parent: String, sheetFor window: NSWindow, done: @escaping @MainActor (String?) -> Void) {
+        let (alert, field) = makeAlert(for: parent)
+        alert.beginSheetModal(for: window) { response in
+            let accepted = response == .alertFirstButtonReturn
+            // 等這個 sheet 收起來再繼續，才能接著顯示錯誤或關掉搜尋視窗
+            DispatchQueue.main.async { done(accepted ? createOrExplain(field.stringValue, in: parent) : nil) }
+        }
+    }
+
+    /// 詢問名稱。建好之後回到原本的 App，讓它的對話框跳到新資料夾
+    static func prompt(in parent: String) {
+        let previous = NSWorkspace.shared.frontmostApplication
+        NSApp.activate(ignoringOtherApps: true)
+        let (alert, field) = makeAlert(for: parent)
+        let created = alert.runModal() == .alertFirstButtonReturn ? createOrExplain(field.stringValue, in: parent) : nil
         guard let previous, previous.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
         previous.activate(options: [])
         AXUIElementSetAttributeValue(AX.app(previous.processIdentifier), kAXFrontmostAttribute as CFString, kCFBooleanTrue)
