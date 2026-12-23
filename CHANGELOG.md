@@ -6,8 +6,7 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 ## 4.24.0
 
-- Added: right-click a folder in the sidebar or in Search Folders and choose Enclosing Folders to go to any folder further up.
-- Added: in Search Folders, ⌘↑ lists the folder that contains the selected one. ← or Delete goes back.
+- Added: right-click a folder in the sidebar and choose Enclosing Folders to go to any folder further up.
 - Search Folders reads the settings once per update instead of several times per row.
 
 ## 4.23.1
@@ -344,8 +343,7 @@ Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/l
 
 ## 4.24.0
 
-- 新增：在側邊欄或搜尋資料夾裡按右鍵，選「上層資料夾」可以跳到任何一層上層資料夾。
-- 新增：搜尋資料夾時按 ⌘↑，列出選取的資料夾所在的上層資料夾，按 ← 或 Delete 退回。
+- 新增：在側邊欄的資料夾上按右鍵，選「上層資料夾」可以跳到任何一層上層資料夾。
 - 搜尋資料夾更新結果時只讀一次設定，不再每一列重讀好幾次。
 
 ## 4.23.1

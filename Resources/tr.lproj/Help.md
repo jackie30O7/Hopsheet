@@ -31,7 +31,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - Birden fazla kelime herhangi bir sırayla çalışır (`proj 2026`). Üst klasörü belirtmek için `/` kullanın (`doc/rep`). Kısaltmalar da eşleşir (`dcm` Documents’ı bulur).
 - Sonuçlar şöyle sıralanır: favoriler (♥) → takma adı olan klasörler → en çok kullanılanlar → geri kalanlar.
 - ↑ ↓ bir sonuç seçer. Enter (veya çift tıklama) oraya atlar. ⌥Enter onu Finder’da açar. ⌘1–⌘9 doğrudan bir sonuç seçer.
-- Tab veya → seçili klasörün içine bakar; alt klasörlerini süzmek için yazmaya devam edin. İlk satır, Bu klasör, bulunduğunuz klasöre atlar. ←, Delete (kutu boşken) veya ⇧Tab bir seviye geri gider. ⌘↑ seçili klasörü içeren klasörü listeler.
+- Tab veya → seçili klasörün içine bakar; alt klasörlerini süzmek için yazmaya devam edin. İlk satır, Bu klasör, bulunduğunuz klasöre atlar. ←, Delete (kutu boşken) veya ⇧Tab bir seviye geri gider.
 - ⌘C seçili klasörün yolunu kopyalar. ⌘E takma adlarını düzenler. ⌘D onu Favoriler’e ekler veya oradan çıkarır. ⌘N içinde bir klasör oluşturur ve oraya gider.
 - Bir sonuca sağ tıklayarak takma adlarını düzenleyebilir veya silebilir, onu Favoriler’e ekleyebilir veya çıkarabilir, yolunu kopyalayabilir ya da Finder’da açabilirsiniz. Oradan bir klasörü son kullanılanlardan da kaldırabilirsiniz.
 - Kapatmak için pencerenin dışına tıklayın veya Esc’ye basın. Boyutlandırmak için kenarlarını sürükleyin; boyut ve konum hatırlanır.

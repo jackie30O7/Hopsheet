@@ -31,7 +31,7 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 - Plusieurs mots fonctionnent dans n’importe quel ordre (`proj 2026`). Utilisez `/` pour indiquer un dossier parent (`doc/rep`). Les abréviations fonctionnent aussi (`dcm` trouve Documents).
 - Les résultats sont triés ainsi : favoris (♥) → dossiers avec alias → les plus utilisés → tout le reste.
 - ↑ ↓ choisissent un résultat. Entrée (ou un double-clic) y va. ⌥Entrée l’ouvre dans le Finder. ⌘1–⌘9 choisissent directement un résultat.
-- Tab ou → regarde dans le dossier sélectionné ; continuez à taper pour filtrer ses sous-dossiers. La première ligne, Ce dossier, va au dossier où vous êtes. ←, Delete (champ vide) ou ⇧Tab remonte d’un niveau. ⌘↑ affiche le dossier qui contient le dossier sélectionné.
+- Tab ou → regarde dans le dossier sélectionné ; continuez à taper pour filtrer ses sous-dossiers. La première ligne, Ce dossier, va au dossier où vous êtes. ←, Delete (champ vide) ou ⇧Tab remonte d’un niveau.
 - ⌘C copie le chemin du dossier sélectionné. ⌘E modifie ses alias. ⌘D l’ajoute aux Favoris ou l’en retire. ⌘N crée un dossier à l’intérieur et y va.
 - Cliquez avec le bouton droit sur un résultat pour modifier ou effacer ses alias, l’ajouter aux Favoris ou l’en retirer, copier son chemin ou l’ouvrir dans le Finder. Vous pouvez aussi y retirer un dossier des récents.
 - Cliquez en dehors de la fenêtre ou appuyez sur Esc pour la fermer. Faites glisser ses bords pour la redimensionner ; la taille et la position sont mémorisées.

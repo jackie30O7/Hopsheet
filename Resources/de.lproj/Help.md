@@ -31,7 +31,7 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - Mehrere Wörter funktionieren in beliebiger Reihenfolge (`proj 2026`). Mit `/` gibst du einen übergeordneten Ordner an (`doc/rep`). Auch Abkürzungen passen (`dcm` findet Documents).
 - Die Ergebnisse sind sortiert: Favoriten (♥) → Ordner mit Aliassen → am häufigsten benutzt → alles andere.
 - ↑ ↓ wählen ein Ergebnis. Enter (oder ein Doppelklick) springt dorthin. ⌥Enter öffnet es im Finder. ⌘1–⌘9 wählen ein Ergebnis direkt.
-- Tab oder → schaut in den ausgewählten Ordner; tippe weiter, um seine Unterordner zu filtern. Die erste Zeile, „Dieser Ordner“, springt zu dem Ordner, in dem du gerade bist. ←, Delete (bei leerem Feld) oder ⇧Tab geht eine Ebene zurück. ⌘↑ zeigt den Ordner, der den ausgewählten enthält.
+- Tab oder → schaut in den ausgewählten Ordner; tippe weiter, um seine Unterordner zu filtern. Die erste Zeile, „Dieser Ordner“, springt zu dem Ordner, in dem du gerade bist. ←, Delete (bei leerem Feld) oder ⇧Tab geht eine Ebene zurück.
 - ⌘C kopiert den Pfad des ausgewählten Ordners. ⌘E bearbeitet seine Aliasse. ⌘D fügt ihn zu den Favoriten hinzu oder entfernt ihn daraus. ⌘N erstellt darin einen Ordner und springt dorthin.
 - Klicke mit der rechten Maustaste auf ein Ergebnis, um seine Aliasse zu bearbeiten oder zu löschen, es zu den Favoriten hinzuzufügen oder daraus zu entfernen, seinen Pfad zu kopieren oder es im Finder zu öffnen. Dort lässt sich ein Ordner auch aus den zuletzt benutzten entfernen.
 - Klicke außerhalb des Fensters oder drücke Esc, um es zu schließen. Ziehe an den Rändern, um die Größe zu ändern; Größe und Position werden gemerkt.

@@ -31,8 +31,6 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     private var trail: [(base: String?, text: String)] = []
     private var listing = 0
     private var childrenLoaded = false
-    /// 列出來之後要選取的資料夾（從它往上一層時）
-    private var selectWhenListed: String?
     /// 這次更新結果時的設定，畫每一列時用；不要每一列都重讀好幾次
     private var shown = (favorites: Set<String>(), aliases: [String: [String]](), names: [String: String]())
 
@@ -127,10 +125,6 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
                   // 用按鍵在英文字母配置上的字判斷：注音、倉頡等輸入法開著時，charactersIgnoringModifiers 會是「ㄏ」這類字
                   let key = Keys.character(for: Int(event.keyCode), command: true) ?? event.charactersIgnoringModifiers?.lowercased()
             else { return event }
-            if event.keyCode == 126 {   // ⌘↑
-                self.showEnclosing()
-                return nil
-            }
             switch key {
             case "e":
                 self.editAliases(row: self.table.selectedRow)
@@ -395,14 +389,6 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         enter(path, text: "")
     }
 
-    /// ⌘↑：列出上層資料夾的內容，並停在原本那個資料夾上。← 或 Delete 可以退回來
-    private func showEnclosing() {
-        let row = table.selectedRow
-        guard let from = base ?? (results.indices.contains(row) ? results[row].path : nil), from != "/" else { NSSound.beep(); return }
-        trail.append((base, field.stringValue))
-        enter((from as NSString).deletingLastPathComponent, text: "", selecting: from)
-    }
-
     /// 回到上一層（← 或 ⇧Tab）
     private func goBack() {
         guard let last = trail.popLast() else { NSSound.beep(); return }
@@ -419,8 +405,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         }
     }
 
-    private func enter(_ path: String, text: String, selecting: String? = nil) {
-        selectWhenListed = selecting
+    private func enter(_ path: String, text: String) {
         query?.stop()
         query = nil
         base = path
@@ -461,8 +446,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         results = list
         table.reloadData()
         if !results.isEmpty {
-            var first = q.isEmpty && results.count > 1 ? 1 : 0   // 預設選第一個子資料夾
-            if q.isEmpty, let wanted = selectWhenListed, let row = results.firstIndex(where: { $0.path == wanted }) { first = row }
+            let first = q.isEmpty && results.count > 1 ? 1 : 0   // 預設選第一個子資料夾
             table.selectRowIndexes([first], byExtendingSelection: false)
             table.scrollRowToVisible(first)
         }
@@ -647,7 +631,6 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         let copy = ClosureMenuItem(title: L("Copy Path")) { [weak self] in self?.copyPath(row: row) }
         copy.keyEquivalent = "c"
         menu.addItem(copy)
-        if let enclosing = enclosingFoldersItem(of: path, onPick: { [weak self] in self?.finish($0, false) }) { menu.addItem(enclosing) }
         menu.addItem(ClosureMenuItem(title: L("Open in Finder")) { [weak self] in self?.finish(path, true) })
     }
 
