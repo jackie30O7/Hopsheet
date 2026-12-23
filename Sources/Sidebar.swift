@@ -638,14 +638,19 @@ final class SidebarController: NSObject {
               front.bundleIdentifier != "com.apple.finder" else { return }
         let pid = front.processIdentifier
         guard startFolders.isNewDialog(pid: pid, open: dialogOpen, now: ProcessInfo.processInfo.systemUptime) else { return }
-        guard let bundleID = front.bundleIdentifier, let folder = Store.appStartFolders[bundleID] else { return }
-        PathCheck.ifFolder(folder) {
+        guard let bundleID = front.bundleIdentifier, var folder = Store.appStartFolders[bundleID] else { return }
+        if !PathCheck.exists(folder) {   // 可能改名或搬走了：也是我的最愛的話，找得到新位置
+            Store.repairFavorites()
+            folder = Store.appStartFolders[bundleID] ?? folder
+        }
+        let target = folder
+        PathCheck.ifFolder(target) {
             // 等對話框準備好再跳；這段時間如果換了 App 或對話框關了就不跳
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
                 let front = NSWorkspace.shared.frontmostApplication
                 guard front?.processIdentifier == pid, DialogFinder.hasDialog(front) else { return }
                 Log.jump.notice("Jumping to the app's start folder")
-                Jumper.go(to: folder)
+                Jumper.go(to: target)
             }
         }
     }

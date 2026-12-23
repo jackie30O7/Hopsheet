@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.19
+
+- Fixed: after renaming or moving a favorite folder that is also an app's start folder, that app's dialogs no longer jumped to it.
+
 ## 4.19.18
 
 - Fixed: a very long folder name or path made the menus as wide as the screen. Long names are now shortened in the middle; point at one to see the full path.
@@ -300,6 +304,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.19
+
+- 修正：我的最愛的資料夾如果也是某個 App 的起始資料夾，改名或搬走後，那個 App 的對話框就不再跳過去。
 
 ## 4.19.18
 

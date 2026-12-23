@@ -28,8 +28,11 @@ MainActor.assumeIsolated {
 
     print("我的最愛：改名後跟著走")
     let renamed = work.appendingPathComponent("專案資料夾 A（改名）").path
+    Store.appStartFolders = ["test.one": a, "test.two": b]
     try! fm.moveItem(atPath: a, toPath: renamed)
     check("找到新位置", Store.repairFavorites() && Store.favorites.first == renamed)
+    check("起始資料夾跟著改，其他的不變", Store.appStartFolders == ["test.one": renamed, "test.two": b])
+    Store.appStartFolders = [:]
     check("自訂名稱跟著搬過去", Store.displayName(for: renamed) == "短名稱")
     let trashed = work.appendingPathComponent(".Trash/B").path
     try! fm.createDirectory(atPath: work.appendingPathComponent(".Trash").path, withIntermediateDirectories: true)

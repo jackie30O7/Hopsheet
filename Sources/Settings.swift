@@ -137,6 +137,13 @@ enum Store {
             if let moved = aliases.removeValue(forKey: old) { aliases[new] = parseAliases(((aliases[new] ?? []) + moved).joined(separator: ",")) }
         }
         if aliases != folderAliases { folderAliases = aliases }
+        // 起始資料夾也跟著改，否則那個 App 的對話框從此不再跳轉
+        let moves = Dictionary(zip(list, updated).filter { $0 != $1 }, uniquingKeysWith: { first, _ in first })
+        if !moves.isEmpty {
+            let starts = appStartFolders
+            let fixed = starts.mapValues { moves[$0] ?? $0 }
+            if fixed != starts { appStartFolders = fixed }
+        }
         // 網路磁碟上的我的最愛不建 bookmark；這次執行中試過一次就不再試，免得每次都重寫清單
         let missingMarks = list.contains { marks[$0] == nil && !bookmarkTried.contains($0) }
         if updated != list || missingMarks {
