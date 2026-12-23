@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.20
+
+- Fixed: next to a wide dialog, or one near the edge of the screen, the sidebar could cover the Save button. It now switches sides when only the other side has room, and leaves the row of buttons free when neither side does.
+
 ## 4.19.19
 
 - Fixed: after renaming or moving a favorite folder that is also an app's start folder, that app's dialogs no longer jumped to it.
@@ -304,6 +308,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.20
+
+- 修正：存檔視窗很寬或靠近螢幕邊緣時，側邊欄可能蓋住「儲存」按鈕。現在只有另一邊放得下時會自動換邊；兩邊都放不下時，會留出最下面那排按鈕。
 
 ## 4.19.19
 

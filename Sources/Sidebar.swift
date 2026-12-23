@@ -554,30 +554,40 @@ final class SidebarController: NSObject {
         return areas.firstIndex(of: largest)
     }
 
-    private func place(nextTo dialog: NSRect) {
-        let screen = Self.screenIndex(for: dialog, in: NSScreen.screens.map(\.frame)).map { NSScreen.screens[$0] }
-            ?? NSScreen.main
-        let visible = screen?.visibleFrame ?? dialog
-        let height = min(max(dialog.height, 260), visible.height)
-
-        // 位置：自動（右邊優先，放不下就放左邊）、固定右邊、固定左邊
-        var x: CGFloat
-        switch Store.sidebarPosition {
-        case 1:
-            x = dialog.maxX + gap
-        case 2:
-            x = dialog.minX - gap - width
-        default:
-            x = dialog.maxX + gap
-            if x + width > visible.maxX { x = dialog.minX - gap - width }
+    /// 側邊欄的位置：0 自動（右邊優先）、1 右邊、2 左邊。那一邊放不下、另一邊放得下就換邊。
+    /// 兩邊都放不下（存檔視窗很寬）時只好疊在上面，但不蓋住最下面那排「儲存」「取消」「新增檔案夾」按鈕
+    nonisolated static func frame(nextTo dialog: NSRect, in visible: NSRect, width: CGFloat, gap: CGFloat, position: Int) -> NSRect {
+        var height = min(max(dialog.height, 260), visible.height)
+        let right = dialog.maxX + gap, left = dialog.minX - gap - width
+        let fitsRight = right + width <= visible.maxX, fitsLeft = left >= visible.minX
+        let useRight: Bool
+        if fitsRight != fitsLeft {
+            useRight = fitsRight
+        } else if fitsRight || position != 0 {
+            useRight = position != 2
+        } else {
+            useRight = visible.maxX - dialog.maxX > dialog.minX - visible.minX   // 空位較多的那一邊，蓋住的比較少
         }
-        x = min(max(x, visible.minX), visible.maxX - width)
+        let x = min(max(useRight ? right : left, visible.minX), visible.maxX - width)
 
         var y = dialog.maxY - height   // 上緣對齊對話框
         y = max(y, visible.minY)
         if y + height > visible.maxY { y = visible.maxY - height }
+        if !fitsRight, !fitsLeft {
+            let buttons = dialog.minY + 60
+            if y < buttons, y + height - buttons >= 120 {
+                height -= buttons - y
+                y = buttons
+            }
+        }
+        return NSRect(x: x, y: y, width: width, height: height)
+    }
 
-        let frame = NSRect(x: x, y: y, width: width, height: height)
+    private func place(nextTo dialog: NSRect) {
+        let screen = Self.screenIndex(for: dialog, in: NSScreen.screens.map(\.frame)).map { NSScreen.screens[$0] }
+            ?? NSScreen.main
+        let visible = screen?.visibleFrame ?? dialog
+        let frame = Self.frame(nextTo: dialog, in: visible, width: width, gap: gap, position: Store.sidebarPosition)
         if frame != lastFrame {
             panel.setFrame(frame, display: true)
             lastFrame = frame

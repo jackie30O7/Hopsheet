@@ -716,5 +716,21 @@ do {
     check("選單：一般長度的名稱不變", menuText("Documents") == "Documents" && menuText("") == "")
 }
 
+MainActor.assumeIsolated {
+    let screen = NSRect(x: 0, y: 0, width: 1470, height: 900)
+    func at(_ x: CGFloat, _ w: CGFloat, _ position: Int) -> (NSRect, NSRect) {
+        let dialog = NSRect(x: x, y: 300, width: w, height: 450)
+        return (dialog, SidebarController.frame(nextTo: dialog, in: screen, width: 230, gap: 8, position: position))
+    }
+    check("側邊欄：放得下時照設定的那一邊", at(335, 800, 0).1.minX == 1143 && at(335, 800, 1).1.minX == 1143 && at(335, 800, 2).1.minX == 97)
+    check("側邊欄：那一邊放不下就換邊，不蓋住視窗",
+          (0...2).allSatisfy { let (d, s) = at(660, 800, $0); return !d.intersects(s) }
+          && (0...2).allSatisfy { let (d, s) = at(10, 800, $0); return !d.intersects(s) })
+    check("側邊欄：兩邊都放不下時，不蓋住下面的按鈕、也不超出螢幕", (0...2).allSatisfy {
+        let (d, s) = at(135, 1200, $0)
+        return s.minY >= d.minY + 60 && s.maxY == d.maxY && screen.contains(s)
+    })
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)
