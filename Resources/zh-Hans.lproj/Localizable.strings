@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "最前面的窗口（由前到后）：";
 "General" = "通用";
 "Include Finder's recent folders" = "包括 Finder 的最近使用文件夹";
+"List folders used in the current app first" = "先列出当前 App 用过的文件夹";
 "Jump speed:" = "跳转速度：";
 "Keyboard shortcut:" = "快捷键：";
 "Language:" = "语言：";

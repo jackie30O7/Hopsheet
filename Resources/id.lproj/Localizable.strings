@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "Jendela paling depan (dari depan ke belakang):";
 "General" = "Umum";
 "Include Finder's recent folders" = "Sertakan folder terbaru Finder";
+"List folders used in the current app first" = "Tampilkan dulu folder yang dipakai di aplikasi saat ini";
 "Jump speed:" = "Kecepatan lompat:";
 "Keyboard shortcut:" = "Pintasan papan ketik:";
 "Language:" = "Bahasa:";

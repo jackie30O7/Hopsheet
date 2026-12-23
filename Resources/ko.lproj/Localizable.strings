@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "가장 앞에 있는 윈도우(앞에서 뒤 순서):";
 "General" = "일반";
 "Include Finder's recent folders" = "Finder의 최근 폴더 포함";
+"List folders used in the current app first" = "현재 앱에서 사용한 폴더를 먼저 표시";
 "Jump speed:" = "이동 속도:";
 "Keyboard shortcut:" = "키보드 단축키:";
 "Language:" = "언어:";

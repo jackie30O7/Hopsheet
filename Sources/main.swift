@@ -582,6 +582,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 .foregroundColor: NSColor.secondaryLabelColor,
                 .font: NSFont.menuFont(ofSize: 11)
             ]))
+            // 硬碟沒接上、或資料夾刪掉了的我的最愛
+            if !PathCheck.exists(path) {
+                attributed.append(NSAttributedString(string: "   ⚠️ " + L("Folder not found"), attributes: [
+                    .foregroundColor: NSColor.secondaryLabelColor, .font: NSFont.menuFont(ofSize: 11)]))
+            }
             item.attributedTitle = attributed
             item.target = self
             item.representedObject = path

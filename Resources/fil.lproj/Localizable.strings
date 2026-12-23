@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "Mga window sa pinakaharap (mula harap pabalik):";
 "General" = "Pangkalahatan";
 "Include Finder's recent folders" = "Isama ang mga kamakailang folder ng Finder";
+"List folders used in the current app first" = "Unahin ang mga folder na ginamit sa kasalukuyang app";
 "Jump speed:" = "Bilis ng pag-jump:";
 "Keyboard shortcut:" = "Shortcut sa keyboard:";
 "Language:" = "Wika:";

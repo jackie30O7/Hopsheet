@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.22.0
+
+- Added: Recent can list the folders used in the current app first. Turn it on in Settings → Sidebar.
+- Added: favorites that can't be found, for example on a disconnected drive, are dimmed in the sidebar and marked in the menus. Choosing one no longer sends keystrokes to the dialog.
+
 ## 4.21.0
 
 - Added: drag a folder from the dialog's own list, or from Finder, onto the sidebar to add it to Favorites at that spot.
@@ -318,6 +323,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.22.0
+
+- 新增：最近使用可以先列出目前 App 用過的資料夾，到「設定 → 側邊欄」打開。
+- 新增：找不到的我的最愛（例如硬碟沒接上）在側邊欄顯示成淡色，在選單裡也會標示。點了也不會再對對話框送出按鍵。
 
 ## 4.21.0
 

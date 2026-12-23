@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "सबसे आगे की विंडो (आगे से पीछे):";
 "General" = "सामान्य";
 "Include Finder's recent folders" = "Finder के हाल ही के फ़ोल्डर शामिल करें";
+"List folders used in the current app first" = "मौजूदा ऐप में इस्तेमाल हुए फ़ोल्डर पहले दिखाएँ";
 "Jump speed:" = "जंप की गति:";
 "Keyboard shortcut:" = "कीबोर्ड शॉर्टकट:";
 "Language:" = "भाषा:";

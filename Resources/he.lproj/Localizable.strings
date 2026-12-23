@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "החלונות הקדמיים ביותר (מלפנים לאחור):";
 "General" = "כללי";
 "Include Finder's recent folders" = "לכלול את התיקיות האחרונות של Finder";
+"List folders used in the current app first" = "הצג קודם תיקיות שהיו בשימוש ביישום הנוכחי";
 "Jump speed:" = "מהירות הקפיצה:";
 "Keyboard shortcut:" = "קיצור מקשים:";
 "Language:" = "שפה:";

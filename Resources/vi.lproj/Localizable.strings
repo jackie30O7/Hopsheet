@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "Các cửa sổ phía trước nhất (từ trước ra sau):";
 "General" = "Chung";
 "Include Finder's recent folders" = "Bao gồm thư mục gần đây của Finder";
+"List folders used in the current app first" = "Hiện các thư mục đã dùng trong ứng dụng hiện tại trước";
 "Jump speed:" = "Tốc độ chuyển:";
 "Keyboard shortcut:" = "Phím tắt:";
 "Language:" = "Ngôn ngữ:";

@@ -72,8 +72,12 @@ final class RowView: NSView {
     /// 阿拉伯文等由右到左的版面，› 在左邊
     private var rightToLeft: Bool { userInterfaceLayoutDirection == .rightToLeft }
 
-    init(path: String, shortcut: String? = nil) {
+    /// 找不到這個資料夾：顯示成淡色，並在提示裡說明
+    private let isMissing: Bool
+
+    init(path: String, shortcut: String? = nil, isMissing: Bool = false) {
         self.path = path
+        self.isMissing = isMissing
         self.shortcut = shortcut
         super.init(frame: .zero)
         translatesAutoresizingMaskIntoConstraints = false
@@ -86,6 +90,12 @@ final class RowView: NSView {
         name.lineBreakMode = .byTruncatingTail
         name.setContentCompressionResistancePriority(.defaultLow, for: .horizontal)
         toolTip = (path as NSString).abbreviatingWithTildeInPath
+        if isMissing {
+            toolTip = L("Folder not found") + "\n" + (toolTip ?? "")
+            name.textColor = .tertiaryLabelColor
+            icon.alphaValue = 0.4
+            hasSubfolders = false
+        }
 
         chevron.image = NSImage(systemSymbolName: "chevron.forward", accessibilityDescription: L("Subfolders"))
         chevron.contentTintColor = .secondaryLabelColor
@@ -130,7 +140,7 @@ final class RowView: NSView {
     override func accessibilityRole() -> NSAccessibility.Role? { .button }
     override func accessibilityLabel() -> String? { Store.displayName(for: path) }
     override func accessibilityHelp() -> String? {
-        [shortcut, (path as NSString).abbreviatingWithTildeInPath].compactMap { $0 }.joined(separator: ", ")
+        [isMissing ? L("Folder not found") : nil, shortcut, (path as NSString).abbreviatingWithTildeInPath].compactMap { $0 }.joined(separator: ", ")
     }
     override func accessibilityChildren() -> [Any]? { [] }
 
@@ -329,6 +339,8 @@ final class SidebarController: NSObject {
     private var lastData: [[String]] = []
     private var finderCache: [String] = []
     private var recentCache: [String] = []
+    /// recentCache 是替哪個 App 讀的：從一個 App 的對話框直接切到另一個時要重讀
+    private var recentApp: String?
     private var lastFinderRefresh = Date.distantPast
     /// 最近一次看到存檔／開啟視窗的 App 與時間（給「點 Finder 視窗就跳過去」用）
     private var lastDialog: (pid: pid_t, time: Date, window: CGWindowID)?
@@ -352,11 +364,16 @@ final class SidebarController: NSObject {
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(appActivated(_:)),
                                                           name: NSWorkspace.didActivateApplicationNotification,
                                                           object: nil)
+        for name in [NSWorkspace.didMountNotification, NSWorkspace.didUnmountNotification, NSWorkspace.didRenameVolumeNotification] {
+            NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(volumesChanged), name: name, object: nil)
+        }
         NotificationCenter.default.addObserver(self, selector: #selector(settingsChanged),
                                                name: .hopsheetSettingsChanged, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(recentChanged),
                                                name: .hopsheetRecentChanged, object: nil)
     }
+
+    @objc private func volumesChanged() { PathCheck.volumesChanged() }
 
     // 順序變了就馬上更新，⌘ 數字也跟著重排
     @objc private func recentChanged() {
@@ -491,7 +508,7 @@ final class SidebarController: NSObject {
             setPollInterval(found != nil ? Self.visibleInterval : Self.idleInterval)
             return
         }
-        if !panel.isVisible {
+        if !panel.isVisible || (Store.recentPerApp && recentApp != front?.bundleIdentifier) {
             refresh(full: true)
         } else if Date().timeIntervalSince(lastFinderRefresh) > 3 {
             refresh(full: false)
@@ -567,6 +584,7 @@ final class SidebarController: NSObject {
     func refresh(full: Bool) {
         lastFinderRefresh = Date()
         if full {
+            recentApp = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
             recentCache = Store.showRecentSection ? Folders.recent() : []
             Store.repairFavorites()
         }
@@ -586,9 +604,10 @@ final class SidebarController: NSObject {
     private func rebuildIfChanged() {
         guard !reordering else { return }
         let data = [Store.favorites, recentCache, finderCache]   // 順序要和 rebuild 裡的標題一樣
-        if data != lastData {
-            lastData = data
-            rebuild(data)
+        let missing = Store.favorites.filter { !PathCheck.exists($0) }   // 資料夾消失或回來時，也要更新那一列的樣子
+        if data + [missing] != lastData {
+            lastData = data + [missing]
+            rebuild(data, missing: Set(missing))
         }
     }
 
@@ -642,7 +661,7 @@ final class SidebarController: NSObject {
         }
     }
 
-    private func rebuild(_ data: [[String]]) {
+    private func rebuild(_ data: [[String]], missing: Set<String>) {
         for view in stack.arrangedSubviews { view.removeFromSuperview() }
         favoriteRows = []
         let titles = [L("Favorites"), L("Recent"), L("Finder Windows")]
@@ -658,7 +677,7 @@ final class SidebarController: NSObject {
             }
             for path in paths {
                 slot += 1
-                let row = RowView(path: path, shortcut: FolderShortcuts.dialogLabel(slot: slot))
+                let row = RowView(path: path, shortcut: FolderShortcuts.dialogLabel(slot: slot), isMissing: missing.contains(path))
                 row.onClick = { [weak self] path in
                     Jumper.go(to: path)
                     DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }
@@ -827,7 +846,7 @@ final class SidebarController: NSObject {
                   let after = Folders.frontDocument(of: watched.pid), after != watched.before,
                   let folder = Folders.folderToLearn(fromDocument: after) else { return }
             Log.jump.notice("Learned folder from a saved or opened document")
-            Store.addHistory(folder)
+            Store.addHistory(folder, app: NSRunningApplication(processIdentifier: watched.pid)?.bundleIdentifier)
             Store.changed()
         }
     }

@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "Ventanas al frente (de delante hacia atrás):";
 "General" = "General";
 "Include Finder's recent folders" = "Incluir carpetas recientes del Finder";
+"List folders used in the current app first" = "Mostrar primero las carpetas usadas en la app actual";
 "Jump speed:" = "Velocidad del salto:";
 "Keyboard shortcut:" = "Atajo de teclado:";
 "Language:" = "Idioma:";

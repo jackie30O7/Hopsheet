@@ -7,12 +7,13 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - **Favoritos**: pastas que fixou por si.
 - **Recentes**: pastas para onde saltou, onde guardou ou a partir das quais abriu, mais as pastas recentes do Finder (opcional).
 - **Janelas do Finder**: todas as pastas abertas neste momento no Finder.
+- Ative **Mostrar primeiro as pastas usadas na app atual** em Ajustes → Barra lateral para ver no topo dos Recentes as pastas que usou nessa app. Os favoritos que não são encontrados, por exemplo num disco não ligado, aparecem esbatidos.
 - Clique numa pasta para levar a caixa de diálogo até lá.
 - Passe o cursor sobre o **›** ao lado de uma pasta para percorrer as subpastas, nível a nível, e clique numa para saltar para lá.
 - Clique com o botão direito numa pasta para explorar as subpastas, adicioná-la ou removê-la dos Favoritos, mudar o nome de um favorito, removê-la dos Recentes, fazer com que as caixas de diálogo desta app comecem sempre lá, mostrá-la no Finder ou copiar o caminho.
 - Clique direito → **Nova pasta aqui dentro…** cria lá uma pasta e leva a caixa de diálogo até ela.
-- Arraste uma pasta da lista da caixa de diálogo ou do Finder para a barra lateral para a adicionar aos Favoritos. Fica no sítio onde a largar.
 - Arraste um favorito para cima ou para baixo para mudar a sua posição. Os números ⌘ seguem a nova ordem.
+- Arraste uma pasta da lista da caixa de diálogo ou do Finder para a barra lateral para a adicionar aos Favoritos. Fica no sítio onde a largar.
 - Para adicionar pastas aos Favoritos arrastando-as, largue-as sobre o ícone da barra de menus ou sobre a lista em Ajustes → Favoritos.
 - **VoiceOver**: cada pasta na barra lateral é um botão que o VoiceOver lê e pode pressionar, com o menu e as subpastas como ações. Na busca de pastas, o resultado selecionado é lido em voz alta.
 

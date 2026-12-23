@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "جلوترین پنجره‌ها (از جلو به عقب):";
 "General" = "عمومی";
 "Include Finder's recent folders" = "شامل پوشه‌های اخیر Finder";
+"List folders used in the current app first" = "ابتدا پوشه‌های استفاده‌شده در برنامهٔ کنونی نشان داده شوند";
 "Jump speed:" = "سرعت پرش:";
 "Keyboard shortcut:" = "میان‌بر صفحه‌کلید:";
 "Language:" = "زبان:";

@@ -337,13 +337,14 @@ do {
     let dir = NSTemporaryDirectory() + "hopsheet-alias-\(UUID().uuidString)"
     try? FileManager.default.createDirectory(atPath: dir, withIntermediateDirectories: true)
     Store.setAliases(["測試別名"], for: dir)
-    let file = URL(fileURLWithPath: NSTemporaryDirectory() + "hopsheet-alias.json")
+    let file = URL(fileURLWithPath: NSTemporaryDirectory() + "hopsheet-alias-\(UUID().uuidString).json")
     try! FavoritesFile.export(to: file)
     Store.setAliases([], for: dir)
     _ = try! FavoritesFile.importFavorites(from: file)
     check("匯出再匯入後別名還在", Store.aliases(for: dir) == ["測試別名"])
     Store.setAliases([], for: dir)
     try? FileManager.default.removeItem(atPath: dir)
+    try? FileManager.default.removeItem(at: file)
 }
 
 // 匯出／匯入全部設定
@@ -493,12 +494,12 @@ MainActor.assumeIsolated {
     let exported: Set<String> = [
         "language", "shortcut", "finderShortcut", "searchShortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
         "showFinderSection", "showRecentSection", "showFavoritesSection", "recentLimit", "includeFinderRecent",
-        "jumpSpeed", "clickFinderToJump", "learnSavedFolders", "restoreClipboard", "sidebarHiddenApps", "folderShortcuts", "openInTabs",
+        "jumpSpeed", "clickFinderToJump", "learnSavedFolders", "restoreClipboard", "sidebarHiddenApps", "folderShortcuts", "openInTabs", "recentPerApp",
         "appStartFolders", "updateAutoCheck", "favorites", "favoriteNames", "folderAliases",
     ]
     // 刻意不匯出的項目
     let excluded: Set<String> = [
-        "history", "hiddenRecent", "useCounts",                       // 個人的使用紀錄
+        "history", "hiddenRecent", "useCounts", "appHistory",                       // 個人的使用紀錄
         "favoriteBookmarks",                                          // 只在這台 Mac 有效，匯入時重新建立
         "updateLastCheck", "lastRunVersion", "setupShown", "migratedFromFolderJump", "finderToolbarAutoAdded",   // 內部狀態
         "hotKey", "AppleLanguages", "AppleTextDirection",                                   // 舊版格式；由 language 產生
@@ -530,7 +531,7 @@ MainActor.assumeIsolated {
     Store.searchShortcut = Shortcut(keyCode: 49, modifiers: mods, character: nil)
     Store.showSidebar = false; Store.sidebarPosition = 1; Store.sidebarWidth = 321
     Store.showFinderSection = false; Store.showRecentSection = false; Store.showFavoritesSection = false
-    Store.recentLimit = 13; Store.includeFinderRecent = false; Store.jumpSpeed = 0
+    Store.recentLimit = 13; Store.includeFinderRecent = false; Store.recentPerApp = true; Store.jumpSpeed = 0
     Store.clickFinderToJump = true; Store.learnSavedFolders = false; Store.restoreClipboard = false
     Store.updateAutoCheck = true; Store.folderShortcuts = false; Store.openInTabs = false
     Store.sidebarHiddenApps = ["com.example.a", "com.example.b"]
@@ -761,6 +762,39 @@ do {
           && Store.inserting(["x"], into: l, atGap: 3) == ["a", "b", "c", "x"] && Store.inserting(["x"], into: [], atGap: 5) == ["x"])
     check("拖進來：已經有的只移動、不重複", Store.inserting(["c", "x", "c"], into: l, atGap: 0) == ["c", "x", "a", "b"]
           && Store.inserting(["a"], into: l, atGap: 2) == ["b", "a", "c"] && Store.inserting(["b"], into: l, atGap: 1) == l)
+}
+
+MainActor.assumeIsolated {
+    let kept = (Store.history, Store.useCounts, Store.includeFinderRecent, Store.hiddenRecent, Store.recentLimit)
+    Store.clearHistory(); Store.includeFinderRecent = false; Store.hiddenRecent = []; Store.recentLimit = 8
+    let dirs = (0..<4).map { work.appendingPathComponent("app-\($0)").path }
+    for d in dirs { try! fm.createDirectory(atPath: d, withIntermediateDirectories: true) }
+    Store.addHistory(dirs[0], app: "test.draw"); Store.addHistory(dirs[1], app: "test.draw")
+    Store.addHistory(dirs[2], app: "test.write"); Store.addHistory(dirs[3])
+    check("每個 App 的最近使用：預設關閉，順序照舊", !Store.recentPerApp && Folders.recent(for: "test.draw") == [dirs[3], dirs[2], dirs[1], dirs[0]])
+    Store.recentPerApp = true
+    check("打開後先列目前 App 用過的，其他的接在後面、不重複", Folders.recent(for: "test.draw") == [dirs[1], dirs[0], dirs[3], dirs[2]]
+          && Folders.recent(for: "test.write").first == dirs[2] && Folders.recent(for: "test.new") == Folders.recent(for: nil))
+    Store.hiddenRecent = [dirs[1]]
+    check("從最近使用移除的，不會因為這樣又出現", !Folders.recent(for: "test.draw").contains(dirs[1]))
+    for i in 0..<60 { Store.addHistory(dirs[i % 4], app: "test.many\(i)") }
+    for i in 0..<30 { Store.addHistory("/x\(i)", app: "test.many59") }
+    check("紀錄有上限：太久沒用的 App 和資料夾會清掉", Store.recentFolders(of: "test.draw").isEmpty && Store.recentFolders(of: "test.many59").count == 10
+          && Store.recentFolders(of: "test.many59").first == "/x29")
+    UserDefaults.standard.set([["a"], 3, ["test.ok", "/tmp"]] as [Any], forKey: "appHistory")
+    check("紀錄損壞時略過壞的部分", Store.recentFolders(of: "a").isEmpty && Store.recentFolders(of: "test.ok") == ["/tmp"])
+    Store.clearHistory()
+    check("清除最近使用紀錄時一起清掉", Store.recentFolders(of: "test.ok").isEmpty && Store.history.isEmpty)
+    (Store.history, Store.useCounts, Store.includeFinderRecent, Store.hiddenRecent, Store.recentLimit) = kept
+    Store.recentPerApp = false
+    let gone = RowView(path: "/沒有這個資料夾", shortcut: "⌘1", isMissing: true)
+    let drive = "/Volumes/hopsheet-沒有這顆硬碟/a"
+    _ = PathCheck.isFolder(drive)   // 第一次先當作在，背景檢查完才知道不在
+    var found = true
+    for _ in 0..<50 where found { RunLoop.main.run(until: Date() + 0.05); found = PathCheck.exists(drive) }
+    PathCheck.volumesChanged()
+    check("硬碟接上或拔掉後，馬上重新檢查，不用上次的結果", !found && PathCheck.exists(drive))
+    check("找不到的我的最愛會標示出來", gone.toolTip?.contains(L("Folder not found")) == true && gone.accessibilityHelp()?.contains(L("Folder not found")) == true)
 }
 
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")

@@ -7,12 +7,13 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - **Favoritos**: carpetas que has fijado tú mismo.
 - **Recientes**: carpetas a las que has saltado, en las que has guardado o desde las que has abierto, más las carpetas recientes del Finder (opcional).
 - **Ventanas del Finder**: todas las carpetas abiertas ahora mismo en el Finder.
+- Activa **Mostrar primero las carpetas usadas en la app actual** en Ajustes → Barra lateral para ver al principio de Recientes las carpetas que usaste en esa app. Los favoritos que no se encuentran, por ejemplo en un disco sin conectar, aparecen atenuados.
 - Haz clic en una carpeta para llevar el cuadro de diálogo allí.
 - Pasa el puntero sobre la **›** junto a una carpeta para explorar sus subcarpetas nivel a nivel, y haz clic en una para saltar allí.
 - Haz clic derecho en una carpeta para explorar sus subcarpetas, añadirla a Favoritos o quitarla, renombrar un favorito, quitarla de Recientes, hacer que los cuadros de diálogo de esta app empiecen siempre ahí, mostrarla en el Finder o copiar su ruta.
 - Clic derecho → **Nueva carpeta dentro…** crea allí una carpeta y lleva el cuadro de diálogo a ella.
-- Arrastra una carpeta desde la lista del cuadro de diálogo o desde el Finder hasta la barra lateral para añadirla a Favoritos. Queda donde la sueltes.
 - Arrastra un favorito hacia arriba o hacia abajo para cambiar su posición. Los números ⌘ siguen el nuevo orden.
+- Arrastra una carpeta desde la lista del cuadro de diálogo o desde el Finder hasta la barra lateral para añadirla a Favoritos. Queda donde la sueltes.
 - Para añadir carpetas a Favoritos arrastrándolas, suéltalas sobre el icono de la barra de menús o sobre la lista de Ajustes → Favoritos.
 - **VoiceOver**: cada carpeta de la barra lateral es un botón que VoiceOver lee y puede pulsar, con su menú y sus subcarpetas como acciones. En la búsqueda de carpetas se lee en voz alta el resultado seleccionado.
 

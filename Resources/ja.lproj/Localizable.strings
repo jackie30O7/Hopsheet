@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "最前面のウインドウ（手前から順に）：";
 "General" = "一般";
 "Include Finder's recent folders" = "Finder の最近使ったフォルダを含める";
+"List folders used in the current app first" = "現在の App で使ったフォルダを先に表示";
 "Jump speed:" = "ジャンプの速度：";
 "Keyboard shortcut:" = "キーボードショートカット：";
 "Language:" = "言語：";

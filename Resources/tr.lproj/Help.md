@@ -7,12 +7,13 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - **Favoriler**: kendi sabitlediğiniz klasörler.
 - **Son Kullanılanlar**: atladığınız, içine kaydettiğiniz veya içinden dosya açtığınız klasörler ile Finder’ın son kullanılan klasörleri (isteğe bağlı).
 - **Finder Pencereleri**: şu anda Finder’da açık olan tüm klasörler.
+- O uygulamada kullandığınız klasörleri Son Kullanılanlar’ın en üstünde görmek için Ayarlar → Kenar Çubuğu’nda **Önce geçerli uygulamada kullanılan klasörleri göster** seçeneğini açın. Bağlı olmayan bir sürücüdekiler gibi bulunamayan favoriler soluk görünür.
 - İletişim kutusunu oraya götürmek için bir klasöre tıklayın.
 - Alt klasörlerine seviye seviye göz atmak için işaretçiyi klasörün yanındaki **›** üzerine getirin, oraya atlamak için birine tıklayın.
 - Bir klasöre sağ tıklayarak alt klasörlerine göz atabilir, onu Favoriler’e ekleyebilir veya çıkarabilir, bir favoriyi yeniden adlandırabilir, Son Kullanılanlar’dan kaldırabilir, bu uygulamanın iletişim kutularını her zaman orada başlatabilir, Finder’da gösterebilir ya da yolunu kopyalayabilirsiniz.
 - Sağ tıklayıp **İçinde Yeni Klasör…** seçeneği orada bir klasör oluşturur ve iletişim kutusunu oraya götürür.
-- Bir klasörü Favoriler’e eklemek için iletişim kutusunun listesinden veya Finder’dan kenar çubuğuna sürükleyin. Klasör bıraktığınız yere eklenir.
 - Bir favorinin yerini değiştirmek için onu yukarı veya aşağı sürükleyin. ⌘ numaraları yeni sırayı izler.
+- Bir klasörü Favoriler’e eklemek için iletişim kutusunun listesinden veya Finder’dan kenar çubuğuna sürükleyin. Klasör bıraktığınız yere eklenir.
 - Klasörleri sürükleyerek Favoriler’e eklemek için menü çubuğu simgesinin üzerine ya da Ayarlar → Favoriler’deki listenin üzerine bırakın.
 - **VoiceOver**: kenar çubuğundaki her klasör, VoiceOver’ın okuyup basabildiği bir düğmedir; menüsü ve alt klasörleri eylem olarak sunulur. Klasör aramasında seçili sonuç sesli okunur.
 

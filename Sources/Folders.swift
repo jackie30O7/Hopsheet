@@ -276,6 +276,12 @@ enum Folders {
         return nil
     }
 
+    /// 最前面的 App；Finder 和 Hopsheet 自己不算
+    static var currentApp: String? {
+        let id = NSWorkspace.shared.frontmostApplication?.bundleIdentifier
+        return id == "com.apple.finder" || id == Bundle.main.bundleIdentifier ? nil : id
+    }
+
     /// 存檔或開啟之後要記進「最近使用」的資料夾；暫存、快取這類位置不算
     static func folderToLearn(fromDocument path: String) -> String? {
         let folder = (path as NSString).deletingLastPathComponent
@@ -286,9 +292,13 @@ enum Folders {
         return folder
     }
 
-    static func recent() -> [String] {
+    /// app：目前是哪個 App（bundle ID）；設定打開時，它用過的資料夾排前面
+    static func recent() -> [String] { recent(for: currentApp) }
+
+    static func recent(for app: String?) -> [String] {
         let limit = Store.recentLimit
-        let sources = Store.history + (Store.includeFinderRecent ? finderRecent() : [])
+        let own = Store.recentPerApp ? app.map(Store.recentFolders(of:)) ?? [] : []
+        let sources = own + Store.history + (Store.includeFinderRecent ? finderRecent() : [])
         var seen = Set(Store.hiddenRecent)
         var out: [String] = []
         for path in sources {
@@ -329,6 +339,9 @@ enum PathCheck {
         }
         return cache[path]?.exists ?? true
     }
+
+    /// 有磁碟接上或拔掉：之前的結果不能用了
+    static func volumesChanged() { cache.removeAll() }
 
     /// 確認過真的在才呼叫 then，不在就呼叫 otherwise。外接硬碟和網路磁碟在背景檢查；超過 limit 秒才有答案就算不在
     static func ifFolder(_ path: String, limit: TimeInterval = 2, then: @escaping @MainActor () -> Void,

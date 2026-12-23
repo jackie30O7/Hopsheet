@@ -7,12 +7,13 @@ Pinapabilis ng Hopsheet ang pagpunta sa kahit anong folder sa mga dialog na Open
 - **Mga Paborito**: mga folder na ikaw mismo ang nag-pin.
 - **Kamakailan**: mga folder na pinuntahan mo, pinag-save-an mo o pinagbuksan mo, pati ang mga kamakailang folder ng Finder (opsyonal).
 - **Mga Window ng Finder**: lahat ng folder na kasalukuyang bukas sa Finder.
+- I-on ang **Unahin ang mga folder na ginamit sa kasalukuyang app** sa Mga Setting → Sidebar para makita sa itaas ng Kamakailan ang mga folder na ginamit mo sa app na iyon. Malabo ang mga paboritong hindi mahanap, halimbawa kapag hindi nakakonekta ang drive.
 - I-click ang isang folder para ipunta roon ang dialog.
 - Itapat ang pointer sa **›** sa tabi ng folder para silipin ang mga subfolder nito, isa-isang antas, at i-click ang isa para pumunta roon.
 - I-right-click ang folder para i-browse ang mga subfolder nito, idagdag o alisin ito sa Mga Paborito, palitan ang pangalan ng paborito, alisin ito sa Kamakailan, laging doon simulan ang mga dialog ng app na ito, ipakita ito sa Finder, o kopyahin ang path nito.
 - I-right-click → **Bagong Folder sa Loob…** para gumawa ng folder doon at dalhin doon ang dialog.
-- I-drag ang isang folder mula sa listahan ng dialog o mula sa Finder papunta sa sidebar para idagdag ito sa Mga Paborito. Mapupunta ito kung saan mo ito ibinaba.
 - I-drag ang isang paborito pataas o pababa para baguhin ang puwesto nito. Susunod ang mga numerong ⌘ sa bagong ayos.
+- I-drag ang isang folder mula sa listahan ng dialog o mula sa Finder papunta sa sidebar para idagdag ito sa Mga Paborito. Mapupunta ito kung saan mo ito ibinaba.
 - Para magdagdag ng folder sa Mga Paborito sa pag-drag, i-drop ito sa icon sa menu bar o sa listahan sa Mga Setting → Mga Paborito.
 - **VoiceOver**: ang bawat folder sa sidebar ay button na nababasa at napipindot ng VoiceOver, kasama ang menu at mga subfolder nito bilang mga aksyon. Sa paghahanap ng folder, binabasa nang malakas ang napiling resulta.
 

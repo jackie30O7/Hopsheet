@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "Frontmost windows (front to back):";
 "General" = "General";
 "Include Finder's recent folders" = "Include Finder's recent folders";
+"List folders used in the current app first" = "List folders used in the current app first";
 "Jump speed:" = "Jump speed:";
 "Keyboard shortcut:" = "Keyboard shortcut:";
 "Language:" = "Language:";

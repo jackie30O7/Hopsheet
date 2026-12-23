@@ -287,6 +287,12 @@ enum Jumper {
         }
         guard let app = NSWorkspace.shared.frontmostApplication,
               app.processIdentifier != ProcessInfo.processInfo.processIdentifier else { return }
+        // 資料夾不在了（刪掉、硬碟沒接上）：不要對對話框送出一串按鍵。外接硬碟還沒檢查完時先當作在
+        guard PathCheck.exists(path) else {
+            Log.jump.notice("The folder is missing; nothing typed")
+            NSSound.beep()
+            return
+        }
         // 連點兩下時不要同時跑兩次：第二次的 Return 可能直接按到「儲存」
         guard !isJumping, ProcessInfo.processInfo.systemUptime >= busyUntil else {
             Log.jump.notice("Ignored a second jump while one is running")
@@ -294,7 +300,7 @@ enum Jumper {
         }
         busyUntil = ProcessInfo.processInfo.systemUptime + 1
         isJumping = true   // 整個跳轉（包括放回剪貼簿）結束前都不接受下一次
-        Store.addHistory(path)
+        Store.addHistory(path, app: app.bundleIdentifier)
 
         let pid = app.processIdentifier
         Task { @MainActor in

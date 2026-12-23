@@ -7,12 +7,13 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - **Mục ưa thích**: các thư mục bạn tự ghim.
 - **Gần đây**: các thư mục bạn đã nhảy đến, đã lưu vào hoặc đã mở tệp từ đó, cùng các thư mục gần đây của Finder (tùy chọn).
 - **Cửa sổ Finder**: mọi thư mục đang mở trong Finder lúc này.
+- Bật **Hiện các thư mục đã dùng trong ứng dụng hiện tại trước** trong Cài đặt → Thanh bên để thấy các thư mục bạn đã dùng trong ứng dụng đó ở đầu mục Gần đây. Mục ưa thích không tìm thấy, chẳng hạn trên ổ đĩa chưa kết nối, sẽ mờ đi.
 - Bấm vào một thư mục để đưa hộp thoại đến đó.
 - Di con trỏ lên dấu **›** cạnh thư mục để duyệt các thư mục con theo từng cấp, rồi bấm vào một thư mục để nhảy đến đó.
 - Bấm chuột phải vào thư mục để duyệt thư mục con, thêm vào hoặc xóa khỏi Mục ưa thích, đổi tên mục ưa thích, xóa khỏi Gần đây, cho hộp thoại của ứng dụng này luôn bắt đầu ở đó, hiển thị trong Finder, hoặc sao chép đường dẫn.
 - Bấm chuột phải → **Thư mục mới bên trong…** để tạo thư mục ở đó và đưa hộp thoại đến thư mục ấy.
-- Kéo một thư mục từ danh sách của hộp thoại hoặc từ Finder vào thanh bên để thêm vào Mục ưa thích. Thư mục sẽ nằm ở chỗ bạn thả.
 - Kéo một mục ưa thích lên hoặc xuống để đổi vị trí. Các số ⌘ sẽ theo thứ tự mới.
+- Kéo một thư mục từ danh sách của hộp thoại hoặc từ Finder vào thanh bên để thêm vào Mục ưa thích. Thư mục sẽ nằm ở chỗ bạn thả.
 - Để thêm thư mục vào Mục ưa thích bằng cách kéo, hãy thả chúng lên biểu tượng trên thanh menu hoặc vào danh sách trong Cài đặt → Mục ưa thích.
 - **VoiceOver**: mỗi thư mục trong thanh bên là một nút mà VoiceOver đọc và nhấn được, kèm menu và thư mục con dưới dạng hành động. Khi tìm thư mục, kết quả đang chọn sẽ được đọc lên.
 

@@ -30,6 +30,7 @@
 "Frontmost windows (front to back):" = "Передние окна (спереди назад):";
 "General" = "Основные";
 "Include Finder's recent folders" = "Включать недавние папки Finder";
+"List folders used in the current app first" = "Сначала показывать папки текущей программы";
 "Jump speed:" = "Скорость перехода:";
 "Keyboard shortcut:" = "Сочетание клавиш:";
 "Language:" = "Язык:";

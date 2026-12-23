@@ -7,12 +7,13 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 - **Preferiti**: le cartelle che hai fissato tu.
 - **Recenti**: le cartelle in cui sei saltato, in cui hai salvato o da cui hai aperto, più le cartelle recenti del Finder (facoltativo).
 - **Finestre del Finder**: tutte le cartelle aperte in questo momento nel Finder.
+- Attiva **Mostra prima le cartelle usate nell’app attuale** in Impostazioni → Barra laterale per vedere in cima ai Recenti le cartelle usate in quell’app. I preferiti non trovati, ad esempio su un disco non collegato, appaiono attenuati.
 - Fai clic su una cartella per portare lì la finestra di dialogo.
 - Sposta il puntatore sulla **›** accanto a una cartella per sfogliarne le sottocartelle livello per livello, e fai clic su una per saltarci.
 - Fai clic destro su una cartella per sfogliarne le sottocartelle, aggiungerla ai Preferiti o rimuoverla, rinominare un preferito, rimuoverla dai Recenti, far iniziare sempre da lì le finestre di dialogo di questa app, mostrarla nel Finder o copiarne il percorso.
 - Clic destro → **Nuova cartella all’interno…** crea lì una cartella e vi porta la finestra di dialogo.
-- Trascina una cartella dall’elenco della finestra di dialogo o dal Finder sulla barra laterale per aggiungerla ai Preferiti. Finisce dove la rilasci.
 - Trascina un preferito in alto o in basso per cambiarne la posizione. I numeri ⌘ seguono il nuovo ordine.
+- Trascina una cartella dall’elenco della finestra di dialogo o dal Finder sulla barra laterale per aggiungerla ai Preferiti. Finisce dove la rilasci.
 - Per aggiungere cartelle ai Preferiti trascinandole, rilasciale sull’icona nella barra dei menu o sull’elenco in Impostazioni → Preferiti.
 - **VoiceOver**: ogni cartella nella barra laterale è un pulsante che VoiceOver legge e può premere, con menu e sottocartelle disponibili come azioni. Nella ricerca delle cartelle viene letto il risultato selezionato.
 

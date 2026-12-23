@@ -429,6 +429,11 @@ final class SettingsWindowController: NSObject {
             Store.changed()
         }
 
+        let perApp = checkbox(L("List folders used in the current app first"), Store.recentPerApp) { on in
+            Store.recentPerApp = on
+            Store.changed()
+        }
+
         let hiddenApps = NSStackView()
         hiddenApps.orientation = .vertical
         hiddenApps.alignment = .leading
@@ -444,7 +449,8 @@ final class SettingsWindowController: NSObject {
             [label(L("Show sections:")), sections],
             [empty(), spacer()],
             [label(L("Recent folders to show:")), row([countValue, stepper])],
-            [empty(), finderRecent]
+            [empty(), finderRecent],
+            [empty(), perApp]
         ])
     }
 
@@ -826,8 +832,7 @@ final class SettingsWindowController: NSObject {
         }
 
         let clear = button(L("Clear Recent History")) {
-            Store.history = []
-            Store.useCounts = [:]   // 搜尋資料夾的「常用」排序也一起清掉
+            Store.clearHistory()
             Store.changed()
         }
         let unhide = button(L("Show Removed Recent Folders Again")) {

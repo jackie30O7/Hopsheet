@@ -7,12 +7,13 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - **Favoriten**: Ordner, die du selbst angeheftet hast.
 - **Zuletzt benutzt**: Ordner, zu denen du gesprungen bist, in die du gesichert oder aus denen du geöffnet hast, dazu die zuletzt benutzten Ordner des Finder (optional).
 - **Finder-Fenster**: alle Ordner, die gerade im Finder geöffnet sind.
+- Aktiviere **Ordner der aktuellen App zuerst anzeigen** unter „Einstellungen“ → „Seitenleiste“, um die in dieser App benutzten Ordner ganz oben unter „Zuletzt benutzt“ zu sehen. Favoriten, die nicht gefunden werden, etwa auf einem nicht verbundenen Laufwerk, erscheinen abgeblendet.
 - Klicke auf einen Ordner, um den Dialog dorthin zu bringen.
 - Bewege den Zeiger auf das **›** neben einem Ordner, um Ebene für Ebene durch seine Unterordner zu blättern, und klicke auf einen, um dorthin zu springen.
 - Klicke mit der rechten Maustaste auf einen Ordner, um seine Unterordner zu durchsuchen, ihn zu den Favoriten hinzuzufügen oder daraus zu entfernen, einen Favoriten umzubenennen, ihn aus „Zuletzt benutzt“ zu entfernen, die Dialoge dieser App immer dort beginnen zu lassen, ihn im Finder zu zeigen oder seinen Pfad zu kopieren.
 - Rechtsklick → **Neuer Ordner darin …** erstellt dort einen Ordner und bringt den Dialog dorthin.
-- Ziehe einen Ordner aus der Liste des Dialogs oder aus dem Finder auf die Seitenleiste, um ihn zu den Favoriten hinzuzufügen. Er landet dort, wo du ihn ablegst.
 - Ziehe einen Favoriten nach oben oder unten, um seine Position zu ändern. Die ⌘-Nummern folgen der neuen Reihenfolge.
+- Ziehe einen Ordner aus der Liste des Dialogs oder aus dem Finder auf die Seitenleiste, um ihn zu den Favoriten hinzuzufügen. Er landet dort, wo du ihn ablegst.
 - Um Ordner per Ziehen zu den Favoriten hinzuzufügen, lege sie auf dem Menüleistensymbol ab oder auf der Liste unter „Einstellungen“ → „Favoriten“.
 - **VoiceOver**: Jeder Ordner in der Seitenleiste ist eine Taste, die VoiceOver vorliest und drücken kann; Menü und Unterordner stehen als Aktionen bereit. In der Ordnersuche wird das ausgewählte Ergebnis vorgelesen.
 

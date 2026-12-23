@@ -7,12 +7,13 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - **Favorites**: folders you pinned yourself.
 - **Recent**: folders you jumped to, saved to or opened from, plus Finder's recent folders (optional).
 - **Finder Windows**: every folder open in Finder right now.
+- Turn on **List folders used in the current app first** in Settings → Sidebar to see the folders you used in that app at the top of Recent. Favorites that can't be found, for example on a drive that isn't connected, are dimmed.
 - Click a folder to send the dialog there.
 - Move the pointer over the **›** next to a folder to browse its subfolders, level by level, and click one to jump there.
 - Right-click a folder to browse its subfolders, add it to or remove it from Favorites, rename a favorite, remove it from Recent, always start this app's dialogs there, show it in Finder, or copy its path.
 - Right-click → **New Folder Inside…** creates a folder there and takes the dialog to it.
-- Drag a folder from the dialog's own list, or from Finder, onto the sidebar to add it to Favorites. It goes where you drop it.
 - Drag a favorite up or down to change its place. The ⌘ numbers follow the new order.
+- Drag a folder from the dialog's own list, or from Finder, onto the sidebar to add it to Favorites. It goes where you drop it.
 - To add folders to Favorites by dragging, drop them on the menu bar icon or on the list in Settings → Favorites.
 - **VoiceOver**: each folder in the sidebar is a button that VoiceOver reads and can press, with its menu and subfolders as actions. In Search Folders, the selected result is read aloud.
 

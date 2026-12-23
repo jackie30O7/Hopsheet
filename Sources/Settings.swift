@@ -272,6 +272,12 @@ enum Store {
         set { defaults.set(newValue, forKey: "includeFinderRecent") }
     }
 
+    /// 「最近使用」先列出目前這個 App 用過的資料夾（預設關閉）
+    static var recentPerApp: Bool {
+        get { bool("recentPerApp", false) }
+        set { defaults.set(newValue, forKey: "recentPerApp") }
+    }
+
     // 進階
     /// 0 = 快、1 = 標準、2 = 慢
     static var jumpSpeed: Int {
@@ -351,7 +357,7 @@ enum Store {
     static func resetSettings() {
         for key in ["language", "hotKey", "shortcut", "showSidebar", "sidebarPosition", "sidebarWidth",
                     "showFinderSection", "showRecentSection", "showFavoritesSection",
-                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "searchShortcut", "learnSavedFolders", "appStartFolders", "useCounts", "updateAutoCheck", "folderShortcuts", "openInTabs"]
+                    "recentLimit", "includeFinderRecent", "jumpSpeed", "restoreClipboard", "sidebarHiddenApps", "clickFinderToJump", "hiddenRecent", "finderShortcut", "searchShortcut", "learnSavedFolders", "appStartFolders", "useCounts", "updateAutoCheck", "folderShortcuts", "openInTabs", "recentPerApp"]
             + windowFrameNames.map({ "NSWindow Frame " + $0 }) {
             defaults.removeObject(forKey: key)
         }
@@ -366,7 +372,29 @@ enum Store {
         set { defaults.set(newValue, forKey: "useCounts") }
     }
 
-    static func addHistory(_ path: String) {
+    /// 每個 App 用過的資料夾：每一列是 [bundle ID, 最近的資料夾, 次近的…]，最近用過的 App 在最前面。
+    /// 開關沒打開時也會記，之後打開就馬上有內容
+    private static var appHistory: [[String]] {
+        get { (defaults.array(forKey: "appHistory") ?? []).compactMap { $0 as? [String] }.filter { $0.count > 1 } }
+        set { defaults.set(newValue, forKey: "appHistory") }
+    }
+
+    static func recentFolders(of app: String) -> [String] {
+        Array(appHistory.first { $0[0] == app }?.dropFirst() ?? [])
+    }
+
+    static func clearHistory() {
+        history = []
+        appHistory = []
+        useCounts = [:]   // 搜尋資料夾的「常用」排序也一起清掉
+    }
+
+    /// app：在哪個 App 的對話框裡用的（bundle ID）
+    static func addHistory(_ path: String, app: String? = nil) {
+        if let app {
+            let folders = [path] + recentFolders(of: app).filter { $0 != path }
+            appHistory = Array(([[app] + folders.prefix(10)] + appHistory.filter { $0[0] != app }).prefix(40))
+        }
         var list = history.filter { $0 != path }
         list.insert(path, at: 0)
         history = Array(list.prefix(30))
@@ -464,6 +492,8 @@ enum FavoritesFile {
         var showFavoritesSection: Bool?
         var recentLimit: Int?
         var includeFinderRecent: Bool?
+        /// 4.22 起
+        var recentPerApp: Bool?
         var jumpSpeed: Int?
         var clickFinderToJump: Bool?
         var learnSavedFolders: Bool?
@@ -483,7 +513,7 @@ enum FavoritesFile {
                      sidebarPosition: Store.sidebarPosition, sidebarWidth: Store.sidebarWidth,
                      showFinderSection: Store.showFinderSection, showRecentSection: Store.showRecentSection,
                      showFavoritesSection: Store.showFavoritesSection, recentLimit: Store.recentLimit,
-                     includeFinderRecent: Store.includeFinderRecent, jumpSpeed: Store.jumpSpeed,
+                     includeFinderRecent: Store.includeFinderRecent, recentPerApp: Store.recentPerApp, jumpSpeed: Store.jumpSpeed,
                      clickFinderToJump: Store.clickFinderToJump, learnSavedFolders: Store.learnSavedFolders,
                      restoreClipboard: Store.restoreClipboard, sidebarHiddenApps: Store.sidebarHiddenApps,
                      appStartFolders: Store.appStartFolders,
@@ -509,6 +539,7 @@ enum FavoritesFile {
             if let showFavoritesSection { Store.showFavoritesSection = showFavoritesSection }
             if let recentLimit { Store.recentLimit = min(max(recentLimit, 3), 20) }
             if let includeFinderRecent { Store.includeFinderRecent = includeFinderRecent }
+            if let recentPerApp { Store.recentPerApp = recentPerApp }
             if let jumpSpeed, (0...2).contains(jumpSpeed) { Store.jumpSpeed = jumpSpeed }
             if let clickFinderToJump { Store.clickFinderToJump = clickFinderToJump }
             if let learnSavedFolders { Store.learnSavedFolders = learnSavedFolders }
