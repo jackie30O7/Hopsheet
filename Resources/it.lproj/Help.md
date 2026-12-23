@@ -12,7 +12,6 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 - Fai clic sul titolo di una sezione per comprimerla, e di nuovo per espanderla. Le cartelle in una sezione compressa non hanno un numero ⌘.
 - Sposta il puntatore sulla **›** accanto a una cartella per sfogliarne le sottocartelle livello per livello, e fai clic su una per saltarci.
 - Fai clic destro su una cartella per sfogliarne le sottocartelle, aggiungerla ai Preferiti o rimuoverla, rinominare un preferito, rimuoverla dai Recenti, far iniziare sempre da lì le finestre di dialogo di questa app, mostrarla nel Finder o copiarne il percorso.
-- Clic destro → **Cartelle superiori** porta a qualsiasi cartella di livello superiore.
 - Clic destro → **Nuova cartella all’interno…** crea lì una cartella e vi porta la finestra di dialogo.
 - Trascina un preferito in alto o in basso per cambiarne la posizione. I numeri ⌘ seguono il nuovo ordine.
 - Trascina una cartella dall’elenco della finestra di dialogo o dal Finder sulla barra laterale per aggiungerla ai Preferiti. Finisce dove la rilasci.

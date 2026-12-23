@@ -12,7 +12,6 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - Haz clic en el título de una sección para contraerla, y otra vez para expandirla. Las carpetas de una sección contraída no tienen número ⌘.
 - Pasa el puntero sobre la **›** junto a una carpeta para explorar sus subcarpetas nivel a nivel, y haz clic en una para saltar allí.
 - Haz clic derecho en una carpeta para explorar sus subcarpetas, añadirla a Favoritos o quitarla, renombrar un favorito, quitarla de Recientes, hacer que los cuadros de diálogo de esta app empiecen siempre ahí, mostrarla en el Finder o copiar su ruta.
-- Clic derecho → **Carpetas superiores** salta a cualquier carpeta de un nivel superior.
 - Clic derecho → **Nueva carpeta dentro…** crea allí una carpeta y lleva el cuadro de diálogo a ella.
 - Arrastra un favorito hacia arriba o hacia abajo para cambiar su posición. Los números ⌘ siguen el nuevo orden.
 - Arrastra una carpeta desde la lista del cuadro de diálogo o desde el Finder hasta la barra lateral para añadirla a Favoritos. Queda donde la sueltes.

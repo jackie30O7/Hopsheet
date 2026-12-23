@@ -12,7 +12,6 @@ Mit Hopsheet erreichst du in Dialogen zum Öffnen, Sichern und Laden blitzschnel
 - Klicke auf den Titel eines Abschnitts, um ihn einzuklappen, und noch einmal, um ihn auszuklappen. Ordner in einem eingeklappten Abschnitt haben keine ⌘-Nummer.
 - Bewege den Zeiger auf das **›** neben einem Ordner, um Ebene für Ebene durch seine Unterordner zu blättern, und klicke auf einen, um dorthin zu springen.
 - Klicke mit der rechten Maustaste auf einen Ordner, um seine Unterordner zu durchsuchen, ihn zu den Favoriten hinzuzufügen oder daraus zu entfernen, einen Favoriten umzubenennen, ihn aus „Zuletzt benutzt“ zu entfernen, die Dialoge dieser App immer dort beginnen zu lassen, ihn im Finder zu zeigen oder seinen Pfad zu kopieren.
-- Rechtsklick → **Übergeordnete Ordner** springt zu einem beliebigen Ordner weiter oben.
 - Rechtsklick → **Neuer Ordner darin …** erstellt dort einen Ordner und bringt den Dialog dorthin.
 - Ziehe einen Favoriten nach oben oder unten, um seine Position zu ändern. Die ⌘-Nummern folgen der neuen Reihenfolge.
 - Ziehe einen Ordner aus der Liste des Dialogs oder aus dem Finder auf die Seitenleiste, um ihn zu den Favoriten hinzuzufügen. Er landet dort, wo du ihn ablegst.

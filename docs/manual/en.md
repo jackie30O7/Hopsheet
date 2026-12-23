@@ -12,7 +12,6 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - Click a section's title to collapse it, and again to expand it. Folders in a collapsed section have no ⌘ number.
 - Move the pointer over the **›** next to a folder to browse its subfolders, level by level, and click one to jump there.
 - Right-click a folder to browse its subfolders, add it to or remove it from Favorites, rename a favorite, remove it from Recent, always start this app's dialogs there, show it in Finder, or copy its path.
-- Right-click → **Enclosing Folders** jumps to any folder further up.
 - Right-click → **New Folder Inside…** creates a folder there and takes the dialog to it.
 - Drag a favorite up or down to change its place. The ⌘ numbers follow the new order.
 - Drag a folder from the dialog's own list, or from Finder, onto the sidebar to add it to Favorites. It goes where you drop it.

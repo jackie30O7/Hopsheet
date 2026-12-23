@@ -4,9 +4,8 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
-## 4.24.0
+## 4.23.2
 
-- Added: right-click a folder in the sidebar and choose Enclosing Folders to go to any folder further up.
 - Search Folders reads the settings once per update instead of several times per row.
 
 ## 4.23.1
@@ -341,9 +340,8 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
 
-## 4.24.0
+## 4.23.2
 
-- 新增：在側邊欄的資料夾上按右鍵，選「上層資料夾」可以跳到任何一層上層資料夾。
 - 搜尋資料夾更新結果時只讀一次設定，不再每一列重讀好幾次。
 
 ## 4.23.1

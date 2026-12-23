@@ -12,7 +12,6 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 - Cliquez sur le titre d’une section pour la réduire, et de nouveau pour la développer. Les dossiers d’une section réduite n’ont pas de numéro ⌘.
 - Placez le pointeur sur le **›** à côté d’un dossier pour parcourir ses sous-dossiers niveau par niveau, puis cliquez sur l’un d’eux pour y aller.
 - Cliquez avec le bouton droit sur un dossier pour parcourir ses sous-dossiers, l’ajouter aux Favoris ou l’en retirer, renommer un favori, le retirer des Récents, faire toujours démarrer les zones de dialogue de cette app à cet endroit, l’afficher dans le Finder ou copier son chemin.
-- Clic droit → **Dossiers parents** permet d’aller à n’importe quel dossier de niveau supérieur.
 - Clic droit → **Nouveau dossier à l’intérieur…** crée un dossier à cet endroit et y envoie la zone de dialogue.
 - Faites glisser un favori vers le haut ou le bas pour changer sa place. Les numéros ⌘ suivent le nouvel ordre.
 - Faites glisser un dossier depuis la liste de la zone de dialogue ou depuis le Finder vers la barre latérale pour l’ajouter aux Favoris. Il se place là où vous le déposez.

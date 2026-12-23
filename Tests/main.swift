@@ -833,8 +833,5 @@ MainActor.assumeIsolated {
     check("按標題會切換", toggled == 1)
 }
 
-check("上層資料夾：由近到遠", Folders.ancestors(of: "/Users/me/a/b/") == ["/Users/me/a", "/Users/me", "/Users", "/"] && Folders.ancestors(of: "/").isEmpty)
-check("上層資料夾：外接硬碟停在硬碟那一層", Folders.ancestors(of: "/Volumes/Disk/a/b") == ["/Volumes/Disk/a", "/Volumes/Disk"] && Folders.ancestors(of: "/Volumes/Disk").isEmpty)
-
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

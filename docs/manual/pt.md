@@ -12,7 +12,6 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - Clique no título de uma secção para a recolher, e de novo para a expandir. As pastas de uma secção recolhida não têm número ⌘.
 - Passe o cursor sobre o **›** ao lado de uma pasta para percorrer as subpastas, nível a nível, e clique numa para saltar para lá.
 - Clique com o botão direito numa pasta para explorar as subpastas, adicioná-la ou removê-la dos Favoritos, mudar o nome de um favorito, removê-la dos Recentes, fazer com que as caixas de diálogo desta app comecem sempre lá, mostrá-la no Finder ou copiar o caminho.
-- Clique direito → **Pastas superiores** salta para qualquer pasta de nível superior.
 - Clique direito → **Nova pasta aqui dentro…** cria lá uma pasta e leva a caixa de diálogo até ela.
 - Arraste um favorito para cima ou para baixo para mudar a sua posição. Os números ⌘ seguem a nova ordem.
 - Arraste uma pasta da lista da caixa de diálogo ou do Finder para a barra lateral para a adicionar aos Favoritos. Fica no sítio onde a largar.

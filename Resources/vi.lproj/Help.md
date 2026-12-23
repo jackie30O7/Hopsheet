@@ -12,7 +12,6 @@ Hopsheet giúp bạn đến nhanh bất kỳ thư mục nào trong hộp thoại
 - Bấm vào tiêu đề của một phần để thu gọn, bấm lần nữa để mở rộng. Thư mục trong phần đã thu gọn không có số ⌘.
 - Di con trỏ lên dấu **›** cạnh thư mục để duyệt các thư mục con theo từng cấp, rồi bấm vào một thư mục để nhảy đến đó.
 - Bấm chuột phải vào thư mục để duyệt thư mục con, thêm vào hoặc xóa khỏi Mục ưa thích, đổi tên mục ưa thích, xóa khỏi Gần đây, cho hộp thoại của ứng dụng này luôn bắt đầu ở đó, hiển thị trong Finder, hoặc sao chép đường dẫn.
-- Bấm chuột phải → **Thư mục chứa** để nhảy đến bất kỳ thư mục cấp trên nào.
 - Bấm chuột phải → **Thư mục mới bên trong…** để tạo thư mục ở đó và đưa hộp thoại đến thư mục ấy.
 - Kéo một mục ưa thích lên hoặc xuống để đổi vị trí. Các số ⌘ sẽ theo thứ tự mới.
 - Kéo một thư mục từ danh sách của hộp thoại hoặc từ Finder vào thanh bên để thêm vào Mục ưa thích. Thư mục sẽ nằm ở chỗ bạn thả.
