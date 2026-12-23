@@ -18,3 +18,6 @@ bash build.sh --release
 # --target: the tag must point at the commit that was just built / 標籤要指向剛編譯的這個 commit
 gh release create "v$VERSION" --target "$(git rev-parse HEAD)" Hopsheet.dmg Hopsheet.zip --title "Hopsheet $VERSION" --notes "$NOTES"
 echo "Released v$VERSION"
+# The release is out by now, so a problem here must not look like a failed release
+# 這時已經發佈完成，Homebrew 更新失敗只提醒，不算發佈失敗
+bash Tools/update_cask.sh "$VERSION" Hopsheet.dmg || echo "✗ The Homebrew cask was not updated; run: bash Tools/update_cask.sh $VERSION Hopsheet.dmg" >&2

@@ -30,9 +30,18 @@ Hopsheet works with applications that use the standard macOS dialogs, and with F
 
 ## Installation
 
-1. Download `Hopsheet.dmg` from the [latest release](https://github.com/jackie30O7/Hopsheet/releases/latest) and drag Hopsheet to Applications.
-2. Open Hopsheet. The app is self-signed and not notarized, so macOS blocks the first launch. To allow it, go to **System Settings → Privacy & Security** and click **Open Anyway**.
-3. Grant the permissions listed in the setup window.
+With [Homebrew](https://brew.sh):
+
+```bash
+brew install --cask jackie30O7/tap/hopsheet
+```
+
+Or manually: download `Hopsheet.dmg` from the [latest release](https://github.com/jackie30O7/Hopsheet/releases/latest) and drag Hopsheet to Applications.
+
+Then:
+
+1. Open Hopsheet. The app is self-signed and not notarized, so macOS blocks the first launch. To allow it, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+2. Grant the permissions listed in the setup window.
 
 ### Permissions
 
@@ -76,7 +85,7 @@ Open an [issue](https://github.com/jackie30O7/Hopsheet/issues/new/choose) and in
 
 ## Uninstalling
 
-Use **Settings → Advanced → Uninstall Hopsheet…**. This removes the app, the Finder toolbar button, the login item and, optionally, your settings.
+Use **Settings → Advanced → Uninstall Hopsheet…**. This removes the app, the Finder toolbar button, the login item and, optionally, your settings. If you installed with Homebrew, run `brew uninstall --cask hopsheet` afterwards.
 
 ## Contributing
 

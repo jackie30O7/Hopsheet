@@ -5,6 +5,7 @@
 - Also provides folder search (Spotlight, aliases), global shortcuts, a start folder per application and a Finder toolbar button.
 - Works with applications that use the standard macOS dialogs, and with Firefox and Thunderbird. Runs on Apple silicon and Intel.
 - Requires the Accessibility and Automation (Finder) permissions. Connects to the network only to check for and download updates from GitHub.
+- Install with Homebrew: `brew install --cask jackie30O7/tap/hopsheet`, or download the DMG from GitHub.
 - Self-signed and not notarized, so the first launch must be allowed in System Settings → Privacy & Security.
 - Written and maintained with Claude Code.
 

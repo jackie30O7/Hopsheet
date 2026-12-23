@@ -30,9 +30,18 @@ Hopsheet 是 macOS 選單列工具，為「開啟」和「儲存」對話框加�
 
 ## 安裝
 
-1. 從[最新版本](https://github.com/jackie30O7/Hopsheet/releases/latest)下載 `Hopsheet.dmg`，將 Hopsheet 拖到「應用程式」。
-2. 打開 Hopsheet。本 App 使用自簽憑證，未經 Apple 公證，因此 macOS 會阻擋第一次啟動。請到 **系統設定 → 隱私權與安全性**，按 **強制打開**。
-3. 依照設定視窗的說明授予權限。
+使用 [Homebrew](https://brew.sh/zh-tw/)：
+
+```bash
+brew install --cask jackie30O7/tap/hopsheet
+```
+
+或手動安裝：從[最新版本](https://github.com/jackie30O7/Hopsheet/releases/latest)下載 `Hopsheet.dmg`，將 Hopsheet 拖到「應用程式」。
+
+接著：
+
+1. 打開 Hopsheet。本 App 使用自簽憑證，未經 Apple 公證，因此 macOS 會阻擋第一次啟動。請到 **系統設定 → 隱私權與安全性**，按 **強制打開**。
+2. 依照設定視窗的說明授予權限。
 
 ### 權限
 
@@ -76,7 +85,7 @@ bash Tests/run.sh    # 執行測試
 
 ## 解除安裝
 
-使用 **設定 → 進階 → 解除安裝 Hopsheet…**，會移除 App、Finder 工具列按鈕和登入項目，並可選擇一併刪除設定。
+使用 **設定 → 進階 → 解除安裝 Hopsheet…**，會移除 App、Finder 工具列按鈕和登入項目，並可選擇一併刪除設定。如果是用 Homebrew 安裝的，之後再執行 `brew uninstall --cask hopsheet`。
 
 ## 參與貢獻
 

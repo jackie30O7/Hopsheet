@@ -39,7 +39,7 @@ HOPSHEET_SIGN_IDENTITY="My Cert" bash build.sh
 
 ## Releases
 
-Maintainers publish with `bash release.sh "English notes" "Traditional Chinese notes"`. The script checks the signing certificate, the GitHub CLI login and that all commits are pushed.
+Maintainers publish with `bash release.sh "English notes" "Traditional Chinese notes"`. The script checks the signing certificate, the GitHub CLI login and that all commits are pushed. Afterwards it updates the Homebrew cask in `../homebrew-tap`.
 
 ---
 
@@ -82,4 +82,4 @@ HOPSHEET_SIGN_IDENTITY="My Cert" bash build.sh
 
 ## 發布
 
-維護者使用 `bash release.sh "英文說明" "繁體中文說明"` 發布。腳本會檢查簽名憑證、GitHub CLI 登入狀態，以及所有 commit 是否已推送。
+維護者使用 `bash release.sh "英文說明" "繁體中文說明"` 發布。腳本會檢查簽名憑證、GitHub CLI 登入狀態，以及所有 commit 是否已推送。發布後會更新 `../homebrew-tap` 裡的 Homebrew cask。
