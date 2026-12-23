@@ -201,7 +201,8 @@ enum Updater {
     private static func unpackAndSwap(_ zip: URL, _ release: Release) {
         let fm = FileManager.default
         let work = fm.temporaryDirectory.appendingPathComponent("Hopsheet-update-\(UUID().uuidString)")
-        defer { try? fm.removeItem(at: zip) }
+        // 不管成功還是失敗，下載和解壓縮的暫存檔都清掉
+        defer { try? fm.removeItem(at: zip); try? fm.removeItem(at: work) }
         do {
             try fm.createDirectory(at: work, withIntermediateDirectories: true)
             let ditto = Process()
@@ -247,11 +248,11 @@ enum Updater {
                 throw error
             }
             if (try? fm.trashItem(at: backup, resultingItemURL: nil)) == nil { try? fm.removeItem(at: backup) }
-            try? fm.removeItem(at: work)
+            try? fm.removeItem(at: zip)
+            try? fm.removeItem(at: work)   // 重新啟動後就不會回到這裡了，先清掉
             Log.app.notice("Installed update \(release.version, privacy: .public); relaunching")
             Relauncher.relaunch()
         } catch {
-            try? fm.removeItem(at: work)
             installFailed(release, error.localizedDescription)
         }
     }
@@ -271,6 +272,7 @@ enum Updater {
     }
 
     private static func installFailed(_ release: Release, _ reason: String) {
+        progressWindow?.close(); progressWindow = nil   // 不要一邊說失敗、一邊還顯示「正在安裝…」
         NSApp.activate(ignoringOtherApps: true)
         let alert = NSAlert()
         alert.messageText = L("Couldn't install the update")

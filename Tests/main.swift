@@ -864,5 +864,13 @@ MainActor.assumeIsolated {
     window.orderOut(nil)
 }
 
+// 鑽進資料夾後的篩選
+do {
+    let kids = [(path: "/x/da-old-cat", name: "da-old-cat"), (path: "/x/dacat", name: "dacat"), (path: "/x/my dacat", name: "my dacat")]
+    check("資料夾內搜尋：比對越準越前面", FolderSearchController.filter(kids, aliases: [:], query: "dacat") == ["/x/dacat", "/x/my dacat", "/x/da-old-cat"])
+    check("資料夾內搜尋：別名完全相同排最前", FolderSearchController.filter(kids, aliases: ["/x/my dacat": ["dacat"]], query: "dacat").first == "/x/my dacat")
+    check("資料夾內沒有輸入時照名稱順序", FolderSearchController.filter(kids, aliases: ["/x/my dacat": ["m"]], query: "") == kids.map(\.path))
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

@@ -279,9 +279,16 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             .filter { $0.count >= 2 && $0.contains(where: { !"'*?\\".contains($0) }) }
     }
 
+    /// 停掉還在跑的查詢，也不再聽它的通知
+    private func stopQuery() {
+        guard let query else { return }
+        query.stop()
+        NotificationCenter.default.removeObserver(self, name: .NSMetadataQueryDidFinishGathering, object: query)
+        self.query = nil
+    }
+
     private func runSearch() {
-        query?.stop()
-        query = nil
+        stopQuery()
         guard base == nil else { return }
         let terms = Self.spotlightTerms(text)
         guard !terms.isEmpty else { update(spotlight: []); return }
@@ -317,7 +324,10 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         mq.stop()
         // 比對越準、名稱越短、路徑越淺的排越前面（先全部排序再取前面幾個）
         found.sort { ($0.score, $0.name, $0.depth) < ($1.score, $1.name, $1.depth) }
+        // Spotlight 晚一點才有結果：這段時間使用者可能已經按 ↓ 選好了，不要跳回第一個
+        let selected = results.indices.contains(table.selectedRow) ? results[table.selectedRow].path : nil
         update(spotlight: found.prefix(Self.maxSpotlight).map(\.path))
+        if let selected { select(selected) }
     }
 
     private func update(spotlight: [String]) {
@@ -379,6 +389,14 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         return Array(out.prefix(limit))
     }
 
+    /// 符合輸入文字的子資料夾：比對越準越前面，一樣準的照原本（名稱）的順序。沒有輸入時全部列出
+    nonisolated static func filter(_ children: [(path: String, name: String)], aliases: [String: [String]], query: String) -> [String] {
+        guard !query.isEmpty else { return children.map(\.path) }
+        return children.enumerated().compactMap { index, child -> (Int, Int, String)? in
+            score(child.name, name: child.name, aliases: aliases[child.path] ?? [], query: query).map { ($0, index, child.path) }
+        }.sorted { ($0.0, $0.1) < ($1.0, $1.1) }.map(\.2)
+    }
+
     /// 進入選取的資料夾（Tab 或 →）
     private func drillIn() {
         let row = table.selectedRow
@@ -406,8 +424,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     }
 
     private func enter(_ path: String, text: String) {
-        query?.stop()
-        query = nil
+        stopQuery()
         base = path
         children = []
         childrenLoaded = false
@@ -440,9 +457,7 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         var list: [Result] = []
         if q.isEmpty { list.append(Result(path: base, source: L("This folder"))) }
         let allAliases = Store.folderAliases
-        for child in children where Self.score(child.name, name: child.name, aliases: allAliases[child.path] ?? [], query: q) != nil {
-            list.append(Result(path: child.path, source: ""))
-        }
+        list += Self.filter(children, aliases: allAliases, query: q).map { Result(path: $0, source: "") }
         results = list
         table.reloadData()
         if !results.isEmpty {
@@ -546,7 +561,8 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     private func finish(_ path: String?, _ openInFinder: Bool) {
         guard !finished else { return }
         finished = true
-        query?.stop()
+        pending?.cancel()
+        stopQuery()
         if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
         keyMonitor = nil
         NotificationCenter.default.removeObserver(self)
@@ -665,11 +681,14 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
     /// 重新整理清單，並保持選在同一個資料夾
     private func refresh(keeping path: String) {
         update(spotlight: lastSpotlight)
-        if let index = results.firstIndex(where: { $0.path == path }) {
-            table.selectRowIndexes([index], byExtendingSelection: false)
-            table.scrollRowToVisible(index)
-        }
+        select(path)
         panel.makeFirstResponder(field)
+    }
+
+    private func select(_ path: String) {
+        guard let index = results.firstIndex(where: { $0.path == path }) else { return }
+        table.selectRowIndexes([index], byExtendingSelection: false)
+        table.scrollRowToVisible(index)
     }
 
     private func editAliases(row: Int) {

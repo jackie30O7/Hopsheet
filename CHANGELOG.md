@@ -4,6 +4,12 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.23.5
+
+- Fixed: in Search Folders, a folder chosen with the arrow keys was deselected when the Spotlight results arrived, so Enter could go to a different folder.
+- Search Folders: inside a folder, closer matches are now listed first, as in the main search.
+- A failed update no longer leaves temporary files behind.
+
 ## 4.23.4
 
 - Fixed: when the frontmost Finder window shows no folder (Recents, AirDrop, search results), the "Jump to Finder window" shortcut and the Finder toolbar button used the folder of the window behind it.
@@ -351,6 +357,12 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.23.5
+
+- 修正：搜尋資料夾時用方向鍵選好的資料夾，在 Spotlight 的結果出來時會跳回第一個，按 Enter 可能跳到別的資料夾。
+- 搜尋資料夾：進到資料夾裡搜尋時，比對越準的排越前面，和一般搜尋一樣。
+- 更新失敗時不再留下暫存檔。
 
 ## 4.23.4
 
