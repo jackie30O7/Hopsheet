@@ -6,6 +6,7 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 ## 4.23.2
 
+- Fixed: closing a dialog right after a jump could leave the sidebar on screen for up to a second.
 - Search Folders reads the settings once per update instead of several times per row.
 
 ## 4.23.1
@@ -342,6 +343,7 @@ Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/l
 
 ## 4.23.2
 
+- 修正：剛跳轉完就關掉對話框時，側邊欄可能多停留最多一秒。
 - 搜尋資料夾更新結果時只讀一次設定，不再每一列重讀好幾次。
 
 ## 4.23.1

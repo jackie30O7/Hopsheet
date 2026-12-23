@@ -540,6 +540,10 @@ enum Jumper {
         isCoveringDialog && app != nil && app?.processIdentifier == jumpingPID
     }
     private static var jumpingPID: pid_t?
+    /// 又看得到對話框了：小視窗已經收起來，不用再等。之後對話框不見就是真的關了
+    static func dialogIsVisible() {
+        if !isJumping { lastEnded = -10 }
+    }
     static var isCoveringDialog: Bool { isJumping || ProcessInfo.processInfo.systemUptime - lastEnded < 1 }
 
     /// 同一個 App 還在最前面，而且有存檔／開啟視窗

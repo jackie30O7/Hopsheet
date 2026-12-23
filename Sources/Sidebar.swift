@@ -541,6 +541,7 @@ final class SidebarController: NSObject {
         // 跳轉時對話框只是暫時被蓋住：⌘ 數字鍵也留著，馬上按下一個才有反應
         dialogOpen = found.map { DialogFinder.owns(front, $0) } ?? Jumper.isCoveringDialog(of: front)
         if dialogOpen, let front, let found {
+            Jumper.dialogIsVisible()
             lastDialog = (front.processIdentifier, Date(), found.number)
             lastDialogMissingSince = nil
         } else if found == nil, let last = lastDialog, front?.processIdentifier == last.pid {
@@ -554,7 +555,6 @@ final class SidebarController: NSObject {
         }
         trackSaves(dialogOpen: found != nil, front: front)
         applyStartFolder(dialogOpen: dialogOpen, front: front)
-        // 點了桌面或 Hopsheet 的視窗時，跳轉送不到對話框，所以先收起來；點回對話框就會再出現
         // 放開滑鼠的事件可能被選單吃掉（拖到一半按右鍵或快捷鍵）：已經沒按著就結束拖曳，不然清單不會再更新
         // 隔一段時間再確認一次，免得搶在正常的放開事件前面，讓這次排序沒生效
         if reordering, NSEvent.pressedMouseButtons & 1 == 0 {
@@ -578,6 +578,7 @@ final class SidebarController: NSObject {
             setPollInterval(Self.visibleInterval)
             return
         }
+        // 點了桌面或 Hopsheet 的視窗時，跳轉送不到對話框，所以先收起來；點回對話框就會再出現
         guard wantSidebar, dialogOpen, let dialog = found?.frame else {
             if panel.isVisible {
                 panel.orderOut(nil)
