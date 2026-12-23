@@ -4,6 +4,12 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.23.1
+
+- Fixed: the sidebar no longer disappears for a moment during each jump.
+- Fixed: if the dialog misses a keystroke during a jump, Hopsheet notices and presses it again instead of leaving the Go to Folder field open.
+- Fixed: using the menu, search or a shortcut right after a jump no longer opens the folder in Finder instead of sending the dialog there.
+
 ## 4.23.0
 
 - Added: click a section's title in the sidebar to collapse or expand it. The ⌘ numbers skip collapsed sections.
@@ -328,6 +334,12 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.23.1
+
+- 修正：每次跳轉時，側邊欄不會再消失一下。
+- 修正：跳轉時如果對話框漏收按鍵，會發現並補按一次，不會讓「前往檔案夾」停在那裡。
+- 修正：剛跳轉完就馬上使用選單、搜尋或快捷鍵時，不會再改成在 Finder 打開資料夾。
 
 ## 4.23.0
 

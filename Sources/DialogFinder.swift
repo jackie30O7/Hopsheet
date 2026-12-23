@@ -58,6 +58,8 @@ enum DialogFinder {
     /// 點桌面讓 Finder 變成最前面、或 Hopsheet 自己的視窗在前面時，別的 App 的對話框仍可能是最上層的視窗，
     /// 但按鍵送不到它那裡，所以不算
     static func hasDialog(_ app: NSRunningApplication?) -> Bool {
+        // 剛跳轉完，「前往資料夾」小視窗還沒收起來：對話框只是被蓋住，還在
+        if Jumper.isCoveringDialog(of: app) { return true }
         guard let dialog = currentDialog() else { return false }
         return owns(app, dialog)
     }

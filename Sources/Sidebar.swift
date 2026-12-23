@@ -546,7 +546,7 @@ final class SidebarController: NSObject {
             // 對話框可能關了：之後點 Finder 視窗不該再把它叫回來。但點 Finder 視窗的那一瞬間，
             // Finder 的視窗會先到最上面、App 才切換，所以要持續一下子才算
             if let since = lastDialogMissingSince {
-                if Date().timeIntervalSince(since) > 0.4 { lastDialog = nil }
+                if Date().timeIntervalSince(since) > 0.4, !Jumper.isCoveringDialog { lastDialog = nil }
             } else {
                 lastDialogMissingSince = Date()
             }
@@ -569,6 +569,13 @@ final class SidebarController: NSObject {
             }
         } else {
             releasedSince = nil
+        }
+        // 跳轉時對話框會被「前往資料夾」小視窗蓋住：側邊欄留在原位，不要閃一下又回來，
+        // 那段時間點它也不會點到後面的視窗
+        if wantSidebar, found == nil, panel.isVisible, Jumper.isCoveringDialog,
+           let last = lastDialog, front?.processIdentifier == last.pid {
+            setPollInterval(Self.visibleInterval)
+            return
         }
         guard wantSidebar, dialogOpen, let dialog = found?.frame else {
             if panel.isVisible {

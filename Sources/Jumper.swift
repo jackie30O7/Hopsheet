@@ -312,6 +312,7 @@ enum Jumper {
         Store.addHistory(path, app: app.bundleIdentifier)
 
         let pid = app.processIdentifier
+        jumpingPID = pid
         Task { @MainActor in
             switch await GoToFolder(pid: pid).run(path: path) {
             case .done:
@@ -319,6 +320,7 @@ enum Jumper {
                 Log.jump.notice("Jumped via the Go to Folder field")
             case .dialogNotVisible:
                 Log.jump.notice("Dialog not visible to Accessibility; using fallback or Finder")
+                jumpingPID = nil   // 這個 App 其實可能沒有對話框
                 // 備用做法會按 ⇧⌘G、⌘A、⌘V、Enter：如果前面其實沒有存檔視窗（例如從選單列直接選資料夾），
                 // 這幾個鍵在文書 App 裡會全選並蓋掉文件內容。所以只在確定有對話框時才用；
                 // 其他情況（包括前面是 Finder）改成在 Finder 打開那個資料夾，不會動到目前的標籤頁。
@@ -366,12 +368,21 @@ enum Jumper {
 
             // 等「前往資料夾」欄位拿到焦點：是新的文字欄位、在同一個對話框裡、不是搜尋欄
             var field: AXUIElement? = alreadyOpen ? before : nil
-            let deadline = ProcessInfo.processInfo.systemUptime + 1.5 * factor
+            let started = ProcessInfo.processInfo.systemUptime
+            let deadline = started + 2 * factor
+            var pressedAgain = false
             while field == nil, ProcessInfo.processInfo.systemUptime < deadline {
                 try? await Task.sleep(for: .milliseconds(50))
                 guard isFront() else { return .failed }
-                if let candidate = focused(), !CFEqual(candidate, before),
-                   isTextField(candidate), contains(dialog, candidate) {
+                guard let candidate = focused() else { continue }
+                if CFEqual(candidate, before) {
+                    // 對話框還在忙（例如剛跳完上一次）時，偶爾會漏掉按鍵：焦點一直沒動就再按一次
+                    if !pressedAgain, ProcessInfo.processInfo.systemUptime - started > 0.8 * factor {
+                        pressedAgain = true
+                        Log.jump.notice("No Go to Folder field yet; pressing the shortcut again")
+                        Keys.press(Keys.code(for: "g", command: true), [.maskCommand, .maskShift], text: "g")
+                    }
+                } else if isTextField(candidate), contains(dialog, candidate) {
                     field = candidate
                     break
                 }
@@ -423,7 +434,20 @@ enum Jumper {
             // Enter 只會按在「前往資料夾」欄位上；按在存檔視窗別的地方會直接存檔
             guard stillThere() else { return .failed }
             Keys.press(kVK_Return, [], text: "\r")
-            return .done
+            // 等小視窗收起來。偶爾 Enter 會被漏掉，小視窗就一直開著：焦點確定還在那個欄位時再按一次
+            var stillOpen = 0
+            for _ in 0..<12 {
+                try? await Task.sleep(for: .milliseconds(100))
+                guard isFront() else { return .done }
+                guard let now = focused() else { continue }   // 對話框正在忙，還看不出來
+                guard CFEqual(now, field) else { return .done }
+                stillOpen += 1
+                if stillOpen == 5 {
+                    Log.jump.notice("The Go to Folder field is still open; pressing Enter again")
+                    Keys.press(kVK_Return, [], text: "\r")
+                }
+            }
+            return .done   // 很慢的磁碟可能還在找，留給 macOS 繼續
         }
 
         private func focused() -> AXUIElement? {
@@ -477,7 +501,17 @@ enum Jumper {
     // MARK: 備用做法：⇧⌘G → 全選 → 貼上 → Enter（Hopsheet 2.3 的做法）
 
     private static var busyUntil: TimeInterval = 0   // 用開機後的時間，調整時鐘也不受影響
-    private static var isJumping = false
+    private static var isJumping = false {
+        didSet { if !isJumping { lastEnded = ProcessInfo.processInfo.systemUptime } }
+    }
+    private static var lastEnded: TimeInterval = -10
+    /// 正在跳轉，或剛按下 Enter、「前往資料夾」小視窗還沒收起來。這段時間它會蓋住對話框，看起來像對話框不見了
+    /// 上面那個情況發生在這個 App 的對話框上嗎
+    static func isCoveringDialog(of app: NSRunningApplication?) -> Bool {
+        isCoveringDialog && app != nil && app?.processIdentifier == jumpingPID
+    }
+    private static var jumpingPID: pid_t?
+    static var isCoveringDialog: Bool { isJumping || ProcessInfo.processInfo.systemUptime - lastEnded < 1 }
 
     /// 同一個 App 還在最前面，而且有存檔／開啟視窗
     private static func dialogStillFront(_ pid: pid_t?) -> Bool {
