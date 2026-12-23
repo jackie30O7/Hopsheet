@@ -124,6 +124,10 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
             case "e":
                 self.editAliases(row: self.table.selectedRow)
                 return nil
+            case "d":
+                // 按住不放時只算第一下，不然會一直加入又移出
+                if !event.isARepeat { self.toggleFavorite(row: self.table.selectedRow) }
+                return nil
             case "c":
                 Log.jump.notice("Search: ⌘C pressed")
                 // 只選了搜尋框裡的一部分文字，就照常拷貝那段文字；
@@ -588,7 +592,9 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         let row = table.clickedRow
         guard row >= 0, row < results.count else { return }
         let path = results[row].path
-        menu.addItem(ClosureMenuItem(title: L("Edit Aliases…")) { [weak self] in self?.editAliases(row: row) })
+        let edit = ClosureMenuItem(title: L("Edit Aliases…")) { [weak self] in self?.editAliases(row: row) }
+        edit.keyEquivalent = "e"   // 選單上也看得到快捷鍵
+        menu.addItem(edit)
         let clear = ClosureMenuItem(title: L("Clear Aliases")) { [weak self] in
             Store.setAliases([], for: path)
             self?.refresh(keeping: path)
@@ -598,15 +604,11 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
         menu.addItem(clear)
         menu.addItem(.separator())
         let isFavorite = Store.favorites.contains(path)
-        menu.addItem(ClosureMenuItem(title: isFavorite ? L("Remove from Favorites") : L("Add to Favorites")) { [weak self] in
-            if isFavorite {
-                Store.favorites = Store.favorites.filter { $0 != path }
-            } else {
-                Store.favorites += [path]
-            }
-            Store.changed()
-            self?.refresh(keeping: path)
-        })
+        let favorite = ClosureMenuItem(title: isFavorite ? L("Remove from Favorites") : L("Add to Favorites")) { [weak self] in
+            self?.toggleFavorite(row: row)
+        }
+        favorite.keyEquivalent = "d"
+        menu.addItem(favorite)
         if Folders.recent().contains(path) {
             menu.addItem(ClosureMenuItem(title: L("Remove from Recent")) { [weak self] in
                 Store.removeFromRecent(path)
@@ -614,8 +616,22 @@ final class FolderSearchController: NSObject, NSSearchFieldDelegate, NSTableView
                 self?.refresh(keeping: path)
             })
         }
-        menu.addItem(ClosureMenuItem(title: L("Copy Path")) { [weak self] in self?.copyPath(row: row) })
+        let copy = ClosureMenuItem(title: L("Copy Path")) { [weak self] in self?.copyPath(row: row) }
+        copy.keyEquivalent = "c"
+        menu.addItem(copy)
         menu.addItem(ClosureMenuItem(title: L("Open in Finder")) { [weak self] in self?.finish(path, true) })
+    }
+
+    /// ⌘D 或右鍵：加入我的最愛，已經在裡面就移出
+    private func toggleFavorite(row: Int) {
+        guard row >= 0, row < results.count else { NSSound.beep(); return }
+        let path = results[row].path
+        Store.toggleFavorite(path)
+        // 從 Spotlight 或子資料夾加入的，也放進本機清單，之後清空搜尋框時看得到
+        if Store.favorites.contains(path), !local.contains(where: { $0.path == path }) {
+            local.append(Result(path: path, source: L("Favorites")))
+        }
+        refresh(keeping: path)
     }
 
     /// 重新整理清單，並保持選在同一個資料夾

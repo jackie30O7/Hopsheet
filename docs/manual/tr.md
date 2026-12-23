@@ -11,6 +11,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - Alt klasörlerine seviye seviye göz atmak için işaretçiyi klasörün yanındaki **›** üzerine getirin, oraya atlamak için birine tıklayın.
 - Bir klasöre sağ tıklayarak alt klasörlerine göz atabilir, onu Favoriler’e ekleyebilir veya çıkarabilir, bir favoriyi yeniden adlandırabilir, Son Kullanılanlar’dan kaldırabilir, bu uygulamanın iletişim kutularını her zaman orada başlatabilir, Finder’da gösterebilir ya da yolunu kopyalayabilirsiniz.
 - Sağ tıklayıp **İçinde Yeni Klasör…** seçeneği orada bir klasör oluşturur ve iletişim kutusunu oraya götürür.
+- Bir klasörü Favoriler’e eklemek için iletişim kutusunun listesinden veya Finder’dan kenar çubuğuna sürükleyin. Klasör bıraktığınız yere eklenir.
 - Bir favorinin yerini değiştirmek için onu yukarı veya aşağı sürükleyin. ⌘ numaraları yeni sırayı izler.
 - Klasörleri sürükleyerek Favoriler’e eklemek için menü çubuğu simgesinin üzerine ya da Ayarlar → Favoriler’deki listenin üzerine bırakın.
 - **VoiceOver**: kenar çubuğundaki her klasör, VoiceOver’ın okuyup basabildiği bir düğmedir; menüsü ve alt klasörleri eylem olarak sunulur. Klasör aramasında seçili sonuç sesli okunur.
@@ -28,7 +29,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - Sonuçlar şöyle sıralanır: favoriler (♥) → takma adı olan klasörler → en çok kullanılanlar → geri kalanlar.
 - ↑ ↓ bir sonuç seçer. Enter (veya çift tıklama) oraya atlar. ⌥Enter onu Finder’da açar. ⌘1–⌘9 doğrudan bir sonuç seçer.
 - Tab veya → seçili klasörün içine bakar; alt klasörlerini süzmek için yazmaya devam edin. İlk satır, Bu klasör, bulunduğunuz klasöre atlar. ←, Delete (kutu boşken) veya ⇧Tab bir seviye geri gider.
-- ⌘C seçili klasörün yolunu kopyalar. ⌘E takma adlarını düzenler.
+- ⌘C seçili klasörün yolunu kopyalar. ⌘E takma adlarını düzenler. ⌘D onu Favoriler’e ekler veya oradan çıkarır.
 - Bir sonuca sağ tıklayarak takma adlarını düzenleyebilir veya silebilir, onu Favoriler’e ekleyebilir veya çıkarabilir, yolunu kopyalayabilir ya da Finder’da açabilirsiniz. Oradan bir klasörü son kullanılanlardan da kaldırabilirsiniz.
 - Kapatmak için pencerenin dışına tıklayın veya Esc’ye basın. Boyutlandırmak için kenarlarını sürükleyin; boyut ve konum hatırlanır.
 

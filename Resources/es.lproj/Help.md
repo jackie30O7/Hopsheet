@@ -11,6 +11,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - Pasa el puntero sobre la **›** junto a una carpeta para explorar sus subcarpetas nivel a nivel, y haz clic en una para saltar allí.
 - Haz clic derecho en una carpeta para explorar sus subcarpetas, añadirla a Favoritos o quitarla, renombrar un favorito, quitarla de Recientes, hacer que los cuadros de diálogo de esta app empiecen siempre ahí, mostrarla en el Finder o copiar su ruta.
 - Clic derecho → **Nueva carpeta dentro…** crea allí una carpeta y lleva el cuadro de diálogo a ella.
+- Arrastra una carpeta desde la lista del cuadro de diálogo o desde el Finder hasta la barra lateral para añadirla a Favoritos. Queda donde la sueltes.
 - Arrastra un favorito hacia arriba o hacia abajo para cambiar su posición. Los números ⌘ siguen el nuevo orden.
 - Para añadir carpetas a Favoritos arrastrándolas, suéltalas sobre el icono de la barra de menús o sobre la lista de Ajustes → Favoritos.
 - **VoiceOver**: cada carpeta de la barra lateral es un botón que VoiceOver lee y puede pulsar, con su menú y sus subcarpetas como acciones. En la búsqueda de carpetas se lee en voz alta el resultado seleccionado.
@@ -28,7 +29,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - Los resultados se ordenan así: favoritos (♥) → carpetas con alias → las más usadas → todo lo demás.
 - ↑ ↓ eligen un resultado. Intro (o un doble clic) salta allí. ⌥Intro lo abre en el Finder. ⌘1–⌘9 eligen un resultado directamente.
 - Tab o → entra en la carpeta seleccionada; sigue escribiendo para filtrar sus subcarpetas. La primera fila, Esta carpeta, salta a la carpeta en la que estás. ←, Delete (con el campo vacío) o ⇧Tab vuelve un nivel atrás.
-- ⌘C copia la ruta de la carpeta seleccionada. ⌘E edita sus alias.
+- ⌘C copia la ruta de la carpeta seleccionada. ⌘E edita sus alias. ⌘D la añade a Favoritos o la quita.
 - Haz clic derecho en un resultado para editar o borrar sus alias, añadirlo a Favoritos o quitarlo, copiar su ruta o abrirlo en el Finder. Ahí también puedes quitar una carpeta de Recientes.
 - Haz clic fuera de la ventana o pulsa Esc para cerrarla. Arrastra sus bordes para cambiar el tamaño; el tamaño y la posición se recuerdan.
 

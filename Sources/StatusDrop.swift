@@ -52,6 +52,42 @@ final class StatusDropView: NSView {
     }
 }
 
+/// 側邊欄的底：接收從 Finder 或存檔視窗拖過來的資料夾
+@MainActor
+final class SidebarDropView: NSVisualEffectView {
+    /// 拖到這個位置（視窗座標）；folders 是拖著的資料夾。回傳 false 代表這裡不收
+    var onHover: ((_ folders: [String], NSPoint) -> Bool)?
+    var onDrop: ((_ folders: [String], NSPoint) -> Bool)?
+    var onLeave: (() -> Void)?
+    /// 進來時讀一次就好，不要每次移動都去檢查磁碟
+    private var folders: [String] = []
+
+    override init(frame: NSRect) {
+        super.init(frame: frame)
+        registerForDraggedTypes([.fileURL])
+    }
+    required init?(coder: NSCoder) { fatalError("init(coder:) has not been implemented") }
+
+    private func hover(_ sender: NSDraggingInfo) -> NSDragOperation {
+        guard !folders.isEmpty, onHover?(folders, sender.draggingLocation) == true else { return [] }
+        // 來源不一定允許「拷貝」（例如只允許連結），挑一個它接受的；檔案本身都不會動
+        let allowed = sender.draggingSourceOperationMask
+        return [.copy, .link, .generic].first { allowed.contains($0) } ?? []
+    }
+
+    override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
+        folders = FolderDrop.folders(from: sender)
+        return hover(sender)
+    }
+    override func draggingUpdated(_ sender: NSDraggingInfo) -> NSDragOperation { hover(sender) }
+    override func draggingExited(_ sender: NSDraggingInfo?) { folders = []; onLeave?() }
+    override func draggingEnded(_ sender: NSDraggingInfo) { folders = []; onLeave?() }
+    override func performDragOperation(_ sender: NSDraggingInfo) -> Bool {
+        defer { onLeave?() }
+        return !folders.isEmpty && onDrop?(folders, sender.draggingLocation) == true
+    }
+}
+
 /// 設定裡我的最愛的清單：整個捲動區都可以放資料夾，裡面的按鈕照常可以點
 @MainActor
 final class FolderDropScrollView: NSScrollView {

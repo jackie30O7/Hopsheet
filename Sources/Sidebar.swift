@@ -388,7 +388,14 @@ final class SidebarController: NSObject {
         panel.hasShadow = true
         panel.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
 
-        let background = NSVisualEffectView()
+        let background = SidebarDropView()
+        background.onHover = { [weak self] _, point in self?.showDropSpot(at: point) ?? false }
+        background.onDrop = { [weak self] in self?.dropFolders($0, at: $1) ?? false }
+        background.onLeave = { [weak self] in
+            guard let self, self.reordering else { return }
+            self.endReordering()
+            self.rebuildIfChanged()   // 補上拖曳時略過的更新
+        }
         background.material = .popover
         background.blendingMode = .behindWindow
         background.state = .active
@@ -683,8 +690,7 @@ final class SidebarController: NSObject {
 
     private func dragFavorite(_ row: RowView, to point: NSPoint, ended: Bool) {
         guard let document = stack.superview, favoriteRows.contains(row), panel.isVisible else { endReordering(); return }
-        let frames = favoriteRows.map { document.convert($0.bounds, from: $0) }
-        let gap = Self.gap(at: document.convert(point, from: nil).y, centers: frames.map(\.midY))
+        let gap = favoriteGap(at: point, in: document)
         guard !ended else {
             endReordering()
             let paths = favoriteRows.map(\.path), new = Store.reordered(paths, moving: row.path, toGap: gap)
@@ -697,6 +703,37 @@ final class SidebarController: NSObject {
             }
             return
         }
+        showInsertionLine(gap: gap, in: document)
+    }
+
+    private func favoriteGap(at point: NSPoint, in document: NSView) -> Int {
+        Self.gap(at: document.convert(point, from: nil).y,
+                 centers: favoriteRows.map { document.convert($0.bounds, from: $0).midY })
+    }
+
+    // 從 Finder 或存檔視窗的清單拖資料夾進來：加到我的最愛的那個位置
+    private func showDropSpot(at point: NSPoint) -> Bool {
+        guard Store.showFavoritesSection, let document = stack.superview else { return false }
+        showInsertionLine(gap: favoriteGap(at: point, in: document), in: document)
+        return true
+    }
+
+    private func dropFolders(_ folders: [String], at point: NSPoint) -> Bool {
+        guard Store.showFavoritesSection, let document = stack.superview else { return false }
+        let gap = favoriteGap(at: point, in: document)
+        endReordering()
+        let list = Store.favorites
+        // 清單剛好在別處被改過，位置就不準了：放到最後面
+        let new = Store.inserting(folders, into: list, atGap: list == favoriteRows.map(\.path) ? gap : list.count)
+        Log.app.notice("Dropped \(folders.count) folder(s) on the sidebar")
+        guard new != list else { return true }
+        Store.favorites = new
+        Store.changed()
+        return true
+    }
+
+    private func showInsertionLine(gap: Int, in document: NSView) {
+        let frames = favoriteRows.map { document.convert($0.bounds, from: $0) }
         reordering = true
         if insertionLine.superview == nil {
             insertionLine.wantsLayer = true
@@ -704,7 +741,9 @@ final class SidebarController: NSObject {
             document.addSubview(insertionLine)
         }
         insertionLine.layer?.backgroundColor = NSColor.controlAccentColor.cgColor
-        let y = gap < frames.count ? frames[gap].minY - 2 : (frames.last?.maxY ?? 0)
+        // 還沒有我的最愛時，畫在標題下面
+        let end = frames.last?.maxY ?? stack.arrangedSubviews.first.map { document.convert($0.bounds, from: $0).maxY } ?? 0
+        let y = gap < frames.count ? frames[gap].minY - 2 : end
         insertionLine.frame = NSRect(x: 10, y: y, width: max(document.bounds.width - 20, 0), height: 2)
         insertionLine.isHidden = false
     }

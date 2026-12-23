@@ -406,6 +406,14 @@ enum Store {
         return result
     }
 
+    /// 把 folders 放到第 gap 個空隙；已經在清單裡的就移到那裡，不會重複
+    static func inserting(_ folders: [String], into list: [String], atGap gap: Int) -> [String] {
+        var seen = Set<String>()
+        let new = folders.filter { seen.insert($0).inserted }
+        let gap = min(max(gap, 0), list.count)
+        return list[..<gap].filter { !seen.contains($0) } + new + list[gap...].filter { !seen.contains($0) }
+    }
+
     static func toggleFavorite(_ path: String) {
         var list = favorites
         if list.contains(path) {

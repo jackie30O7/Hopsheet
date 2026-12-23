@@ -11,6 +11,7 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - Arahkan penunjuk ke **›** di samping folder untuk menelusuri subfoldernya tingkat demi tingkat, lalu klik salah satunya untuk langsung ke sana.
 - Klik kanan folder untuk menelusuri subfoldernya, menambahkannya ke atau menghapusnya dari Favorit, mengganti nama favorit, menghapusnya dari Terbaru, membuat dialog aplikasi ini selalu dimulai di sana, menampilkannya di Finder, atau menyalin jalurnya.
 - Klik kanan → **Folder Baru di Dalamnya…** untuk membuat folder di sana dan membawa dialog ke folder itu.
+- Seret folder dari daftar di dialog atau dari Finder ke bar samping untuk menambahkannya ke Favorit. Folder ditempatkan di tempat Anda melepasnya.
 - Seret favorit ke atas atau ke bawah untuk mengubah urutannya. Nomor ⌘ mengikuti urutan baru.
 - Untuk menambahkan folder ke Favorit dengan menyeret, jatuhkan ke ikon bar menu atau ke daftar di Pengaturan → Favorit.
 - **VoiceOver**: setiap folder di bar samping adalah tombol yang dapat dibaca dan ditekan oleh VoiceOver, dengan menu dan subfoldernya sebagai tindakan. Saat mencari folder, hasil yang dipilih dibacakan.
@@ -28,7 +29,7 @@ Hopsheet membuat Anda bisa cepat sampai ke folder mana pun di dialog Buka, Simpa
 - Hasil diurutkan: favorit (♥) → folder beralias → paling sering dipakai → sisanya.
 - ↑ ↓ memilih hasil. Enter (atau klik dua kali) langsung ke sana. ⌥Enter membukanya di Finder. ⌘1–⌘9 memilih hasil secara langsung.
 - Tab atau → melihat isi folder yang dipilih; lanjutkan mengetik untuk menyaring subfoldernya. Baris pertama, Folder ini, membawa Anda ke folder tempat Anda berada. ←, Delete (saat kotak kosong), atau ⇧Tab kembali satu tingkat.
-- ⌘C menyalin jalur folder yang dipilih. ⌘E mengedit aliasnya.
+- ⌘C menyalin jalur folder yang dipilih. ⌘E mengedit aliasnya. ⌘D menambahkannya ke Favorit, atau menghapusnya jika sudah ada.
 - Klik kanan hasil untuk mengedit atau menghapus aliasnya, menambahkannya ke atau menghapusnya dari Favorit, menyalin jalurnya, atau membukanya di Finder. Di sana folder juga bisa dihapus dari daftar terbaru.
 - Klik di luar jendela atau tekan Esc untuk menutupnya. Seret tepinya untuk mengubah ukuran; ukuran dan posisinya akan diingat.
 

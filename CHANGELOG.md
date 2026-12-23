@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.21.0
+
+- Added: drag a folder from the dialog's own list, or from Finder, onto the sidebar to add it to Favorites at that spot.
+- Added: in Search Folders, ⌘D adds the selected folder to Favorites or removes it. The right-click menu now shows the keys for its commands.
+
 ## 4.20.0
 
 - Added: drag favorites up or down in the sidebar to reorder them. The ⌘ numbers follow the new order. With VoiceOver, use the Move Up and Move Down actions.
@@ -313,6 +318,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.21.0
+
+- 新增：把資料夾從對話框的清單或 Finder 拖到側邊欄，就會加入我的最愛，並排在放下的位置。
+- 新增：搜尋資料夾時按 ⌘D，把選取的資料夾加入或移出我的最愛。右鍵選單也會顯示各項的快捷鍵。
 
 ## 4.20.0
 

@@ -755,5 +755,13 @@ do {
     check("新增資料夾：上層不見了就報錯", (try? NewFolder.create(named: "a", in: parent + "/沒有這個")) == nil)
 }
 
+do {
+    let l = ["a", "b", "c"]
+    check("拖進來：放在指定的位置", Store.inserting(["x", "y"], into: l, atGap: 1) == ["a", "x", "y", "b", "c"]
+          && Store.inserting(["x"], into: l, atGap: 3) == ["a", "b", "c", "x"] && Store.inserting(["x"], into: [], atGap: 5) == ["x"])
+    check("拖進來：已經有的只移動、不重複", Store.inserting(["c", "x", "c"], into: l, atGap: 0) == ["c", "x", "a", "b"]
+          && Store.inserting(["a"], into: l, atGap: 2) == ["b", "a", "c"] && Store.inserting(["b"], into: l, atGap: 1) == l)
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

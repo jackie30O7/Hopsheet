@@ -11,6 +11,7 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 - Placez le pointeur sur le **›** à côté d’un dossier pour parcourir ses sous-dossiers niveau par niveau, puis cliquez sur l’un d’eux pour y aller.
 - Cliquez avec le bouton droit sur un dossier pour parcourir ses sous-dossiers, l’ajouter aux Favoris ou l’en retirer, renommer un favori, le retirer des Récents, faire toujours démarrer les zones de dialogue de cette app à cet endroit, l’afficher dans le Finder ou copier son chemin.
 - Clic droit → **Nouveau dossier à l’intérieur…** crée un dossier à cet endroit et y envoie la zone de dialogue.
+- Faites glisser un dossier depuis la liste de la zone de dialogue ou depuis le Finder vers la barre latérale pour l’ajouter aux Favoris. Il se place là où vous le déposez.
 - Faites glisser un favori vers le haut ou le bas pour changer sa place. Les numéros ⌘ suivent le nouvel ordre.
 - Pour ajouter des dossiers aux Favoris en les faisant glisser, déposez-les sur l’icône de la barre des menus ou sur la liste dans Réglages → Favoris.
 - **VoiceOver** : chaque dossier de la barre latérale est un bouton que VoiceOver lit et peut activer, avec son menu et ses sous-dossiers comme actions. Dans la recherche de dossiers, le résultat sélectionné est lu à voix haute.
@@ -28,7 +29,7 @@ Hopsheet vous permet d’atteindre rapidement n’importe quel dossier dans les 
 - Les résultats sont triés ainsi : favoris (♥) → dossiers avec alias → les plus utilisés → tout le reste.
 - ↑ ↓ choisissent un résultat. Entrée (ou un double-clic) y va. ⌥Entrée l’ouvre dans le Finder. ⌘1–⌘9 choisissent directement un résultat.
 - Tab ou → regarde dans le dossier sélectionné ; continuez à taper pour filtrer ses sous-dossiers. La première ligne, Ce dossier, va au dossier où vous êtes. ←, Delete (champ vide) ou ⇧Tab remonte d’un niveau.
-- ⌘C copie le chemin du dossier sélectionné. ⌘E modifie ses alias.
+- ⌘C copie le chemin du dossier sélectionné. ⌘E modifie ses alias. ⌘D l’ajoute aux Favoris ou l’en retire.
 - Cliquez avec le bouton droit sur un résultat pour modifier ou effacer ses alias, l’ajouter aux Favoris ou l’en retirer, copier son chemin ou l’ouvrir dans le Finder. Vous pouvez aussi y retirer un dossier des récents.
 - Cliquez en dehors de la fenêtre ou appuyez sur Esc pour la fermer. Faites glisser ses bords pour la redimensionner ; la taille et la position sont mémorisées.
 

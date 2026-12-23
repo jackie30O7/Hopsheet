@@ -11,6 +11,7 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 - Sposta il puntatore sulla **›** accanto a una cartella per sfogliarne le sottocartelle livello per livello, e fai clic su una per saltarci.
 - Fai clic destro su una cartella per sfogliarne le sottocartelle, aggiungerla ai Preferiti o rimuoverla, rinominare un preferito, rimuoverla dai Recenti, far iniziare sempre da lì le finestre di dialogo di questa app, mostrarla nel Finder o copiarne il percorso.
 - Clic destro → **Nuova cartella all’interno…** crea lì una cartella e vi porta la finestra di dialogo.
+- Trascina una cartella dall’elenco della finestra di dialogo o dal Finder sulla barra laterale per aggiungerla ai Preferiti. Finisce dove la rilasci.
 - Trascina un preferito in alto o in basso per cambiarne la posizione. I numeri ⌘ seguono il nuovo ordine.
 - Per aggiungere cartelle ai Preferiti trascinandole, rilasciale sull’icona nella barra dei menu o sull’elenco in Impostazioni → Preferiti.
 - **VoiceOver**: ogni cartella nella barra laterale è un pulsante che VoiceOver legge e può premere, con menu e sottocartelle disponibili come azioni. Nella ricerca delle cartelle viene letto il risultato selezionato.
@@ -28,7 +29,7 @@ Hopsheet ti fa raggiungere in un attimo qualsiasi cartella nelle finestre di dia
 - I risultati sono ordinati così: preferiti (♥) → cartelle con alias → più usate → tutto il resto.
 - ↑ ↓ scelgono un risultato. Invio (o un doppio clic) ci salta. ⌥Invio lo apre nel Finder. ⌘1–⌘9 scelgono direttamente un risultato.
 - Tab o → guarda dentro la cartella selezionata; continua a digitare per filtrarne le sottocartelle. La prima riga, Questa cartella, salta alla cartella in cui ti trovi. ←, Delete (con il campo vuoto) o ⇧Tab torna indietro di un livello.
-- ⌘C copia il percorso della cartella selezionata. ⌘E ne modifica gli alias.
+- ⌘C copia il percorso della cartella selezionata. ⌘E ne modifica gli alias. ⌘D la aggiunge ai Preferiti o la rimuove.
 - Fai clic destro su un risultato per modificarne o cancellarne gli alias, aggiungerlo ai Preferiti o rimuoverlo, copiarne il percorso o aprirlo nel Finder. Da lì puoi anche rimuovere una cartella dalle recenti.
 - Fai clic fuori dalla finestra o premi Esc per chiuderla. Trascina i bordi per ridimensionarla; dimensioni e posizione vengono ricordate.
 
