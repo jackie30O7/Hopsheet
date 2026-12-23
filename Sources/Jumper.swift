@@ -304,10 +304,19 @@ enum Jumper {
         }
         // 連點兩下時不要同時跑兩次：第二次的 Return 可能直接按到「儲存」
         guard !isJumping, ProcessInfo.processInfo.systemUptime >= busyUntil else {
-            Log.jump.notice("Ignored a second jump while one is running")
+            // 選了另一個資料夾：等這次結束再接著跳，以最後選的為準。同一個就是連點兩下，不用再跳
+            if path != currentPath {
+                Log.jump.notice("Another folder was chosen during a jump; going there next")
+                next = (path, app.processIdentifier)
+                if !isJumping { runNext() }
+            } else {
+                next = nil
+            }
             return
         }
         busyUntil = ProcessInfo.processInfo.systemUptime + 1
+        currentPath = path
+        next = nil
         isJumping = true   // 整個跳轉（包括放回剪貼簿）結束前都不接受下一次
         Store.addHistory(path, app: app.bundleIdentifier)
 
@@ -502,8 +511,28 @@ enum Jumper {
 
     private static var busyUntil: TimeInterval = 0   // 用開機後的時間，調整時鐘也不受影響
     private static var isJumping = false {
-        didSet { if !isJumping { lastEnded = ProcessInfo.processInfo.systemUptime } }
+        didSet {
+            guard !isJumping else { return }
+            lastEnded = ProcessInfo.processInfo.systemUptime
+            if next != nil { runNext() }
+        }
     }
+    private static var currentPath: String?
+    /// 跳轉途中又選的資料夾，和當時最前面的 App
+    private static var next: (path: String, pid: pid_t)?
+
+    /// 等對話框準備好就跳到 next。這段時間換了 App 或對話框關了就算了
+    private static func runNext() {
+        let wait = max(busyUntil - ProcessInfo.processInfo.systemUptime, 0) + 0.15
+        DispatchQueue.main.asyncAfter(deadline: .now() + wait) {
+            guard !isJumping, let chosen = next else { return }
+            next = nil
+            let front = NSWorkspace.shared.frontmostApplication
+            guard front?.processIdentifier == chosen.pid, DialogFinder.hasDialog(front) else { return }
+            go(to: chosen.path)
+        }
+    }
+
     private static var lastEnded: TimeInterval = -10
     /// 正在跳轉，或剛按下 Enter、「前往資料夾」小視窗還沒收起來。這段時間它會蓋住對話框，看起來像對話框不見了
     /// 上面那個情況發生在這個 App 的對話框上嗎

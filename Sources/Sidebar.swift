@@ -538,7 +538,8 @@ final class SidebarController: NSObject {
         let found = (wantSidebar || Store.clickFinderToJump || Store.learnSavedFolders
                      || Store.folderShortcuts || !Store.appStartFolders.isEmpty)
             ? DialogFinder.currentDialog() : nil
-        dialogOpen = found.map { DialogFinder.owns(front, $0) } ?? false
+        // 跳轉時對話框只是暫時被蓋住：⌘ 數字鍵也留著，馬上按下一個才有反應
+        dialogOpen = found.map { DialogFinder.owns(front, $0) } ?? Jumper.isCoveringDialog(of: front)
         if dialogOpen, let front, let found {
             lastDialog = (front.processIdentifier, Date(), found.number)
             lastDialogMissingSince = nil

@@ -31,7 +31,7 @@ Last updated for version 4.23.1. *[繁體中文版在下方](#還沒測試的功
 
 | Feature | How to test | Expected result | Covered so far |
 |---|---|---|---|
-| Clicking two folders quickly in Firefox | Open a Save dialog in Firefox and click two folders in a row | It goes to the first one; the clipboard is unchanged | Simulated key presses |
+| Clicking two folders quickly in Firefox | Open a Save dialog in Firefox and click two folders in a row | It goes to the first one, then the second; the clipboard is unchanged | Simulated key presses |
 | French, Belgian and Czech keyboards | Switch the keyboard layout and use ⌘1 to ⌘0 | The hints show digits and the keys work | Key lookup only |
 | Right-to-left languages | Switch to Arabic, Hebrew or Persian and relaunch | Windows and the sidebar are mirrored correctly | Every window checked in Arabic from rendered images; menus and everyday use not checked |
 
@@ -75,7 +75,7 @@ Last updated for version 4.23.1. *[繁體中文版在下方](#還沒測試的功
 
 | 功能 | 怎麼測 | 應該的結果 | 目前測到哪裡 |
 |---|---|---|---|
-| 在 Firefox 快速連點兩個資料夾 | 在 Firefox 打開存檔視窗，連續點兩個資料夾 | 跳到第一個，剪貼簿內容不變 | 模擬按鍵 |
+| 在 Firefox 快速連點兩個資料夾 | 在 Firefox 打開存檔視窗，連續點兩個資料夾 | 先跳到第一個，再跳到第二個；剪貼簿內容不變 | 模擬按鍵 |
 | 法文、比利時文、捷克文鍵盤 | 切換鍵盤配置，使用 ⌘1 到 ⌘0 | 提示顯示數字，按鍵有效 | 只測過按鍵對應 |
 | 由右到左的語言 | 切換成阿拉伯文、希伯來文或波斯文並重新啟動 | 視窗和側邊欄左右相反，排版正確 | 用產生的畫面看過阿拉伯文的每個視窗；選單和平常使用還沒看過 |
 
