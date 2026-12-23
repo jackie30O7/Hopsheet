@@ -12,6 +12,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - Haz clic en el título de una sección para contraerla, y otra vez para expandirla. Las carpetas de una sección contraída no tienen número ⌘.
 - Pasa el puntero sobre la **›** junto a una carpeta para explorar sus subcarpetas nivel a nivel, y haz clic en una para saltar allí.
 - Haz clic derecho en una carpeta para explorar sus subcarpetas, añadirla a Favoritos o quitarla, renombrar un favorito, quitarla de Recientes, hacer que los cuadros de diálogo de esta app empiecen siempre ahí, mostrarla en el Finder o copiar su ruta.
+- Clic derecho → **Carpetas superiores** salta a cualquier carpeta de un nivel superior.
 - Clic derecho → **Nueva carpeta dentro…** crea allí una carpeta y lleva el cuadro de diálogo a ella.
 - Arrastra un favorito hacia arriba o hacia abajo para cambiar su posición. Los números ⌘ siguen el nuevo orden.
 - Arrastra una carpeta desde la lista del cuadro de diálogo o desde el Finder hasta la barra lateral para añadirla a Favoritos. Queda donde la sueltes.
@@ -30,7 +31,7 @@ Hopsheet te permite llegar rápidamente a cualquier carpeta en los cuadros de di
 - Puedes escribir varias palabras en cualquier orden (`proj 2026`). Usa `/` para indicar una carpeta superior (`doc/rep`). Las abreviaturas también funcionan (`dcm` encuentra Documents).
 - Los resultados se ordenan así: favoritos (♥) → carpetas con alias → las más usadas → todo lo demás.
 - ↑ ↓ eligen un resultado. Intro (o un doble clic) salta allí. ⌥Intro lo abre en el Finder. ⌘1–⌘9 eligen un resultado directamente.
-- Tab o → entra en la carpeta seleccionada; sigue escribiendo para filtrar sus subcarpetas. La primera fila, Esta carpeta, salta a la carpeta en la que estás. ←, Delete (con el campo vacío) o ⇧Tab vuelve un nivel atrás.
+- Tab o → entra en la carpeta seleccionada; sigue escribiendo para filtrar sus subcarpetas. La primera fila, Esta carpeta, salta a la carpeta en la que estás. ←, Delete (con el campo vacío) o ⇧Tab vuelve un nivel atrás. ⌘↑ muestra la carpeta que contiene la seleccionada.
 - ⌘C copia la ruta de la carpeta seleccionada. ⌘E edita sus alias. ⌘D la añade a Favoritos o la quita. ⌘N crea una carpeta dentro y va a ella.
 - Haz clic derecho en un resultado para editar o borrar sus alias, añadirlo a Favoritos o quitarlo, copiar su ruta o abrirlo en el Finder. Ahí también puedes quitar una carpeta de Recientes.
 - Haz clic fuera de la ventana o pulsa Esc para cerrarla. Arrastra sus bordes para cambiar el tamaño; el tamaño y la posición se recuerdan.

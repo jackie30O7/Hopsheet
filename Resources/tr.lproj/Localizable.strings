@@ -100,6 +100,7 @@
 "Show Removed Recent Folders Again" = "Kaldırılan Son Klasörleri Yeniden Göster";
 "Add folders I save to or open from to Recent" = "Kaydettiğim veya açtığım klasörleri Son Kullanılanlar’a ekle";
 "Subfolders" = "Alt Klasörler";
+"Enclosing Folders" = "Üst Klasörler";
 "Jump to “%@”" = "“%@” klasörüne git";
 "No Subfolders" = "Alt Klasör Yok";
 "%d more…" = "%d tane daha…";

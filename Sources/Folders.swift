@@ -276,6 +276,19 @@ enum Folders {
         return nil
     }
 
+    /// 每一層上層資料夾，由近到遠。/Volumes 本身不是會想去的地方，外接硬碟就停在硬碟那一層
+    nonisolated static func ancestors(of path: String) -> [String] {
+        var out: [String] = []
+        var current = (path as NSString).standardizingPath
+        let external = current.hasPrefix("/Volumes/")
+        while current != "/", !current.isEmpty {
+            current = (current as NSString).deletingLastPathComponent
+            if external, current == "/Volumes" { break }
+            out.append(current)
+        }
+        return out
+    }
+
     /// 最前面的 App；Finder 和 Hopsheet 自己不算
     static var currentApp: String? {
         let id = NSWorkspace.shared.frontmostApplication?.bundleIdentifier

@@ -952,6 +952,10 @@ final class SidebarController: NSObject {
             DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }
         }
         menu.addItem(browse)
+        if let enclosing = enclosingFoldersItem(of: path, onPick: { [weak self] picked in
+            Jumper.go(to: picked)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self?.refresh(full: true) }
+        }) { menu.addItem(enclosing) }
         menu.addItem(ClosureMenuItem(title: L("New Folder Inside…")) {
             DispatchQueue.main.async { NewFolder.prompt(in: path) }   // 等選單關閉後再跳出視窗
         })

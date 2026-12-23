@@ -100,6 +100,7 @@
 "Show Removed Recent Folders Again" = "제거한 최근 항목 다시 표시";
 "Add folders I save to or open from to Recent" = "저장하거나 연 파일의 폴더를 ‘최근 항목’에 추가";
 "Subfolders" = "하위 폴더";
+"Enclosing Folders" = "상위 폴더";
 "Jump to “%@”" = "‘%@’(으)로 이동";
 "No Subfolders" = "하위 폴더 없음";
 "%d more…" = "%d개 더…";

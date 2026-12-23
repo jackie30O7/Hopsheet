@@ -179,3 +179,22 @@ func menuText(_ text: String, width: CGFloat = 320, font: NSFont = .menuFont(ofS
     }
     return shortened(low)
 }
+
+/// 「上層資料夾」的子選單，由近到遠；已經在最上層就沒有
+@MainActor
+func enclosingFoldersItem(of path: String, onPick: @escaping (String) -> Void) -> NSMenuItem? {
+    let folders = Folders.ancestors(of: path)
+    guard !folders.isEmpty else { return nil }
+    let menu = NSMenu()
+    for folder in folders {
+        let item = ClosureMenuItem(title: menuText(Folders.displayName(for: folder))) { onPick(folder) }
+        let icon = Folders.icon(for: folder)
+        icon.size = NSSize(width: 16, height: 16)
+        item.image = icon
+        item.toolTip = folder
+        menu.addItem(item)
+    }
+    let item = NSMenuItem(title: L("Enclosing Folders"), action: nil, keyEquivalent: "")
+    item.submenu = menu
+    return item
+}

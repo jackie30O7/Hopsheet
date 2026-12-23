@@ -12,6 +12,7 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - Click a section's title to collapse it, and again to expand it. Folders in a collapsed section have no ⌘ number.
 - Move the pointer over the **›** next to a folder to browse its subfolders, level by level, and click one to jump there.
 - Right-click a folder to browse its subfolders, add it to or remove it from Favorites, rename a favorite, remove it from Recent, always start this app's dialogs there, show it in Finder, or copy its path.
+- Right-click → **Enclosing Folders** jumps to any folder further up.
 - Right-click → **New Folder Inside…** creates a folder there and takes the dialog to it.
 - Drag a favorite up or down to change its place. The ⌘ numbers follow the new order.
 - Drag a folder from the dialog's own list, or from Finder, onto the sidebar to add it to Favorites. It goes where you drop it.
@@ -30,7 +31,7 @@ Hopsheet makes it fast to reach any folder in Open, Save and Download dialogs. I
 - Several words work in any order (`proj 2026`). Use `/` to name a parent folder (`doc/rep`). Abbreviations also match (`dcm` finds Documents).
 - Results are sorted: favorites (♥) → folders with aliases → most used → everything else.
 - ↑ ↓ choose a result. Enter (or a double-click) jumps there. ⌥Enter opens it in Finder. ⌘1–⌘9 pick a result directly.
-- Tab or → looks inside the selected folder; keep typing to filter its subfolders. The first row, This folder, jumps to the folder you are in. ←, Delete (in an empty box) or ⇧Tab goes back one level.
+- Tab or → looks inside the selected folder; keep typing to filter its subfolders. The first row, This folder, jumps to the folder you are in. ←, Delete (in an empty box) or ⇧Tab goes back one level. ⌘↑ lists the folder that contains the selected one.
 - ⌘C copies the selected folder's path. ⌘E edits its aliases. ⌘D adds it to Favorites, or removes it. ⌘N creates a folder inside it and goes there.
 - Right-click a result to edit or clear its aliases, add it to or remove it from Favorites, copy its path or open it in Finder. You can also remove a folder from Recent there.
 - Click outside the window or press Esc to close it. Drag its edges to resize; the size and position are remembered.

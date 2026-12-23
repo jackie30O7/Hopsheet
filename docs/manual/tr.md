@@ -12,6 +12,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - Bir bölümü daraltmak için başlığına, genişletmek için yeniden tıklayın. Daraltılmış bölümdeki klasörlerin ⌘ numarası olmaz.
 - Alt klasörlerine seviye seviye göz atmak için işaretçiyi klasörün yanındaki **›** üzerine getirin, oraya atlamak için birine tıklayın.
 - Bir klasöre sağ tıklayarak alt klasörlerine göz atabilir, onu Favoriler’e ekleyebilir veya çıkarabilir, bir favoriyi yeniden adlandırabilir, Son Kullanılanlar’dan kaldırabilir, bu uygulamanın iletişim kutularını her zaman orada başlatabilir, Finder’da gösterebilir ya da yolunu kopyalayabilirsiniz.
+- Sağ tıklayıp **Üst Klasörler** ile üstteki herhangi bir klasöre atlayabilirsiniz.
 - Sağ tıklayıp **İçinde Yeni Klasör…** seçeneği orada bir klasör oluşturur ve iletişim kutusunu oraya götürür.
 - Bir favorinin yerini değiştirmek için onu yukarı veya aşağı sürükleyin. ⌘ numaraları yeni sırayı izler.
 - Bir klasörü Favoriler’e eklemek için iletişim kutusunun listesinden veya Finder’dan kenar çubuğuna sürükleyin. Klasör bıraktığınız yere eklenir.
@@ -30,7 +31,7 @@ Hopsheet, Aç, Kaydet ve İndir iletişim kutularında istediğiniz klasöre hı
 - Birden fazla kelime herhangi bir sırayla çalışır (`proj 2026`). Üst klasörü belirtmek için `/` kullanın (`doc/rep`). Kısaltmalar da eşleşir (`dcm` Documents’ı bulur).
 - Sonuçlar şöyle sıralanır: favoriler (♥) → takma adı olan klasörler → en çok kullanılanlar → geri kalanlar.
 - ↑ ↓ bir sonuç seçer. Enter (veya çift tıklama) oraya atlar. ⌥Enter onu Finder’da açar. ⌘1–⌘9 doğrudan bir sonuç seçer.
-- Tab veya → seçili klasörün içine bakar; alt klasörlerini süzmek için yazmaya devam edin. İlk satır, Bu klasör, bulunduğunuz klasöre atlar. ←, Delete (kutu boşken) veya ⇧Tab bir seviye geri gider.
+- Tab veya → seçili klasörün içine bakar; alt klasörlerini süzmek için yazmaya devam edin. İlk satır, Bu klasör, bulunduğunuz klasöre atlar. ←, Delete (kutu boşken) veya ⇧Tab bir seviye geri gider. ⌘↑ seçili klasörü içeren klasörü listeler.
 - ⌘C seçili klasörün yolunu kopyalar. ⌘E takma adlarını düzenler. ⌘D onu Favoriler’e ekler veya oradan çıkarır. ⌘N içinde bir klasör oluşturur ve oraya gider.
 - Bir sonuca sağ tıklayarak takma adlarını düzenleyebilir veya silebilir, onu Favoriler’e ekleyebilir veya çıkarabilir, yolunu kopyalayabilir ya da Finder’da açabilirsiniz. Oradan bir klasörü son kullanılanlardan da kaldırabilirsiniz.
 - Kapatmak için pencerenin dışına tıklayın veya Esc’ye basın. Boyutlandırmak için kenarlarını sürükleyin; boyut ve konum hatırlanır.

@@ -100,6 +100,7 @@
 "Show Removed Recent Folders Again" = "Mostra di nuovo le cartelle recenti rimosse";
 "Add folders I save to or open from to Recent" = "Aggiungi ai recenti le cartelle in cui salvo o da cui apro";
 "Subfolders" = "Sottocartelle";
+"Enclosing Folders" = "Cartelle superiori";
 "Jump to “%@”" = "Vai a “%@”";
 "No Subfolders" = "Nessuna sottocartella";
 "%d more…" = "Altre %d…";

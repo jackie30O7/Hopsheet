@@ -100,6 +100,7 @@
 "Show Removed Recent Folders Again" = "แสดงโฟลเดอร์ล่าสุดที่เอาออกอีกครั้ง";
 "Add folders I save to or open from to Recent" = "เพิ่มโฟลเดอร์ที่ฉันบันทึกหรือเปิดไฟล์ไว้ใน “ล่าสุด”";
 "Subfolders" = "โฟลเดอร์ย่อย";
+"Enclosing Folders" = "โฟลเดอร์ที่อยู่เหนือขึ้นไป";
 "Jump to “%@”" = "ไปที่ “%@”";
 "No Subfolders" = "ไม่มีโฟลเดอร์ย่อย";
 "%d more…" = "อีก %d รายการ…";

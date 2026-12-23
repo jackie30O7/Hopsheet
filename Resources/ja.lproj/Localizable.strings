@@ -100,6 +100,7 @@
 "Show Removed Recent Folders Again" = "削除した最近使った項目を再表示";
 "Add folders I save to or open from to Recent" = "保存先や開いたファイルのフォルダを「最近使った項目」に追加";
 "Subfolders" = "サブフォルダ";
+"Enclosing Folders" = "上の階層のフォルダ";
 "Jump to “%@”" = "“%@”へ移動";
 "No Subfolders" = "サブフォルダなし";
 "%d more…" = "ほか %d 件…";

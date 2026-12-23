@@ -12,6 +12,7 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - Clique no título de uma secção para a recolher, e de novo para a expandir. As pastas de uma secção recolhida não têm número ⌘.
 - Passe o cursor sobre o **›** ao lado de uma pasta para percorrer as subpastas, nível a nível, e clique numa para saltar para lá.
 - Clique com o botão direito numa pasta para explorar as subpastas, adicioná-la ou removê-la dos Favoritos, mudar o nome de um favorito, removê-la dos Recentes, fazer com que as caixas de diálogo desta app comecem sempre lá, mostrá-la no Finder ou copiar o caminho.
+- Clique direito → **Pastas superiores** salta para qualquer pasta de nível superior.
 - Clique direito → **Nova pasta aqui dentro…** cria lá uma pasta e leva a caixa de diálogo até ela.
 - Arraste um favorito para cima ou para baixo para mudar a sua posição. Os números ⌘ seguem a nova ordem.
 - Arraste uma pasta da lista da caixa de diálogo ou do Finder para a barra lateral para a adicionar aos Favoritos. Fica no sítio onde a largar.
@@ -30,7 +31,7 @@ O Hopsheet permite chegar rapidamente a qualquer pasta nas caixas de diálogo Ab
 - Várias palavras funcionam em qualquer ordem (`proj 2026`). Use `/` para indicar uma pasta superior (`doc/rep`). As abreviaturas também funcionam (`dcm` encontra Documents).
 - Os resultados são ordenados assim: favoritos (♥) → pastas com alcunhas → mais usadas → tudo o resto.
 - ↑ ↓ escolhem um resultado. Enter (ou um duplo clique) salta para lá. ⌥Enter abre-o no Finder. ⌘1–⌘9 escolhem um resultado diretamente.
-- Tab ou → entra na pasta selecionada; continue a escrever para filtrar as subpastas. A primeira linha, Esta pasta, salta para a pasta onde está. ←, Delete (com o campo vazio) ou ⇧Tab recua um nível.
+- Tab ou → entra na pasta selecionada; continue a escrever para filtrar as subpastas. A primeira linha, Esta pasta, salta para a pasta onde está. ←, Delete (com o campo vazio) ou ⇧Tab recua um nível. ⌘↑ mostra a pasta que contém a selecionada.
 - ⌘C copia o caminho da pasta selecionada. ⌘E edita as alcunhas. ⌘D adiciona-a aos Favoritos ou remove-a. ⌘N cria uma pasta lá dentro e vai para ela.
 - Clique com o botão direito num resultado para editar ou limpar as alcunhas, adicioná-lo ou removê-lo dos Favoritos, copiar o caminho ou abri-lo no Finder. Aí também pode remover uma pasta dos recentes.
 - Clique fora da janela ou prima Esc para a fechar. Arraste os rebordos para mudar o tamanho; o tamanho e a posição ficam memorizados.
