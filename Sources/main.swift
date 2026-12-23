@@ -574,8 +574,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             menu.addItem(none)
         }
         for (index, path) in paths.enumerated() {
-            let name = Store.displayName(for: path)
-            let shortPath = leftToRight((path as NSString).abbreviatingWithTildeInPath)
+            let name = menuText(Store.displayName(for: path))
+            let shortPath = leftToRight(menuText((path as NSString).abbreviatingWithTildeInPath, font: .menuFont(ofSize: 11)))
             let item = NSMenuItem(title: name, action: #selector(pick(_:)), keyEquivalent: "")
             let attributed = NSMutableAttributedString(string: name)
             attributed.append(NSAttributedString(string: "   \(shortPath)", attributes: [

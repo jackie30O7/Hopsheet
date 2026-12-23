@@ -82,7 +82,7 @@ enum FinderToolbar {
         let menu = NSMenu()
         let current = Folders.finderWindows(allowStale: false).0.first
         if let current {
-            let header = NSMenuItem(title: Store.displayName(for: current), action: nil, keyEquivalent: "")
+            let header = NSMenuItem(title: menuText(Store.displayName(for: current)), action: nil, keyEquivalent: "")
             let icon = Folders.icon(for: current)
             icon.size = NSSize(width: 16, height: 16)
             header.image = icon
@@ -122,7 +122,7 @@ enum FinderToolbar {
         header.isEnabled = false
         menu.addItem(header)
         for path in paths {
-            let item = ClosureMenuItem(title: Store.displayName(for: path)) { showInFrontFinderWindow(path) }
+            let item = ClosureMenuItem(title: menuText(Store.displayName(for: path))) { showInFrontFinderWindow(path) }
             item.representedObject = path
             item.toolTip = path
             let icon = Folders.icon(for: path)

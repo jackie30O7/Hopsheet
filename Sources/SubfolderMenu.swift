@@ -85,7 +85,7 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
     private func fill(_ children: [Child]) {
         removeAllItems()
         if includeSelf {
-            let here = ClosureMenuItem(title: String(format: L("Jump to “%@”"), Store.displayName(for: folder))) {
+            let here = ClosureMenuItem(title: String(format: L("Jump to “%@”"), menuText(Store.displayName(for: folder)))) {
                 [onPick, folder] in onPick(folder)
             }
             here.image = Self.icon(for: folder)
@@ -99,7 +99,7 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
             return
         }
         for child in children.prefix(Self.limit) {
-            let name = Folders.displayName(for: child.path)
+            let name = menuText(Folders.displayName(for: child.path))
             let item: NSMenuItem
             if child.expandable {
                 item = NSMenuItem(title: name, action: nil, keyEquivalent: "")
@@ -164,4 +164,18 @@ final class SubfolderMenu: NSMenu, NSMenuDelegate {
         }
         return false
     }
+}
+
+/// 選單裡的名稱或路徑太長時從中間截短，選單才不會比螢幕還寬（完整路徑在提示裡看得到）
+func menuText(_ text: String, width: CGFloat = 320, font: NSFont = .menuFont(ofSize: 0)) -> String {
+    func fits(_ s: String) -> Bool { (s as NSString).size(withAttributes: [.font: font]).width <= width }
+    guard !fits(text) else { return text }
+    let all = Array(text)
+    var low = 0, high = all.count   // 留幾個字：用二分法找放得下的最多字數
+    func shortened(_ keep: Int) -> String { String(all.prefix((keep + 1) / 2)) + "…" + String(all.suffix(keep / 2)) }
+    while low < high {
+        let middle = (low + high + 1) / 2
+        if fits(shortened(middle)) { low = middle } else { high = middle - 1 }
+    }
+    return shortened(low)
 }

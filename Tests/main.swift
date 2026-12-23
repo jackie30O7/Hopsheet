@@ -705,5 +705,13 @@ do {
     check("哪些語言由右到左", Localization.isRightToLeft("ar") && Localization.isRightToLeft("fa") && !Localization.isRightToLeft("zh-Hant"))
 }
 
+do {
+    let font = NSFont.menuFont(ofSize: 0), long = "Start " + String(repeating: "資料夾 folder ", count: 40) + "End"
+    let short = menuText(long)
+    check("選單：太長的名稱從中間截短，頭尾都留著", short.hasPrefix("Start") && short.hasSuffix("End") && short.contains("…")
+          && (short as NSString).size(withAttributes: [.font: font]).width <= 320)
+    check("選單：一般長度的名稱不變", menuText("Documents") == "Documents" && menuText("") == "")
+}
+
 print(failures == 0 ? "\n全部通過" : "\n\(failures) 項失敗")
 exit(failures == 0 ? 0 : 1)

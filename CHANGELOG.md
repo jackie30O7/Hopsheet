@@ -4,6 +4,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.19.18
+
+- Fixed: a very long folder name or path made the menus as wide as the screen. Long names are now shortened in the middle; point at one to see the full path.
+
 ## 4.19.17
 
 - Fixed: in Search Folders, long or numerous aliases covered the folder name, its source and the ⌘ number. Only the aliases are shortened now.
@@ -296,6 +300,10 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.19.18
+
+- 修正：資料夾名稱或路徑很長時，選單會撐到和螢幕一樣寬。現在會從中間截短，游標停在上面可以看到完整路徑。
 
 ## 4.19.17
 
