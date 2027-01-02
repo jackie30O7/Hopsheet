@@ -289,7 +289,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
                 Log.jump.notice("Folder shortcut \(slot): the front app or dialog changed")
                 return
             }
-            Jumper.go(to: path)
+            Jumper.go(to: path, dialogOnly: inDialog)
         }
     }
 
@@ -335,7 +335,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             NSSound.beep()
             return
         }
-        Jumper.go(to: path)
+        Jumper.go(to: path, dialogOnly: true)
     }
 
     // 按快捷鍵：在滑鼠位置跳出資料夾清單

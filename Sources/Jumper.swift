@@ -280,7 +280,9 @@ enum Jumper {
     /// 讓最前面 App 的存檔／開啟視窗跳到 path。
     /// 先用精準做法；這個 App 的對話框輔助使用 API 看不到時（例如部分 Firefox、Java 程式），
     /// 改用 Hopsheet 原本的剪貼簿做法。
-    static func go(to path: String) {
+    /// dialogOnly：只在對話框還在時才有意義的跳轉（例如跳轉途中又選的下一個）。
+    /// hasDialog 在跳轉後 1 秒內會一律當作對話框還在，所以真的要跳時才發現它關了，就取消，不要跳出 Finder
+    static func go(to path: String, dialogOnly: Bool = false) {
         guard AXIsProcessTrusted() else {
             showPermissionAlert()
             return
@@ -294,7 +296,7 @@ enum Jumper {
                 PathCheck.ifFolder(path) {
                     PathCheck.markPresent(path)
                     guard NSWorkspace.shared.frontmostApplication?.processIdentifier == app.processIdentifier else { return }
-                    go(to: path)
+                    go(to: path, dialogOnly: dialogOnly)
                 } otherwise: { NSSound.beep() }
                 return
             }
@@ -333,11 +335,15 @@ enum Jumper {
                 // 備用做法會按 ⇧⌘G、⌘A、⌘V、Enter：如果前面其實沒有存檔視窗（例如從選單列直接選資料夾），
                 // 這幾個鍵在文書 App 裡會全選並蓋掉文件內容。所以只在確定有對話框時才用；
                 // 其他情況（包括前面是 Finder）改成在 Finder 打開那個資料夾，不會動到目前的標籤頁。
-                if DialogFinder.canType(into: app) {
+                switch withoutVisibleDialog(canType: DialogFinder.canType(into: app), dialogOnly: dialogOnly) {
+                case .paste:
                     legacyGo(to: path) { isJumping = false }
-                } else {
+                case .openInFinder:
                     isJumping = false
                     FinderTabs.open(path)
+                case .cancel:
+                    isJumping = false
+                    Log.jump.notice("The dialog was closed; jump cancelled")
                 }
             case .failed:
                 isJumping = false
@@ -345,6 +351,13 @@ enum Jumper {
                 NSSound.beep()
             }
         }
+    }
+
+    enum Fallback { case paste, openInFinder, cancel }
+
+    /// 輔助使用 API 找不到對話框時怎麼辦
+    nonisolated static func withoutVisibleDialog(canType: Bool, dialogOnly: Bool) -> Fallback {
+        canType ? .paste : dialogOnly ? .cancel : .openInFinder
     }
 
     // MARK: 精準做法：直接填入「前往資料夾」欄位
@@ -529,7 +542,7 @@ enum Jumper {
             next = nil
             let front = NSWorkspace.shared.frontmostApplication
             guard front?.processIdentifier == chosen.pid, DialogFinder.hasDialog(front) else { return }
-            go(to: chosen.path)
+            go(to: chosen.path, dialogOnly: true)
         }
     }
 

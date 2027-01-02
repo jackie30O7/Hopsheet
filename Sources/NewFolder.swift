@@ -75,7 +75,7 @@ enum NewFolder {
             }
             try? await Task.sleep(for: .milliseconds(Int(200 * Store.jumpDelayFactor)))
             guard DialogFinder.hasDialog(previous) else { return }   // 對話框關掉了：資料夾建好就好，不要跳出 Finder
-            Jumper.go(to: created)
+            Jumper.go(to: created, dialogOnly: true)
         }
     }
 }

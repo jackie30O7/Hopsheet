@@ -864,6 +864,12 @@ MainActor.assumeIsolated {
     window.orderOut(nil)
 }
 
+// 跳轉時找不到對話框
+check("對話框關了：只限對話框的跳轉就取消，不跳出 Finder", Jumper.withoutVisibleDialog(canType: false, dialogOnly: true) == .cancel)
+check("沒有對話框時選資料夾，照常在 Finder 打開", Jumper.withoutVisibleDialog(canType: false, dialogOnly: false) == .openInFinder)
+check("看不到但確定有對話框（Firefox）：用貼上的做法", Jumper.withoutVisibleDialog(canType: true, dialogOnly: true) == .paste
+      && Jumper.withoutVisibleDialog(canType: true, dialogOnly: false) == .paste)
+
 // 鑽進資料夾後的篩選
 do {
     let kids = [(path: "/x/da-old-cat", name: "da-old-cat"), (path: "/x/dacat", name: "dacat"), (path: "/x/my dacat", name: "my dacat")]

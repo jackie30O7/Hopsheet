@@ -655,7 +655,7 @@ final class SidebarController: NSObject {
                 // 讓對話框重新拿到焦點
                 try? await Task.sleep(for: .milliseconds(Int(200 * Store.jumpDelayFactor)))
                 Log.finderClick.notice("Dialog's app is in front again; jumping")
-                Jumper.go(to: window.path)
+                Jumper.go(to: window.path, dialogOnly: true)
             }
         }
     }
@@ -905,7 +905,7 @@ final class SidebarController: NSObject {
                 let front = NSWorkspace.shared.frontmostApplication
                 guard front?.processIdentifier == pid, DialogFinder.hasDialog(front) else { return }
                 Log.jump.notice("Jumping to the app's start folder")
-                Jumper.go(to: target)
+                Jumper.go(to: target, dialogOnly: true)
             }
         }
     }
