@@ -130,7 +130,7 @@ enum Store {
         for (old, new) in zip(list, updated) where old != new {
             if let name = names.removeValue(forKey: old) { names[new] = name }
         }
-        favoriteNames = names
+        if names != favoriteNames { favoriteNames = names }   // 沒變就不要每次都重寫設定
         // 別名也跟著搬，否則資料夾改名或搬走後別名就失效
         var aliases = folderAliases
         for (old, new) in zip(list, updated) where old != new {

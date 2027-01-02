@@ -196,19 +196,29 @@ enum Folders {
 
     /// 用 AppleScript 問 Finder 目前每個視窗的路徑（每個視窗取目前顯示的分頁）
     // 第一行回傳視窗數，之後每行是 file:// 網址，或 ERR: 開頭的錯誤
-    private static let finderWindowsScript = """
+    // 先一次問全部的視窗：逐一問的話，每個視窗都要等 Finder 回應一次，開越多越慢。
+    // 出錯、或數量和視窗數不一樣（有的視窗沒有對應的資料夾）時才逐一問，順序才不會對錯
+    static let finderWindowsScript = """
     set out to {}
+    set asked to false
     -- Finder 卡住（例如網路磁碟沒回應）時最多等 3 秒，不要讓 Hopsheet 跟著卡住
     with timeout of 3 seconds
         tell application "Finder"
             set n to count of Finder windows
-            repeat with i from 1 to n
-                try
-                    set end of out to (URL of (target of Finder window i)) as text
-                on error e
-                    set end of out to "ERR:" & e
-                end try
-            end repeat
+            try
+                set out to URL of target of every Finder window
+                set asked to (class of out is list) and ((count of out) is n)
+            end try
+            if not asked then
+                set out to {}
+                repeat with i from 1 to n
+                    try
+                        set end of out to (URL of (target of Finder window i)) as text
+                    on error e
+                        set end of out to "ERR:" & e
+                    end try
+                end repeat
+            end if
         end tell
     end timeout
     set AppleScript's text item delimiters to linefeed
