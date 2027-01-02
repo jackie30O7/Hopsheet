@@ -4,6 +4,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 
 *[繁體中文版在下方](#更新紀錄)*
 
+## 4.23.6
+
+- Fixed: closing a dialog right after choosing another folder could open that folder in Finder. The jump is now cancelled.
+- Faster: the menus and Search Folders open sooner when several Finder windows are open.
+
 ## 4.23.5
 
 - Fixed: in Search Folders, a folder chosen with the arrow keys was deselected when the Spotlight results arrived, so Enter could go to a different folder.
@@ -357,6 +362,11 @@ All notable changes to Hopsheet. Versions follow [Semantic Versioning](https://s
 # 更新紀錄
 
 Hopsheet 的重要變更。版本號遵循[語意化版本](https://semver.org/lang/zh-TW/)。4.0.0 以前名為 FolderJump。
+
+## 4.23.6
+
+- 修正：選了另一個資料夾後馬上關掉對話框，那個資料夾可能會在 Finder 打開。現在會直接取消。
+- 更快：開著好幾個 Finder 視窗時，選單和搜尋資料夾會更快出現。
 
 ## 4.23.5
 
